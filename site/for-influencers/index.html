@@ -527,6 +527,7 @@ html.tq-liquid .tq-glass, html.tq-liquid .tp-glass { backdrop-filter: url(#tq-li
   content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; mix-blend-mode: screen;
   background: radial-gradient(180px 120px at var(--tqgx) var(--tqgy), rgba(255,255,255,calc(.35 + var(--tqgh) * .3)), rgba(255,255,255,0) 70%);
 }
+.tq-glass--row { border-radius: 20px; }
 @media (prefers-reduced-motion: reduce) {
 .tq-glass, .tp-glass { transform: none; transition: none; }
 }
@@ -746,6 +747,9 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 </style>
 <style id="partner-css" data-prefix="../">
 .tp { font-family: 'Inter', sans-serif; background: #fff; color: #0a0a0a; overflow: clip; width: 100%; -webkit-font-smoothing: antialiased; }
+.tp-sec { position: relative; padding: var(--tq-half) clamp(16px, 4vw, 56px); }
+.tp-wrap { position: relative; max-width: 1240px; margin: 0 auto; }
+.tp-h2 { margin: 0; max-width: 30ch; }
 .tp-sub { margin: 0; max-width: 58ch; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.55; color: #5b5b5b; text-wrap: pretty; }
 .tp-pc__num, .tp-pc__big { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
 .tp-pc__big { display: block; margin-top: calc(18 * var(--pu)); font-size: calc(105 * var(--pu)); line-height: .8; font-weight: 700; letter-spacing: -.05em; white-space: nowrap; color: #0b0b0d; -webkit-text-stroke: .02em currentColor; }
@@ -765,6 +769,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
   content: ''; position: absolute; inset: 0; z-index: -1; opacity: .55; pointer-events: none;
   background-image: radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 28% 68%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 44% 14%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 63% 38%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 78% 18%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 88% 62%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 8% 84%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 52% 88%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 94% 90%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 36% 42%, #fff 50%, transparent 51%);
 }
+.tp-night .tp-h2 { color: #fff; }
 .tp-night .tp-sub { color: #a7a9ae; }
 .tp-night-sec { padding: var(--tq-half) clamp(8px, 2vw, 24px); }
 .tp-final { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
@@ -796,8 +801,26 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tp-glint__sweep { animation: none; opacity: 0; }
 .tp-glint, .tp-glint svg, .tp-roll, .tp-roll__track { transition: none; }
 }
+.tp-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.tp-faq__side { position: sticky; top: 32px; display: flex; flex-direction: column; gap: 20px; }
+.tp-pill { display: inline-flex; align-self: flex-start; align-items: center; gap: 9px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #e4e4e1; background: #fff; font-size: 14px; font-weight: 500; }
+.tp-pill::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #e7131b; }
+.tp-faq__list { display: flex; flex-direction: column; gap: 14px; }
+@media (max-width: 960px) {
+.tp-faq { grid-template-columns: minmax(0, 1fr); }
+.tp-faq__side { position: static; }
+}
 @media (max-width: 640px) {
+.tp-faq__list [data-faq-panel] p { padding-left: 20px !important; padding-right: 20px !important; }
+.tp-faq__side { align-items: center; text-align: center; }
+.tp-faq__side .tp-pill { align-self: center; }
+.tp-faq__side .tp-sub { max-width: 34ch !important; }
 .tp-night { border-radius: 26px; }
+}
+@media (min-width: 1025px) {
+.tp-wrap.tp-faq { max-width: none; width: var(--sp-w); grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: var(--sp-gap); }
+.tp-faq__side .tp-h2 { --h2s: var(--sp-h2); }
+.tp-faq__side .tp-sub { max-width: 34em !important; font-size: var(--sp-p); line-height: 1.75; }
 }
 @media (prefers-reduced-motion: reduce) {
 .tp-glass { transition: none; }
@@ -1717,6 +1740,10 @@ footer { border-top-color: transparent !important; }
 @media (prefers-reduced-motion: reduce) {
 .asm__o, .asm__tabs button, .asm__ava, .asm__pill { transition: none; }
 }
+.inf-faq.tp-sec { background: #f3f2f7; padding-top: 0; padding-bottom: var(--tq-gap); }
+@media (max-width: 640px) {
+.inf-faq.tp-sec { padding-bottom: var(--tq-half); }
+}
 </style>
 </head>
 <body>
@@ -2327,6 +2354,101 @@ footer { border-top-color: transparent !important; }
           <img class="inf-trip__img" src="../assets/influencers/trips-1040.webp?v=948a1c1918"
                srcset="../assets/influencers/trips-520.webp?v=3208869d10 520w, ../assets/influencers/trips-780.webp?v=4b1f4335d0 780w, ../assets/influencers/trips-1040.webp?v=948a1c1918 1040w"
                sizes="(max-width: 900px) calc(100vw - 32px), 52vw" width="1040" height="858" alt="Three stories from a partner trip to Dubai: arrivals at the hotel, a day on the water, a sunset dinner" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (29 November 2026): the six questions creators ask first, the site's FAQ (partner.css .tp-faq, partials/
+         faq-card.html, landing.js startFaq; from 1025px the site's text + picture standard). Every answer is the site's
+         own (the landing's FAQ, the numbers, how it works, the trips). influencers.css «FAQ» spaces it like the
+         page's other blocks. -->
+    <section id="questions" class="tp-sec inf-faq" data-screen-label="For influencers FAQ">
+      <div class="tp-wrap tp-faq">
+        <div class="tp-faq__side">
+          <span class="tp-pill">FAQ</span>
+          <h2 class="tp-h2 tq-h2" data-fitw>Questions from <span style="color: #e7131b;">creators</span></h2>
+          <p class="tp-sub">What creators ask before they share their first link.</p>
+        </div>
+        <div class="tp-faq__list">
+          <div class="tq-glass tq-glass--row" data-faq-card="" style="position: relative;">
+            <span data-faq-edge aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #ff5d62 0%, #e7131b 42%, #9e0b11 100%); box-shadow: 0 0 14px 1px rgba(231,19,27,.55); opacity: 1; transition: opacity .3s ease;"></span>
+            <button type="button" data-faq-toggle aria-controls="inf-faq-1-a" id="inf-faq-1-q" aria-expanded="true" style="width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) 24px; gap: 20px; align-items: center; padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.6vw, 32px); border: 0; background: transparent; color: #0a0a0a; text-align: left; cursor: pointer;">
+              <span style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); background: radial-gradient(60% 45% at 34% 22%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%), linear-gradient(150deg, rgba(255,255,255,0) 48%, rgba(0,0,0,.22) 48.5%, rgba(0,0,0,.08) 100%), linear-gradient(30deg, rgba(120,6,10,.55) 0%, rgba(120,6,10,0) 45%), linear-gradient(180deg, #ff3a40 0%, #e7131b 50%, #b30e14 100%); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.01em; text-shadow: 0 1px 2px rgba(90,0,4,.55);">01</span>
+              <span style="font-size: clamp(18px, 1.8vw, 23px); line-height: 1.25; letter-spacing: -.025em; font-weight: 600; color: #0a0a0a; text-wrap: pretty;">How do I start?</span>
+              <svg data-faq-chev aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(180deg); transition: transform .35s cubic-bezier(.2,.8,.2,1);"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div data-faq-panel id="inf-faq-1-a" role="region" aria-labelledby="inf-faq-1-q" style="display: grid; grid-template-rows: 1fr; transition: grid-template-rows .4s cubic-bezier(.2,.8,.2,1);">
+              <div style="overflow: hidden;">
+                <p style="margin: 0; padding: 0 clamp(20px, 2.6vw, 32px) clamp(22px, 2.4vw, 28px) calc(clamp(20px, 2.6vw, 32px) + 60px); max-width: 64ch; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.6; color: #5b5b5b; text-wrap: pretty;">Open and verify a TradeQuo account, apply to the partner program in your Client Portal, and start sharing your personal link once you’re approved. We review every application within 24 hours.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tq-glass tq-glass--row" data-faq-card="" style="position: relative;">
+            <span data-faq-edge aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #ff5d62 0%, #e7131b 42%, #9e0b11 100%); box-shadow: 0 0 14px 1px rgba(231,19,27,.55); opacity: 0; transition: opacity .3s ease;"></span>
+            <button type="button" data-faq-toggle aria-controls="inf-faq-2-a" id="inf-faq-2-q" aria-expanded="false" style="width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) 24px; gap: 20px; align-items: center; padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.6vw, 32px); border: 0; background: transparent; color: #0a0a0a; text-align: left; cursor: pointer;">
+              <span style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); background: radial-gradient(60% 45% at 34% 22%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%), linear-gradient(150deg, rgba(255,255,255,0) 48%, rgba(0,0,0,.22) 48.5%, rgba(0,0,0,.08) 100%), linear-gradient(30deg, rgba(120,6,10,.55) 0%, rgba(120,6,10,0) 45%), linear-gradient(180deg, #ff3a40 0%, #e7131b 50%, #b30e14 100%); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.01em; text-shadow: 0 1px 2px rgba(90,0,4,.55);">02</span>
+              <span style="font-size: clamp(18px, 1.8vw, 23px); line-height: 1.25; letter-spacing: -.025em; font-weight: 600; color: #0a0a0a; text-wrap: pretty;">How much can I earn?</span>
+              <svg data-faq-chev aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(0deg); transition: transform .35s cubic-bezier(.2,.8,.2,1);"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div data-faq-panel id="inf-faq-2-a" role="region" aria-labelledby="inf-faq-2-q" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2,.8,.2,1);">
+              <div style="overflow: hidden;">
+                <p style="margin: 0; padding: 0 clamp(20px, 2.6vw, 32px) clamp(22px, 2.4vw, 28px) calc(clamp(20px, 2.6vw, 32px) + 60px); max-width: 64ch; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.6; color: #5b5b5b; text-wrap: pretty;">Up to 87% of the spread generated by the clients you refer, for as long as they stay active. There’s no cap on clients or volume.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tq-glass tq-glass--row" data-faq-card="" style="position: relative;">
+            <span data-faq-edge aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #ff5d62 0%, #e7131b 42%, #9e0b11 100%); box-shadow: 0 0 14px 1px rgba(231,19,27,.55); opacity: 0; transition: opacity .3s ease;"></span>
+            <button type="button" data-faq-toggle aria-controls="inf-faq-3-a" id="inf-faq-3-q" aria-expanded="false" style="width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) 24px; gap: 20px; align-items: center; padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.6vw, 32px); border: 0; background: transparent; color: #0a0a0a; text-align: left; cursor: pointer;">
+              <span style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); background: radial-gradient(60% 45% at 34% 22%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%), linear-gradient(150deg, rgba(255,255,255,0) 48%, rgba(0,0,0,.22) 48.5%, rgba(0,0,0,.08) 100%), linear-gradient(30deg, rgba(120,6,10,.55) 0%, rgba(120,6,10,0) 45%), linear-gradient(180deg, #ff3a40 0%, #e7131b 50%, #b30e14 100%); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.01em; text-shadow: 0 1px 2px rgba(90,0,4,.55);">03</span>
+              <span style="font-size: clamp(18px, 1.8vw, 23px); line-height: 1.25; letter-spacing: -.025em; font-weight: 600; color: #0a0a0a; text-wrap: pretty;">When do I get paid?</span>
+              <svg data-faq-chev aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(0deg); transition: transform .35s cubic-bezier(.2,.8,.2,1);"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div data-faq-panel id="inf-faq-3-a" role="region" aria-labelledby="inf-faq-3-q" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2,.8,.2,1);">
+              <div style="overflow: hidden;">
+                <p style="margin: 0; padding: 0 clamp(20px, 2.6vw, 32px) clamp(22px, 2.4vw, 28px) calc(clamp(20px, 2.6vw, 32px) + 60px); max-width: 64ch; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.6; color: #5b5b5b; text-wrap: pretty;">Every day, weekends included. Commissions settle at 00:00 server time, and we cover processing and withdrawal fees.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tq-glass tq-glass--row" data-faq-card="" style="position: relative;">
+            <span data-faq-edge aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #ff5d62 0%, #e7131b 42%, #9e0b11 100%); box-shadow: 0 0 14px 1px rgba(231,19,27,.55); opacity: 0; transition: opacity .3s ease;"></span>
+            <button type="button" data-faq-toggle aria-controls="inf-faq-4-a" id="inf-faq-4-q" aria-expanded="false" style="width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) 24px; gap: 20px; align-items: center; padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.6vw, 32px); border: 0; background: transparent; color: #0a0a0a; text-align: left; cursor: pointer;">
+              <span style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); background: radial-gradient(60% 45% at 34% 22%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%), linear-gradient(150deg, rgba(255,255,255,0) 48%, rgba(0,0,0,.22) 48.5%, rgba(0,0,0,.08) 100%), linear-gradient(30deg, rgba(120,6,10,.55) 0%, rgba(120,6,10,0) 45%), linear-gradient(180deg, #ff3a40 0%, #e7131b 50%, #b30e14 100%); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.01em; text-shadow: 0 1px 2px rgba(90,0,4,.55);">04</span>
+              <span style="font-size: clamp(18px, 1.8vw, 23px); line-height: 1.25; letter-spacing: -.025em; font-weight: 600; color: #0a0a0a; text-wrap: pretty;">Where can I share my link?</span>
+              <svg data-faq-chev aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(0deg); transition: transform .35s cubic-bezier(.2,.8,.2,1);"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div data-faq-panel id="inf-faq-4-a" role="region" aria-labelledby="inf-faq-4-q" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2,.8,.2,1);">
+              <div style="overflow: hidden;">
+                <p style="margin: 0; padding: 0 clamp(20px, 2.6vw, 32px) clamp(22px, 2.4vw, 28px) calc(clamp(20px, 2.6vw, 32px) + 60px); max-width: 64ch; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.6; color: #5b5b5b; text-wrap: pretty;">Wherever your audience already is: Instagram, Telegram, YouTube or any other platform. Put it in your stories, your bio or your videos.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tq-glass tq-glass--row" data-faq-card="" style="position: relative;">
+            <span data-faq-edge aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #ff5d62 0%, #e7131b 42%, #9e0b11 100%); box-shadow: 0 0 14px 1px rgba(231,19,27,.55); opacity: 0; transition: opacity .3s ease;"></span>
+            <button type="button" data-faq-toggle aria-controls="inf-faq-5-a" id="inf-faq-5-q" aria-expanded="false" style="width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) 24px; gap: 20px; align-items: center; padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.6vw, 32px); border: 0; background: transparent; color: #0a0a0a; text-align: left; cursor: pointer;">
+              <span style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); background: radial-gradient(60% 45% at 34% 22%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%), linear-gradient(150deg, rgba(255,255,255,0) 48%, rgba(0,0,0,.22) 48.5%, rgba(0,0,0,.08) 100%), linear-gradient(30deg, rgba(120,6,10,.55) 0%, rgba(120,6,10,0) 45%), linear-gradient(180deg, #ff3a40 0%, #e7131b 50%, #b30e14 100%); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.01em; text-shadow: 0 1px 2px rgba(90,0,4,.55);">05</span>
+              <span style="font-size: clamp(18px, 1.8vw, 23px); line-height: 1.25; letter-spacing: -.025em; font-weight: 600; color: #0a0a0a; text-wrap: pretty;">Do I need experience or money to start?</span>
+              <svg data-faq-chev aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(0deg); transition: transform .35s cubic-bezier(.2,.8,.2,1);"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div data-faq-panel id="inf-faq-5-a" role="region" aria-labelledby="inf-faq-5-q" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2,.8,.2,1);">
+              <div style="overflow: hidden;">
+                <p style="margin: 0; padding: 0 clamp(20px, 2.6vw, 32px) clamp(22px, 2.4vw, 28px) calc(clamp(20px, 2.6vw, 32px) + 60px); max-width: 64ch; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.6; color: #5b5b5b; text-wrap: pretty;">No. There’s no joining fee, and you don’t need capital or market experience. A verified TradeQuo account is all it takes.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tq-glass tq-glass--row" data-faq-card="" style="position: relative;">
+            <span data-faq-edge aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #ff5d62 0%, #e7131b 42%, #9e0b11 100%); box-shadow: 0 0 14px 1px rgba(231,19,27,.55); opacity: 0; transition: opacity .3s ease;"></span>
+            <button type="button" data-faq-toggle aria-controls="inf-faq-6-a" id="inf-faq-6-q" aria-expanded="false" style="width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) 24px; gap: 20px; align-items: center; padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.6vw, 32px); border: 0; background: transparent; color: #0a0a0a; text-align: left; cursor: pointer;">
+              <span style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); background: radial-gradient(60% 45% at 34% 22%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%), linear-gradient(150deg, rgba(255,255,255,0) 48%, rgba(0,0,0,.22) 48.5%, rgba(0,0,0,.08) 100%), linear-gradient(30deg, rgba(120,6,10,.55) 0%, rgba(120,6,10,0) 45%), linear-gradient(180deg, #ff3a40 0%, #e7131b 50%, #b30e14 100%); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: -.01em; text-shadow: 0 1px 2px rgba(90,0,4,.55);">06</span>
+              <span style="font-size: clamp(18px, 1.8vw, 23px); line-height: 1.25; letter-spacing: -.025em; font-weight: 600; color: #0a0a0a; text-wrap: pretty;">What support do I get?</span>
+              <svg data-faq-chev aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(0deg); transition: transform .35s cubic-bezier(.2,.8,.2,1);"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div data-faq-panel id="inf-faq-6-a" role="region" aria-labelledby="inf-faq-6-q" style="display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2,.8,.2,1);">
+              <div style="overflow: hidden;">
+                <p style="margin: 0; padding: 0 clamp(20px, 2.6vw, 32px) clamp(22px, 2.4vw, 28px) calc(clamp(20px, 2.6vw, 32px) + 60px); max-width: 64ch; font-size: clamp(15px, 1.3vw, 17px); line-height: 1.6; color: #5b5b5b; text-wrap: pretty;">A dedicated partner manager, a live dashboard that tracks your clients and commissions, ready-made creatives and free education. Each season our top partners also travel with the TradeQuo team, on us.</p>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
