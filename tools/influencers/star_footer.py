@@ -1,11 +1,13 @@
-"""/for-influencers/ "Next star", the page's last block (owner's design, 27 November 2026:
+"""/for-influencers/ "Next star", the page's last block on phones (owner's design, 27 November 2026; from 641px the
+second design took its place on 29 November 2026: star_scene.py):
 star-src/star-footer-design.webp, 1415 x 788): the night with the TradeQuo planet (its logo in silver), its ring, the
 ship; on the left the words and a launch console. The page writes the words as real text and draws the console itself
 («Buttons» in influencers.css), so both are wiped here: each covered with the same night from just beside it (the
 stars come with it), the seams feathered. Then 2x (Lanczos and a light unsharp mask) and the edges fading out (the
-page's night round it is the design's own colour). Writes site/assets/influencers/star-footer-{1100,1800,2830}.webp and,
-for phones, the right part (planet, ring, ship): star-footer-m-{900,1400}.webp; the console alone (its words,
-rocket and logo wiped, for the page to write): star-console-680.webp."""
+page's night round it is the design's own colour). Writes, for phones, the right part (planet, ring, ship):
+site/assets/influencers/star-footer-m-{900,1400}.webp, and the console alone (its words, rocket and logo wiped, for the
+page to write): star-console-680.webp. (The whole picture, star-footer-{1100,1800,2830}.webp, was for wider screens
+until the second design.)"""
 import os
 import numpy as np
 from PIL import Image, ImageFilter
@@ -75,9 +77,6 @@ full = fade(big, .035, .035, .05, .05)
 cf = fade(cbig, .06, .06, .05, .05)
 cf.save(os.path.join(OUT, 'star-console-680.webp'), quality=90, method=6)
 cimg.save('/tmp/claude-0/-home-claude-repo/1eb0cc2f-95ce-5f1a-8c64-3cfa47139495/scratchpad/sf-console.png')
-for w in (2830, 1800, 1100):
-    o = full if w == full.width else full.resize((w, round(full.height * w / full.width)), Image.LANCZOS)
-    o.save(os.path.join(OUT, 'star-footer-%d.webp' % w), quality=86, method=6)
 # phones: the planet, its ring and the ship (x 520..1415 of the design)
 ph = fade(big.crop((1040, 60, W * 2, H * 2 - 40)), .06, .04, .06, .08)
 for w in (1400, 900):

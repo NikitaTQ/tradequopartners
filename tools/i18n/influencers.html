@@ -534,12 +534,13 @@
         </div>
       </div>
     </section>
-    <!-- Next star, the page's last block (owner's design, 27 November 2026: tools/influencers/star-src/
-         star-footer-design.webp): the night with the TradeQuo planet (its logo in silver), its ring and the ship, the
-         design's own picture (tools/influencers/star_footer.py wipes its words and its console); over it, where the
-         design has them, the words as real text and the launch console («Buttons»: drawn to the design's proportions,
-         its lid open). Phones: the words, the planet's part of the picture, the console. The stars: orbit.js draws
-         them on one canvas over the band round the picture. -->
+    <!-- Next star, the page's last block. From 641px the owner's second design (29 November 2026: tools/influencers/
+         star-src/star-scene-design.webp): the TradeQuo planet in blue glass, its ring and the ship in a blue night whose
+         edges light up, the design's own picture (tools/influencers/star_scene.py wipes its words); over it, where the
+         design has them, the words as real text and the launch console (its picture cut from the design with the words on
+         its glass wiped, the page writing them). Phones keep the first design (27 November 2026, star-footer-design.webp,
+         tools/influencers/star_footer.py): the words, the planet's part of that picture, the console, on a band of night
+         with stars (orbit.js draws them on the canvas). -->
     <section id="star" class="inf-star" data-star data-screen-label="Next star">
       <canvas class="inf-star__sky" data-star-sky aria-hidden="true"></canvas>
       <div class="inf-star__in">
@@ -547,10 +548,10 @@
           <h2 class="inf-star__h2"><span class="inf-star__kick tq-h2">{{inf.star.h2a}}</span><span class="inf-star__big tq-h2">{{inf.star.big1}}</span><span class="inf-star__big inf-star__big--2 tq-h2">{{inf.star.big2}}</span></h2>
           <picture>
             <source media="(max-width: 640px)" srcset="{{root}}assets/influencers/star-footer-m-900.webp 900w, {{root}}assets/influencers/star-footer-m-1400.webp 1400w" sizes="100vw" width="1790" height="1476">
-            <img class="inf-star__img" src="{{root}}assets/influencers/star-footer-1800.webp" srcset="{{root}}assets/influencers/star-footer-1100.webp 1100w, {{root}}assets/influencers/star-footer-1800.webp 1800w, {{root}}assets/influencers/star-footer-2830.webp 2830w" sizes="(max-width: 1600px) 100vw, 1600px" width="2830" height="1576" alt="" loading="lazy" decoding="async">
+            <img class="inf-star__img" src="{{root}}assets/influencers/star-scene-1700.webp" srcset="{{root}}assets/influencers/star-scene-1100.webp 1100w, {{root}}assets/influencers/star-scene-1700.webp 1700w, {{root}}assets/influencers/star-scene-2400.webp 2400w, {{root}}assets/influencers/star-scene-3466.webp 3466w" sizes="100vw" width="3466" height="1814" alt="" loading="lazy" decoding="async">
           </picture>
           <div class="inf-star__cta"><a class="inf-btn inf-btn--launch" href="{{signupHref}}"{{signupNav}}>
-            <img class="inf-btn__img" src="{{root}}assets/influencers/star-console-680.webp" width="680" height="428" alt="" loading="lazy" decoding="async">
+            <picture><source media="(min-width: 641px)" srcset="{{root}}assets/influencers/star-scene-console-770.webp" width="770" height="484"><img class="inf-btn__img" src="{{root}}assets/influencers/star-console-680.webp" width="680" height="428" alt="" loading="lazy" decoding="async"></picture>
             <span class="inf-btn__glow" aria-hidden="true"></span>
             <span class="inf-btn__cap">
               <svg class="inf-btn__rocket" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.2C14.1 3.3 15 6.6 15 10.4V16.4H9V10.4C9 6.6 9.9 3.3 12 1.2Z" fill="currentColor"/><path d="M9 11.2L5.2 17.4V19.6L9 17.2ZM15 11.2L18.8 17.4V19.6L15 17.2Z" fill="currentColor"/><path d="M10.7 17.2H13.3L12 22.8Z" fill="currentColor" opacity=".9"/></svg>
