@@ -99,10 +99,6 @@
 .inf-btn--launch:active .inf-btn__cap { transform: translateY(.8%); transition-duration: .08s; }
 @media (prefers-reduced-motion: reduce) { .inf-btn__glow, .inf-btn__star { animation: none !important; } .inf-btn__shine { display: none; } }
 
-.inf-hero__ticks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 13px; font-weight: 600; color: #26262c; }
-.inf-hero__ticks li { position: relative; padding-inline-start: 20px; white-space: nowrap; }
-.inf-hero__ticks li::before { content: ''; position: absolute; inset-inline-start: 0; top: 50%; width: 13px; height: 13px; margin-top: -7px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e7131b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 8.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 /* the scene: the design's picture (tools/influencers/hero_youtube.py), on the same background, growing with the column to
    560px; its edges fade (the mask) */
@@ -124,7 +120,7 @@
   .inf-hero__vis { width: 100%; max-width: 540px; justify-self: center; }
 }
 /* phones: the whole hero in the first screen. The hero takes the screen under the header (56px + its 24px margin), in one
-   column: the heading, the line, the scene, the CTA and the ticks; the scene takes whatever height is left (at least
+   column: the heading, the line, the scene and the CTA (the two ticks under it were taken out, owner's wish, 29 November 2026); the scene takes whatever height is left (at least
    190px; the picture scaled down into it, centred, never past its full width) — so on a short phone the scene gets smaller, on a tall one larger, and
    the CTA always stands above the fold. svh: the screen with the browser's bars shown (Safari's smallest). */
 @media (max-width: 640px) {
@@ -137,7 +133,6 @@
   .inf-hero__vis picture { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
   .inf-hero__img { width: auto; height: auto; max-width: 100%; max-height: 100%; }   /* the picture's own box shrinks with it, so its faded edge stays its edge */
   .inf-btn.inf-hero__cta { order: 4; align-self: center; --w: 340px; margin-top: 0; }
-  .inf-hero__ticks { order: 5; margin-top: 14px; font-size: 12.5px; gap: 6px 16px; }
 }
 
 /* ---- Seat belt (owner's design "Seatbelt CTA", November 2026), the trips' button -------------------------------------

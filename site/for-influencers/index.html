@@ -971,10 +971,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .inf-btn__glow, .inf-btn__star { animation: none !important; }
 .inf-btn__shine { display: none; }
 }
-.inf-hero__ticks { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 13px; font-weight: 600; color: #26262c; }
-.inf-hero__ticks li { position: relative; padding-inline-start: 20px; white-space: nowrap; }
-.inf-hero__ticks li::before { content: ''; position: absolute; inset-inline-start: 0; top: 50%; width: 13px; height: 13px; margin-top: -7px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23e7131b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 8.5 3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / contain no-repeat; }
 .inf-hero__vis { min-width: 0; }
 .inf-hero__vis picture { display: block; }
 .inf-hero__img { display: block; width: 100%; max-width: 560px; height: auto;
@@ -998,7 +994,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .inf-hero__vis picture { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .inf-hero__img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
 .inf-btn.inf-hero__cta { order: 4; align-self: center; --w: 340px; margin-top: 0; }
-.inf-hero__ticks { order: 5; margin-top: 14px; font-size: 12.5px; gap: 6px 16px; }
 }
 .inf-belt { position: relative; display: block; width: min(100%, 400px); aspect-ratio: 400 / 62; container-type: inline-size; margin-top: clamp(28px, 6cqw, 44px);
   color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; outline: none; -webkit-tap-highlight-color: transparent; }
@@ -1766,7 +1761,7 @@ footer { border-top-color: transparent !important; }
       <linearGradient id="ibCoil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3b3f"/><stop offset=".35" stop-color="#e9eaec"/><stop offset=".6" stop-color="#8d9096"/><stop offset="1" stop-color="#2d2e31"/></linearGradient>
       <filter id="ibBrush" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".004 .9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .14 -.02" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
     </defs></svg>
-    <!-- Hero (owner's design, November 2026): the heading, the pitch, the CTA and two ticks on the left; on the right the
+    <!-- Hero (owner's design, November 2026): the heading, the pitch and the CTA on the left (the two ticks under it taken out, 29 November 2026); on the right the
          design's scene: posts of "your channel" in glass (Instagram, Telegram and YouTube, since November 2026), wired
          to a dark "Your commissions" panel. Phones: the text, then the scene full width. -->
     <section id="hero" class="inf-hero" data-screen-label="Influencers hero">
@@ -1782,10 +1777,6 @@ footer { border-top-color: transparent !important; }
               <svg class="inf-btn__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 4.5V13H5M9 9l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </a>
-          <ul class="inf-hero__ticks">
-            <li>No market experience needed</li>
-            <li>Dedicated partner support</li>
-          </ul>
         </div>
 
         <div class="inf-hero__vis">
