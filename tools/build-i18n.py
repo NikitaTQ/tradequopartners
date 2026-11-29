@@ -38,7 +38,10 @@ PAGES = [
     # For influencers (November 2026): in development, private. 'private' keeps it out of the sitemap (and it is not in
     # NAV); it is built only in the languages that have strings/influencers/<lang>.json (English for now); the server
     # shows it only to the owner (netlify/edge-functions/preview.js, README: Закрытая страница /for-influencers/).
-    {'id': 'influencers', 'template': 'influencers.html', 'slug': 'for-influencers', 'css': ['partner', 'influencers'], 'private': True}   # partner.css: the closing call,
+    {'id': 'influencers', 'template': 'influencers.html', 'slug': 'for-influencers', 'css': ['partner', 'influencers'], 'private': True},   # partner.css: the closing call,
+    # Partner Network (November 2026): the program's own page, in development, private like the one above (English only
+    # for now; README: Страница Partner Network). Its table of contents is TOC['network'].
+    {'id': 'network', 'template': 'network.html', 'slug': 'partner-network', 'css': ['partner', 'network'], 'private': True},
 ]
 # The site navigation in the header: the four pages, in this order (Marketing Tools was removed in November 2026) (page id, path under the language root, label).
 NAV = [
@@ -52,6 +55,8 @@ TOC = {
     'landing': [('signup', 'nav.cta'), ('reviews', 'toc.reviews'), ('calculator', 'nav.calc'), ('how', 'nav.how'), ('dashboard', 'nav.perks'), ('faq', 'nav.faq')],
     'programs': [('programs', 'pp.nav.programs'), ('who', 'toc.who'), ('benefits', 'pp.nav.benefits'), ('why', 'pp.nav.why'), ('how', 'nav.how'), ('questions', 'nav.faq')],
     'commission': [('earnings', 'toc.earnings'), ('calculator', 'nav.calc'), ('payouts', 'cp.nav.payouts'), ('perks', 'nav.perks'), ('how', 'nav.how'), ('questions', 'nav.faq')],
+    # Partner Network (private): its blocks in order; labels net.toc.*
+    'network': [('start', 'net.toc.start'), ('pays', 'net.toc.pays'), ('branches', 'net.toc.br'), ('why', 'net.toc.why'), ('how', 'nav.how'), ('questions', 'nav.faq')],
     # IB Tools (November 2026): its blocks in order (the closing call is not listed, as on the other pages); labels ib.toc.*
     'ibtools': [('desk', 'ib.toc.desk'), ('network', 'ib.toc.net'), ('flow', 'ib.toc.act'), ('insights', 'ib.toc.ins'), ('copy', 'ib.toc.cp'), ('outlooks', 'ib.toc.sig'), ('premium', 'ib.toc.tv'), ('questions', 'nav.faq')],
 }

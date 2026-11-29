@@ -1,0 +1,37 @@
+/* =============================================================================
+   Partner Network (/partner-network/, private, November 2026): this page's own styles. Its blocks are the site's:
+   the Sub-IB network and Network insights of IB Tools and the comparison, the FAQ and the closing call (partner.css),
+   the three steps (site.css). The first three blocks sit on IB Tools' grey, the rest on white.
+   ============================================================================= */
+.tq-netpage { background: #fff; }
+
+/* the first screen: the IB Tools network block, its H1 in the block's heading face; the red glass button (the IB Tools
+   hero's) under the words, at their start (on phones the block's own rule centres it) */
+.net-hero__ctas { justify-content: flex-start; padding-top: 10px; }
+@media (max-width: 640px) { .net-hero__ctas { justify-content: center; } }
+
+/* How a network pays: the heading and the line under it, three glass cards (site.css .tq-glass, made whiter: on a flat
+   grey there is nothing behind them to bend), each a small label, a big figure (its sign red) and a line */
+.net-pay { position: relative; overflow: hidden; padding: var(--tq-half) clamp(16px, 4vw, 56px); color: #0a0a0a; font-family: 'Inter', sans-serif;
+  background: radial-gradient(38% 60% at 22% 70%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 70%), radial-gradient(34% 55% at 80% 40%, rgba(255,255,255,.7) 0%, rgba(255,255,255,0) 70%), #e9eaec; }
+.net-pay__in { position: relative; max-width: 1120px; margin: 0 auto; }
+.net-pay__head { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: clamp(30px, 4vw, 52px); text-align: center; }
+.net-pay__h2 { margin: 0; }
+.net-pay__sub { max-width: 34ch; }
+.net-pay__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); }
+.net-card { display: flex; flex-direction: column; gap: 12px; padding: clamp(26px, 2.6vw, 38px); border-radius: 28px;
+  background: linear-gradient(160deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.45) 100%); }
+.net-card__k { padding: 0; font-size: 12px; letter-spacing: .2em; color: #55585f; }
+.net-card__big { display: block; margin-top: 8px; font-size: clamp(48px, 5vw, 72px); font-weight: 800; line-height: .95; letter-spacing: -.05em; color: #0e0e10; white-space: nowrap; }
+.net-card__t { margin: 0; font-size: 16px; line-height: 1.5; color: #3a3b40; text-wrap: pretty; }
+@media (max-width: 900px) {
+  .net-pay__cards { grid-template-columns: minmax(0, 1fr); max-width: 480px; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  .net-card { gap: 8px; padding: 24px 22px; border-radius: 24px; }
+  .net-card__big { font-size: 48px; }
+  .net-card__t { font-size: 15px; }
+}
+
+/* Every branch: the Network insights block, its grey turning white at its foot (the comparison below is on white) */
+.tq-netpage .tq-ibi { background: radial-gradient(40% 50% at 26% 30%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, #e9eaec 0, #e9eaec calc(100% - 160px), #fff 100%); }

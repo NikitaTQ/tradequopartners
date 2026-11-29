@@ -1,4 +1,4 @@
-// Private pages in development (now /for-influencers/): shown only to the owner, everyone else gets the site's ordinary 404.
+// Private pages in development (now /for-influencers/ and /partner-network/, the same key for both): shown only to the owner, everyone else gets the site's ordinary 404.
 // The owner opens the page once per browser with ?key=<preview key>: the key is checked against its SHA-256 below (the key
 // itself is not in the repository), kept in an HttpOnly cookie for a year and taken out of the address. A new key = a new
 // HASH here (README: Закрытая страница /for-influencers/). Pages behind it are also marked noindex.
@@ -31,4 +31,4 @@ export default async (request, context) => {
   } });
 };
 
-export const config = { path: ['/for-influencers', '/for-influencers/*'] };
+export const config = { path: ['/for-influencers', '/for-influencers/*', '/partner-network', '/partner-network/*'] };
