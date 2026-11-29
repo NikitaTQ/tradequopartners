@@ -548,6 +548,23 @@
       </div>
     </section>
 
+    <!-- FAQ (29 November 2026): the six questions creators ask first, the site's FAQ (partner.css .tp-faq, partials/
+         faq-card.html, landing.js startFaq; from 1025px the site's text + picture standard). Every answer is the site's
+         own (the landing's FAQ, the numbers, how it works, the trips). influencers.css «FAQ» spaces it like the
+         page's other blocks. -->
+    <section id="questions" class="tp-sec inf-faq" data-screen-label="For influencers FAQ">
+      <div class="tp-wrap tp-faq">
+        <div class="tp-faq__side">
+          <span class="tp-pill">{{faq.pill}}</span>
+          <h2 class="tp-h2 tq-h2" data-fitw>{{inf.faq.title}}</h2>
+          <p class="tp-sub">{{inf.faq.sub}}</p>
+        </div>
+        <div class="tp-faq__list">
+{{faq:inf.faq:6}}
+        </div>
+      </div>
+    </section>
+
     <!-- Final call, phones only (owner's wish, November 2026): the site's closing block (as on IB Tools and Partner Terms:
          .tp-night, .tp-glint, .tp-roll in partner.css), above the footer; hidden from 641px (influencers.css .inf-final) -->
     <section class="tp-night-sec inf-final" data-screen-label="For influencers · Join the program">

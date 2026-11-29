@@ -954,3 +954,8 @@ footer { border-top-color: transparent !important; }
 .asm__name { font-size: 18px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .asm__pill svg { flex: none; }
 @media (prefers-reduced-motion: reduce) { .asm__o, .asm__tabs button, .asm__ava, .asm__pill { transition: none; } }
+
+/* ---- FAQ (29 November 2026): the site's FAQ (partner.css .tp-faq), on the page's light colour, spaced as the page's
+   other blocks: none above (the block over it keeps the gap), the gap under it (half on phones, as the trips block) ---- */
+.inf-faq.tp-sec { background: #f3f2f7; padding-top: 0; padding-bottom: var(--tq-gap); }
+@media (max-width: 640px) { .inf-faq.tp-sec { padding-bottom: var(--tq-half); } }
