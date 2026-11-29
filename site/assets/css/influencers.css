@@ -223,9 +223,9 @@ footer { border-top-color: transparent !important; }
    the composition at 0.8 (owner's wish, 29 November 2026: the planet, the ship, the words and the console 20% smaller,
    the block as wide as before): the picture is the scene at 0.8 in the middle and at the top of a band of its own night
    (star-band-*.webp, 2167 x 1133 design px, the design's proportions). As tall as the picture up to the site's standard
-   block (site.css --cb-h, 893px from 1660px wide: about 1706px of width); wider, it still fills the width and its top
-   and foot are cut (30% of the cut above: the room under the scene is empty night), down to 85% of its height on the
-   widest screens. Its top and foot fade into the page's light colour and the footer's white. Over it, where the design
+   block (site.css --cb-h, 893px from 1660px wide: about 1706px of width); wider, it still fills the width and its foot
+   (empty night) is cut, down to 85% of its height on the widest screens. The planet runs off the block's right edge,
+   a little below its top (owner's wish). Its top and foot fade into the page's light colour and the footer's white. Over it, where the design
    has them (cqw of the band, measured off the design and fitted to the headings' face: each word's edges, cap heights,
    then x 0.8 and moved by the scene's place in the band), the words and the launch console (its picture cut from the
    band). No band of night, no stars canvas round it: the picture's night is its own. */
@@ -236,7 +236,7 @@ footer { border-top-color: transparent !important; }
   .inf-star__in { max-width: none; height: var(--sv); overflow: hidden;
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
     mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
-  .inf-star__win { margin-top: calc((var(--sv) - var(--sh)) * .3); }
+  .inf-star__win { margin-top: 0; }   /* a cut on the widest screens comes off the foot (empty night): the planet's top stays */
   .inf-star__kick { left: 12.573cqw; top: 8.302cqw; font-size: 1.038cqw; letter-spacing: .0588em; color: #d71c2c; }
   .inf-star__big { left: 12.318cqw; top: 10.416cqw; font-size: 3.493cqw; letter-spacing: .0285em;
     background: linear-gradient(180deg, #eef1f5 13%, #ebeef3 25%, #dce1e7 33%, #d2dae1 40%, #a9b5c5 44.5%, #7e90a3 48.5%, #8a9caf 52.5%, #a1b2c1 57%, #a8b8c6 62%, #c0cad5 67%, #dce2e7 71%, #eef0f4 76%);
