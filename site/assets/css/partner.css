@@ -1133,14 +1133,14 @@
   .tq-ibcp { margin-top: calc(var(--tq-half) - 116px); margin-bottom: calc(var(--tq-half) - 46px); }   /* measured: the words' first line 116px in, the hands fading out 46px above the foot (the site's gap over and under it) */
 }
 /* wide screens (1200px+): the site's text + picture standard, at the end of this file ("block standards") */
-/* phones: the hands come up to 60px under the button (not the foot of the screen), and the stage is only as tall as its
+/* phones: the hands come up to 40px under the button (not the foot of the screen), and the stage is only as tall as its
    words and hands (--sh, measured by the script under the block), so the block is shorter by the room that was empty;
    the scroll it plays over stays 2.1 screens */
 @media (max-width: 640px) {
   html .tq-ibcp { height: calc(var(--sh, 100svh) + 210svh); }   /* over the block's own 310svh, later in this file */
   .tq-ibcp .tq-ibcp__stage { height: auto; }
   .tq-ibcp .tq-ibcp__in { flex: none; }
-  .tq-ibcp .tq-ibcp__crop { margin-top: 60px; }
+  .tq-ibcp .tq-ibcp__crop { margin-top: 40px; }
   /* the heading, then the button (centred), the hands, and the two step captions under the hands (centred), where the
      screen had room to spare: the words' column gives its pieces to the stage (display: contents) to be ordered */
   .tq-ibcp .tq-ibcp__txt { display: contents; }
@@ -1151,6 +1151,11 @@
   .tq-ibcp .tq-ibcp__steps { order: 4; margin-top: 12px; }
   .tq-ibcp .tq-ibcp__step { justify-content: center; text-align: center; }
   .tq-ibcp { margin-top: calc(var(--tq-half) - 79px); margin-bottom: calc(var(--tq-half) - 39px); }   /* its words start 79px in, the step captions end 39px above the stage's foot */
+}
+/* ...and while the scroll plays, the stage holds still in the middle of the screen, not at its top with the room left
+   over all under it (owner's wish, November 2026; ib-copy.js counts the scroll from there) */
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .tq-ibcp .tq-ibcp__stage { top: max(0px, (100svh - var(--sh, 100svh)) / 2); }
 }
 
 /* ---- IB Tools: the TradingView Premium block (#premium, in place of the Branded toolkit) -----------------------------
@@ -1285,6 +1290,14 @@
   .tq-ibs__cast .tq-cast__label { white-space: normal; line-height: 1.2; }
   .tq-ibs__cast .tq-cast__dot { width: 38px; height: 38px; }
   .tq-ibs__cast .tq-cast__icon { display: none; }   /* the feed sits right above the button here: no room for the channels to fly into */
+}
+/* phones: room between the heading, the feed and the button (owner's wish, November 2026): the feed and its channels
+   10% smaller (in the middle) and the gaps wider (a zoomed piece's margin is in its own px) */
+@media (max-width: 640px) {
+  .tq-ibs__chan, .tq-ibs__chs { zoom: .9; width: 366px; box-sizing: border-box; align-self: center; }
+  .tq-ibs__chan { margin-top: 30px; }
+  .tq-ibs__chs { margin-top: 18px; }
+  .tq-ibs__cast { margin-top: 30px; }
 }
 
 /* ---- IB Tools: the Copy strategies hand-off block (Liquid_Glass_Hand-off, variant 4a, #copy) ----------------------------

@@ -1324,7 +1324,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 html .tq-ibcp { height: calc(var(--sh, 100svh) + 210svh); }
 .tq-ibcp .tq-ibcp__stage { height: auto; }
 .tq-ibcp .tq-ibcp__in { flex: none; }
-.tq-ibcp .tq-ibcp__crop { margin-top: 60px; }
+.tq-ibcp .tq-ibcp__crop { margin-top: 40px; }
 .tq-ibcp .tq-ibcp__txt { display: contents; }
 .tq-ibcp .tq-ibcp__h2, .tq-ibcp .tq-ibcp__steps { box-sizing: border-box; width: 100%; max-width: 560px; margin-inline: auto; padding-inline: 20px; }
 .tq-ibcp .tq-ibcp__h2 { order: 1; }
@@ -1333,6 +1333,9 @@ html .tq-ibcp { height: calc(var(--sh, 100svh) + 210svh); }
 .tq-ibcp .tq-ibcp__steps { order: 4; margin-top: 12px; }
 .tq-ibcp .tq-ibcp__step { justify-content: center; text-align: center; }
 .tq-ibcp { margin-top: calc(var(--tq-half) - 79px); margin-bottom: calc(var(--tq-half) - 39px); }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+.tq-ibcp .tq-ibcp__stage { top: max(0px, (100svh - var(--sh, 100svh)) / 2); }
 }
 .tq-ibtv { background: #e9eaec; }
 .tq-ibtv__zero { position: relative; display: flex; align-items: center; justify-content: center; gap: .05em; margin-top: 30px; font-size: 250px; line-height: 1; direction: ltr;
@@ -1456,6 +1459,12 @@ html .tq-ibcp { height: calc(var(--sh, 100svh) + 210svh); }
 .tq-ibs__cast .tq-cast__label { white-space: normal; line-height: 1.2; }
 .tq-ibs__cast .tq-cast__dot { width: 38px; height: 38px; }
 .tq-ibs__cast .tq-cast__icon { display: none; }
+}
+@media (max-width: 640px) {
+.tq-ibs__chan, .tq-ibs__chs { zoom: .9; width: 366px; box-sizing: border-box; align-self: center; }
+.tq-ibs__chan { margin-top: 30px; }
+.tq-ibs__chs { margin-top: 18px; }
+.tq-ibs__cast { margin-top: 30px; }
 }
 .tq-ibcp { --hdr: 64px; position: relative; box-sizing: border-box; height: 310svh; color: #0a0a0a; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
 .tq-ibcp__stage { position: sticky; top: 0; height: 100svh; box-sizing: border-box; padding-top: var(--hdr); overflow: hidden; display: flex; align-items: center;
@@ -2183,8 +2192,10 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
    partner.css): the words in the text column, the hands cropped to x 430–1440, y 110–900 of the composition and scaled to
    the picture column (--sp-vw, at most --sp-hmax tall: the crop's max-height), the stage only as tall as that (--sh) and
    held in the middle of the screen; narrower: the words, then the same crop scaled to the width and to the room the words
-   leave (at most 0.8x, centred). Phones: the stage as tall as its words and hands (--sh). */
-(function(){var s=document.currentScript.parentNode,g=s.querySelector('.tq-ibcp__stage'),t=s.querySelector('.tq-ibcp__txt'),c=s.querySelector('.tq-ibcp__crop'),b=s.querySelector('.tq-ibcp__board'),m=matchMedia('(min-width: 1200px)');function z(){var w=s.clientWidth,ph=matchMedia('(max-width: 640px)').matches,H=(ph?innerHeight:g.clientHeight)-(parseFloat(getComputedStyle(s).getPropertyValue('--hdr'))||0),k;if(m.matches){w=c.clientWidth;k=Math.min(w/1010,(parseFloat(getComputedStyle(c).maxHeight)||1e4)/790)}else k=Math.max(.2,Math.min(.8,w/1010,(H-(t.offsetHeight||[].reduce.call(t.children,function(a,e){return a+e.offsetHeight+20},0))-48-(ph?56:0))/790));b.style.zoom=k;b.style.marginLeft=((w/k-1010)/2-430)+'px';c.style.height=790*k+'px';if(ph||m.matches)s.style.setProperty('--sh',g.offsetHeight+'px');else s.style.removeProperty('--sh')}z();addEventListener('resize',z);document.fonts&&document.fonts.ready.then(z)})();</script>
+   leave (at most 0.8x, centred). Phones: a tighter crop round the two phones (x 576–1371: they stand larger, the hands
+   running off the screen's edges; on a short screen the arms' fading foot cut up to y 810 first, so the phones lose
+   less), the stage as tall as its words and hands (--sh) and held mid-screen (partner.css). */
+(function(){var s=document.currentScript.parentNode,g=s.querySelector('.tq-ibcp__stage'),t=s.querySelector('.tq-ibcp__txt'),c=s.querySelector('.tq-ibcp__crop'),b=s.querySelector('.tq-ibcp__board'),m=matchMedia('(min-width: 1200px)');function z(){var w=s.clientWidth,ph=matchMedia('(max-width: 640px)').matches,H=(ph?innerHeight:g.clientHeight)-(parseFloat(getComputedStyle(s).getPropertyValue('--hdr'))||0),k;var cw=ph?795:1010,cx=ph?576:430,ch=790,av;if(m.matches){w=c.clientWidth;k=Math.min(w/1010,(parseFloat(getComputedStyle(c).maxHeight)||1e4)/790)}else{av=H-(t.offsetHeight||[].reduce.call(t.children,function(a,e){return a+e.offsetHeight+20},0))-48-(ph?36:0);if(ph)ch=Math.max(700,Math.min(790,av*cw/w));k=Math.max(.2,Math.min(.8,w/cw,av/ch))}b.style.zoom=k;b.style.marginLeft=((w/k-cw)/2-cx)+'px';c.style.height=ch*k+'px';if(ph||m.matches)s.style.setProperty('--sh',g.offsetHeight+'px');else s.style.removeProperty('--sh')}z();addEventListener('resize',z);document.fonts&&document.fonts.ready.then(z)})();</script>
     </section>
 
     <!-- Market outlooks feed (the IB feed design), after the copy strategies hand-off: the IB's own market outlook channel
