@@ -67,34 +67,124 @@ def fade(img, l, r, t, b):
 
 
 
-base = Image.fromarray(np.clip(clean, 0, 255).astype(np.uint8))
-big = base.resize((W * 2, H * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 55, 2))
-
 # the band (owner's wish, 29 November 2026: the block across the whole width as before, its composition 20% smaller):
 # a picture of the design's proportions (2167 x 1133 design px) with the scene at 0.8 of it, in the middle across and
-# at the top (the planet's lit rim still runs off the block's top edge); the room left, right and under it filled with
-# the scene's own night (a smooth field: a plane per colour channel fitted to its dark sky, away from its lit edges and
-# what is drawn in it), the scene's left, right and lower edges (lit in the design, dark on its right) faded into it
+# at the top; the room left, right and under it filled with the scene's own night (a smooth field: a plane per colour
+# channel fitted to its dark sky, away from its lit edges and what is drawn in it), the scene's left, right and lower
+# edges (lit in the design, dark on its right) faded into it. The planet with its ring and glow then moved to the
+# block's right edge and DY lower (owner's wish, the same day: it runs off the right edge, and it does not start at the
+# block's very top): lifted off the scene as a layer (where it was, the night field), its top, cut by the design's
+# frame, drawn on (below), laid back further right and lower, the ship over it again.
 PL = 217                               # design px left and right of the scene
 PB = 226                               # under it
 BW, BH = W + 2 * PL, H + PB
-soft = np.asarray(base.filter(ImageFilter.GaussianBlur(25))).astype(np.float64)
+PC, PR = (1457.0, 420.0), 439.0        # the planet: centre and radius, design px (fitted to its lit limb)
+DX, DY = PL, 120                       # how far it moves: its right side to the band's right edge, and down
+HALO = (25, 90)                        # its glow: whole up to PR + 25, gone at PR + 90
+E = 110                                # rows drawn on above the design's frame for its top and glow
+soft = np.asarray(Image.fromarray(np.clip(clean, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(25))).astype(np.float64)
 yy, xx = np.mgrid[0:H:6, 0:W:6]
 ok = (xx >= 300) & (yy >= 40) & (yy < 760) & (soft[yy, xx].mean(-1) < 60)
 ok &= ~((xx < 470) & (yy > 530)) & ~((xx > 690) & (xx < 1200) & (yy > 620))   # the console, the ship
 A = np.stack([np.ones(ok.sum()), xx[ok], yy[ok]], 1)
 coef = np.linalg.lstsq(A, soft[yy[ok], xx[ok]], rcond=None)[0]                 # per channel a + b x + c y
+night = lambda X, Y: coef[0] + np.asarray(X, float)[..., None] * coef[1] + np.asarray(Y, float)[..., None] * coef[2]
+sm = lambda t: t * t * (3 - 2 * t)
+
+# the layer's masks, in scene px: the planet and its glow (by its radius), the ring outside it (by its light), less
+# the ship (in front of it: the part of the bright pixels joined to its body), less the design's lit foot
+gy, gx = np.mgrid[0:H, 0:W]
+rho = np.hypot(gx - PC[0], gy - PC[1])
+blur2 = np.asarray(Image.fromarray(np.clip(clean, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))).astype(np.float64)
+lum = blur2.mean(-1)
+# the ship: its outline traced off the design (design px), a little grown and softened
+SHIP = [(728, 736), (800, 718), (880, 704), (960, 692), (992, 680), (1010, 668), (1040, 660), (1080, 664), (1100, 672),
+        (1150, 662), (1186, 655), (1160, 676), (1120, 696), (1092, 722), (1092, 752), (1116, 786), (1080, 778),
+        (1040, 768), (990, 760), (950, 762), (922, 776), (902, 790), (880, 782), (858, 772), (850, 760), (820, 748),
+        (780, 742), (728, 740)]
+from PIL import ImageDraw
+sm_ = Image.new('L', (W, H), 0); ImageDraw.Draw(sm_).polygon(SHIP, fill=255)
+ship = np.asarray(sm_) > 0
+ship_a = np.asarray(sm_.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2))) / 255.0
+ring = (gx >= 700) & (gx < 1300) & (gy >= 380) & (gy < 690) & (lum > 46) & (rho > PR + 10) & ~ship
+ring_a = np.asarray(Image.fromarray((ring * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.GaussianBlur(5))) / 255.0
+planet_a = sm(np.clip((PR + HALO[1] - rho) / (HALO[1] - HALO[0]), 0, 1))
+foot = sm(np.clip((845 - gy) / 45, 0, 1))
+lay_a0 = np.maximum(planet_a, ring_a) * foot          # the layer's own shape (the ship's place in it filled, below)
+# what leaves the scene (not the ship): wider than the layer, so the faint outer glow of the planet and the ring goes too
+ring_w = (gx >= 680) & (gx < 1320) & (gy >= 360) & (gy < 720) & (lum > 41) & (rho > PR) & ~ship
+ring_w = np.asarray(Image.fromarray((ring_w * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(21)).filter(ImageFilter.GaussianBlur(9))) / 255.0
+lay_a = np.maximum(np.maximum(sm(np.clip((PR + 180 - rho) / 120, 0, 1)), ring_w), lay_a0) * (1 - ship_a) * foot
+
+# the scene without the planet: its place the night field
+nf = night(gx, gy)
+scene_np = clean * (1 - lay_a[..., None]) + nf * lay_a[..., None]
+
+# the layer, E rows taller: above the frame its top and glow drawn on: each such pixel lies on the circle of its own
+# radius round the planet's centre, which the frame cuts at two points; it takes their colours, mixed by how far round
+# the arc it is (so it meets the design exactly along the frame's edge; past the design's right edge, the night)
+EW = np.zeros((H + E, W, 3)); EW[E:] = clean
+# under the ship (in front of the planet's lower left limb): the planet and its glow carried on round the circle of
+# each pixel's radius, from the nearest pixels clear of the ship on either side, mixed by the distance to each
+hole = (ship_a > 0.02) & (lay_a0 > 0.02)
+hy, hx = np.nonzero(hole)
+hr = np.hypot(hx - PC[0], hy - PC[1]); hth = np.arctan2(hy - PC[1], hx - PC[0])
+vals = []; dists = []
+for sgn in (-1, 1):
+    found = np.zeros(hy.size, bool); v_ = np.zeros((hy.size, 3)); dd = np.zeros(hy.size)
+    for step in range(1, 400):
+        a_ = hth + sgn * step / hr
+        X = np.clip(np.round(PC[0] + hr * np.cos(a_)).astype(int), 0, W - 1); Y = np.clip(np.round(PC[1] + hr * np.sin(a_)).astype(int), 0, H - 1)
+        free = ~found & ~(ship_a[Y, X] > 0.02)
+        v_[free] = blur2[Y[free], X[free]]; dd[free] = step; found |= free
+        if found.all(): break
+    vals.append(v_); dists.append(np.where(found, dd, 1e9))
+wl = dists[1] / (dists[0] + dists[1]); fill_ = vals[0] * wl[:, None] + vals[1] * (1 - wl[:, None])
+EW[E + hy, hx] = fill_ * ship_a[hy, hx, None] + clean[hy, hx] * (1 - ship_a[hy, hx, None])
+ey, ex = np.mgrid[-E:0, 0:W].astype(float)
+er = np.hypot(ex - PC[0], ey - PC[1])
+k = np.clip(PC[1] / er, -1, 1)
+thL, thR = -np.pi + np.arcsin(k), -np.arcsin(k)
+th = np.arctan2(ey - PC[1], ex - PC[0])
+t = np.clip((th - thL) / np.maximum(thR - thL, 1e-6), 0, 1)
+def sample(X, Y):
+    Xc = np.clip(X, 0, W - 1.001); Yc = np.clip(Y, 0, H - 1.001)
+    x0 = np.floor(Xc).astype(int); y0 = np.floor(Yc).astype(int); fx = (Xc - x0)[..., None]; fy = (Yc - y0)[..., None]
+    c = blur2
+    return (c[y0, x0] * (1 - fx) * (1 - fy) + c[y0, x0 + 1] * fx * (1 - fy) + c[y0 + 1, x0] * (1 - fx) * fy + c[y0 + 1, x0 + 1] * fx * fy)
+d = 1.5 / er
+xl, yl = PC[0] + er * np.cos(thL - d), PC[1] + er * np.sin(thL - d)
+xr, yr = PC[0] + er * np.cos(thR + d), PC[1] + er * np.sin(thR + d)
+vL = sample(xl, yl)
+vR = np.where((xr < W - 2)[..., None], sample(xr, yr), night(xr, np.maximum(yr, 0)))
+cap = vL * (1 - t[..., None]) + vR * t[..., None]
+cap += np.random.default_rng(9).normal(0, 1.6, cap.shape[:2])[..., None]
+EW[:E] = cap
+ea = np.zeros((H + E, W)); ea[E:] = lay_a0
+ea[:E] = sm(np.clip((PR + HALO[1] - er) / (HALO[1] - HALO[0]), 0, 1))
+
+def x2(arr):
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).resize((arr.shape[1] * 2, arr.shape[0] * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 55, 2))
+def a2(m, w, h):
+    return np.asarray(Image.fromarray(np.clip(m * 255, 0, 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)).astype(np.float64)[..., None] / 255.0
+
 v, u = np.mgrid[0:BH * 2, 0:BW * 2] / 2.0
-band = coef[0][None, None] + (u - PL)[..., None] * coef[1][None, None] + v[..., None] * coef[2][None, None]
+band = night(u - PL, v)
 band += np.random.default_rng(5).normal(0, 1.1, band.shape[:2])[..., None]     # a little grain: no banding
 sw, sh = W * 2, H * 2
 FL, FR, FB = 2 * 300, 2 * 160, 2 * 100 # the feathers, px of the 2x picture: over the lit edges and the dark right side
 x = np.arange(sw); y = np.arange(sh)
-sm = lambda t: t * t * (3 - 2 * t)
 ax = sm(np.clip(x / FL, 0, 1)) * sm(np.clip((sw - 1 - x) / FR, 0, 1)); ay = sm(np.clip((2 * 848 - y) / FB, 0, 1))   # the lit foot (from y 848) left out
 al = (ay[:, None] * ax[None, :])[..., None]
-sharp = np.asarray(big).astype(np.float64)
-band[0:sh, 2 * PL:2 * PL + sw] = sharp * al + band[0:sh, 2 * PL:2 * PL + sw] * (1 - al)
+band[0:sh, 2 * PL:2 * PL + sw] = np.asarray(x2(scene_np)).astype(np.float64) * al + band[0:sh, 2 * PL:2 * PL + sw] * (1 - al)
+# the planet, moved
+lx, ly = 2 * (PL + DX), 2 * (DY - E)
+lw = min(sw, band.shape[1] - lx)
+lay = np.asarray(x2(EW)).astype(np.float64)[:, :lw]; la = a2(ea, sw, 2 * (H + E))[:, :lw]
+band[ly:ly + lay.shape[0], lx:lx + lw] = lay * la + band[ly:ly + lay.shape[0], lx:lx + lw] * (1 - la)
+# the ship over it, where it was
+sa = a2(ship_a, sw, sh)
+band[0:sh, 2 * PL:2 * PL + sw] = np.asarray(x2(clean)).astype(np.float64) * sa + band[0:sh, 2 * PL:2 * PL + sw] * (1 - sa)
 bimg = Image.fromarray(np.clip(band, 0, 255).astype(np.uint8))
 # the console's picture, cut from the band where it lies (its night is the band's), for the page's button
 cbig = bimg.crop((2 * (PL + CB[0]), 2 * CB[1], 2 * (PL + CB[2]), 2 * CB[3]))
@@ -103,6 +193,6 @@ for w in (4334, 2900, 2000, 1400):
     o = bimg if w == bimg.width else bimg.resize((w, round(bimg.height * w / bimg.width)), Image.LANCZOS)
     o.save(os.path.join(OUT, 'star-band-%d.webp' % w), quality=86, method=6)
 bimg.resize((BW, BH), Image.LANCZOS).save('/tmp/claude-0/-home-claude-repo/1eb0cc2f-95ce-5f1a-8c64-3cfa47139495/scratchpad/ss-band.png')
-base.save('/tmp/claude-0/-home-claude-repo/1eb0cc2f-95ce-5f1a-8c64-3cfa47139495/scratchpad/ss-clean.png')
+Image.fromarray(np.clip(scene_np, 0, 255).astype(np.uint8)).save('/tmp/claude-0/-home-claude-repo/1eb0cc2f-95ce-5f1a-8c64-3cfa47139495/scratchpad/ss-clean.png')
 cimg.save('/tmp/claude-0/-home-claude-repo/1eb0cc2f-95ce-5f1a-8c64-3cfa47139495/scratchpad/ss-console.png')
 print(bimg.size, cbig.size)
