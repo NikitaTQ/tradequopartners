@@ -5,7 +5,8 @@ so they are wiped here: their lines filled with the night round them (a harmonic
 pixels at the edges of each line, a touch of the design's grain over it). The console stays in the picture, and is
 also cut out on its own with its words, rocket and logo wiped off the red glass, for the page's button to lie on it
 exactly (the page writes those crisp). Then 2x (Lanczos and a light unsharp mask). The edges fade in CSS.
-Writes site/assets/influencers/star-scene-{1100,1700,2400,3466}.webp and star-scene-console-770.webp.
+Writes site/assets/influencers/star-band-{1400,2000,2900,4334}.webp (the scene at 0.8 in a band of its own night, see
+below) and star-scene-console-770.webp.
 Phones keep the first design (star_footer.py)."""
 import os
 import numpy as np
@@ -51,8 +52,8 @@ con = a[CB[1]:CB[3], CB[0]:CB[2]].copy()
 cm = np.zeros(con.shape[:2], bool)
 cm[696 - CB[1]:731 - CB[1], 132 - CB[0]:352 - CB[0]] = True
 con = harmonic(con, cm, 700)
+clean[CB[1]:CB[3], CB[0]:CB[2]] = con   # the band below is drawn with the console's words wiped; its picture is cut from it
 cimg = Image.fromarray(np.clip(con, 0, 255).astype(np.uint8))
-cbig = cimg.resize((cimg.width * 2, cimg.height * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 50, 2))
 
 
 def fade(img, l, r, t, b):
@@ -65,13 +66,43 @@ def fade(img, l, r, t, b):
     o = img.convert('RGBA'); o.putalpha(Image.fromarray(al)); return o
 
 
-fade(cbig, .06, .06, .05, .05).save(os.path.join(OUT, 'star-scene-console-770.webp'), quality=90, method=6)
 
 base = Image.fromarray(np.clip(clean, 0, 255).astype(np.uint8))
 big = base.resize((W * 2, H * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 55, 2))
-for w in (3466, 2400, 1700, 1100):
-    o = big if w == big.width else big.resize((w, round(big.height * w / big.width)), Image.LANCZOS)
-    o.save(os.path.join(OUT, 'star-scene-%d.webp' % w), quality=86, method=6)
+
+# the band (owner's wish, 29 November 2026: the block across the whole width as before, its composition 20% smaller):
+# a picture of the design's proportions (2167 x 1133 design px) with the scene at 0.8 of it, in the middle across and
+# at the top (the planet's lit rim still runs off the block's top edge); the room left, right and under it filled with
+# the scene's own night (a smooth field: a plane per colour channel fitted to its dark sky, away from its lit edges and
+# what is drawn in it), the scene's left, right and lower edges (lit in the design, dark on its right) faded into it
+PL = 217                               # design px left and right of the scene
+PB = 226                               # under it
+BW, BH = W + 2 * PL, H + PB
+soft = np.asarray(base.filter(ImageFilter.GaussianBlur(25))).astype(np.float64)
+yy, xx = np.mgrid[0:H:6, 0:W:6]
+ok = (xx >= 300) & (yy >= 40) & (yy < 760) & (soft[yy, xx].mean(-1) < 60)
+ok &= ~((xx < 470) & (yy > 530)) & ~((xx > 690) & (xx < 1200) & (yy > 620))   # the console, the ship
+A = np.stack([np.ones(ok.sum()), xx[ok], yy[ok]], 1)
+coef = np.linalg.lstsq(A, soft[yy[ok], xx[ok]], rcond=None)[0]                 # per channel a + b x + c y
+v, u = np.mgrid[0:BH * 2, 0:BW * 2] / 2.0
+band = coef[0][None, None] + (u - PL)[..., None] * coef[1][None, None] + v[..., None] * coef[2][None, None]
+band += np.random.default_rng(5).normal(0, 1.1, band.shape[:2])[..., None]     # a little grain: no banding
+sw, sh = W * 2, H * 2
+FL, FR, FB = 2 * 300, 2 * 160, 2 * 100 # the feathers, px of the 2x picture: over the lit edges and the dark right side
+x = np.arange(sw); y = np.arange(sh)
+sm = lambda t: t * t * (3 - 2 * t)
+ax = sm(np.clip(x / FL, 0, 1)) * sm(np.clip((sw - 1 - x) / FR, 0, 1)); ay = sm(np.clip((2 * 848 - y) / FB, 0, 1))   # the lit foot (from y 848) left out
+al = (ay[:, None] * ax[None, :])[..., None]
+sharp = np.asarray(big).astype(np.float64)
+band[0:sh, 2 * PL:2 * PL + sw] = sharp * al + band[0:sh, 2 * PL:2 * PL + sw] * (1 - al)
+bimg = Image.fromarray(np.clip(band, 0, 255).astype(np.uint8))
+# the console's picture, cut from the band where it lies (its night is the band's), for the page's button
+cbig = bimg.crop((2 * (PL + CB[0]), 2 * CB[1], 2 * (PL + CB[2]), 2 * CB[3]))
+fade(cbig, .06, .06, .05, .05).save(os.path.join(OUT, 'star-scene-console-770.webp'), quality=90, method=6)
+for w in (4334, 2900, 2000, 1400):
+    o = bimg if w == bimg.width else bimg.resize((w, round(bimg.height * w / bimg.width)), Image.LANCZOS)
+    o.save(os.path.join(OUT, 'star-band-%d.webp' % w), quality=86, method=6)
+bimg.resize((BW, BH), Image.LANCZOS).save('/tmp/claude-0/-home-claude-repo/1eb0cc2f-95ce-5f1a-8c64-3cfa47139495/scratchpad/ss-band.png')
 base.save('/tmp/claude-0/-home-claude-repo/1eb0cc2f-95ce-5f1a-8c64-3cfa47139495/scratchpad/ss-clean.png')
 cimg.save('/tmp/claude-0/-home-claude-repo/1eb0cc2f-95ce-5f1a-8c64-3cfa47139495/scratchpad/ss-console.png')
-print(big.size, cbig.size)
+print(bimg.size, cbig.size)

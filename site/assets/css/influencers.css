@@ -219,28 +219,30 @@ footer { border-top-color: transparent !important; }
   .inf-star__img { margin-top: 4px; }
   .inf-star__cta { position: relative; left: auto; top: auto; width: min(100% - 40px, 360px); margin: -8px auto 0; }
 }
-/* From 641px, the owner's second design (29 November 2026, tools/influencers/star_scene.py): the scene itself, a card
-   with rounded corners (as the film and the calculator on the landing) on the page's light colour turning to the
-   footer's white. 85% of the width and of the height it had first (owner's wish, 29 November 2026: 15% smaller): as
-   tall as its picture up to 85% of the site's standard block (site.css --cb-h: 759px from 1660px wide); wider, the
-   picture still fills the card's width and its top and foot are cut (55% of the cut above: the words sit lower in it
-   than the console's foot), down to 85% of its height on the widest screens. Over it, where the design has them (cqw
-   of the picture, measured off the design and fitted to the headings' face: each word's edges, cap heights), the words
-   and the launch console (its picture cut from the design). No band of night, no stars canvas: the design's night is
-   its own. */
+/* From 641px, the owner's second design (29 November 2026, tools/influencers/star_scene.py): across the whole width,
+   the composition at 0.8 (owner's wish, 29 November 2026: the planet, the ship, the words and the console 20% smaller,
+   the block as wide as before): the picture is the scene at 0.8 in the middle and at the top of a band of its own night
+   (star-band-*.webp, 2167 x 1133 design px, the design's proportions). As tall as the picture up to the site's standard
+   block (site.css --cb-h, 893px from 1660px wide: about 1706px of width); wider, it still fills the width and its top
+   and foot are cut (30% of the cut above: the room under the scene is empty night), down to 85% of its height on the
+   widest screens. Its top and foot fade into the page's light colour and the footer's white. Over it, where the design
+   has them (cqw of the band, measured off the design and fitted to the headings' face: each word's edges, cap heights,
+   then x 0.8 and moved by the scene's place in the band), the words and the launch console (its picture cut from the
+   band). No band of night, no stars canvas round it: the picture's night is its own. */
 @media (min-width: 641px) {
-  .inf-star { --sh: calc(85cqw / 1.9107); --sv: max(min(var(--sh), var(--cb-h, 893px) * .85), var(--sh) * .85);
+  .inf-star { --sh: calc(100cqw / 1.9126); --sv: max(min(var(--sh), var(--cb-h, 893px)), var(--sh) * .85);
     container-type: inline-size; padding: 0 0 var(--tq-half); background: linear-gradient(180deg, #f3f2f7, #fff); }
   .inf-star__sky { display: none; }
-  .inf-star__in { max-width: none; width: 85%; height: var(--sv); overflow: hidden; border-radius: clamp(18px, 3vw, 40px); background: #0d2a4c;
-    box-shadow: 0 34px 60px -34px rgba(1, 19, 37, .55); }
-  .inf-star__win { margin-top: calc((var(--sv) - var(--sh)) * .55); }
-  .inf-star__kick { left: 3.200cqw; top: 10.381cqw; font-size: 1.298cqw; letter-spacing: .0588em; color: #d71c2c; }
-  .inf-star__big { left: 2.881cqw; top: 13.024cqw; font-size: 4.368cqw; letter-spacing: .0285em;
+  .inf-star__in { max-width: none; height: var(--sv); overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
+  .inf-star__win { margin-top: calc((var(--sv) - var(--sh)) * .3); }
+  .inf-star__kick { left: 12.573cqw; top: 8.302cqw; font-size: 1.038cqw; letter-spacing: .0588em; color: #d71c2c; }
+  .inf-star__big { left: 12.318cqw; top: 10.416cqw; font-size: 3.493cqw; letter-spacing: .0285em;
     background: linear-gradient(180deg, #eef1f5 13%, #ebeef3 25%, #dce1e7 33%, #d2dae1 40%, #a9b5c5 44.5%, #7e90a3 48.5%, #8a9caf 52.5%, #a1b2c1 57%, #a8b8c6 62%, #c0cad5 67%, #dce2e7 71%, #eef0f4 76%);
     -webkit-background-clip: text; background-clip: text; }
-  .inf-star__big--2 { left: 3.024cqw; top: 17.507cqw; font-size: 4.480cqw; letter-spacing: -.0464em; }
-  .inf-star__cta { left: 2.654cqw; top: 32.372cqw; width: 22.216cqw; }
+  .inf-star__big--2 { left: 12.432cqw; top: 14.001cqw; font-size: 3.583cqw; letter-spacing: -.0464em; }
+  .inf-star__cta { left: 12.136cqw; top: 25.889cqw; width: 17.767cqw; }
 }
 
 /* ---- Three numbers (owner's design, the light glass version, November 2026) --------------------------------------
