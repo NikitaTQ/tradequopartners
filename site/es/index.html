@@ -129,6 +129,23 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
 @media (min-width: 641px) {
 :root { --tq-gap: clamp(102px, 14vw, 202px); }
 }
+@media (min-width: 901px) {
+:root {
+    --sp-w: calc(min(1136px, 100vw - 2 * clamp(16px, 5vw, 72px)) * .875);
+    --sp-gap: calc(clamp(16px, 2.4vw, 40px) * .875);
+    --sp-tw: calc((var(--sp-w) - var(--sp-gap)) * .46);
+    --sp-vw: calc((var(--sp-w) - var(--sp-gap)) * .54);
+    --sp-vh: calc(var(--sp-vw) * .825);
+    --sp-hmax: calc(var(--sp-vh) * 1.2);   
+    --sp-h2: calc(var(--sp-tw) * .094);
+    --sp-p: calc(var(--sp-tw) * .034);
+  }
+}
+@media (min-width: 901px) {
+:root { --cb-h: min(40vw + 240px, 893px); }
+}
+[data-cb] h2.tq-h2, [data-cb] .tp-head .tp-sub { zoom: calc(1 / var(--cbk, 1)); }
+[data-cb] { margin-left: auto; margin-right: auto; }
 @property --tqh { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --tqfm { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
 @property --tqo { syntax: '<number>'; inherits: true; initial-value: 0; }
@@ -683,6 +700,12 @@ header nav { gap: 6px !important; }
 [data-fan-head] > p { grid-column: 1 !important; grid-row: 3 !important; justify-self: start !important; }
 [data-sub2] .br-desk { display: none; }
 }
+@media (min-width: 1025px) {
+#faq [data-faq-grid] { max-width: none !important; width: var(--sp-w); grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important; gap: var(--sp-gap) !important; }
+#faq [data-faq-side] h2 { --h2s: var(--sp-h2); }
+#faq [data-faq-side] [data-sub2] { max-width: 34em !important; font-size: var(--sp-p) !important; line-height: 1.75 !important; }
+#faq [data-faq-art] { max-width: 350px !important; }
+}
 @property --tqgx { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
 @property --tqgy { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
 @property --tqgh { syntax: '<number>'; inherits: true; initial-value: 0; }
@@ -999,6 +1022,17 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tq-pc__grid { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 36px; }
 .tq-pc__paper { margin-inline: 16px; padding: 36px 26px 56px; }
 .tq-pc__glow { right: 40px; }
+}
+@media (min-width: 901px) {
+.tq-pc { padding-top: 48px; padding-bottom: 56px; gap: 34px; }
+.tq-pc__term { gap: 24px; padding: 30px; }
+.tq-pc__paper { padding-top: 30px; padding-bottom: 46px; }
+.tq-pc__top { padding-bottom: 12px; }
+.tq-pc__meta { padding: 10px 0; }
+.tq-pc__row { padding: 12px 0 6px; }
+.tq-pc__row--last { padding: 6px 0 12px; }
+.tq-pc__total { padding: 16px 0 14px; }
+.tq-pc__hint { margin-top: 16px; }
 }
 @media (max-width: 900px) {
 .tq-pc__printer { order: -1; }
@@ -1352,7 +1386,7 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
      slot. Shared by the landing and partner-terms/: each page puts its own heading (.tq-pc__title,
      no caption) between calc-open and calc-body, then the receipt's foot (calc-foot: the pale red "Adjust the sliders" note with
      an arrow to the sliders) and calc-close. startCalculator in landing.js drives it. -->
-    <div class="tq-pc" data-calc="">
+    <div class="tq-pc" data-calc="" data-cb="0.8">
       <span class="tq-pc__edge" aria-hidden="true"></span>
       <span class="tq-pc__glow" aria-hidden="true"></span>
       <div class="tq-pc__head">
@@ -1468,7 +1502,7 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
 
 
   <section id="film" data-screen-label="Partner film" style="position: relative; padding: var(--tq-half) clamp(16px, 4vw, 56px) var(--tq-film-b, calc(var(--tq-gap) - 115px)); background: #fff;">
-    <div data-film-box="" data-film-desk="" style="position: relative; width: 100%; max-width: 1240px; margin: 0 auto; aspect-ratio: 16 / 9; max-height: 100svh; border-radius: clamp(18px, 3vw, 40px); overflow: hidden; background: #FFFFFF;">
+    <div data-film-box="" data-film-desk="" data-cb="0.5" style="position: relative; width: 100%; max-width: 1240px; margin: 0 auto; aspect-ratio: 16 / 9; max-height: 100svh; border-radius: clamp(18px, 3vw, 40px); overflow: hidden; background: #FFFFFF;">
       <!-- the partner film as a video (24.2 s loop, recorded frame by frame from embeds/tradequo-film.html, which stays as
            the source): it plays while on screen, with the film player's own buttons over it (startFilm in landing.js) -->
       <video data-film muted loop playsinline preload="none" poster="../assets/film/tradequo-film-poster.webp?v=1427878a71" disablepictureinpicture disableremoteplayback aria-label="Video del Programa de Socios de TradeQuo" style="width: 100%; height: 100%; display: block; object-fit: contain; background: #FFFFFF;"><source data-src="../assets/film/tradequo-film-1080.mp4?v=2a24995e21" data-src-hi="../assets/film/tradequo-film-1440.mp4?v=80d878417f" type="video/mp4"><source data-src="../assets/film/tradequo-film-1080.webm?v=611c77ba75" type="video/webm"></video>
@@ -1749,6 +1783,6 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
 </div>
 
 <script src="../assets/js/transition.js?v=f60783e549" defer></script>
-<script src="../assets/js/landing.js?v=2d278b596f" defer></script>
+<script src="../assets/js/landing.js?v=caf4c4e6e5" defer></script>
 </body>
 </html>

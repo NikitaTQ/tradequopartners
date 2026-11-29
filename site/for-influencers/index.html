@@ -101,6 +101,23 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
 @media (min-width: 641px) {
 :root { --tq-gap: clamp(102px, 14vw, 202px); }
 }
+@media (min-width: 901px) {
+:root {
+    --sp-w: calc(min(1136px, 100vw - 2 * clamp(16px, 5vw, 72px)) * .875);
+    --sp-gap: calc(clamp(16px, 2.4vw, 40px) * .875);
+    --sp-tw: calc((var(--sp-w) - var(--sp-gap)) * .46);
+    --sp-vw: calc((var(--sp-w) - var(--sp-gap)) * .54);
+    --sp-vh: calc(var(--sp-vw) * .825);
+    --sp-hmax: calc(var(--sp-vh) * 1.2);   
+    --sp-h2: calc(var(--sp-tw) * .094);
+    --sp-p: calc(var(--sp-tw) * .034);
+  }
+}
+@media (min-width: 901px) {
+:root { --cb-h: min(40vw + 240px, 893px); }
+}
+[data-cb] h2.tq-h2, [data-cb] .tp-head .tp-sub { zoom: calc(1 / var(--cbk, 1)); }
+[data-cb] { margin-left: auto; margin-right: auto; }
 @property --tqh { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --tqfm { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
 @property --tqo { syntax: '<number>'; inherits: true; initial-value: 0; }
@@ -482,6 +499,12 @@ header nav { gap: 6px !important; }
 [data-fan-head] > p { grid-column: 1 !important; grid-row: 3 !important; justify-self: start !important; }
 [data-sub2] .br-desk { display: none; }
 }
+@media (min-width: 1025px) {
+#faq [data-faq-grid] { max-width: none !important; width: var(--sp-w); grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important; gap: var(--sp-gap) !important; }
+#faq [data-faq-side] h2 { --h2s: var(--sp-h2); }
+#faq [data-faq-side] [data-sub2] { max-width: 34em !important; font-size: var(--sp-p) !important; line-height: 1.75 !important; }
+#faq [data-faq-art] { max-width: 350px !important; }
+}
 @property --tqgx { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
 @property --tqgy { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
 @property --tqgh { syntax: '<number>'; inherits: true; initial-value: 0; }
@@ -861,6 +884,9 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 @keyframes tq-pill-a { 0%, 100% { scale: 1 1; } 42% { scale: 1.34 1; } }
 @keyframes tq-pill-b { 0%, 100% { scale: 1 1; } 42% { scale: 1.34 1; } }
 @keyframes tq-ping { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(2.6); opacity: 0; } }
+@media (min-width: 1101px) {
+.tp-dome-copy__sub { font-size: var(--sp-p); line-height: 1.75; }
+}
 </style>
 <style id="influencers-css" data-prefix="../">
 .inf-hero { font-family: 'Inter', sans-serif; background: #f3f2f7; padding: clamp(40px, 5.4vw, 84px) 0 clamp(56px, 6.4vw, 104px); overflow: hidden; }
@@ -1473,6 +1499,11 @@ footer { border-top-color: transparent !important; }
 @media (max-width: 900px) {
 .inf-trip__in { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
+@media (min-width: 901px) {
+.inf-btn--accept { --w: 400px; }
+.inf-trip__in { max-width: none; width: var(--sp-w); padding: 0; gap: var(--sp-gap); }
+.inf-trip .inf-belt { width: min(100%, 350px); }
+}
 @media (max-width: 640px) {
 .inf-trip { padding-bottom: var(--tq-half); }
 .inf-trip__water { background-image: linear-gradient(180deg, #12b9c6 0%, #0a8f9e 45%, #05606d 100%), url(../assets/influencers/nums-water-900.webp?v=2c76a15a54); }
@@ -1771,7 +1802,7 @@ footer { border-top-color: transparent !important; }
       <h2 class="inf-orbit__h2 tq-h2" data-fitw>Wherever your audience is</h2>
       <p class="inf-orbit__sub"><span class="tq-nph">Instagram, Telegram or YouTube: share your TradeQuo link where your followers already spend their time.</span><span class="tq-ph">Share your link where your followers already are.</span></p>
     </div>
-    <div class="inf-orbit__card">
+    <div class="inf-orbit__card" data-cb="0.5">
     <div class="inf-orbit__clip">
     <div class="inf-orbit__stage" data-orbit-root role="region" aria-label="Creators on Instagram" data-aria="Creators on">
       <div class="inf-orbit__group" data-group="0">
@@ -2007,7 +2038,7 @@ footer { border-top-color: transparent !important; }
     <section id="calc" class="inf-calc" data-calc-case data-case2 data-screen-label="Earnings calculator">
       <div class="inf-calc__in">
         <h2 class="inf-calc__h2 tq-h2" data-fitw>How much could you <span class="inf-calc__red">earn?</span></h2>
-        <div class="inf-calc__case">
+        <div class="inf-calc__case" data-cb="0.5">
           <div class="inf-case2__scene">
             <img class="inf-case2__base" src="../assets/influencers/case2-base-1346.webp?v=8cc328df33" srcset="../assets/influencers/case2-base-900.webp?v=d83be4ee6a 900w, ../assets/influencers/case2-base-1346.webp?v=8cc328df33 1346w" sizes="(max-width: 1280px) 100vw, 1136px" width="1346" height="944" alt="A metal briefcase with a glass lid, stacks of notes inside" loading="lazy" decoding="async">
             <img class="inf-case2__lid" src="../assets/influencers/case2-lid-1346.webp?v=b988e5b719" srcset="../assets/influencers/case2-lid-900.webp?v=1c4f2ea3fc 900w, ../assets/influencers/case2-lid-1346.webp?v=b988e5b719 1346w" sizes="(max-width: 1280px) 100vw, 1136px" width="1346" height="944" alt="" loading="lazy" decoding="async">
@@ -2243,7 +2274,7 @@ footer { border-top-color: transparent !important; }
 </div>
 
 <script src="../assets/js/transition.js?v=f60783e549" defer></script>
-<script src="../assets/js/landing.js?v=2d278b596f" defer></script>
-<script src="../assets/js/orbit.js?v=6fa71ea6c2" defer></script>
+<script src="../assets/js/landing.js?v=caf4c4e6e5" defer></script>
+<script src="../assets/js/orbit.js?v=3082f36f83" defer></script>
 </body>
 </html>

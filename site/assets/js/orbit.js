@@ -458,13 +458,23 @@
   const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let step = -1, phase = 0, pre = false, timers = [], raf = 0, lastI = -1, t0 = 0, on = false;
 
-  /* the scale: the design's width (1160, phones 400) to the column, and (wider screens) its height to the screen */
+  /* the scale: the design's width (1160, phones 400) to the column, and (wider screens) its height to the screen and the
+     whole block to the site's heading + picture standard (as tall as the black hole of /ib-tools/: site.css --cb-h, half
+     the gap above and under it included; owner's wish, November 2026; from 901px), at least 0.6 there so the steps stay legible */
+  const probe = document.createElement('i');
+  probe.setAttribute('aria-hidden', 'true');
+  probe.style.cssText = 'position:absolute;left:0;top:0;width:var(--tq-gap,0px);height:var(--cb-h,0px);visibility:hidden;pointer-events:none';
+  sec.appendChild(probe);
   const fit = () => {
     dm.style.setProperty('--dmz', '1');
     const pe = dm.parentElement, cs = getComputedStyle(pe), col = pe.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     let z;
     if (PHONE.matches) z = Math.min(1, col / 400);
-    else z = Math.max(.55, Math.min(1, col / 1160, (window.innerHeight - 250) / Math.max(1, dm.offsetHeight)));
+    else if (innerWidth > 900) {
+      const ss = getComputedStyle(sec), d = dm.getBoundingClientRect().height, rest = sec.getBoundingClientRect().height - d;
+      const std = probe.offsetHeight ? (probe.offsetHeight + parseFloat(ss.paddingTop) + parseFloat(ss.paddingBottom) - probe.offsetWidth - rest) / Math.max(1, d) : 1;
+      z = Math.max(.55, Math.min(1, col / 1160, (window.innerHeight - 250) / Math.max(1, dm.offsetHeight), Math.max(.6, std)));
+    } else z = Math.max(.55, Math.min(1, col / 1160, (window.innerHeight - 250) / Math.max(1, dm.offsetHeight)));
     dm.style.setProperty('--dmz', z.toFixed(4));
   };
 

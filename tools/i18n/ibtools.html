@@ -223,10 +223,12 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
           <div class="tq-ibcp__crop">{{> ib-copy}}</div>
         </div>
       </div>
-      <script>/* the stage: one screen, its top --hdr kept free for the header. 1200px+: the 1440x900 composition scaled to fit it (--z lines the
-   background up; --rr puts the progress rail near the screen's right edge: as far from it as the words are from the left one, 120px at most); narrower: the words, then the hands cropped to x 430–1440, y 110–900 of the composition, scaled to the
-   width and to the room the words leave (at most 0.8x, centred) */
-(function(){var s=document.currentScript.parentNode,g=s.querySelector('.tq-ibcp__stage'),n=s.querySelector('.tq-ibcp__in'),t=s.querySelector('.tq-ibcp__txt'),c=s.querySelector('.tq-ibcp__crop'),b=s.querySelector('.tq-ibcp__board'),m=matchMedia('(min-width: 1200px)');function z(){var w=s.clientWidth,ph=matchMedia('(max-width: 640px)').matches,H=(ph?innerHeight:g.clientHeight)-(parseFloat(getComputedStyle(s).getPropertyValue('--hdr'))||0),k;if(m.matches){k=Math.min(1,w/1440,H/900);n.style.zoom=k;s.style.setProperty('--z',k);var gx=(w-1440*k)/2,R=Math.min(gx+72*k,120);s.style.setProperty('--rr',((R-gx)/k).toFixed(1)+'px');b.style.zoom=b.style.marginLeft=c.style.height=''}else{n.style.zoom='';s.style.removeProperty('--z');s.style.removeProperty('--rr');k=Math.max(.2,Math.min(.8,w/1010,(H-(t.offsetHeight||[].reduce.call(t.children,function(a,e){return a+e.offsetHeight+20},0))-48-(ph?56:0))/790));b.style.zoom=k;b.style.marginLeft=((w/k-1010)/2-430)+'px';c.style.height=790*k+'px'}if(ph)s.style.setProperty('--sh',g.offsetHeight+'px');else s.style.removeProperty('--sh')}z();addEventListener('resize',z);document.fonts&&document.fonts.ready.then(z)})();</script>
+      <script>/* the stage: its top --hdr kept free for the header. 1200px+ (November 2026, the site's text + picture standard,
+   partner.css): the words in the text column, the hands cropped to x 430–1440, y 110–900 of the composition and scaled to
+   the picture column (--sp-vw, at most --sp-hmax tall: the crop's max-height), the stage only as tall as that (--sh) and
+   held in the middle of the screen; narrower: the words, then the same crop scaled to the width and to the room the words
+   leave (at most 0.8x, centred). Phones: the stage as tall as its words and hands (--sh). */
+(function(){var s=document.currentScript.parentNode,g=s.querySelector('.tq-ibcp__stage'),t=s.querySelector('.tq-ibcp__txt'),c=s.querySelector('.tq-ibcp__crop'),b=s.querySelector('.tq-ibcp__board'),m=matchMedia('(min-width: 1200px)');function z(){var w=s.clientWidth,ph=matchMedia('(max-width: 640px)').matches,H=(ph?innerHeight:g.clientHeight)-(parseFloat(getComputedStyle(s).getPropertyValue('--hdr'))||0),k;if(m.matches){w=c.clientWidth;k=Math.min(w/1010,(parseFloat(getComputedStyle(c).maxHeight)||1e4)/790)}else k=Math.max(.2,Math.min(.8,w/1010,(H-(t.offsetHeight||[].reduce.call(t.children,function(a,e){return a+e.offsetHeight+20},0))-48-(ph?56:0))/790));b.style.zoom=k;b.style.marginLeft=((w/k-1010)/2-430)+'px';c.style.height=790*k+'px';if(ph||m.matches)s.style.setProperty('--sh',g.offsetHeight+'px');else s.style.removeProperty('--sh')}z();addEventListener('resize',z);document.fonts&&document.fonts.ready.then(z)})();</script>
     </section>
 
     <!-- Market outlooks feed (the IB feed design), after the copy strategies hand-off: the IB's own market outlook channel
@@ -287,8 +289,10 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
           <span class="tq-cast__icon" aria-hidden="true"><img src="{{root}}assets/ib/ch-xmp.svg" width="26" height="26" alt="" decoding="async" loading="lazy"></span>
         </a>
       </div>
-      <script>/* phones: the design's 390px block, scaled to the screen (at most 1.5x); desktops: the feed at 1.4x */
-(function(){var s=document.currentScript.parentNode,w=s.querySelector('.tq-ibs__wrap'),f=s.querySelector('.tq-ibs__feed'),m=matchMedia('(max-width: 999px)');function z(){if(m.matches){w.style.zoom=Math.min(1.5,s.clientWidth/390);f.style.zoom=''}else{w.style.zoom='';f.style.zoom=1.4}}z();addEventListener('resize',z)})();</script>
+      <i class="tq-ibs__box" aria-hidden="true"></i>
+      <script>/* phones: the design's 390px block, scaled to the screen (at most 1.5x); desktops: the feed at 1.4x, from 1025px
+   at most the site's picture box of a text + picture block (.tq-ibs__box: --sp-vw x --sp-hmax, partner.css) */
+(function(){var s=document.currentScript.parentNode,w=s.querySelector('.tq-ibs__wrap'),f=s.querySelector('.tq-ibs__feed'),m=matchMedia('(max-width: 999px)'),d=matchMedia('(min-width: 1025px)'),b=s.querySelector('.tq-ibs__box');function z(){if(m.matches){w.style.zoom=Math.min(1.5,s.clientWidth/390);f.style.zoom=''}else{w.style.zoom='';f.style.zoom=1;var k=1.4;if(d.matches&&b.offsetWidth)k=Math.min(1.4,b.offsetWidth/f.offsetWidth,b.offsetHeight/f.offsetHeight);f.style.zoom=k.toFixed(3)}}z();addEventListener('resize',z);document.fonts&&document.fonts.ready.then(z)})();</script>
     </section>
 
     <!-- TradingView Premium on us, still (in place of the Branded toolkit): the Marketing Tools card (a dark card, the
@@ -297,7 +301,7 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
          Styles: partner.css, "the TradingView Premium block". Prices are USD in every language. -->
     <section id="premium" class="tp-sec tq-ibtv" data-screen-label="IB Tools · TradingView Premium">
       <div class="tp-wrap">
-        <div class="tp-tv">
+        <div class="tp-tv" data-cb="0.8">
           <div class="tp-tv__glow" aria-hidden="true"></div>
           <div class="tp-tv__mark" aria-hidden="true"><img src="{{root}}assets/marketing/tradingview.webp" alt="" width="969" height="134" loading="lazy" decoding="async"></div>
           <div class="tp-tv__duo"><img src="{{root}}assets/logo-wordmark-light.png" alt="TradeQuo" width="525" height="71" loading="lazy" decoding="async"><span aria-hidden="true">×</span><img src="{{root}}assets/marketing/tradingview.webp" alt="TradingView" width="969" height="134" loading="lazy" decoding="async"></div>

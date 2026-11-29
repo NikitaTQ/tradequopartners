@@ -129,6 +129,23 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
 @media (min-width: 641px) {
 :root { --tq-gap: clamp(102px, 14vw, 202px); }
 }
+@media (min-width: 901px) {
+:root {
+    --sp-w: calc(min(1136px, 100vw - 2 * clamp(16px, 5vw, 72px)) * .875);
+    --sp-gap: calc(clamp(16px, 2.4vw, 40px) * .875);
+    --sp-tw: calc((var(--sp-w) - var(--sp-gap)) * .46);
+    --sp-vw: calc((var(--sp-w) - var(--sp-gap)) * .54);
+    --sp-vh: calc(var(--sp-vw) * .825);
+    --sp-hmax: calc(var(--sp-vh) * 1.2);   
+    --sp-h2: calc(var(--sp-tw) * .094);
+    --sp-p: calc(var(--sp-tw) * .034);
+  }
+}
+@media (min-width: 901px) {
+:root { --cb-h: min(40vw + 240px, 893px); }
+}
+[data-cb] h2.tq-h2, [data-cb] .tp-head .tp-sub { zoom: calc(1 / var(--cbk, 1)); }
+[data-cb] { margin-left: auto; margin-right: auto; }
 @property --tqh { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --tqfm { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
 @property --tqo { syntax: '<number>'; inherits: true; initial-value: 0; }
@@ -598,6 +615,12 @@ header nav { gap: 6px !important; }
 [data-fan-head] { grid-template-columns: minmax(0, 1fr) !important; }
 [data-fan-head] > p { grid-column: 1 !important; grid-row: 3 !important; justify-self: start !important; }
 }
+@media (min-width: 1025px) {
+#faq [data-faq-grid] { max-width: none !important; width: var(--sp-w); grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important; gap: var(--sp-gap) !important; }
+#faq [data-faq-side] h2 { --h2s: var(--sp-h2); }
+#faq [data-faq-side] [data-sub2] { max-width: 34em !important; font-size: var(--sp-p) !important; line-height: 1.75 !important; }
+#faq [data-faq-art] { max-width: 350px !important; }
+}
 @property --tqgx { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
 @property --tqgy { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
 @property --tqgh { syntax: '<number>'; inherits: true; initial-value: 0; }
@@ -901,6 +924,17 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tq-pc__paper { margin-inline: 16px; padding: 36px 26px 56px; }
 .tq-pc__glow { right: 40px; }
 }
+@media (min-width: 901px) {
+.tq-pc { padding-top: 48px; padding-bottom: 56px; gap: 34px; }
+.tq-pc__term { gap: 24px; padding: 30px; }
+.tq-pc__paper { padding-top: 30px; padding-bottom: 46px; }
+.tq-pc__top { padding-bottom: 12px; }
+.tq-pc__meta { padding: 10px 0; }
+.tq-pc__row { padding: 12px 0 6px; }
+.tq-pc__row--last { padding: 6px 0 12px; }
+.tq-pc__total { padding: 16px 0 14px; }
+.tq-pc__hint { margin-top: 16px; }
+}
 @media (max-width: 900px) {
 .tq-pc__printer { order: -1; }
 .tq-pc__foot { display: none; }
@@ -982,6 +1016,9 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 }
 .tq-cmp { --row: clamp(66px, 6.1vw, 88px); --fs: clamp(17px, 1.5vw, 22px); position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1.15fr) minmax(330px, 420px);
   grid-template-rows: auto repeat(6, var(--row)) auto; align-items: center; isolation: isolate; max-width: 1160px; margin: calc(clamp(32px, 4.5vw, 60px) + 52px) auto 48px; color: #0a0a0a; text-align: start; }
+@media (min-width: 900px) {
+.tq-cmp { --row: clamp(56px, 4.6vw, 66px); }
+}
 .tq-cmp > * { position: relative; }
 .tq-cmp__card { --k: .86; grid-column: 4; grid-row: 1 / -1; align-self: stretch; z-index: -1; margin: -52px 0 -44px; box-sizing: border-box;
   border: 0 solid transparent; border-image: url(../../assets/compare/card.webp?v=634d1b31ac) 110 100 110 100 fill / calc(110px * var(--k)) calc(100px * var(--k)) stretch;
@@ -1153,6 +1190,11 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tp-faq__side .tp-pill { align-self: center; }
 .tp-faq__side .tp-sub { max-width: 34ch !important; }
 .tp-night { border-radius: 26px; }
+}
+@media (min-width: 1025px) {
+.tp-wrap.tp-faq { max-width: none; width: var(--sp-w); grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: var(--sp-gap); }
+.tp-faq__side .tp-h2 { --h2s: var(--sp-h2); }
+.tp-faq__side .tp-sub { max-width: 34em !important; font-size: var(--sp-p); line-height: 1.75; }
 }
 @media (prefers-reduced-motion: reduce) {
 .tp-glass { transition: none; }
@@ -1431,6 +1473,9 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 @keyframes tq-pill-a { 0%, 100% { scale: 1 1; } 42% { scale: 1.34 1; } }
 @keyframes tq-pill-b { 0%, 100% { scale: 1 1; } 42% { scale: 1.34 1; } }
 @keyframes tq-ping { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(2.6); opacity: 0; } }
+@media (min-width: 1101px) {
+.tp-dome-copy__sub { font-size: var(--sp-p); line-height: 1.75; }
+}
 </style>
 <style id="i18n-fonts">
 *:not(svg *) { letter-spacing: 0 !important; }
@@ -1642,7 +1687,7 @@ html:lang(ko) * { word-break: keep-all; }
      slot. Shared by the landing and partner-terms/: each page puts its own heading (.tq-pc__title,
      no caption) between calc-open and calc-body, then the receipt's foot (calc-foot: the pale red "Adjust the sliders" note with
      an arrow to the sliders) and calc-close. startCalculator in landing.js drives it. -->
-    <div class="tq-pc" data-calc="">
+    <div class="tq-pc" data-calc="" data-cb="0.8">
       <span class="tq-pc__edge" aria-hidden="true"></span>
       <span class="tq-pc__glow" aria-hidden="true"></span>
       <div class="tq-pc__head">
@@ -1712,7 +1757,7 @@ html:lang(ko) * { word-break: keep-all; }
          accrues): a silver panel; a red rail runs step to step and the step it reaches swells into a silver ball with a chip
          floating over it (startSteppers in landing.js, only while on screen) -->
     <section id="payouts" class="tp-sec" data-screen-label="Daily payouts">
-      <div class="tp-pds" data-stepper="" data-every="1900">
+      <div class="tp-pds" data-stepper="" data-every="1900" data-cb="0.8">
         <span class="tp-pds__sky" aria-hidden="true"></span>
         <span class="tp-pds__lines" aria-hidden="true"></span>
         <div class="tp-head">
@@ -1758,7 +1803,7 @@ html:lang(ko) * { word-break: keep-all; }
      screens a table, the TradeQuo column on a glass card; on phones (up to 899px) only the card, with its CTA, in one
      screen, each row under a small heading saying what it is (.tq-cmp__k: the row's name; row 5 "Tools", as its name
      repeats its value). Styles: site.css, "the comparison". Icons: assets/compare/ (tools/compare/make.py). -->
-<div class="tq-cmp">
+<div class="tq-cmp" data-cb="0.75">
     <div class="tq-cmp__card" aria-hidden="true"></div>
     <i class="tq-cmp__band" data-row="1" style="grid-row: 2;"></i><i class="tq-cmp__band2" data-row="1" style="grid-row: 2;"></i>
     <i class="tq-cmp__band" data-row="2" style="grid-row: 3;"></i><i class="tq-cmp__band2" data-row="2" style="grid-row: 3;"></i>
@@ -2053,7 +2098,7 @@ html:lang(ko) * { word-break: keep-all; }
 </div>
 
 <script src="../../assets/js/transition.js?v=f60783e549" defer></script>
-<script src="../../assets/js/landing.js?v=2d278b596f" defer></script>
+<script src="../../assets/js/landing.js?v=caf4c4e6e5" defer></script>
 <script src="../../assets/js/plan.js?v=80defb0ea6" defer></script>
 </body>
 </html>

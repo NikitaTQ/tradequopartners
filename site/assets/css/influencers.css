@@ -694,6 +694,13 @@ footer { border-top-color: transparent !important; }
 @media (max-width: 900px) {
   .inf-trip__in { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
+/* the site's standard for text + picture blocks is this block 12.5% smaller (site.css --sp-*): its width, so the type
+   (sized by the text column) and the picture follow, and the seat belt button */
+@media (min-width: 901px) {
+  .inf-btn--accept { --w: 400px; }   /* under the creators card, now fitted to the heading + picture standard (landing.js startBlockStd) */
+  .inf-trip__in { max-width: none; width: var(--sp-w); padding: 0; gap: var(--sp-gap); }
+  .inf-trip .inf-belt { width: min(100%, 350px); }
+}
 @media (max-width: 640px) {
   .inf-trip { padding-bottom: var(--tq-half); }
   .inf-trip__water { background-image: linear-gradient(180deg, #12b9c6 0%, #0a8f9e 45%, #05606d 100%), url(../influencers/nums-water-900.webp); }

@@ -130,6 +130,23 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
 @media (min-width: 641px) {
 :root { --tq-gap: clamp(102px, 14vw, 202px); }
 }
+@media (min-width: 901px) {
+:root {
+    --sp-w: calc(min(1136px, 100vw - 2 * clamp(16px, 5vw, 72px)) * .875);
+    --sp-gap: calc(clamp(16px, 2.4vw, 40px) * .875);
+    --sp-tw: calc((var(--sp-w) - var(--sp-gap)) * .46);
+    --sp-vw: calc((var(--sp-w) - var(--sp-gap)) * .54);
+    --sp-vh: calc(var(--sp-vw) * .825);
+    --sp-hmax: calc(var(--sp-vh) * 1.2);   
+    --sp-h2: calc(var(--sp-tw) * .094);
+    --sp-p: calc(var(--sp-tw) * .034);
+  }
+}
+@media (min-width: 901px) {
+:root { --cb-h: min(40vw + 240px, 893px); }
+}
+[data-cb] h2.tq-h2, [data-cb] .tp-head .tp-sub { zoom: calc(1 / var(--cbk, 1)); }
+[data-cb] { margin-left: auto; margin-right: auto; }
 @property --tqh { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --tqfm { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
 @property --tqo { syntax: '<number>'; inherits: true; initial-value: 0; }
@@ -532,6 +549,12 @@ header nav { gap: 6px !important; }
 [data-fan-head] { grid-template-columns: minmax(0, 1fr) !important; }
 [data-fan-head] > p { grid-column: 1 !important; grid-row: 3 !important; justify-self: start !important; }
 }
+@media (min-width: 1025px) {
+#faq [data-faq-grid] { max-width: none !important; width: var(--sp-w); grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important; gap: var(--sp-gap) !important; }
+#faq [data-faq-side] h2 { --h2s: var(--sp-h2); }
+#faq [data-faq-side] [data-sub2] { max-width: 34em !important; font-size: var(--sp-p) !important; line-height: 1.75 !important; }
+#faq [data-faq-art] { max-width: 350px !important; }
+}
 @property --tqgx { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
 @property --tqgy { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
 @property --tqgh { syntax: '<number>'; inherits: true; initial-value: 0; }
@@ -838,6 +861,11 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tp-faq__side .tp-pill { align-self: center; }
 .tp-faq__side .tp-sub { max-width: 34ch !important; }
 .tp-night { border-radius: 26px; }
+}
+@media (min-width: 1025px) {
+.tp-wrap.tp-faq { max-width: none; width: var(--sp-w); grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: var(--sp-gap); }
+.tp-faq__side .tp-h2 { --h2s: var(--sp-h2); }
+.tp-faq__side .tp-sub { max-width: 34em !important; font-size: var(--sp-p); line-height: 1.75; }
 }
 @media (prefers-reduced-motion: reduce) {
 .tp-glass { transition: none; }
@@ -1291,16 +1319,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tq-ibcp .tq-ibcp__crop { margin-top: auto; }
 .tq-ibcp { margin-top: calc(var(--tq-half) - 116px); margin-bottom: calc(var(--tq-half) - 46px); }
 }
-@media (min-width: 1200px) {
-.tq-ibcp { margin-top: calc(var(--tq-half) - 226px); margin-bottom: var(--tq-half); }
-}
-@media (min-width: 1200px) {
-.tq-ibcp { --slack: max(0px, (100vh - var(--hdr) - 900px * var(--z, 1)) / 2);
-    margin-bottom: max(0px, var(--tq-half) - var(--slack) - max(2px, 27px - 1.4 * var(--slack))); }
-@supports (height: 100svh) {
-.tq-ibcp { --slack: max(0px, (100svh - var(--hdr) - 900px * var(--z, 1)) / 2); }
-}
-}
 @media (max-width: 640px) {
 html .tq-ibcp { height: calc(var(--sh, 100svh) + 210svh); }
 .tq-ibcp .tq-ibcp__stage { height: auto; }
@@ -1337,6 +1355,7 @@ html .tq-ibcp { height: calc(var(--sh, 100svh) + 210svh); }
     radial-gradient(40% 40% at 10% 70%, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 70%), #e9eaec; }
 .tq-ibs::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 88px; pointer-events: none; background: linear-gradient(rgba(233,234,236,0), #e9eaec); }
 .tq-ibs a { text-decoration: none; }
+.tq-ibs__box { display: none; }
 .tq-ibs__wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto 1fr;
   grid-template-areas: "h2 feed" "go feed" "note feed"; column-gap: clamp(40px, 6vw, 96px); }
 .tq-ibs__h2 { grid-area: h2; align-self: end; --h2s: clamp(24px, min(2.5vw, 4.4vh), 38px); max-width: 600px; margin: 0 0 clamp(24px, 3.4vh, 36px); padding-inline-start: 0; line-height: 1.12; color: #0a0a0a; }
@@ -1563,6 +1582,50 @@ html .tq-ibcp { height: calc(var(--sh, 100svh) + 210svh); }
 @media (prefers-reduced-motion: reduce) {
 .tq-ibcp { height: auto; }
 .tq-ibcp__stage { position: relative; top: auto; }
+}
+@media (min-width: 1025px) {
+.tq-ibn__wrap { max-width: none; width: var(--sp-w); padding-inline: 0; }
+.tq-ibn__row { flex-wrap: nowrap; gap: var(--sp-gap); }
+.tq-ibn__text { flex: 0 0 var(--sp-tw); max-width: none; }
+.tq-ibn__fig { flex: 0 0 var(--sp-vw); }
+.tq-ibn__stage { --sw: 100%; }
+.tq-ibn__h2 { --h2s: var(--sp-h2); }
+.tq-ibn .tq-ibx__lead, .tq-ibn .tq-ibx__ctas { max-width: none; }
+.tq-ibn .tq-ibx__lead { font-size: var(--sp-p); }
+.tq-ibi { padding-inline: 0; }
+.tq-ibi__wrap { max-width: none; width: var(--sp-w); flex-wrap: nowrap; gap: var(--sp-gap); }
+.tq-ibi__text { flex: 0 0 var(--sp-tw); max-width: none; }
+.tq-ibi__fig { flex: 0 0 var(--sp-vw); max-width: none; }
+.tq-ibi__stage { height: var(--sp-vh); }
+.tq-ibi__sel { grid-auto-columns: minmax(0, 1fr); width: 100%; box-sizing: border-box; }
+.tq-ibi__h2 { --h2s: var(--sp-h2); }
+.tq-ibi .tq-ibx__lead { max-width: none; font-size: var(--sp-p); }
+.tq-ibs { padding-inline: 0; }
+.tq-ibs__wrap { max-width: none; width: var(--sp-w); grid-template-columns: var(--sp-tw) var(--sp-vw); column-gap: var(--sp-gap);
+    grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". feed" "h2 feed" "go feed" ". feed"; }
+.tq-ibs__h2 { --h2s: var(--sp-h2); max-width: none; letter-spacing: .03em; }
+.tq-ibs__feed { justify-self: center; align-self: center; }
+.tq-ibs__box { display: block; position: absolute; left: 0; top: 0; width: var(--sp-vw); height: var(--sp-hmax); visibility: hidden; pointer-events: none; }
+}
+@media (min-width: 1101px) {
+.tp-dome-copy__sub { font-size: var(--sp-p); line-height: 1.75; }
+}
+@media (min-width: 1200px) {
+.tq-ibcp { height: calc(var(--sh, 100svh) + 210svh); margin-top: 0; margin-bottom: 0; }
+.tq-ibcp__stage { top: max(var(--hdr), var(--hdr) + (100svh - var(--hdr) - var(--sh, 100svh)) / 2); height: auto; padding: var(--tq-half) 0;
+    background: radial-gradient(34% 46% at 64% 50%, rgba(255,255,255,.8) 0%, rgba(255,255,255,0) 70%); }
+.tq-ibcp__stage::after { display: none; }
+.tq-ibcp__in { width: var(--sp-w); height: auto; display: grid; grid-template-columns: var(--sp-tw) var(--sp-vw); column-gap: var(--sp-gap); align-items: center; }
+.tq-ibcp__txt { position: relative; left: auto; top: auto; bottom: auto; width: auto; gap: 26px; }
+.tq-ibcp__h2 { --h2s: var(--sp-h2); }
+.tq-ibcp__step { font-size: var(--sp-p); }
+.tq-ibcp__crop { position: relative; overflow: hidden; max-height: var(--sp-hmax); -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.tq-ibcp__board { position: relative; margin-top: -110px; }
+.tq-ibcp__rail { display: none; }
+}
+@media (min-width: 1200px) and (prefers-reduced-motion: reduce) {
+.tq-ibcp { height: auto; }
+.tq-ibcp__stage { top: auto; }
 }
 </style>
 <style id="i18n-fonts">
@@ -2112,10 +2175,12 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
 </div>
         </div>
       </div>
-      <script>/* the stage: one screen, its top --hdr kept free for the header. 1200px+: the 1440x900 composition scaled to fit it (--z lines the
-   background up; --rr puts the progress rail near the screen's right edge: as far from it as the words are from the left one, 120px at most); narrower: the words, then the hands cropped to x 430–1440, y 110–900 of the composition, scaled to the
-   width and to the room the words leave (at most 0.8x, centred) */
-(function(){var s=document.currentScript.parentNode,g=s.querySelector('.tq-ibcp__stage'),n=s.querySelector('.tq-ibcp__in'),t=s.querySelector('.tq-ibcp__txt'),c=s.querySelector('.tq-ibcp__crop'),b=s.querySelector('.tq-ibcp__board'),m=matchMedia('(min-width: 1200px)');function z(){var w=s.clientWidth,ph=matchMedia('(max-width: 640px)').matches,H=(ph?innerHeight:g.clientHeight)-(parseFloat(getComputedStyle(s).getPropertyValue('--hdr'))||0),k;if(m.matches){k=Math.min(1,w/1440,H/900);n.style.zoom=k;s.style.setProperty('--z',k);var gx=(w-1440*k)/2,R=Math.min(gx+72*k,120);s.style.setProperty('--rr',((R-gx)/k).toFixed(1)+'px');b.style.zoom=b.style.marginLeft=c.style.height=''}else{n.style.zoom='';s.style.removeProperty('--z');s.style.removeProperty('--rr');k=Math.max(.2,Math.min(.8,w/1010,(H-(t.offsetHeight||[].reduce.call(t.children,function(a,e){return a+e.offsetHeight+20},0))-48-(ph?56:0))/790));b.style.zoom=k;b.style.marginLeft=((w/k-1010)/2-430)+'px';c.style.height=790*k+'px'}if(ph)s.style.setProperty('--sh',g.offsetHeight+'px');else s.style.removeProperty('--sh')}z();addEventListener('resize',z);document.fonts&&document.fonts.ready.then(z)})();</script>
+      <script>/* the stage: its top --hdr kept free for the header. 1200px+ (November 2026, the site's text + picture standard,
+   partner.css): the words in the text column, the hands cropped to x 430–1440, y 110–900 of the composition and scaled to
+   the picture column (--sp-vw, at most --sp-hmax tall: the crop's max-height), the stage only as tall as that (--sh) and
+   held in the middle of the screen; narrower: the words, then the same crop scaled to the width and to the room the words
+   leave (at most 0.8x, centred). Phones: the stage as tall as its words and hands (--sh). */
+(function(){var s=document.currentScript.parentNode,g=s.querySelector('.tq-ibcp__stage'),t=s.querySelector('.tq-ibcp__txt'),c=s.querySelector('.tq-ibcp__crop'),b=s.querySelector('.tq-ibcp__board'),m=matchMedia('(min-width: 1200px)');function z(){var w=s.clientWidth,ph=matchMedia('(max-width: 640px)').matches,H=(ph?innerHeight:g.clientHeight)-(parseFloat(getComputedStyle(s).getPropertyValue('--hdr'))||0),k;if(m.matches){w=c.clientWidth;k=Math.min(w/1010,(parseFloat(getComputedStyle(c).maxHeight)||1e4)/790)}else k=Math.max(.2,Math.min(.8,w/1010,(H-(t.offsetHeight||[].reduce.call(t.children,function(a,e){return a+e.offsetHeight+20},0))-48-(ph?56:0))/790));b.style.zoom=k;b.style.marginLeft=((w/k-1010)/2-430)+'px';c.style.height=790*k+'px';if(ph||m.matches)s.style.setProperty('--sh',g.offsetHeight+'px');else s.style.removeProperty('--sh')}z();addEventListener('resize',z);document.fonts&&document.fonts.ready.then(z)})();</script>
     </section>
 
     <!-- Market outlooks feed (the IB feed design), after the copy strategies hand-off: the IB's own market outlook channel
@@ -2176,8 +2241,10 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
           <span class="tq-cast__icon" aria-hidden="true"><img src="../../assets/ib/ch-xmp.svg?v=ed5db4e786" width="26" height="26" alt="" decoding="async" loading="lazy"></span>
         </a>
       </div>
-      <script>/* phones: the design's 390px block, scaled to the screen (at most 1.5x); desktops: the feed at 1.4x */
-(function(){var s=document.currentScript.parentNode,w=s.querySelector('.tq-ibs__wrap'),f=s.querySelector('.tq-ibs__feed'),m=matchMedia('(max-width: 999px)');function z(){if(m.matches){w.style.zoom=Math.min(1.5,s.clientWidth/390);f.style.zoom=''}else{w.style.zoom='';f.style.zoom=1.4}}z();addEventListener('resize',z)})();</script>
+      <i class="tq-ibs__box" aria-hidden="true"></i>
+      <script>/* phones: the design's 390px block, scaled to the screen (at most 1.5x); desktops: the feed at 1.4x, from 1025px
+   at most the site's picture box of a text + picture block (.tq-ibs__box: --sp-vw x --sp-hmax, partner.css) */
+(function(){var s=document.currentScript.parentNode,w=s.querySelector('.tq-ibs__wrap'),f=s.querySelector('.tq-ibs__feed'),m=matchMedia('(max-width: 999px)'),d=matchMedia('(min-width: 1025px)'),b=s.querySelector('.tq-ibs__box');function z(){if(m.matches){w.style.zoom=Math.min(1.5,s.clientWidth/390);f.style.zoom=''}else{w.style.zoom='';f.style.zoom=1;var k=1.4;if(d.matches&&b.offsetWidth)k=Math.min(1.4,b.offsetWidth/f.offsetWidth,b.offsetHeight/f.offsetHeight);f.style.zoom=k.toFixed(3)}}z();addEventListener('resize',z);document.fonts&&document.fonts.ready.then(z)})();</script>
     </section>
 
     <!-- TradingView Premium on us, still (in place of the Branded toolkit): the Marketing Tools card (a dark card, the
@@ -2186,7 +2253,7 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
          Styles: partner.css, "the TradingView Premium block". Prices are USD in every language. -->
     <section id="premium" class="tp-sec tq-ibtv" data-screen-label="IB Tools · TradingView Premium">
       <div class="tp-wrap">
-        <div class="tp-tv">
+        <div class="tp-tv" data-cb="0.8">
           <div class="tp-tv__glow" aria-hidden="true"></div>
           <div class="tp-tv__mark" aria-hidden="true"><img src="../../assets/marketing/tradingview.webp?v=b2dac21ca8" alt="" width="969" height="134" loading="lazy" decoding="async"></div>
           <div class="tp-tv__duo"><img src="../../assets/logo-wordmark-light.png?v=3a415b95bb" alt="TradeQuo" width="525" height="71" loading="lazy" decoding="async"><span aria-hidden="true">×</span><img src="../../assets/marketing/tradingview.webp?v=b2dac21ca8" alt="TradingView" width="969" height="134" loading="lazy" decoding="async"></div>
@@ -2437,8 +2504,8 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
 </div>
 
 <script src="../../assets/js/transition.js?v=f60783e549" defer></script>
-<script src="../../assets/js/landing.js?v=2d278b596f" defer></script>
-<script src="../../assets/js/ib-copy.js?v=a9ce0c77dc" defer></script>
+<script src="../../assets/js/landing.js?v=caf4c4e6e5" defer></script>
+<script src="../../assets/js/ib-copy.js?v=c9f8fcf8c4" defer></script>
 <script src="../../assets/js/ib-insights.js?v=be978a827d" defer></script>
 <script src="../../assets/js/ib-hole.js?v=b45bf25c9e" defer></script>
 </body>
