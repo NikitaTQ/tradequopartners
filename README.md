@@ -413,6 +413,35 @@ HTTPS (Let's Encrypt) Netlify включит сам.
 
 **Запуск страницы:** убрать `'private': True` в `PAGES`, строку `<meta name="robots" …>` в шаблоне, путь `/for-influencers` из `config.path` в `preview.js` (или весь файл, если закрытых страниц больше нет), добавить страницу в `NAV` и `TOC`, если нужна в меню, и тексты на 18 языков.
 
+### Закрытая страница Partner Network (`/partner-network/`, в разработке, ноябрь 2026)
+
+Отдельная страница программы Partner Network. Главная остаётся страницей Introducing Broker; страница White Label — следующая.
+
+**Доступ и настройки** — как у /for-influencers/:
+- закрыта: `netlify/edge-functions/preview.js`, тот же ключ и та же cookie — кто уже открывал /for-influencers/, видит и эту;
+- `noindex`, нет в `sitemap.xml` и в меню шапки (`'private': True` в `PAGES`);
+- собирается только на английском (`tools/i18n/strings/network/en.json`);
+- шаблон — `tools/i18n/network.html`, стили — `site/assets/css/network.css`, оглавление — `TOC['network']`.
+
+**Принцип — гибрид:** сверху коротко что это и кнопка заявки, ниже то, что снимает вопросы. Все утверждения — те, что уже есть на сайте: карточка программы на /programs/, IB Tools, сравнение. **Ставок по уровням нет — на сайте их нет;** пример заработка по уровням появится, когда будут реальные цифры.
+
+**Блоки:**
+1. **Первый экран (`#start`)** — блок сети Sub-IB с IB Tools (стеклянная схема, подписи, подсветка групп при наведении).
+   - H1 «Build a network. Earn on every tier.»;
+   - строка «Bring in partners and earn on every partner below you, at any depth, while your own clients keep paying.»;
+   - красная стеклянная кнопка с хиро IB Tools → форма.
+2. **«One network. Every tier pays.» (`#pays`)** — три стеклянные карточки:
+   - Your clients — до 87% спреда;
+   - Your partners — ∞ tiers, на любой глубине;
+   - Your payouts — Daily, без минимума и комиссий.
+3. **«See what every branch earns you.» (`#branches`)** — блок Network insights с IB Tools (дерево, рейтинг, доход по партнёрам; `ib-insights.js`); кнопка «Explore IB Tools» ведёт на /ib-tools/. Его серый внизу переходит в белый.
+4. **«Why build your network with TradeQuo» (`#why`)** — общее сравнение «Other programs vs TradeQuo».
+5. **Три шага** (общий блок «How it works»).
+6. **FAQ из 7 вопросов** (`net.faq.*`): глубина сети, доход со своих клиентов, выплаты, видимость партнёров в IB Tools, перенос своей сети, PartnerShield, менеджер.
+7. **Финальный призыв** «Start your partner network»: кнопка регистрации и «Compare partner programs» → /programs/.
+
+Ключи текстов блоков с IB Tools (`ib.net.*` для подписей схемы, `ib.ins.*`) скопированы в файл страницы. Дизайн — сборка из блоков сайта; под свои макеты владельца блоки можно заменять по одному.
+
 ### Страница IB Tools (`/ib-tools/`)
 
 Блоки по порядку: первый экран (IB_Tools_Hero, `#desk`), сеть Sub-IB — перенос сети (Sub-IB_Network_Silver, `#network`), «чёрная дыра» (IB_Tools_Black_Hole, `#flow`), Network + clients — «See what every branch earns you» (IB_Network_Block, `#insights`; стоит на месте трёх прежних блоков — Network insights, Clients & earnings и Ask AI), Copy trading hand-off (Liquid_Glass_Hand-off, `#copy`), лента рыночных обзоров (макет IB_Signals_Feed, `#outlooks`), TradingView Premium (`#premium`), FAQ (`#questions`: пять обычных вопросов — те же, что на главной, `faq.1`–`faq.5`, все 18 языков; разметка как на других страницах, `.tp-faq` и `{{faq:faq:5}}`; фон — серый #e9eaec блока TradingView над ним, внизу переходит в белое, чтобы не было швов) и в самом конце, над подвалом, — тёмный блок «Join the TradeQuo Partner Program» с кнопками «Become a partner» и «Compare partner programs» (ноябрь 2026): тот же, что в конце /partner-terms/ (`.tp-night`, `.tp-glint`, `.tp-roll`), тексты — `ib.end.*` в `strings/ibtools/<язык>.json`, скопированы из `cp.end.*` во всех 18 языках; стоит на белом (`.tq-ibpage .tp-night-sec`), как там. Порядок — ноябрь 2026: сначала перенос сети, потом «чёрная дыра» и заработок по веткам, затем инструменты (копитрейдинг, рыночные обзоры, Premium), в конце FAQ и закрывающий блок; новые блоки ставятся перед FAQ. Кнопка каждого блока ведёт к следующему (Network + clients → Copy trading → рыночные обзоры → TradingView Premium). Все блоки страницы встречаются на сером #e9eaec, и `main` страницы того же серого (`.tq-ibpage`): если между блоками есть поле, в нём не просвечивает белый. Шаблон — `tools/i18n/ibtools.html`, тексты — `strings/ibtools/<язык>.json` (18 языков), страница в `PAGES` (`build-i18n.py`) с id `ibtools`. Она есть в шапке и в мобильном меню (`NAV`, подпись `fan.ibtools` — те же слова, что у подписи IB Tools в hero Partner Tools, `mt.top.l4`: «IB-Tools», «Herramientas IB», «IBツール»…). Оглавления (веер, красная кнопка) у неё пока нет: в `TOC` её нет, и `fan_menu`/`fab_links` тогда ничего не рисуют.

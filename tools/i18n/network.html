@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{net.meta.title}}</title>
+<meta name="description" content="{{@net.meta.description}}">
+<!-- in development: private (netlify/edge-functions/preview.js) and not indexed; drop this line at launch -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="{{canonical}}">
+{{hreflang}}
+<meta name="theme-color" content="#ffffff">
+{{> head}}
+</head>
+<body>
+<div class="tp">
+
+  {{> page-header-start}}
+  {{> page-header-end}}
+
+  <!-- Partner Network (November 2026): the program's own page, in development, private (README: Страница Partner
+       Network). A hybrid: up top what it is and the button, then how it pays, what the partner sees, why us, how to
+       start, the questions. Every claim is the site's own (the program card on /programs/, IB Tools, the comparison):
+       no rates per tier are given, the site has none. Its blocks are the site's: the Sub-IB network of IB Tools as the
+       first screen, its Network insights, the comparison, the three steps, the FAQ, the closing call; the page's own
+       styles in network.css. -->
+  <main class="tq-netpage">
+    <!-- First screen: the Sub-IB network of IB Tools (the glass diagram, its labels and hover; partner.css), with this
+         page's H1 and lead and the IB Tools hero's red glass button to the form -->
+    <section id="start" class="tq-ibn net-hero" data-ib-net data-hl="0" data-screen-label="Partner Network hero">
+      <div class="tq-ibn__wrap">
+        <div class="tq-ibn__row">
+          <div class="tq-ibn__text">
+            <h1 class="tq-ibn__h2 tq-h2 net-hero__h1" data-fitw><span>{{net.hero.t1}}</span> <span>{{net.hero.t2}}</span></h1>
+            <p class="tq-ibx__lead">{{net.hero.lead}}</p>
+            <p class="tq-ibx__lead tq-ibn__lead-m">{{net.hero.leadm}}</p>
+            <div class="tq-ibx__ctas net-hero__ctas">
+              <a class="tq-rglass" href="{{signupHref}}"{{signupNav}}><span>{{nav.cta}}</span><span class="tq-rglass__coin" aria-hidden="true"><span class="tq-rglass__face"></span><span class="tq-rglass__rim"></span><svg class="tq-rglass__flag" width="56" height="56" viewBox="20.75 19.75 160 160"><path d="M48 58.5H68.5A20.5 20.5 0 0 1 48 79Z" fill="#1A0507"/></svg><svg class="tq-rglass__t" width="56" height="56" viewBox="20.75 19.75 160 160"><path d="M104.5 58.5H153.5L133 79H110V120L89.5 140.5V77Q93 61 104.5 58.5Z" fill="#1A0507"/></svg><svg class="tq-rglass__dot" width="56" height="56" viewBox="20.75 19.75 160 160"><circle cx="141" cy="130.5" r="10.5" fill="#E7131B"/></svg><span class="tq-rglass__flash"></span></span></a>
+            </div>
+          </div>
+          <div class="tq-ibn__fig">
+            <div class="tq-ibn__stage" dir="ltr">
+{{> ib-net-svg}}
+            </div>
+            <div class="tq-ibn__stage tq-ibn__stage--m" dir="ltr">
+{{> ib-net-svg-m}}
+            </div>
+          </div>
+        </div>
+      </div>
+      <script>/* hover a group of the network: it lights up, the rest dim; off it, Sub-IB 01 lit again */
+(function(){var s=document.currentScript.parentNode,set=function(g){if(g==null){s.setAttribute('data-hl','0');s.removeAttribute('data-act')}else{s.setAttribute('data-hl',g);s.setAttribute('data-act','')}};s.querySelectorAll('.sib-n[data-g]').forEach(function(n){n.addEventListener('mouseenter',function(){set(n.getAttribute('data-g'))});n.addEventListener('mouseleave',function(){set(null)})})})();</script>
+    </section>
+
+    <!-- How a network pays: three glass cards (site.css .tq-glass), your clients, your partners, your payouts -->
+    <section id="pays" class="net-pay" data-screen-label="Partner Network · How it pays">
+      <div class="net-pay__in">
+        <div class="net-pay__head">
+          <h2 class="tq-h2 net-pay__h2" data-fitw>{{net.pay.h2}}</h2>
+          <p class="tp-sub net-pay__sub">{{net.pay.sub}}</p>
+        </div>
+        <div class="net-pay__cards">
+          <div class="net-card tq-glass">
+            <span class="net-card__k tq-h2">{{net.pay.1.k}}</span>
+            <b class="net-card__big">{{net.pay.1.big}}</b>
+            <p class="net-card__t">{{net.pay.1.t}}</p>
+          </div>
+          <div class="net-card tq-glass">
+            <span class="net-card__k tq-h2">{{net.pay.2.k}}</span>
+            <b class="net-card__big">{{net.pay.2.big}}</b>
+            <p class="net-card__t">{{net.pay.2.t}}</p>
+          </div>
+          <div class="net-card tq-glass">
+            <span class="net-card__k tq-h2">{{net.pay.3.k}}</span>
+            <b class="net-card__big">{{net.pay.3.big}}</b>
+            <p class="net-card__t">{{net.pay.3.t}}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What the partner sees: the Network insights block of IB Tools (assets/js/ib-insights.js), its button to IB Tools -->
+    <section id="branches" class="tq-ibi" data-ib-ins data-screen-label="Partner Network · Every branch">
+      <div class="tq-ibi__wrap">
+        <div class="tq-ibi__text">
+          <h2 class="tq-ibi__h2 tq-h2">{{ib.ins.h2}}</h2>
+          <p class="tq-ibx__lead">{{ib.ins.lead}}</p>
+          <div class="tq-ibx__ctas">
+            <a class="tq-pos" href="{{home}}ib-tools/" data-page-link>
+              <span class="tq-pos__plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+              <span class="tq-pos__label" data-fitw>{{ib.ins.go}}</span>
+              <svg class="tq-pos__chart" width="72" height="30" viewBox="0 0 72 30" fill="none" aria-hidden="true"><path d="M2 25 L12 21 L22 23 L32 15 L42 17 L52 9 L62 8 L70 3" stroke="rgba(255,255,255,0.35)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="tq-pos__line" d="M2 25 L12 21 L22 23 L32 15 L42 17 L52 9 L62 8 L70 3" pathLength="1" stroke="#E7131B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle class="tq-pos__pulse" cx="70" cy="3" r="6" fill="#E7131B" opacity="0.3"><animate attributeName="r" values="3;8;3" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.45;0;0.45" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="70" cy="3" r="3" fill="#E7131B"/></svg>
+              <svg class="tq-pos__chev" width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5" stroke="#8A8B90" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="tq-ibi__fig">
+          <span class="tq-ibi__blob tq-ibi__blob--d" aria-hidden="true"></span><span class="tq-ibi__blob tq-ibi__blob--w" aria-hidden="true"></span>
+          <div class="tq-ibi__pick">
+            <div class="tq-ibi__sel" role="group" aria-label="{{@ib.ins.v1}} / {{@ib.ins.v2}} / {{@ib.ins.v3}}" style="--v:0" data-dir="f">
+              <span class="tq-ibi__pill" aria-hidden="true"><i></i></span>
+              <button type="button" class="tq-ibi__b is-act" aria-pressed="true">{{ib.ins.v1}}</button><button type="button" class="tq-ibi__b" aria-pressed="false">{{ib.ins.v2}}</button><button type="button" class="tq-ibi__b" aria-pressed="false">{{ib.ins.v3}}</button>
+            </div>
+            <p class="tq-ibi__cur" aria-live="polite"><span class="is-act">{{ib.ins.v1t}}</span><span>{{ib.ins.v2t}}</span><span>{{ib.ins.v3t}}</span></p>
+          </div>
+          <div class="tq-ibi__stage" dir="ltr" aria-hidden="true"><canvas data-you="{{@ib.ins.you}}" data-total="{{@ib.ins.total}}" data-net="{{@ib.ins.net}}" data-comm="{{@ib.ins.comm}}" data-top="{{@ib.ins.top}}" data-dormant="{{@ib.ins.dormant}}"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why TradeQuo: the comparison (partials/compare.html, as on /programs/ and /partner-terms/) -->
+    <section id="why" class="tp-sec tq-cmp-sec" data-screen-label="Partner Network · Why TradeQuo">
+      <div class="tp-wrap">
+        <div class="tp-head"><h2 class="tp-h2 tq-h2" data-fitw>{{net.why.title}}</h2></div>
+{{> compare}}
+      </div>
+    </section>
+
+{{> how}}
+
+    <!-- FAQ -->
+    <section id="questions" class="tp-sec" data-screen-label="Partner Network FAQ">
+      <div class="tp-wrap tp-faq">
+        <div class="tp-faq__side">
+          <span class="tp-pill">{{faq.pill}}</span>
+          <h2 class="tp-h2 tq-h2" data-fitw>{{net.faq.title}}</h2>
+          <p class="tp-sub">{{net.faq.sub}}</p>
+        </div>
+        <div class="tp-faq__list">
+{{faq:net.faq:7}}
+        </div>
+      </div>
+    </section>
+
+    <!-- Final call: the site's closing block (.tp-night, .tp-glint, .tp-roll in partner.css) -->
+    <section class="tp-night-sec" data-screen-label="Partner Network · Join the program">
+      <div class="tp-night tp-final">
+        <h2 class="tp-final__title tq-h2" data-fitw>{{net.end.title}}</h2>
+        <p class="tp-final__sub">{{net.end.sub}}</p>
+        <div class="tp-final__actions">
+          <a class="tp-glint" href="{{home}}#signup" data-page-link>
+            <span class="tp-glint__sweep" aria-hidden="true"></span>
+            <span class="tp-glint__label">{{nav.cta}}</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a>
+          <a class="tp-roll" href="{{home}}programs/" data-page-link aria-label="{{@net.end.cta2}}">
+            <span class="tp-roll__window" aria-hidden="true">
+              <span class="tp-roll__track">
+                <span class="tp-roll__a">{{net.end.cta2}}</span>
+                <span class="tp-roll__b">{{net.end.teaser}} →</span>
+              </span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- this page's table of contents, as on the other pages: the red menu on phones (data-fab), the fan on desktop -->
+  <div data-fab="" style="position: fixed; right: 16px; bottom: 16px; z-index: 60; display: none; flex-direction: column; align-items: flex-end; gap: 12px;">
+    <div data-fab-list="" style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+      {{fabLinks}}
+    </div>
+    {{> fab-button}}
+  </div>
+
+  {{fanMenu}}
+
+{{> footer}}
+</div>
+
+<script src="{{root}}assets/js/transition.js" defer></script>
+<script src="{{root}}assets/js/landing.js" defer></script>
+<script src="{{root}}assets/js/ib-insights.js" defer></script>
+</body>
+</html>
