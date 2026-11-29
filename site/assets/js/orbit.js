@@ -558,3 +558,31 @@
     else if (!vis && on) { on = false; clear(); cancelAnimationFrame(raf); raf = 0; set({ step: -1, phase: 0 }); svg.style.opacity = '0'; lastI = -1; }
   }, { threshold: .3 }).observe(dm);
 })();
+
+/* /for-influencers/ on phones: "Wherever your audience is" as the owner's Audience_Space_Mobile (influencers.css
+ * «Audience on phones»). The card is the design's 358 x 530, zoomed to the column (at most 1.2x); the platforms take
+ * turns every 5 s (YouTube, Telegram, Instagram) while the card is on screen and the tab is shown, never under reduced
+ * motion; a tab picks its platform and stops the turns, as in the design. */
+(() => {
+  const root = document.querySelector('[data-asm]');
+  if (!root) return;
+  const wrap = root.querySelector('[data-asm-wrap]'), card = root.querySelector('[data-asm-card]');
+  const tabs = [...root.querySelectorAll('[data-asm-tab]')];
+  const ORDER = ['yt', 'tg', 'ig'];
+  const set = (p) => { root.dataset.p = p; tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.asmTab === p))); };
+  const fit = () => { const w = wrap.clientWidth; if (w) card.style.zoom = Math.min(1.2, w / 358).toFixed(4); };
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(wrap);
+  else window.addEventListener('resize', fit, { passive: true });
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let iv = 0, on = false, picked = false;
+  const halt = () => { clearInterval(iv); iv = 0; };
+  const run = () => {
+    if (iv || !on || picked || reduce) return;
+    iv = setInterval(() => { if (!document.hidden) set(ORDER[(ORDER.indexOf(root.dataset.p) + 1) % ORDER.length]); }, 5000);
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => { picked = true; halt(); set(t.dataset.asmTab); }));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es) => es.forEach((e) => { on = e.isIntersecting; if (on) run(); else halt(); })).observe(card);
+  }
+})();
