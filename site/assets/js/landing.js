@@ -1486,6 +1486,47 @@
     fitDrum();
   }
 
+  /* ---- the block standard for a heading + picture block (owner's wish, November 2026) --------------------------------
+   * From 901px (two-column layouts; tablets and phones keep theirs) such a block is about as tall as the black hole of /ib-tools/ (site.css --cb-h, half the site's gap above
+   * and under it included): its picture ([data-cb], the part that scales; the value is how small it may get, so the type
+   * in a picture of UI stays legible) is zoomed to what its heading, button and gaps leave, never larger than it is. It
+   * keeps its own layout (its width at 1x is held, so the zoom shrinks it as a whole) and its heading keeps its size
+   * (site.css: --cbk undoes the zoom on it). Measured again on resize, once the fonts and the pictures are in. */
+  function startBlockStd() {
+    const els = $$('[data-cb]');
+    if (!els.length) return;
+    const mq = matchMedia('(min-width: 901px)');
+    const probe = document.createElement('i');   /* width: the site's gap between blocks, height: the standard block */
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = 'position:absolute;left:0;top:0;width:var(--tq-gap,0px);height:var(--cb-h,0px);visibility:hidden;pointer-events:none';
+    document.body.appendChild(probe);
+    const set = (el, k) => {
+      el.style.zoom = k >= 1 ? '' : k.toFixed(4);
+      el.style.setProperty('--cbk', k >= 1 ? '1' : k.toFixed(4));
+    };
+    const fit = () => els.forEach((el) => {
+      const sec = el.closest('section');
+      set(el, 1); el.style.width = '';
+      if (!mq.matches || !sec || !el.offsetParent || !probe.offsetHeight) return;
+      const cs = getComputedStyle(sec);
+      /* the block's height: the standard's, plus whatever more than the site's gap its own padding holds */
+      const T = probe.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) - probe.offsetWidth;
+      const H = (k) => { set(el, k); return sec.getBoundingClientRect().height; };
+      if (H(1) <= T + 1) return;
+      el.style.width = el.getBoundingClientRect().width + 'px';
+      const min = parseFloat(el.dataset.cb) || 0.5;
+      const goal = Math.max(T, H(min) + 1);   /* where it cannot get there, as small as still helps */
+      let lo = min, hi = 1;
+      for (let i = 0; i < 10; i++) { const m = (lo + hi) / 2; if (H(m) <= goal) lo = m; else hi = m; }
+      set(el, lo);
+    });
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    addEventListener('load', fit);
+    let t = 0;
+    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+  }
+
   function startCta3d() {
     $$('[data-c3d]').forEach((el) => {
       const set = (k, v) => el.style.setProperty(k, v);
@@ -1527,6 +1568,7 @@
   startToasts();
   startProgSwiper();
   startFitWide();
+  startBlockStd();
   startSteppers();
   startPerkCaptions();
   startGlass();

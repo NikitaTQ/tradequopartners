@@ -101,6 +101,32 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
    where they are styled. ib-hole.js (capTop) follows the same numbers. */
 :root { --tq-gap: 128px; --tq-half: calc(var(--tq-gap) / 2); }
 @media (min-width: 641px) { :root { --tq-gap: clamp(102px, 14vw, 202px); } }
+/* The two block standards (owner's wish, November 2026; desktops, from 901px: tablets and phones keep their own layouts, the
+   first screens are never touched):
+   · text on one side and a picture on the other (the FAQ too) is set like the incentive trips block of /for-influencers/
+     made 12.5% smaller: --sp-w wide (the trips content width x .875), the text column .92 and the picture 1.08 of it
+     (--sp-tw, --sp-vw), the headline 9.4% of the text column (the trips first line, --sp-h2), the body 3.4% of it
+     (--sp-p), the picture at most --sp-vw x --sp-vh (the trips picture's box; a picture of UI up to --sp-hmax tall);
+   · the heading on top and the picture in the middle is set like the black hole of /ib-tools/: the whole block (half
+     the gap above, heading, picture, button, half the gap under) about as tall as it, --cb-h (721px at 1202px wide,
+     about 830px at 1440px, 893px from 1660px), the picture gets what is left of that. */
+@media (min-width: 901px) {
+  :root {
+    --sp-w: calc(min(1136px, 100vw - 2 * clamp(16px, 5vw, 72px)) * .875);
+    --sp-gap: calc(clamp(16px, 2.4vw, 40px) * .875);
+    --sp-tw: calc((var(--sp-w) - var(--sp-gap)) * .46);
+    --sp-vw: calc((var(--sp-w) - var(--sp-gap)) * .54);
+    --sp-vh: calc(var(--sp-vw) * .825);
+    --sp-hmax: calc(var(--sp-vh) * 1.2);   /* a picture of UI may stand as tall as the trips block's text */
+    --sp-h2: calc(var(--sp-tw) * .094);
+    --sp-p: calc(var(--sp-tw) * .034);
+  }
+}
+@media (min-width: 901px) { :root { --cb-h: min(40vw + 240px, 893px); } }
+/* such a block's picture ([data-cb]) is zoomed to fit it by landing.js (startBlockStd), which sets --cbk to the zoom;
+   a heading inside the picture (a card holding its own title) and the line under it keep their size */
+[data-cb] h2.tq-h2, [data-cb] .tp-head .tp-sub { zoom: calc(1 / var(--cbk, 1)); }
+[data-cb] { margin-left: auto; margin-right: auto; }   /* smaller than its column, it stays in the middle */
 @property --tqh { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --tqfm { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
 @property --tqo { syntax: '<number>'; inherits: true; initial-value: 0; }
@@ -869,6 +895,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid #e7131b; outline-offs
   [data-fan-head] > p { grid-column: 1 !important; grid-row: 3 !important; justify-self: start !important; }
   [data-sub2] .br-desk { display: none; }   /* a caption split by hand splits itself in half on tablets */
 }
+/* the FAQ on desktops: the site's text + picture standard (--sp-*, the incentive trips block 12.5% smaller): its width
+   and columns (the questions are its picture side), the heading, the line under it as the body, the logo 12.5% smaller.
+   partner.css .tp-faq does the same on the other pages. */
+@media (min-width: 1025px) {
+  #faq [data-faq-grid] { max-width: none !important; width: var(--sp-w); grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important; gap: var(--sp-gap) !important; }
+  #faq [data-faq-side] h2 { --h2s: var(--sp-h2); }
+  #faq [data-faq-side] [data-sub2] { max-width: 34em !important; font-size: var(--sp-p) !important; line-height: 1.75 !important; }
+  #faq [data-faq-art] { max-width: 350px !important; }
+}
 
 /* ---- Liquid glass (Glass_Card_Grid_Liquid design) ----------------------------------------
    Clear glass that bends what sits behind it: a faint white tint, a strong saturate, a white rim
@@ -1261,6 +1296,19 @@ html.tq-liquid .tq-glass, html.tq-liquid .tp-glass { backdrop-filter: url(#tq-li
 /* tablets and phones: one column, the receipt over the terminal, so the total stays in view while the sliders move;
    the receipt ends at the total (no barcode or stamp), and in the terminal each label sits on one line with its
    figure over the slider, so the pair fits one screen */
+/* desktops: tighter vertically (the site's heading + picture standard, --cb-h: the panel is then zoomed to fit the block,
+   landing.js startBlockStd), the type as it was */
+@media (min-width: 901px) {
+  .tq-pc { padding-top: 48px; padding-bottom: 56px; gap: 34px; }
+  .tq-pc__term { gap: 24px; padding: 30px; }
+  .tq-pc__paper { padding-top: 30px; padding-bottom: 46px; }
+  .tq-pc__top { padding-bottom: 12px; }
+  .tq-pc__meta { padding: 10px 0; }
+  .tq-pc__row { padding: 12px 0 6px; }
+  .tq-pc__row--last { padding: 6px 0 12px; }
+  .tq-pc__total { padding: 16px 0 14px; }
+  .tq-pc__hint { margin-top: 16px; }
+}
 @media (max-width: 900px) {
   .tq-pc__printer { order: -1; }
   .tq-pc__foot { display: none; }
@@ -1367,6 +1415,9 @@ html.tq-liquid .tq-glass, html.tq-liquid .tp-glass { backdrop-filter: url(#tq-li
    the card, sized to fit one screen with its button. */
 .tq-cmp { --row: clamp(66px, 6.1vw, 88px); --fs: clamp(17px, 1.5vw, 22px); position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1.15fr) minmax(330px, 420px);
   grid-template-rows: auto repeat(6, var(--row)) auto; align-items: center; isolation: isolate; max-width: 1160px; margin: calc(clamp(32px, 4.5vw, 60px) + 52px) auto 48px; color: #0a0a0a; text-align: start; }
+/* desktops: the rows closer (the site's heading + picture standard, --cb-h: the table is then zoomed to fit the block,
+   landing.js startBlockStd) */
+@media (min-width: 900px) { .tq-cmp { --row: clamp(56px, 4.6vw, 66px); } }
 .tq-cmp > * { position: relative; }   /* no z-index: the icons blend (multiply) with the card under them */
 .tq-cmp__card { --k: .86; grid-column: 4; grid-row: 1 / -1; align-self: stretch; z-index: -1; margin: -52px 0 -44px; box-sizing: border-box;
   border: 0 solid transparent; border-image: url(../compare/card.webp) 110 100 110 100 fill / calc(110px * var(--k)) calc(100px * var(--k)) stretch;

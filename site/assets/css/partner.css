@@ -250,6 +250,13 @@
   .tp-faq__side .tp-sub { max-width: 34ch !important; }
   .tp-night { border-radius: 26px; }
 }
+/* the FAQ on desktops: the site's text + picture standard (site.css --sp-*, the incentive trips block 12.5% smaller):
+   its width and columns (the questions are its picture side), the heading, the line under it as the body */
+@media (min-width: 1025px) {
+  .tp-wrap.tp-faq { max-width: none; width: var(--sp-w); grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: var(--sp-gap); }
+  .tp-faq__side .tp-h2 { --h2s: var(--sp-h2); }
+  .tp-faq__side .tp-sub { max-width: 34em !important; font-size: var(--sp-p); line-height: 1.75; }
+}
 @media (prefers-reduced-motion: reduce) {
   .tp-glass { transition: none; }
 }
@@ -1125,19 +1132,7 @@
   .tq-ibcp .tq-ibcp__crop { margin-top: auto; }   /* the hands at the foot of the screen (24px above it): the arms come up from below */
   .tq-ibcp { margin-top: calc(var(--tq-half) - 116px); margin-bottom: calc(var(--tq-half) - 46px); }   /* measured: the words' first line 116px in, the hands fading out 46px above the foot (the site's gap over and under it) */
 }
-/* the copy scene on wide screens: the phone's top shows ~226px into it, so it comes up over the half above it by the rest;
-   its arms and note run to its foot, so the half under it is its own margin */
-@media (min-width: 1200px) { .tq-ibcp { margin-top: calc(var(--tq-half) - 226px); margin-bottom: var(--tq-half); } }
-/* ...and under it, the room the scaled composition leaves below it on taller screens (--slack: the stage, less the
-   header's strip, less the 1440 x 900 composition at its scale --z, halved) is taken off the margin, so the gap under the
-   scene stays the site's (owner's wish, November 2026: the gaps between the blocks all alike); the arms fade out into the
-   grey below some 27px before the stage's foot when the composition fills the stage. (Over it the scene's own top strip
-   covers the block above, so a smaller margin there would only hide that block's foot.) */
-@media (min-width: 1200px) {
-  .tq-ibcp { --slack: max(0px, (100vh - var(--hdr) - 900px * var(--z, 1)) / 2);
-    margin-bottom: max(0px, var(--tq-half) - var(--slack) - max(2px, 27px - 1.4 * var(--slack))); }   /* never below 0: the block under it would cut the scene's fading foot with a seam */
-  @supports (height: 100svh) { .tq-ibcp { --slack: max(0px, (100svh - var(--hdr) - 900px * var(--z, 1)) / 2); } }
-}
+/* wide screens (1200px+): the site's text + picture standard, at the end of this file ("block standards") */
 /* phones: the hands come up to 60px under the button (not the foot of the screen), and the stage is only as tall as its
    words and hands (--sh, measured by the script under the block), so the block is shorter by the room that was empty;
    the scroll it plays over stays 2.1 screens */
@@ -1186,6 +1181,7 @@
     radial-gradient(40% 40% at 10% 70%, rgba(255,255,255,.6) 0%, rgba(255,255,255,0) 70%), #e9eaec; }   /* the top fades into the grey above: no seam */
 .tq-ibs::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 88px; pointer-events: none; background: linear-gradient(rgba(233,234,236,0), #e9eaec); }
 .tq-ibs a { text-decoration: none; }
+.tq-ibs__box { display: none; }   /* the picture box the feed is fitted to on desktops (the script in the block) */
 .tq-ibs__wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto 1fr;
   grid-template-areas: "h2 feed" "go feed" "note feed"; column-gap: clamp(40px, 6vw, 96px); }
 .tq-ibs__h2 { grid-area: h2; align-self: end; --h2s: clamp(24px, min(2.5vw, 4.4vh), 38px); max-width: 600px; margin: 0 0 clamp(24px, 3.4vh, 36px); padding-inline-start: 0; line-height: 1.12; color: #0a0a0a; }   /* face: .tq-h2 */
@@ -1294,10 +1290,10 @@
 /* ---- IB Tools: the Copy strategies hand-off block (Liquid_Glass_Hand-off, variant 4a, #copy) ----------------------------
    Scroll-driven: the section is the stage (one screen; its top --hdr kept free for the site's header, which hides on the
    way down and comes back on the way up) plus 2.1 screens of scroll; the stage holds still (sticky) while they pass, and assets/js/ib-copy.js turns how far they have passed into the
-   animation. Desktops (1200px+): the design's 1440x900 composition as it is (sizes in the design's px), scaled to fit the
-   stage by the section's script (zoom; --z lines the stage's background up with it, so wider screens carry it on to
-   the edges). Narrower: the words, then the hands cropped to x 430–1440, y 110–900 of the composition (the board's own
-   zoom and offset, fitted to the room left), then the note. The board: two glass hands (photos, the
+   animation. Desktops (1200px+, November 2026: the site's text + picture standard, at the end of this file): the words in
+   the text column, the hands cropped to x 430–1440, y 110–900 of the design's 1440x900 composition in the picture column,
+   the stage only as tall as that and held mid-screen. Narrower: the words, then the same crop (the board's own zoom and
+   offset, fitted to the room left), then the note. The board: two glass hands (photos, the
    phone screens drawn over them with the design's matrix3d, the client's thumb left over its screen by a clip-path),
    the drop (a WebGL canvas, assets/js/ib-copy.js), a ring where it lands, a progress rail. Type: Inter (Fragment Mono and
    DM Sans in the design; figures tabular), the H2 in the site's H2 face with the design's tracking; 800 is 700. */
@@ -1433,3 +1429,63 @@
    gap from the card (the card's wrap keeps 24px of it on narrow screens) */
 .pf .tq-cmp-sec { padding-top: var(--tq-gap); }
 @media (max-width: 899px) { .pf .tq-cmp-sec { padding-top: calc(var(--tq-gap) - 24px); } }
+
+/* =============================================================================
+   The site's block standards on desktops (owner's wish, November 2026; site.css --sp-*, --cb-h). Phones keep their own
+   layouts and the first screens are not touched.
+   ============================================================================= */
+/* text + picture: as the incentive trips block of /for-influencers/ 12.5% smaller: --sp-w wide, the text column --sp-tw,
+   the picture column --sp-vw, the headline --sp-h2, the body --sp-p */
+@media (min-width: 1025px) {
+  /* IB Tools, the Sub-IB network: the diagram as wide as the picture column */
+  .tq-ibn__wrap { max-width: none; width: var(--sp-w); padding-inline: 0; }
+  .tq-ibn__row { flex-wrap: nowrap; gap: var(--sp-gap); }
+  .tq-ibn__text { flex: 0 0 var(--sp-tw); max-width: none; }
+  .tq-ibn__fig { flex: 0 0 var(--sp-vw); }
+  .tq-ibn__stage { --sw: 100%; }
+  .tq-ibn__h2 { --h2s: var(--sp-h2); }
+  .tq-ibn .tq-ibx__lead, .tq-ibn .tq-ibx__ctas { max-width: none; }
+  .tq-ibn .tq-ibx__lead { font-size: var(--sp-p); }
+  /* IB Tools, the network insights: the views and the canvas in the picture column, the canvas as tall as the trips picture */
+  .tq-ibi { padding-inline: 0; }
+  .tq-ibi__wrap { max-width: none; width: var(--sp-w); flex-wrap: nowrap; gap: var(--sp-gap); }
+  .tq-ibi__text { flex: 0 0 var(--sp-tw); max-width: none; }
+  .tq-ibi__fig { flex: 0 0 var(--sp-vw); max-width: none; }
+  .tq-ibi__stage { height: var(--sp-vh); }
+  .tq-ibi__sel { grid-auto-columns: minmax(0, 1fr); width: 100%; box-sizing: border-box; }
+  .tq-ibi__h2 { --h2s: var(--sp-h2); }
+  .tq-ibi .tq-ibx__lead { max-width: none; font-size: var(--sp-p); }
+  /* IB Tools, the market outlooks: the heading and the button left, the feed in the picture column (its zoom: the script
+     in the block) */
+  .tq-ibs { padding-inline: 0; }
+  .tq-ibs__wrap { max-width: none; width: var(--sp-w); grid-template-columns: var(--sp-tw) var(--sp-vw); column-gap: var(--sp-gap);
+    grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". feed" "h2 feed" "go feed" ". feed"; }   /* the words in the middle of the feed's height, as the trips text */
+  .tq-ibs__h2 { --h2s: var(--sp-h2); max-width: none; letter-spacing: .03em; }   /* the trips headline's tracking: the design's wide one would break it into a word a line */
+  .tq-ibs__feed { justify-self: center; align-self: center; }
+  .tq-ibs__box { display: block; position: absolute; left: 0; top: 0; width: var(--sp-vw); height: var(--sp-hmax); visibility: hidden; pointer-events: none; }
+}
+@media (min-width: 1101px) {
+  /* Programs, why TradeQuo: the panel round the standard's columns, the dome in the picture column */
+  .tp-dome-panel { max-width: none; width: calc(var(--sp-w) + 2 * 56px); grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: var(--sp-gap); padding: 44px 56px; }
+  .tp-dome-copy .tp-h2 { --h2s: var(--sp-h2); max-width: none; }
+  .tp-dome-copy__sub { font-size: var(--sp-p); line-height: 1.75; }
+  .tp-dome { max-width: none; }
+}
+/* IB Tools, the copy strategies hand-off (1200px+): the words in the text column, the hands (cropped to x 430–1440,
+   y 110–900 of the composition, scaled by the section's script) in the picture column, at most --sp-hmax tall; the
+   stage only as tall as that with half the gap above and under (--sh, measured by the script) and held in the middle of
+   the screen while the 2.1 screens of scroll pass (ib-copy.js counts them from there) */
+@media (min-width: 1200px) {
+  .tq-ibcp { height: calc(var(--sh, 100svh) + 210svh); margin-top: 0; margin-bottom: 0; }
+  .tq-ibcp__stage { top: max(var(--hdr), var(--hdr) + (100svh - var(--hdr) - var(--sh, 100svh)) / 2); height: auto; padding: var(--tq-half) 0;
+    background: radial-gradient(34% 46% at 64% 50%, rgba(255,255,255,.8) 0%, rgba(255,255,255,0) 70%); }
+  .tq-ibcp__stage::after { display: none; }
+  .tq-ibcp__in { width: var(--sp-w); height: auto; display: grid; grid-template-columns: var(--sp-tw) var(--sp-vw); column-gap: var(--sp-gap); align-items: center; }
+  .tq-ibcp__txt { position: relative; left: auto; top: auto; bottom: auto; width: auto; gap: 26px; }
+  .tq-ibcp__h2 { --h2s: var(--sp-h2); }
+  .tq-ibcp__step { font-size: var(--sp-p); }
+  .tq-ibcp__crop { position: relative; overflow: hidden; max-height: var(--sp-hmax); -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+  .tq-ibcp__board { position: relative; margin-top: -110px; }
+  .tq-ibcp__rail { display: none; }
+}
+@media (min-width: 1200px) and (prefers-reduced-motion: reduce) { .tq-ibcp { height: auto; } .tq-ibcp__stage { top: auto; } }

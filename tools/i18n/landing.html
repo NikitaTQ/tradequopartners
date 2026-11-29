@@ -213,7 +213,7 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
   {{> how}}
 
   <section id="film" data-screen-label="Partner film" style="position: relative; padding: var(--tq-half) clamp(16px, 4vw, 56px) var(--tq-film-b, calc(var(--tq-gap) - 115px)); background: #fff;">
-    <div data-film-box="" data-film-desk="" style="position: relative; width: 100%; max-width: 1240px; margin: 0 auto; aspect-ratio: 16 / 9; max-height: 100svh; border-radius: clamp(18px, 3vw, 40px); overflow: hidden; background: #FFFFFF;">
+    <div data-film-box="" data-film-desk="" data-cb="0.5" style="position: relative; width: 100%; max-width: 1240px; margin: 0 auto; aspect-ratio: 16 / 9; max-height: 100svh; border-radius: clamp(18px, 3vw, 40px); overflow: hidden; background: #FFFFFF;">
       <!-- the partner film as a video (24.2 s loop, recorded frame by frame from embeds/tradequo-film.html, which stays as
            the source): it plays while on screen, with the film player's own buttons over it (startFilm in landing.js) -->
       <video data-film muted loop playsinline preload="none" poster="{{root}}assets/film/tradequo-film-poster.webp" disablepictureinpicture disableremoteplayback aria-label="{{@film.frame}}" style="width: 100%; height: 100%; display: block; object-fit: contain; background: #FFFFFF;"><source data-src="{{root}}assets/film/tradequo-film-1080.mp4" data-src-hi="{{root}}assets/film/tradequo-film-1440.mp4" type="video/mp4"><source data-src="{{root}}assets/film/tradequo-film-1080.webm" type="video/webm"></video>
