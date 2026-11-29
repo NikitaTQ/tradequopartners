@@ -224,21 +224,21 @@ footer { border-top-color: transparent !important; }
   .inf-star__img { margin-top: 4px; }
   .inf-star__cta { position: relative; left: auto; top: auto; width: min(100% - 40px, 360px); margin: -8px auto 0; }
 }
-/* From 641px, the owner's second design (29 November 2026, tools/influencers/star_scene.py): the scene itself, its edges
-   lit, on the page's light colour turning to the footer's white, across the whole width. As tall as its picture up to
-   the site's standard block (site.css --cb-h, 893px from 1660px wide: about 1706px of width); wider, the picture still
-   fills the width and its top and foot are cut (55% of the cut above: the words sit lower in it than the console's
-   foot), down to 85% of its height on the widest screens. Its top and foot fade into the page. Over it, where the
-   design has them (cqw of the picture, measured off the design and fitted to the headings' face: each word's edges,
-   cap heights), the words and the launch console (its picture cut from the design). No band of night, no stars
-   canvas: the design's night is its own. */
+/* From 641px, the owner's second design (29 November 2026, tools/influencers/star_scene.py): the scene itself, a card
+   with rounded corners (as the film and the calculator on the landing) on the page's light colour turning to the
+   footer's white. 85% of the width and of the height it had first (owner's wish, 29 November 2026: 15% smaller): as
+   tall as its picture up to 85% of the site's standard block (site.css --cb-h: 759px from 1660px wide); wider, the
+   picture still fills the card's width and its top and foot are cut (55% of the cut above: the words sit lower in it
+   than the console's foot), down to 85% of its height on the widest screens. Over it, where the design has them (cqw
+   of the picture, measured off the design and fitted to the headings' face: each word's edges, cap heights), the words
+   and the launch console (its picture cut from the design). No band of night, no stars canvas: the design's night is
+   its own. */
 @media (min-width: 641px) {
-  .inf-star { --sh: calc(100cqw / 1.9107); --sv: max(min(var(--sh), var(--cb-h, 893px)), var(--sh) * .85);
+  .inf-star { --sh: calc(85cqw / 1.9107); --sv: max(min(var(--sh), var(--cb-h, 893px) * .85), var(--sh) * .85);
     container-type: inline-size; padding: 0 0 var(--tq-half); background: linear-gradient(180deg, #f3f2f7, #fff); }
   .inf-star__sky { display: none; }
-  .inf-star__in { max-width: none; height: var(--sv); overflow: hidden;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
+  .inf-star__in { max-width: none; width: 85%; height: var(--sv); overflow: hidden; border-radius: clamp(18px, 3vw, 40px); background: #0d2a4c;
+    box-shadow: 0 34px 60px -34px rgba(1, 19, 37, .55); }
   .inf-star__win { margin-top: calc((var(--sv) - var(--sh)) * .55); }
   .inf-star__kick { left: 3.200cqw; top: 10.381cqw; font-size: 1.298cqw; letter-spacing: .0588em; color: #d71c2c; }
   .inf-star__big { left: 2.881cqw; top: 13.024cqw; font-size: 4.368cqw; letter-spacing: .0285em;
