@@ -6,7 +6,7 @@
  * Syncopate the site's heading face (--h2f), its DM Sans Inter; on narrow screens (under 820px) the scene's room the
  * largest free band between the block's words (phones: between the heading and the button) and the canvas cleared
  * above and below it; under reduced motion one still frame (the whole glossy mark). Draws only while on screen and
- * the tab is shown; touch screens at 30 fps and a lower resolution, as the design does. */
+ * the tab is shown; touch screens a lower resolution (as the design does) and a lighter drawing (LITE, below). */
 (function () {
   if (customElements.get('logo-zoom')) return;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -23,7 +23,13 @@
   const GS = 1.4, GPAD = 50;         // baked glossy mark
   const COARSE = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
   const REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const HF = () => (getComputedStyle(document.documentElement).getPropertyValue('--h2f').trim() || 'Syncopate') + ', Inter, sans-serif';
+  /* touch screens (phones): a lighter zoom-out, as smooth as a phone can draw it: glossy spheres only where they are
+     large, and once the trees are small the whole network a picture baked in both its colour states (MR px per unit),
+     cross-faded and scaled, not thousands of dots and lines a frame; and every frame drawn (the design's 30 fps cap on
+     touch screens made the fast middle of the zoom-out step) */
+  const LITE = COARSE, MR = 2.4;
+  let hf = '';   /* the headings' face, read once (not a style lookup a frame) */
+  const HF = () => hf || (hf = (getComputedStyle(document.documentElement).getPropertyValue('--h2f').trim() || 'Syncopate') + ', Inter, sans-serif');
   const mix = (a, b, t) => 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')';
 
   const HERO = [
@@ -143,7 +149,7 @@
       };
 
       // baked: far view of the network-logo (final colours) and the glossy mark with shadow + engraving
-      let far = null, gloss = null;
+      let far = null, gloss = null, midA = null, midB = null;
       const bake = () => {
         far = document.createElement('canvas'); far.width = Math.round((LW + PAD * 2) * CS); far.height = Math.round((LH + PAD * 2) * CS);
         let g = far.getContext('2d'); g.setTransform(CS, 0, 0, CS, PAD * CS, PAD * CS); g.lineWidth = 0.4; g.lineCap = 'round';
@@ -166,6 +172,22 @@
         m.beginPath(); for (const c of cells) for (const n of c.nodes) if (n.p >= 0) bez(m, c.nodes[n.p], n); m.stroke();
         g.shadowColor = 'rgba(14,14,22,0.22)'; g.shadowBlur = 30 * GS; g.shadowOffsetY = 14 * GS;
         g.drawImage(mk, GPAD * GS, GPAD * GS);
+        if (LITE) setTimeout(() => { if (!this._dead) { midA = bakeMid(0); midB = bakeMid(1); } }, 200);
+      };
+      /* the network at colour state t (0: the close-up's grey lines and white, black and red nodes; 1: the mark's black
+         and red), its lines .3 units wide, its nodes full size: what the vector drawing shows once nodes are small */
+      const bakeMid = (t) => {
+        const c = document.createElement('canvas'); c.width = Math.round((LW + PAD * 2) * MR); c.height = Math.round((LH + PAD * 2) * MR);
+        const g = c.getContext('2d'); g.setTransform(MR, 0, 0, MR, PAD * MR, PAD * MR); g.lineWidth = 0.3; g.lineCap = 'round';
+        for (const [reg, red, col] of [['k', false, mix(GREY, BLK, t)], ['k', true, mix(REDC, BLK, t)], ['r', false, mix(GREY, REDC, t)], ['r', true, 'rgb(231,19,27)']]) {
+          g.beginPath(); for (const cl of cells) if (cl.reg === reg) for (const n of cl.nodes) if (n.p >= 0 && (n.kind === 'red') === red) seg(g, cl.nodes[n.p], n);
+          g.strokeStyle = col; g.stroke();
+        }
+        for (const kind of ['w', 'you', 'red']) for (const reg of ['k', 'r']) {
+          g.beginPath(); for (const cl of cells) if (cl.reg === reg) for (const n of cl.nodes) if (n.kind === kind) { g.moveTo(n.wx + n.r, n.wy); g.arc(n.wx, n.wy, n.r, 0, Math.PI * 2); }
+          g.fillStyle = mix(kind === 'you' ? BLK : kind === 'red' ? REDC : WHT, reg === 'r' ? REDC : BLK, t); g.fill();
+        }
+        return c;
       };
       // shine: small mask-sized layer, only composited during the 1.5 s sweep
       const sh = document.createElement('canvas'); sh.width = LW; sh.height = LH; const shx = sh.getContext('2d');
@@ -229,7 +251,7 @@
         return [u * u * u * P0[0] + 3 * u * u * t * P1[0] + 3 * u * t * t * P2[0] + t * t * t * P3[0], u * u * u * P0[1] + 3 * u * u * t * P1[1] + 3 * u * t * t * P2[1] + t * t * t * P3[1]];
       };
       const LZ = Math.log(1);
-      const minDt = COARSE ? 1 / 31 : 0;
+      const minDt = 0;   /* the design held touch screens to 30 fps: the zoom-out stepped visibly; LITE drawing keeps 60 cheap */
 
       let time = 0, last = performance.now(), lastDraw = 0, loopIdx = -1;
       const frame = (now) => {
@@ -264,6 +286,12 @@
 
         if (useFar) {
           if (F < 0.999) ctx.drawImage(far, ox - PAD * Z, oy - PAD * Z, (LW + PAD * 2) * Z, (LH + PAD * 2) * Z);
+          for (const c of cells) c.a = 1;
+        } else if (LITE && midB && Z * dpr <= MR && phase !== 'intro' && phase !== 'hold') {
+          const X = ox - PAD * Z, Y = oy - PAD * Z, MW = (LW + PAD * 2) * Z, MH = (LH + PAD * 2) * Z;
+          if (T < 0.99) { ctx.globalAlpha = 1; ctx.drawImage(midA, X, Y, MW, MH); }
+          if (T > 0.01) { ctx.globalAlpha = T < 0.99 ? T : 1; ctx.drawImage(midB, X, Y, MW, MH); }
+          ctx.globalAlpha = 1;
           for (const c of cells) c.a = 1;
         } else {
           const wx0 = (REG.wide ? REG.x0 - 100 - ox : -ox) / Z - 8, wx1 = (w - ox) / Z + 8;
@@ -307,7 +335,7 @@
             for (const n of c.nodes) {
               const nk = nodeK(c, n); if (nk <= 0) continue;
               const sx = ox + n.wx * Z, sy = oy + n.wy * Z, rp = n.r * Z * eob(nk);
-              if (n.r * Z >= 3) {
+              if (n.r * Z >= (LITE && !c.hero ? 9 : 3)) {
                 const s = rp / 52, X = sx - 64 * s, Y = sy - 58 * s, S = 128 * s;
                 if (n.kind === tgt || T <= 0.02) { ctx.globalAlpha = 1; ctx.drawImage(T > 0.98 ? SPR[tgt] : SPR[n.kind], X, Y, S, S); }
                 else if (T >= 0.98) { ctx.globalAlpha = 1; ctx.drawImage(SPR[tgt], X, Y, S, S); }
