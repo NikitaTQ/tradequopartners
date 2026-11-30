@@ -22,34 +22,24 @@
        Network). A hybrid: up top what it is and the button, then how it pays, what the partner sees, why us, how to
        start, the questions. Every claim is the site's own (the program card on /programs/, IB Tools, the comparison):
        no rates per tier are given, the site has none. Its blocks are the site's: the Sub-IB network of IB Tools as the
-       first screen, its Network insights, the comparison, the three steps, the FAQ, the closing call; the page's own
-       styles in network.css. -->
+       first screen (since 29 November 2026 the owner's logo zoom-out hero), its Network insights, the comparison, the
+       three steps, the FAQ, the closing call; the page's own styles in network.css. -->
   <main class="tq-netpage">
-    <!-- First screen: the Sub-IB network of IB Tools (the glass diagram, its labels and hover; partner.css), with this
-         page's H1 and lead and the IB Tools hero's red glass button to the form -->
-    <section id="start" class="tq-ibn net-hero" data-ib-net data-hl="0" data-screen-label="Partner Network hero">
-      <div class="tq-ibn__wrap">
-        <div class="tq-ibn__row">
-          <div class="tq-ibn__text">
-            <h1 class="tq-ibn__h2 tq-h2 net-hero__h1" data-fitw><span>{{net.hero.t1}}</span> <span>{{net.hero.t2}}</span></h1>
-            <p class="tq-ibx__lead">{{net.hero.lead}}</p>
-            <p class="tq-ibx__lead tq-ibn__lead-m">{{net.hero.leadm}}</p>
-            <div class="tq-ibx__ctas net-hero__ctas">
-              <a class="tq-rglass" href="{{signupHref}}"{{signupNav}}><span>{{nav.cta}}</span><span class="tq-rglass__coin" aria-hidden="true"><span class="tq-rglass__face"></span><span class="tq-rglass__rim"></span><svg class="tq-rglass__flag" width="56" height="56" viewBox="20.75 19.75 160 160"><path d="M48 58.5H68.5A20.5 20.5 0 0 1 48 79Z" fill="#1A0507"/></svg><svg class="tq-rglass__t" width="56" height="56" viewBox="20.75 19.75 160 160"><path d="M104.5 58.5H153.5L133 79H110V120L89.5 140.5V77Q93 61 104.5 58.5Z" fill="#1A0507"/></svg><svg class="tq-rglass__dot" width="56" height="56" viewBox="20.75 19.75 160 160"><circle cx="141" cy="130.5" r="10.5" fill="#E7131B"/></svg><span class="tq-rglass__flash"></span></span></a>
-            </div>
-          </div>
-          <div class="tq-ibn__fig">
-            <div class="tq-ibn__stage" dir="ltr">
-{{> ib-net-svg}}
-            </div>
-            <div class="tq-ibn__stage tq-ibn__stage--m" dir="ltr">
-{{> ib-net-svg-m}}
-            </div>
-          </div>
+    <!-- First screen (owner's design "TradeQuo Partners Hero", logo zoom-out, 29 November 2026): the words on the left
+         (an eyebrow, the H1 in the headings' face, the line, the button to the form), on the right the canvas of
+         assets/js/logo-zoom.js: one Sub-IB tree up close, the camera pulling out until the trees are the whole TradeQuo
+         mark, and back. One screen under the header. Phones (owner's wish): the heading, the scene, the button, nothing
+         else, on one screen; 641-819px the design's narrow layout (the scene above, the words under it). network.css. -->
+    <section id="start" class="nh" data-screen-label="Partner Network hero">
+      <logo-zoom class="nh__viz" data-src="{{root}}assets/network/logo-mark.webp" aria-hidden="true"></logo-zoom>
+      <div class="nh__copy">
+        <div class="nh__col">
+          <span class="nh__eye tq-h2" data-lz-word translate="no">TradeQuo Partners</span>
+          <h1 class="nh__h1 tq-h2">{{net.hero.t1}}<br><span class="nh__red">{{net.hero.t2}}</span></h1>
+          <p class="nh__p">{{net.hero.lead}}</p>
+          <a class="nh__cta" href="{{signupHref}}"{{signupNav}}><span class="nh__plus" aria-hidden="true">+</span><span class="nh__cta-t">{{nav.cta}}</span><span class="nh__chev" aria-hidden="true">›</span></a>
         </div>
       </div>
-      <script>/* hover a group of the network: it lights up, the rest dim; off it, Sub-IB 01 lit again */
-(function(){var s=document.currentScript.parentNode,set=function(g){if(g==null){s.setAttribute('data-hl','0');s.removeAttribute('data-act')}else{s.setAttribute('data-hl',g);s.setAttribute('data-act','')}};s.querySelectorAll('.sib-n[data-g]').forEach(function(n){n.addEventListener('mouseenter',function(){set(n.getAttribute('data-g'))});n.addEventListener('mouseleave',function(){set(null)})})})();</script>
     </section>
 
     <!-- How a network pays: three glass cards (site.css .tq-glass), your clients, your partners, your payouts -->
@@ -172,5 +162,6 @@
 <script src="{{root}}assets/js/transition.js" defer></script>
 <script src="{{root}}assets/js/landing.js" defer></script>
 <script src="{{root}}assets/js/ib-insights.js" defer></script>
+<script src="{{root}}assets/js/logo-zoom.js" defer></script>
 </body>
 </html>
