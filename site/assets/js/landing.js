@@ -124,8 +124,20 @@
      *   other: their start-up is long, and loading them on approach made a visitor who scrolls straight down wait;
      * - approach: any other embed starts once it is 1.5 screens away (in a gap between frames, at most 400ms
      *   later). One only flown past (a jump from the page menu) stays watched and starts when approached again. */
+    /* Touch screens (December 2026: on phones a request took long to send): nothing starts while the request form is
+     * on screen or being typed in. A scene's start-up (three.js, its shaders, its geometry) took the phone's main
+     * thread for some 6 s, and on phones the page's first scroll or touch, which started them, is the visitor reaching
+     * the form and filling it in; the CRM's form shares that thread. They start once the form is scrolled away. */
+    const fbox = matchMedia('(pointer: coarse)').matches ? $('[data-ghl-box]') : null;
+    let formOn = !!fbox;
+    const atForm = () => formOn || (fbox && fbox.contains(document.activeElement));
+    const wake = () => { if (atForm()) return; if (started && !saveData) warm(); embedSettle(); };
+    if (fbox) {
+      new IntersectionObserver((es) => es.forEach((e) => { formOn = e.isIntersecting; wake(); })).observe(fbox);
+      window.addEventListener('focus', () => setTimeout(wake, 0));   /* focus back from the form's frame */
+    }
     const near = (f) => {
-      if (embedHold || !f.getClientRects().length) return false;
+      if (embedHold || atForm() || !f.getClientRects().length) return false;
       const r = f.getBoundingClientRect();
       return r.bottom > -innerHeight * 1.5 && r.top < innerHeight * 2.5;
     };
@@ -133,7 +145,7 @@
       entries.forEach((en) => { if (en.isIntersecting) idle(() => { if (near(en.target)) start(en.target); }, { timeout: 400 }); });
     }, { rootMargin: '150% 0px' });
     embedSettle = () => { if (started) pending.forEach((f) => { if (near(f)) start(f); }); };
-    const warm = () => frames.filter((f) => f.dataset.warm && f.getClientRects().length)
+    const warm = () => !atForm() && frames.filter((f) => f.dataset.warm && f.getClientRects().length)
       .sort((a, b) => a.dataset.warm - b.dataset.warm)
       .forEach((f) => start(f));
     /* Nothing heavy starts before the visitor does something: the first screen
@@ -268,7 +280,9 @@
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => en.target.toggleAttribute('data-offscreen', !en.isIntersecting));
     }, { rootMargin: '100px 0px' });
-    $$('#signup, #how, #calculator, #reviews, #film, [data-flip-track], #faq, #reach').forEach((el) => io.observe(el));
+    /* [data-crystals]: the crystal button under the request form idles on its own, not with the form's section (on
+       phones it "breathed" 60 times a second, out of sight, while the visitor filled the form in) */
+    $$('#signup, [data-crystals], #how, #calculator, #reviews, #film, [data-flip-track], #faq, #reach').forEach((el) => io.observe(el));
   }
 
   /* ---- mobile: tap an offer card to lift it -------------------------------- */
