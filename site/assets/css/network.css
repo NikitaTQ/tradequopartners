@@ -59,6 +59,22 @@
 @media (max-width: 900px) {
   .net-pay__cards { grid-template-columns: minmax(0, 1fr); max-width: 480px; margin: 0 auto; }
 }
+
+/* the glass of How a network pays (assets/js/net-flow.js sets its height from its width). From 901px the block keeps
+   to the site's heading + picture standard (site.css --cb-h) as far as its words allow: the glass as wide as the
+   height left under the heading allows, but no narrower than 896px (0.7 of the design, where its labels still read)
+   and no wider than 1120px; narrower screens, the whole width; on phones edge to edge (the scenes' bar keeps its
+   own 16px sides). The three cards under it, without a heading, close up to it. */
+.net-pay--flow { padding-bottom: clamp(20px, 3vw, 40px); }
+.net-flow { display: block; width: 100%; margin: 0 auto; }
+@media (min-width: 901px) {
+  .net-pay--flow .net-pay__head { margin-bottom: clamp(24px, 2.6vw, 36px); }
+  .net-flow { width: min(100%, clamp(896px, calc((var(--cb-h, 893px) - 300px) * 1280 / 796), 1120px)); }
+}
+@media (max-width: 640px) {
+  .net-flow { width: auto; margin: 0 calc(-1 * clamp(16px, 4vw, 56px)); }
+}
+.net-pay--cards { padding-top: clamp(20px, 3vw, 40px); }
 @media (max-width: 640px) {
   .net-card { gap: 8px; padding: 24px 22px; border-radius: 24px; }
   .net-card__big { font-size: 48px; }

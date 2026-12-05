@@ -231,7 +231,7 @@
       setTimeout(() => { if (!this._dead) resize(); }, 1200);
       setTimeout(() => { if (!this._dead) bake(); }, 60);
       this._vis = true;
-      this._io = new IntersectionObserver(es => { this._vis = es[0].isIntersecting; }); this._io.observe(el);
+      this._io = new IntersectionObserver(es => { this._vis = es[0].isIntersecting; if (this._vis && !this._raf && !this._dead && this._frame && !REDUCE) this._raf = requestAnimationFrame(this._frame); }); this._io.observe(el);
 
       const A = { x: DOT.x - 0.75, y: DOT.y + 0.4 }, B = { x: LW / 2, y: LH / 2 };
       const pill = (x, y, text, bgc, al) => {
@@ -256,9 +256,10 @@
       let time = 0, last = performance.now(), lastDraw = 0, loopIdx = -1;
       const frame = (now) => {
         if (this._dead) return;
+        if (!this._vis && this._dbgT == null) { this._raf = 0; return; }   /* off screen the loop stops; the observer starts it again */
         this._raf = requestAnimationFrame(frame);
         const dt = Math.min(0.05, (now - last) / 1000); last = now;
-        if ((document.hidden || !this._vis) && this._dbgT == null) return;
+        if (document.hidden && this._dbgT == null) return;
         time = this._dbgT != null ? this._dbgT : time + dt * 1.15 * (this._speed === 'slow' ? 0.75 : 1);
         if (minDt && (now - lastDraw) / 1000 < minDt) return;
         lastDraw = now;
