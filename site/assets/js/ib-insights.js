@@ -75,7 +75,7 @@
   var DUR = [4000, 4000, 4000];
 
   var reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var target = 0, hover = false, vis = false, at = 0, raf = 0, draw = null;
+  var target = 0, hover = false, vis = false, at = 0, raf = 0, draw = null, wake = function () {};
 
   function setView(v, byHand) {
     if (byHand && !reduced) schedule(8000);
@@ -351,14 +351,17 @@
       else return;
       fSkip = 10;
     };
+    /* off screen the loop stops (raf = 0); the observer below starts it again (wake) */
     var loop = function (now) {
+      if (!vis) { raf = 0; pf = 0; return; }
       raf = requestAnimationFrame(loop);
-      if (vis) { try { adapt(now); draw(now); } catch (e) { cancelAnimationFrame(raf); } } else { last = now; pf = 0; }
+      try { adapt(now); draw(now); } catch (e) { cancelAnimationFrame(raf); }
     };
+    wake = function () { if (!raf) { last = performance.now(); pf = 0; raf = requestAnimationFrame(loop); } };
     raf = requestAnimationFrame(loop);
   }
 
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }, { threshold: 0.2 }).observe(s);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) wake(); }, { threshold: 0.2 }).observe(s);
   else vis = true;
   var go = function () { start(); if (!reduced) schedule(); };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
