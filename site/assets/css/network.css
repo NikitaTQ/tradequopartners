@@ -60,19 +60,24 @@
   .net-pay__cards { grid-template-columns: minmax(0, 1fr); max-width: 480px; margin: 0 auto; }
 }
 
-/* the glass of How a network pays (assets/js/net-flow.js sets its height from its width). From 901px the block keeps
-   to the site's heading + picture standard (site.css --cb-h) as far as its words allow: the glass as wide as the
-   height left under the heading allows, but no narrower than 896px (0.7 of the design, where its labels still read)
-   and no wider than 1120px; narrower screens, the whole width; on phones edge to edge (the scenes' bar keeps its
-   own 16px sides). The three cards under it, without a heading, close up to it. */
+/* the glass of How a network pays (assets/js/net-chain.js sets its height from its width: the design's picture,
+   1649 x 954, and the scenes' bar under it). From 901px as wide as the screen's height leaves under the heading (the
+   heading, the line and the picture on one screen), but no narrower than 896px (where the picture's words still read)
+   and no wider than 1120px; narrower screens, the whole width; on phones edge to edge (the scenes' bar keeps its own
+   16px sides). The three cards under it, without a heading, close up to it. */
 .net-pay--flow { padding-bottom: clamp(20px, 3vw, 40px); }
-.net-flow { display: block; width: 100%; margin: 0 auto; }
+/* its grey: the hero's at the top, by the picture the picture's own edge (#E3E5E8, a shade darker), so its edges melt
+   into the block; the cards under it bring the grey back to the hero's */
+.net-pay.net-pay--flow { background: linear-gradient(180deg, #E9EAEC 0, #E3E5E8 26%, #E3E5E8 100%); }
+.net-pay.net-pay--cards { background: linear-gradient(180deg, #E3E5E8 0, #E9EAEC 100%); }
+.net-chain { display: block; width: 100%; margin: 0 auto; }
 @media (min-width: 901px) {
-  .net-pay--flow .net-pay__head { margin-bottom: clamp(24px, 2.6vw, 36px); }
-  .net-flow { width: min(100%, clamp(896px, calc((var(--cb-h, 893px) - 300px) * 1280 / 796), 1120px)); }
+  .net-pay--flow .net-pay__head { margin-bottom: clamp(20px, 2.2vw, 32px); }
+  .net-chain { width: min(100%, clamp(896px, calc((100vh - 344px) * 1649 / 954), 1120px)); }
+  @supports (height: 100svh) { .net-chain { width: min(100%, clamp(896px, calc((100svh - 344px) * 1649 / 954), 1120px)); } }
 }
 @media (max-width: 640px) {
-  .net-flow { width: auto; margin: 0 calc(-1 * clamp(16px, 4vw, 56px)); }
+  .net-chain { width: auto; margin: 0 calc(-1 * clamp(16px, 4vw, 56px)); }
 }
 .net-pay--cards { padding-top: clamp(20px, 3vw, 40px); }
 @media (max-width: 640px) {

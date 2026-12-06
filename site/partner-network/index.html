@@ -1227,13 +1227,18 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .net-pay__cards { grid-template-columns: minmax(0, 1fr); max-width: 480px; margin: 0 auto; }
 }
 .net-pay--flow { padding-bottom: clamp(20px, 3vw, 40px); }
-.net-flow { display: block; width: 100%; margin: 0 auto; }
+.net-pay.net-pay--flow { background: linear-gradient(180deg, #E9EAEC 0, #E3E5E8 26%, #E3E5E8 100%); }
+.net-pay.net-pay--cards { background: linear-gradient(180deg, #E3E5E8 0, #E9EAEC 100%); }
+.net-chain { display: block; width: 100%; margin: 0 auto; }
 @media (min-width: 901px) {
-.net-pay--flow .net-pay__head { margin-bottom: clamp(24px, 2.6vw, 36px); }
-.net-flow { width: min(100%, clamp(896px, calc((var(--cb-h, 893px) - 300px) * 1280 / 796), 1120px)); }
+.net-pay--flow .net-pay__head { margin-bottom: clamp(20px, 2.2vw, 32px); }
+.net-chain { width: min(100%, clamp(896px, calc((100vh - 344px) * 1649 / 954), 1120px)); }
+@supports (height: 100svh) {
+.net-chain { width: min(100%, clamp(896px, calc((100svh - 344px) * 1649 / 954), 1120px)); }
+}
 }
 @media (max-width: 640px) {
-.net-flow { width: auto; margin: 0 calc(-1 * clamp(16px, 4vw, 56px)); }
+.net-chain { width: auto; margin: 0 calc(-1 * clamp(16px, 4vw, 56px)); }
 }
 .net-pay--cards { padding-top: clamp(20px, 3vw, 40px); }
 @media (max-width: 640px) {
@@ -1351,16 +1356,16 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
       </div>
     </section>
 
-    <!-- How a network pays (owner's design "Partner Network · Glass Block 22b", December 2026), second, right under the
-         hero: the heading and the line, then the glass where one client's activity pays up the chain, level 2, level 1,
-         you (assets/js/net-flow.js, its scenes under it). network.css .net-pay--flow -->
+    <!-- How a network pays (owner's design "TradeQuo Partner Network 31a", 6 December 2026), second, right under the
+         hero: the heading and the line, then the four glass slabs of the design's picture where the chain is built and
+         the money runs up it (assets/js/net-chain.js, its five scenes under it). network.css .net-pay--flow -->
     <section id="pays" class="net-pay net-pay--flow" data-screen-label="Partner Network · How it pays">
       <div class="net-pay__in">
         <div class="net-pay__head">
           <h2 class="tq-h2 net-pay__h2" data-fitw>One network. <span style="color: #e7131b;">Every tier pays.</span></h2>
           <p class="tp-sub net-pay__sub">Your clients, your partners and theirs: all of it pays, every day.</p>
         </div>
-        <net-flow class="net-flow" data-dir="up" controls></net-flow>
+        <net-chain class="net-chain" controls></net-chain>
       </div>
     </section>
 
@@ -1737,6 +1742,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 <script src="../assets/js/landing.js?v=8926eae223" defer></script>
 <script src="../assets/js/ib-insights.js?v=265e1f3576" defer></script>
 <script src="../assets/js/logo-zoom.js?v=ce1bc9e2b7" defer></script>
-<script src="../assets/js/net-flow.js?v=d97aa9722a" defer></script>
+<script src="../assets/js/net-chain.js?v=ccbd8c9a51" defer></script>
 </body>
 </html>

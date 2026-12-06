@@ -1,0 +1,411 @@
+/* Partner Network, "How a network pays" (/partner-network/, second block; owner's design "TradeQuo Partner Network
+   31a", December 2026): <net-chain controls>. The look is the design's picture's (tools/network/chain-src/
+   design-31a.webp): its four glass slabs, the phone, the rings and the studio floor are that picture's own pixels, cut
+   into layers by tools/network/chain_scene.py (assets/network/chain/*.webp; the picture's 1649 x 954 is this block's
+   world). The logic is the design's HTML's (chain-src/glass-network-31a.js, variant "n"), and what moves or reads is
+   drawn here: the words, the phone's screen, the avatars, the pills, the tubes and their lights, the caption.
+   Five scenes, one client's chain each time (Catalyst, Pablo, Milionario in turn; a tap on a client plays that one):
+   01 you join (your slab lights up from your phone), 02 Dominguero joins with your link (the tube grows to level 1,
+   its slab lights up), 03 Dominguero invites Kingdom (level 2), 04 Kingdom brings in clients (their slab), 05 a
+   client places an order and the commission runs up every level at once (the red light back up the tubes, each
+   level's pill shows what it earned, your slab turns red, your phone gets the row and the sums count up); then the
+   picture fades and the next client's chain begins. Under the picture: pause/play, the five scenes (a tap picks one
+   and holds at its end, a drag scrubs) and "next scene".
+   Changes from the design (the site's rules): the level 2 Sub-IB is "Kingdom" (as on /for-influencers/) and wears the
+   site's avatar of him (the design's carried words); a client "places an order" (not the design's word); the scene
+   numbers and the phone's small capitals are in Inter (the site's faces are Inter and Syncopate only).
+   On phones the caption may take two lines (it keeps inside the window).
+   Sizes: the whole picture where the block is wide enough (from 890px); narrower, a window onto it (on phones 629 of
+   its 1649px) that follows the chain, scene by scene; the caption stays in the window's middle; the element's height
+   follows its width. It runs only while on screen; with "reduce motion" it shows the last scene, still. */
+(function () {
+  if (customElements.get('net-chain')) return;
+  const SRC = (document.currentScript && document.currentScript.src) || '';
+  const ROOT = SRC.replace(/js\/net-chain\.js.*$/, '');
+  const IMG = n => ROOT + 'network/chain/' + n + '.webp';
+  const AVA = n => ROOT + 'influencers/asm-ava-' + n + '.webp';
+  const MARK = ROOT + 'network/flow-mark.webp';
+  const W = 1649, H = 954, K = 1.288;   /* the world; K: the design's 1280px canvas to the picture's 1649px */
+  const sat = v => Math.max(0, Math.min(1, v));
+  const eo = t => 1 - Math.pow(1 - t, 3), eio = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const money = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const f1 = n => (+n).toFixed(1);
+
+  const P = { c0: { name: 'Pablo', img: AVA('pablo') }, c1: { name: 'Catalyst', img: AVA('catalyst') }, c2: { name: 'Milionario', img: AVA('milionario') } };
+  const PR = { l2: { name: 'Kingdom', img: AVA('kingdom'), amt: 2.4 }, l1: { name: 'Dominguero', img: AVA('dominguero'), amt: 1.6 } };
+  const YOU = { bal: 12480.2, today: 184.6 };
+  const BARS = [30, 42, 38, 55, 48, 60, 52, 66, 58, 70, 64, 74, 68, 40];
+  const ROWS0 = [
+    { img: AVA('dominguero'), n: 'Dominguero', r: 'Your partner', a: 3.2 },
+    { img: AVA('milionario'), n: 'Milionario', r: 'via Kingdom', a: 0.9 },
+    { ini: 'AR', n: 'Alex R.', r: 'via Dominguero', a: 1.6 }
+  ];
+  const TG = [['01', 'You invite'], ['02', 'Level 1 joins'], ['03', 'Level 2 joins'], ['04', 'Clients arrive'], ['05', 'Money flows up']];
+
+  /* the layers (chain_scene.py prints where each one sits) and the nodes, in the picture's pixels */
+  const SL = { you: [19, 19, 'you'], youR: [19, 19, 'you-red'], l1: [441, 52, 'l1'], l2: [852, 77, 'l2'], cl: [1250, 103, 'cl'] };
+  const N = {
+    you: { cx: 241, cy: 481, L: 103, R: 374 },
+    l1: { cx: 657, cy: 487, r: 89.5, L: 572, R: 742 },
+    l2: { cx: 1059, cy: 487, r: 76.5, L: 986, R: 1132 },
+    c0: { cx: 1453, cy: 322, r: 41.5, L: 1414 }, c1: { cx: 1453, cy: 494, r: 41.5, L: 1414 }, c2: { cx: 1453, cy: 663, r: 41.5, L: 1414 }
+  };
+  const LAB = {
+    you: { x: 88, y: 90, k: 'YOU · IB', s: 'earn on every level below', w: 1 },
+    l1: { x: 505, y: 111, k: 'SUB-IB · LEVEL 1', n: 'Dominguero', s: 'invited by you' },
+    l2: { x: 919, y: 135, k: 'SUB-IB · LEVEL 2', n: 'Kingdom', s: 'invited by Dominguero' },
+    cl: { x: 1318, y: 158, k: 'THEIR CLIENTS', s: 'brought by Kingdom' }
+  };
+  const sd = (ax, ay, bx, by) => { const dx = (bx - ax) * 0.5; return `M${f1(ax)} ${f1(ay)} C${f1(ax + dx)} ${f1(ay)} ${f1(bx - dx)} ${f1(by)} ${f1(bx)} ${f1(by)}`; };
+  const WIRES = { 'you>l1': sd(N.you.R, 487, N.l1.L, 487), 'l1>l2': sd(N.l1.R, 487, N.l2.L, 487) };
+  ['c0', 'c1', 'c2'].forEach(k => { WIRES['l2>' + k] = sd(N.l2.R, 487, N[k].L, N[k].cy); });
+  const TR = 70 * K;   /* the length of the red light that runs ahead of a growing tube */
+  /* a glass tube as the picture draws them (14px): its soft shadow, dark outline, light body with a white highlight
+     along its top and its bottom and a greyer line down its middle; the red light that runs along it while it grows
+     (wtr, the design's); its red core while money flows (wcr, the design's) */
+  const tube = (k, d) => {
+    const p = (cls, st, ty) => `<path data-k="${k}" class="${cls}" d="${d}" fill="none" stroke-linecap="round" ${st}${ty ? ` transform="translate(0,${ty})"` : ''}/>`;
+    return p('wcr', 'stroke="none"') + p('wiv', 'stroke="#000" stroke-opacity=".2" stroke-width="15" filter="url(#wbl)"', 5.5)
+      + p('wiv', 'stroke="#7F848C" stroke-width="14.4"') + p('wiv', 'stroke="#E6E8EB" stroke-width="12.2"') + p('wiv', 'stroke="#B8BCC3" stroke-width="2.6"', 0.4)
+      + p('wiv', 'stroke="#FFFFFF" stroke-width="3"', -3.3) + p('wiv', 'stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.7"', 3.9)
+      + p('wtr', 'stroke="#FF2A36" stroke-opacity=".75" stroke-width="11.6" filter="url(#wbl)"') + p('wtr', 'stroke="#FF4651" stroke-width="3.4"')
+      + p('wcr', 'stroke="#FF2A36" stroke-opacity=".55" stroke-width="11.6" filter="url(#wbl)"') + p('wcr', 'stroke="#E7131B" stroke-width="3.6"') + p('wcr', 'stroke="#FFC2C6" stroke-width="1"', -0.8);
+  };
+  /* the invite's light (a red bead) and the money's courier (the client's avatar in a red disc), at the picture's scale */
+  const INV = '<g class="dinv" style="display:none"><circle r="15.5" fill="#FF2A36" fill-opacity=".32" filter="url(#wbl)"/><circle r="6.4" fill="#FF2A36"/><circle r="2.8" fill="#FFFFFF"/></g>';
+  const COURIER = '<g class="dot" style="display:none"><circle r="36" fill="#FF2A36" fill-opacity=".22"/><circle r="23.8" fill="#FFFFFF"/><circle r="21.4" fill="#E7131B"/><clipPath id="cav"><circle r="18.8"/></clipPath><circle r="18.8" fill="#3A3C42"/><image class="dim" x="-18.8" y="-18.8" width="37.6" height="37.6" clip-path="url(#cav)" preserveAspectRatio="xMidYMid slice"/></g>';
+
+  const avatar = o => o.img ? `<img class="av" src="${o.img}" alt="">` : `<div class="av ini">${o.ini}</div>`;
+  const logo = '<span class="lg"><img src="' + MARK + '" alt=""></span>';
+  const rowHTML = (r, isNew) => `<div class="row${isNew ? ' new hl' : ''}">${avatar(r)}<div class="rt"><div class="r1">${r.n}</div><div class="r2">${r.r}</div></div><div class="ra">+${money(r.a)}</div></div>`;
+  const labHTML = (L, red) => `<div class="lab${L.w ? ' w' : ''}" style="left:${L.x}px;top:${L.y}px"><div class="a">${L.k}</div>` + (L.n ? `<div class="n">${L.n}</div>` : '')
+    + `<div class="s">${L.s}</div>` + (red ? '<div class="v"></div>' : '') + '</div>';
+
+  const CSS = `
+:host{display:block;position:relative;overflow:hidden;font-family:Inter,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.fit{position:absolute;inset:0 0 76px 0;overflow:hidden}
+.stage,.capbox{position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform-origin:0 0}
+.capbox{pointer-events:none}
+.bgw{position:absolute;left:0;top:0;width:${W}px;height:${H}px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30px,#000 ${W - 24}px,transparent ${W}px),linear-gradient(180deg,transparent 0,#000 26px,#000 ${H - 84}px,transparent ${H}px);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30px,#000 ${W - 24}px,transparent ${W}px),linear-gradient(180deg,transparent 0,#000 26px,#000 ${H - 84}px,transparent ${H}px);mask-composite:intersect}
+.base{position:absolute;left:0;top:0;width:${W}px;height:${H}px;display:block}
+.pane{position:absolute;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}
+.pane>img{position:absolute;display:block}
+.lab{position:absolute;white-space:nowrap;color:#0E0E10}
+.lab .a{font:700 20.6px/1.2 Inter,sans-serif;letter-spacing:.035em}
+.lab .n{margin-top:4px;font:700 27px/1.2 Inter,sans-serif;letter-spacing:-.01em}
+.lab .s{margin-top:3px;font:400 20.6px/1.3 Inter,sans-serif;color:#4A4D55}
+.lab.w,.lab.w .a{color:#FFFFFF}
+.lab.w .s{color:#E4E6EA}
+.lab .v{margin-top:10px;font:700 33.5px/1 Inter,sans-serif;letter-spacing:-.03em;color:#FFFFFF;font-variant-numeric:tabular-nums}
+svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.wa{transition:opacity 1s}
+.dv{position:absolute;opacity:0;scale:.82;translate:0 16px;transition:opacity .7s,scale .9s cubic-bezier(.2,.8,.2,1),translate .9s cubic-bezier(.2,.8,.2,1)}
+.dv.vis{opacity:1;scale:1;translate:0 0}
+.dv>img{position:absolute;display:block}
+.halo{position:absolute;left:-40%;right:-40%;top:-40%;bottom:-40%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,40,52,.5),rgba(255,40,52,0));opacity:0;transition:opacity .9s;pointer-events:none}
+.dv.hot .halo{opacity:1;transition:opacity .25s}
+.phn .halo{display:none}
+.pf{border-radius:50%;transition:opacity .7s,scale .9s cubic-bezier(.2,.8,.2,1),translate .9s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.pf .halo{display:none}
+.pf.hot{box-shadow:0 0 22px 5px rgba(231,19,27,.38);transition:opacity .7s,scale .9s cubic-bezier(.2,.8,.2,1),translate .9s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.pf .ph{position:absolute;border-radius:50%;object-fit:cover;display:block}
+.pf .rg{position:absolute;display:block;pointer-events:none}
+.pf .shd{position:absolute;left:8%;right:8%;bottom:-6%;height:24%;border-radius:50%;background:rgba(20,22,28,.28);filter:blur(10px)}
+.cli{cursor:pointer}
+.cli .on-ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 3px #E7131B,0 0 14px 3px rgba(231,19,27,.5);opacity:0;transition:opacity .3s}
+.cli.on .on-ring{opacity:1}
+.pfn{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);font:700 19.3px/1.2 Inter,sans-serif;color:#111214;white-space:nowrap}
+.phn{filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.scr{position:absolute;left:16px;top:16px;width:244px;height:520px;border-radius:33px;overflow:hidden;background:linear-gradient(180deg,#F8F8F9 0%,#F2F2F4 100%);color:#0E0E10}
+.sb{position:absolute;left:26px;top:20px;font:600 14px/1 Inter,sans-serif}
+.isl{position:absolute;left:84px;top:17px;width:77px;height:20px;border-radius:10px;background:#0A0A0B}
+.bat{position:absolute;left:199px;top:24px;width:22px;height:10px;border-radius:3px;box-shadow:inset 0 0 0 1.3px rgba(14,14,16,.55);background:linear-gradient(90deg,#0E0E10 72%,transparent 72%);background-clip:content-box;padding:2.2px;box-sizing:border-box}
+.yh{position:absolute;left:0;right:0;top:63px;text-align:center;font:500 13px/1 Inter,sans-serif;letter-spacing:.15em;color:#6B6E75}
+.yb{position:absolute;left:0;right:0;top:85px;text-align:center;font:700 39px/1 Inter,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.yt{position:absolute;left:0;right:0;top:133px;text-align:center;font:500 17px/1 Inter,sans-serif;color:#6B6E75}
+.yt b{color:#E7131B;font-weight:700;font-variant-numeric:tabular-nums}
+.yl{position:absolute;left:17px;right:17px;top:163px;height:171px;overflow:hidden;display:flex;flex-direction:column;border-top:1px solid #E4E4E8}
+.row{display:flex;align-items:center;gap:11px;height:57px;flex:none;box-sizing:border-box;border-bottom:1px solid #E4E4E8;padding:0 2px;border-radius:6px;transition:height .6s cubic-bezier(.2,.8,.2,1),opacity .5s,background 1.6s;overflow:hidden}
+.row.new{height:0;opacity:0}
+.row.hl{background:rgba(231,19,27,.14);transition:height .6s cubic-bezier(.2,.8,.2,1),opacity .5s,background .2s}
+.av{border-radius:50%;object-fit:cover;display:block;flex:none}
+.row .av{width:34px;height:34px}
+.ini{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#5E6168,#2E3036);color:#fff;font:600 13px/1 Inter,sans-serif;letter-spacing:.02em}
+.rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.r1{font:700 17px/1.1 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r2{font:400 14px/1.15 Inter,sans-serif;color:#6B6E75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ra{flex:none;font:700 19px/1 Inter,sans-serif;color:#E7131B;font-variant-numeric:tabular-nums}
+.ycap{position:absolute;left:24px;top:418px;font:500 12px/1 Inter,sans-serif;letter-spacing:.2em;color:#6B6E75}
+.ybars{position:absolute;left:24px;width:198px;top:431px;height:61px;display:flex;align-items:flex-end;gap:4.5px}
+.ybars i{flex:1;background:#DCDDE1;border-radius:2px;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.ybars i:last-child{background:#E7131B}
+.glow{position:absolute;left:0;right:0;bottom:0;height:45%;background:radial-gradient(120% 90% at 50% 110%,rgba(231,19,27,.28),rgba(231,19,27,0) 70%);opacity:0;transition:opacity .9s}
+.dv.hot .glow{opacity:1;transition:opacity .25s}
+.chip{position:absolute;display:flex;align-items:center;gap:11px;height:45px;box-sizing:border-box;padding:0 18px 0 7px;border-radius:99px;background:linear-gradient(180deg,#2E2F34 0%,#1B1C20 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px rgba(10,10,12,.35),0 12px 22px -10px rgba(0,0,0,.6);white-space:nowrap;font:500 19.5px/1 Inter,sans-serif;letter-spacing:-.005em;color:#FFFFFF;opacity:0;transform:translate(-50%,-90%) scale(.92);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.chip.s{opacity:1;transform:translate(-50%,-100%)}
+.chip.side{transform:translate(-96%,-50%) scale(.92);transform-origin:100% 50%}
+.chip.side.s{transform:translate(-100%,-50%)}
+.chip b{font-weight:500;color:#FF4651}
+.chip .amt{font-weight:700;color:#FF4651;font-variant-numeric:tabular-nums}
+.chip .av{width:31px;height:31px}
+.chip .ini{font-size:12px}
+.lg{flex:none;width:31px;height:31px;border-radius:50%;background:#E7131B;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.lg img{width:58%;height:auto;display:block;transform:translateX(5%)}
+.cap{position:absolute;top:870px;display:flex;align-items:center;gap:22px;height:58px;box-sizing:border-box;padding:0 26px 0 11px;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(244,244,246,.9));box-shadow:inset 0 0 0 1.3px rgba(255,255,255,.95),0 0 0 1.3px rgba(20,22,30,.12),0 16px 30px -14px rgba(20,22,30,.45);white-space:nowrap;transform:translateX(-50%)}
+.cap .ck{flex:none;display:flex;align-items:center;height:36px;box-sizing:border-box;padding:0 15px;border-radius:99px;background:#0E0E10;font:500 17px/1 Inter,sans-serif;letter-spacing:.12em;color:#FFFFFF;font-variant-numeric:tabular-nums;word-spacing:.18em}
+.cap .cm{font:600 22.4px/1.2 Inter,sans-serif;letter-spacing:-.01em;color:#0E0E10;transition:opacity .25s}
+.cap .cm b{color:#E7131B}
+.cap.sw .cm{opacity:0}
+:host(.nar) .cap{top:auto;bottom:22px;height:auto;min-height:58px;padding:9px 24px 9px 11px;white-space:normal;border-radius:32px}
+:host(.nar) .cap .cm{text-wrap:balance}
+.ctl{position:absolute;left:0;right:0;bottom:0;height:76px;display:flex;align-items:center;gap:18px;padding:0 14px;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+.pp,.nx{flex:none;width:44px;height:44px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .2s,background .2s}
+.pp{background:#0E0E10;color:#FFFFFF}
+.pp:hover{background:#2A2C31}
+.nx{background:#F1F1F3;color:#0E0E10}
+.nx:hover{background:#E6E7EA}
+.pp:active,.nx:active{transform:scale(.94)}
+.pp .i-play{display:none}
+.pp.paused .i-play{display:block}
+.pp.paused .i-pause{display:none}
+.mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
+.scn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;touch-action:none;cursor:pointer;user-select:none}
+.tab{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tab .hd{display:flex;align-items:baseline;gap:8px;min-width:0}
+.tab .n{flex:none;font:500 11px/1 Inter,sans-serif;letter-spacing:.08em;color:#9A9DA4;transition:color .3s}
+.tab .l{min-width:0;font:600 14px/1.2 Inter,sans-serif;color:#8A8D94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.tab:hover .l,.tab.cur .l{color:#0E0E10}
+.tab.cur .n{color:#E7131B}
+.tab .bar{position:relative;display:block;height:3px;border-radius:2px;background:#DCDDE1;overflow:hidden}
+.tab .bar b{position:absolute;left:0;top:0;bottom:0;width:0;background:#E7131B;border-radius:2px}
+.cur-l{display:none;font:600 14px/1.2 Inter,sans-serif;color:#0E0E10;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cur-l .n{font:500 11px/1 Inter,sans-serif;letter-spacing:.08em;color:#E7131B;margin-right:8px}
+:host(.nar) .ctl{gap:12px;padding:0 16px}
+:host(.nar) .cur-l{display:block}
+:host(.nar) .tab .l{display:none}
+:host(.nar) .scn{gap:8px}
+:host(.nar) .tab{gap:7px}
+`;
+
+  const CTLHTML = '<div class="ctl"><button class="pp" aria-label="Pause"><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 3 1.5z" fill="currentColor"/></svg></button><div class="mid"><div class="cur-l" aria-hidden="true"></div><div class="scn">'
+    + TG.map(([n, l]) => `<div class="tab"><div class="hd"><span class="n">${n}</span><span class="l">${l}</span></div><i class="bar"><b></b></i></div>`).join('')
+    + '</div></div><button class="nx" aria-label="Next scene"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
+
+  class NetChain extends HTMLElement {
+    connectedCallback() { if (this._on) return; this._on = true; setTimeout(() => { if (this._on) this._build(); }, 0); }
+    disconnectedCallback() { this._on = false; this._stop && this._stop(); }
+    _build() {
+      this._stop && this._stop();
+      const root = this.shadowRoot || this.attachShadow({ mode: 'open' });
+      let panes = '';
+      for (const id in SL) { const [x, y, f] = SL[id]; panes += `<div class="pane" data-p="${id}"><img src="${IMG(f)}" alt="" style="left:${x}px;top:${y}px" decoding="async">${labHTML(LAB[id === 'youR' ? 'you' : id], id === 'youR')}</div>`; }
+      let act = ''; for (const k in WIRES) act += tube(k, WIRES[k]);
+      const disc = (id, inner) => { const n = N[id]; return `<div class="dv pf${/^c/.test(id) ? ' cli' : ''}" data-n="${id}" style="left:${n.cx - n.r}px;top:${n.cy - n.r}px;width:${n.r * 2}px;height:${n.r * 2}px"><div class="halo"></div><i class="shd"></i>${inner}</div>`; };
+      const devs = `<div class="dv phn" data-n="you" style="left:103px;top:205px;width:277px;height:553px"><div class="halo"></div><img src="${IMG('phone')}" alt="" style="left:0;top:0;width:277px;height:553px"><div class="scr"><div class="sb">9:41</div><i class="isl"></i><i class="bat"></i><div class="yh">PARTNER COMMISSIONS</div><div class="yb"></div><div class="yt">Today <b></b></div><div class="yl"></div><div class="ycap">LAST 14 DAYS</div><div class="ybars">${BARS.map(v => `<i style="height:${v}%"></i>`).join('')}</div><div class="glow"></div></div></div>`
+        + disc('l1', `<img src="${IMG('disc-l1')}" alt="" style="left:-.5px;top:-.5px;width:181px;height:181px">`)
+        + disc('l2', `<img class="ph" src="${PR.l2.img}" alt="" style="left:${76.5 - 64.5}px;top:${76.5 - 64.5}px;width:129px;height:129px"><img class="rg" src="${IMG('ring-l2')}" alt="" style="left:-.5px;top:-.5px;width:155px;height:155px">`)
+        + ['c0', 'c1', 'c2'].map(c => disc(c, `<img class="ph" src="${P[c].img}" alt="" style="left:${41.5 - 38.5}px;top:${41.5 - 38.5}px;width:77px;height:77px"><img class="rg" src="${IMG('ring-c')}" alt="" style="left:-.5px;top:-.5px;width:85px;height:85px"><i class="on-ring"></i><div class="pfn">${P[c].name}</div>`)).join('');
+      root.innerHTML = `<style>${CSS}</style><div class="fit"><div class="stage"><div class="bgw"><img class="base" src="${IMG('base')}" alt="">${panes}</div>`
+        + `<svg class="wr" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><filter id="wbl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.3"/></filter></defs><g class="wa">${act}</g>${COURIER}${INV}</svg>`
+        + `<div class="devs">${devs}</div><div class="pops"></div></div><div class="capbox"><div class="cap"><span class="ck"></span><span class="cm"></span></div></div></div>${this.hasAttribute('controls') ? CTLHTML : ''}`;
+      const $ = s => root.querySelector(s);
+      const stage = $('.stage'), capbox = $('.capbox'), capEl = $('.cap'), capK = $('.cap .ck'), capM = $('.cap .cm'), svg = $('svg.wr'), waG = $('.wa'), dotG = $('.dot'), invG = $('.dinv'), dIm = $('.dim'), popsEl = $('.pops');
+      const CTL = this.hasAttribute('controls');
+
+      /* panes: each slab's layer and words, shown through a growing circle from the node that lit it */
+      const PS = {};
+      root.querySelectorAll('.pane').forEach(el => { PS[el.dataset.p] = { el, r: 0, ox: 0, oy: 0, k: '' }; });
+      const youV = PS.youR.el.querySelector('.v');
+      /* devices: the phone, the rings */
+      const DV = {};
+      root.querySelectorAll('.dv').forEach(el => { DV[el.dataset.n] = { el }; });
+      const yb = $('.yb'), ytb = $('.yt b'), yl = $('.yl'), lastBar = $('.ybars i:last-child');
+      ['c0', 'c1', 'c2'].forEach((c, i) => DV[c].el.addEventListener('click', () => play(i)));
+      /* pills: above level 1 and level 2, left of each client */
+      const POP = {};
+      const mkPop = (id, css, side) => { const d = document.createElement('div'); d.className = 'chip' + (side ? ' side' : ''); d.style.cssText = css; popsEl.appendChild(d); POP[id] = { el: d }; };
+      mkPop('l1', 'left:657px;top:386px'); mkPop('l2', 'left:1063px;top:399px');
+      ['c0', 'c1', 'c2'].forEach(c => mkPop(c, `left:1400px;top:${N[c].cy - (c === 'c0' ? 10 : 0)}px`, 1));
+
+      /* the tubes */
+      const W_ = {};
+      for (const k in WIRES) {
+        const q = cl => [...svg.querySelectorAll(`.${cl}[data-k="${k}"]`)], cs = q('wcr'), hs = q('wiv'), c = cs[0], len = c.getTotalLength();
+        cs.concat(hs).forEach(p => { p.style.strokeDasharray = len + ' ' + len; p.style.strokeDashoffset = len; });
+        const ts = q('wtr'); ts.forEach(p => { p.style.strokeDasharray = TR + ' ' + (len * 2 + TR); p.style.strokeDashoffset = TR; });
+        W_[k] = { c, cs, hs, ts, len, oc: len, oh: len };
+      }
+      const so = (els, w, key, off) => { if (Math.abs(w[key] - off) < 0.05) return; w[key] = off; els.forEach(el => { el.style.strokeDashoffset = off; }); };
+      const hideDots = () => { dotG.style.display = 'none'; invG.style.display = 'none'; };
+
+      /* the fit: Ww = how much of the picture's width shows, s = the scale, camX = the window's left edge */
+      let Ww = W, s = 1, camX = 0, focus = N.you.cx;
+      const place = () => {
+        const x = Math.max(0, Math.min(W - Ww, camX));
+        stage.style.transform = `translate(${(-x * s).toFixed(2)}px,0) scale(${s.toFixed(5)})`;
+        capbox.style.transform = `scale(${s.toFixed(5)})`;
+      };
+      const doFit = () => {
+        const w = this.clientWidth || W;
+        Ww = Math.min(W, Math.max(629, w / 0.54)); s = w / Ww;
+        const h = Math.round(H * s) + (CTL ? 76 : 0);
+        if (this._h !== h) { this._h = h; this.style.height = h + 'px'; }
+        capEl.style.left = (Ww / 2) + 'px'; capEl.style.maxWidth = w < 600 ? (Ww - 40) + 'px' : '';
+        this.classList.toggle('nar', w < 600);
+        place();
+      };
+      const ro = new ResizeObserver(doFit); ro.observe(this); doFit();
+
+      /* state */
+      const tw = [];
+      const tweenTo = (o, k, b, d, e) => { for (let i = tw.length - 1; i >= 0; i--) if (tw[i].o === o && tw[i].k === k) tw.splice(i, 1); tw.push({ o, k, a: o[k], b, d, t: 0, e: e || eio }); };
+      const tweenFn = (a, b, d, set) => tw.push({ set, a, b, d, t: 0, e: eo });
+      const RVS = {}; let rvLock = false;
+      const paneOf = id => /^c\d$/.test(id) ? 'cl' : id;
+      const reveal = () => {
+        if (rvLock) return;
+        for (const id in DV) { const pp = PS[paneOf(id)], n = N[id], v = !!pp && pp.r > Math.hypot(n.cx - pp.ox, n.cy - pp.oy) + 26; if (v !== !!RVS[id]) { RVS[id] = v; DV[id].el.classList.toggle('vis', v); } }
+      };
+      const paint = () => {
+        reveal();
+        for (const id in PS) {
+          const p = PS[id], k = p.r.toFixed(1) + '|' + p.ox + '|' + p.oy; if (k === p.k) continue; p.k = k;
+          const m = p.r < 1 ? 'linear-gradient(transparent,transparent)' : `radial-gradient(circle at ${p.ox}px ${p.oy}px,#000 ${Math.max(0, p.r - 90).toFixed(1)}px,transparent ${(p.r + 90).toFixed(1)}px)`;
+          p.el.style.webkitMaskImage = p.el.style.maskImage = m;
+        }
+      };
+      const timers = []; let t = 0;
+      const later = (ms, f) => timers.push({ at: t + ms / 1000, f });
+      const setCap = (k, m) => { capEl.classList.add('sw'); later(220, () => { capK.textContent = k; capM.innerHTML = m; capEl.classList.remove('sw'); }); };
+      const devOn = id => { const e = DV[id].el; e.classList.add('on', 'hot'); later(1400, () => e.classList.remove('hot')); };
+      const ignite = (pid, nid) => { const p = PS[pid], n = N[nid]; p.ox = Math.round(n.cx); p.oy = Math.round(n.cy); p.r = 0; tweenTo(p, 'r', 1500 * K, 1.7, eo); };
+      let today = YOU.today, bal = YOU.bal, barH = BARS[BARS.length - 1], curK = 1;
+      const youGets = (row, amt) => {
+        const t0 = today; today += amt; tweenFn(t0, today, 1.0, x => { ytb.textContent = '+' + money(x); });
+        yl.insertAdjacentHTML('afterbegin', rowHTML(row, true)); const r = yl.firstElementChild;
+        requestAnimationFrame(() => requestAnimationFrame(() => r.classList.remove('new'))); later(1700, () => r.classList.remove('hl'));
+        const b0 = bal; bal += amt; tweenFn(b0, bal, 1.0, x => { yb.textContent = money(x); });
+        barH = Math.min(100, barH + amt * 8); lastBar.style.height = barH + '%';
+      };
+      const say = (id, html) => { const p = POP[id]; if (!p) return; p.el.classList.remove('s'); later(140, () => { p.el.innerHTML = html; p.el.classList.add('s'); }); };
+      const chipHTML = id => {
+        const c = P['c' + curK];
+        if (PR[id]) return `${avatar(c)}<span>${c.name}’s order</span><span class="amt">+${money(PR[id].amt)}</span>`;
+        return `${logo}<span>Buy <b>EURUSD</b> · 1.00 lot</span>`;
+      };
+      const join = (id, html) => { if (!/^c\d$/.test(id)) devOn(id); ignite(paneOf(id), id); focus = /^c\d$/.test(id) ? 1445 : N[id].cx; if (html) later(300, () => say(id, html)); };
+      const earn = (id, row, amt) => { devOn(id); later(300, () => { if (id === 'you') youGets(row, amt); else say(id, chipHTML(id)); }); };
+      const fadeOut = () => {
+        rvLock = true; for (const id in DV) { RVS[id] = false; DV[id].el.classList.remove('vis'); }
+        for (const id in DV) DV[id].el.classList.remove('on', 'hot');
+        for (const id in POP) POP[id].el.classList.remove('s');
+        for (const id in PS) { const e = PS[id].el; e.style.transition = 'opacity 1s'; e.style.opacity = 0; }
+        waG.style.transition = 'opacity 1s'; waG.style.opacity = 0; hideDots();
+      };
+      const resetVis = () => {
+        rvLock = false;
+        for (let i = tw.length - 1; i >= 0; i--) if (tw[i].o) tw.splice(i, 1);
+        for (const id in PS) { PS[id].r = 0; const e = PS[id].el; e.style.transition = 'none'; e.style.opacity = 1; }
+        for (const k in W_) { const w = W_[k]; so(w.cs, w, 'oc', w.len); so(w.hs, w, 'oh', w.len); w.ts.forEach(el => { el.style.strokeDashoffset = TR; }); }
+        waG.style.transition = 'none'; waG.style.opacity = 1;
+        youV.textContent = '';
+        dIm.setAttribute('href', P['c' + curK].img);
+        paint();
+      };
+
+      const plan = k => {
+        const c = 'c' + k, nm = P[c].name;
+        return {
+          end: 15.8,
+          segs: [{ k: 'you>l1', t0: 1.2, d: 1.3, f: 'inv' }, { k: 'l1>l2', t0: 3.9, d: 1.1, f: 'inv' }].concat(['c0', 'c1', 'c2'].map(x => ({ k: 'l2>' + x, t0: 6.5, d: 1.1, f: 'inv' })),
+            [{ k: 'l2>' + c, t0: 10.8, d: 0.4, f: 'mon', lin: 1 }, { k: 'l1>l2', t0: 11.2, d: 0.4, f: 'mon', lin: 1 }, { k: 'you>l1', t0: 11.6, d: 0.4, f: 'mon', lin: 1 }]),
+          ev: [
+            [0, () => { setCap('01 / 05', 'You join as a partner and share your invite link'); join('you'); }],
+            [2.6, () => { setCap('02 / 05', 'Dominguero joins with your link and becomes your sub-IB'); join('l1', `${logo}<span>Joined via <b>your link</b></span>`); }],
+            [5.2, () => { setCap('03 / 05', 'Dominguero invites Kingdom, one level deeper'); join('l2', `${avatar(PR.l1)}<span>Invited by <b>Dominguero</b></span>`); }],
+            [7.8, () => { setCap('04 / 05', 'Kingdom brings in clients of its own'); join(c); }],
+            [10.4, () => { setCap('05 / 05', `${nm}, a client of Kingdom, places an order`); focus = 1445; earn(c); }],
+            [11.2, () => { setCap('05 / 05', 'The commission runs up every level at once'); earn('l2'); }],
+            [11.6, () => { earn('l1'); }],
+            [12, () => { setCap('05 / 05', 'You earn <b>+$1.20</b> from an order two levels down'); youV.textContent = '+$1.20'; ignite('youR', 'you'); focus = N.you.cx; earn('you', { img: P[c].img, n: nm, r: 'via Kingdom', a: 1.2 }, 1.2); }],
+            [15, fadeOut]
+          ]
+        };
+      };
+      const SC = [{ a: 0, b: 2.6, h: 2.5 }, { a: 2.6, b: 5.2, h: 5.1 }, { a: 5.2, b: 7.8, h: 7.7 }, { a: 7.8, b: 10.4, h: 10.3 }, { a: 10.4, b: 15.8, h: 14.9 }];
+      const SEQ = [1, 0, 2];
+      let cur = null, si = 1, gap = 0.6, fired = 0, paused = false, holdAt = null;
+      const resetYou = () => {
+        today = YOU.today; bal = YOU.bal; barH = BARS[BARS.length - 1];
+        yl.innerHTML = ROWS0.map(r => rowHTML(r)).join(''); yb.textContent = money(bal); ytb.textContent = '+' + money(today); lastBar.style.height = barH + '%';
+      };
+      const begin = k => {
+        timers.length = 0; tw.length = 0; curK = k; cur = plan(k); t = 0; fired = 0;
+        for (const id in DV) DV[id].el.classList.remove('on', 'hot');
+        for (const id in POP) POP[id].el.classList.remove('s');
+        resetYou(); resetVis(); hideDots();
+        capEl.classList.remove('sw');
+      };
+      const play = k => { fadeOut(); begin(k); paused = false; holdAt = null; };
+      const seek = tt => { begin(curK); let n = 0; while (t < tt - 1e-4 && n++ < 2000) frame(Math.min(1 / 30, tt - t)); };
+      const sceneAt = () => { if (!cur) return 4; let c = 0; SC.forEach((x, i) => { if (t >= x.a) c = i; }); return c; };
+      const go = i => { seek(SC[i].a); holdAt = SC[i].h; paused = false; };
+      const nextScene = () => { const c = sceneAt(); if (cur && c < 4) go(c + 1); else { fadeOut(); begin(SEQ[si++ % SEQ.length]); holdAt = SC[0].h; paused = false; } };
+      let ui = () => {};
+      if (CTL) {
+        const scEl = $('.scn'), tabs = [...root.querySelectorAll('.tab')], fills = tabs.map(x => x.querySelector('.bar b')), pp = $('.pp'), curL = $('.cur-l');
+        let curC = -1;
+        pp.addEventListener('click', () => { if (paused) { paused = false; holdAt = null; } else paused = true; });
+        $('.nx').addEventListener('click', nextScene);
+        let down = null, moved = false;
+        const pos = e => { const r = scEl.getBoundingClientRect(), fi = sat((e.clientX - r.left) / r.width) * 5, i = Math.min(4, Math.floor(fi)); return { i, fr: Math.min(1, fi - i) }; };
+        scEl.addEventListener('pointerdown', e => { down = e.clientX; moved = false; scEl.setPointerCapture(e.pointerId); });
+        scEl.addEventListener('pointermove', e => { if (down == null) return; if (Math.abs(e.clientX - down) > 4) moved = true; if (moved) { const { i, fr } = pos(e); seek(SC[i].a + fr * (SC[i].b - SC[i].a)); paused = true; holdAt = null; } });
+        scEl.addEventListener('pointerup', e => { if (down != null && !moved) go(pos(e).i); down = null; });
+        ui = () => {
+          const c = sceneAt();
+          if (c !== curC) { curC = c; curL.innerHTML = tabs[c].querySelector('.hd').innerHTML; }
+          tabs.forEach((tb, i) => { const x = SC[i], f = !cur ? 1 : sat((t - x.a) / (x.b - x.a)); fills[i].style.width = (f * 100).toFixed(1) + '%'; tb.classList.toggle('cur', i === c); });
+          pp.classList.toggle('paused', paused); pp.setAttribute('aria-label', paused ? 'Play' : 'Pause');
+        };
+      }
+
+      const frame = dt => {
+        for (let i = tw.length - 1; i >= 0; i--) { const x = tw[i]; x.t += dt; const q = sat(x.t / x.d), v = x.a + (x.b - x.a) * x.e(q); if (x.o) x.o[x.k] = v; else x.set(v); if (q >= 1) tw.splice(i, 1); }
+        let fx = focus;
+        if (cur) {
+          t += dt;
+          if (timers.length) { const due = timers.filter(x => t >= x.at); due.forEach(x => timers.splice(timers.indexOf(x), 1)); due.forEach(x => x.f()); }
+          while (fired < cur.ev.length && t >= cur.ev[fired][0]) { cur.ev[fired][1](); fired++; }
+          let active = null;
+          cur.segs.forEach(sg => {
+            if (t < sg.t0) return; const p = sat((t - sg.t0) / sg.d), e = sg.lin ? p : eio(p), w = W_[sg.k];
+            if (sg.f === 'inv') { so(w.hs, w, 'oh', w.len * (1 - e)); const o = TR - (w.len + TR) * e; w.ts.forEach(el => { el.style.strokeDashoffset = o; }); }
+            else so(w.cs, w, 'oc', -w.len * (1 - e));
+            if (p < 1) active = { sg, p: e };
+          });
+          if (active) {
+            const w = W_[active.sg.k], mon = active.sg.f === 'mon', pt = w.c.getPointAtLength(w.len * (mon ? 1 - active.p : active.p)), g = mon ? dotG : invG;
+            hideDots(); g.style.display = ''; g.setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+            fx = pt.x;
+          } else hideDots();
+          if (t >= cur.end) { cur = null; gap = 0.6; }
+        } else { gap -= dt; if (gap <= 0) begin(SEQ[si++ % SEQ.length]); }
+        paint();
+        /* the window (narrow screens) follows the chain: the light on a tube while one runs, else the last node reached */
+        if (Ww < W) { const tg = Math.max(0, Math.min(W - Ww, fx - Ww / 2)); camX += (tg - camX) * (1 - Math.exp(-dt * 2.6)); place(); }
+      };
+      begin(SEQ[0]);
+      /* reduce motion: the last scene, still (every level paid); the scenes can still be picked */
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { seek(SC[4].h); paused = true; camX = 0; place(); }
+      let raf = 0, last = 0, running = false;
+      const loop = now => { raf = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!paused) frame(dt * 1.6); if (holdAt != null && cur && t >= holdAt) { paused = true; holdAt = null; } ui(); };
+      const run = on => { if (on === running) return; running = on; if (on) { last = performance.now(); raf = requestAnimationFrame(loop); } else cancelAnimationFrame(raf); };
+      const io = new IntersectionObserver(es => run(es[0].isIntersecting), { threshold: 0 }); io.observe(this);
+      this._seek = tt => { seek(tt); paused = true; }; this._go = go; this._play = play;
+      this._state = () => ({ t: +t.toFixed(2), paused, sc: sceneAt(), camX: +camX.toFixed(1) });
+      this._stop = () => { run(false); io.disconnect(); ro.disconnect(); };
+    }
+  }
+  customElements.define('net-chain', NetChain);
+})();
