@@ -55,9 +55,11 @@
    heading, the line and the picture on one screen), but no narrower than 896px (where the picture's words still read)
    and no wider than 1120px; narrower screens, the whole width; on phones edge to edge (the scenes' bar keeps its own
    16px sides). */
-/* its grey: the hero's at the top, by the picture the picture's own edge (#E3E5E8, a shade darker), so its edges melt
-   into the block; under the picture back to the hero's, which the next block (Network insights) starts on */
-.net-pay.net-pay--flow { background: linear-gradient(180deg, #E9EAEC 0, #E3E5E8 26%, #E3E5E8 calc(100% - var(--tq-half)), #E9EAEC 100%); }
+/* its grey: from the comparison's white above, by the picture the picture's own edge (#E3E5E8), so its edges melt
+   into the block; under the picture the light grey the next block (Network insights) starts on */
+.net-pay.net-pay--flow { background: linear-gradient(180deg, #FFFFFF 0, #E3E5E8 26%, #E3E5E8 calc(100% - var(--tq-half)), #E9EAEC 100%); }
+/* the comparison, second since 7 December 2026, right under the hero: the hero's grey fading into its white */
+.tq-netpage .tq-cmp-sec { background: linear-gradient(180deg, #E9EAEC 0, #FFFFFF var(--tq-half)); }
 .net-chain { display: block; width: 100%; margin: 0 auto; }
 @media (min-width: 901px) {
   .net-pay--flow .net-pay__head { margin-bottom: clamp(20px, 2.2vw, 32px); }
