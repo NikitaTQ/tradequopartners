@@ -19,12 +19,12 @@
   {{> page-header-end}}
 
   <!-- Partner Network (November 2026): the program's own page, in development, private (README: Страница Partner
-       Network). A hybrid: up top what it is and the button, then how it pays, what the partner sees, why us, how to
-       start, the questions. Every claim is the site's own (the program card on /programs/, IB Tools, the comparison):
+       Network). A hybrid: up top what it is and the button, then why us, how a network pays, what the partner sees, how
+       to start, the questions (the owner's order since 7 December 2026). Every claim is the site's own (the program card on /programs/, IB Tools, the comparison):
        no rates per tier are given, the site has none (the figures in the glass of How a network pays are the owner's
        design's, shown as examples). Its blocks are the site's: the Sub-IB network of IB Tools as the
-       first screen (since 29 November 2026 the owner's logo zoom-out hero), its Network insights, the comparison, the
-       three steps, the FAQ, the closing call; the page's own styles in network.css. -->
+       first screen (since 29 November 2026 the owner's logo zoom-out hero), the comparison, the owner's glass of the
+       chain, IB Tools' Network insights, the three steps, the FAQ, the closing call; the page's own styles in network.css. -->
   <main class="tq-netpage">
     <!-- First screen (owner's design "TradeQuo Partners Hero", logo zoom-out, 29 November 2026): the words on the left
          (an eyebrow, the H1 in the headings' face, the line, the button to the form), on the right the canvas of
@@ -43,8 +43,17 @@
       </div>
     </section>
 
-    <!-- How a network pays (owner's design "TradeQuo Partner Network 31a", 6 December 2026), second, right under the
-         hero: the heading and the line, then the four glass slabs of the design's picture where the chain is built and
+    <!-- Why TradeQuo: the comparison (partials/compare.html, as on /programs/ and /partner-terms/), second, right under
+         the hero (owner's order, 7 December 2026); network.css fades the hero's grey into its white -->
+    <section id="why" class="tp-sec tq-cmp-sec" data-screen-label="Partner Network · Why TradeQuo">
+      <div class="tp-wrap">
+        <div class="tp-head"><h2 class="tp-h2 tq-h2" data-fitw>{{net.why.title}}</h2></div>
+{{> compare}}
+      </div>
+    </section>
+
+    <!-- How a network pays (owner's design "TradeQuo Partner Network 31a", 6 December 2026), third, under the
+         comparison: the heading and the line, then the four glass slabs of the design's picture where the chain is built and
          the money runs up it (assets/js/net-chain.js, its five scenes under it). network.css .net-pay--flow -->
     <section id="pays" class="net-pay net-pay--flow" data-screen-label="Partner Network · How it pays">
       <div class="net-pay__in">
@@ -82,14 +91,6 @@
           </div>
           <div class="tq-ibi__stage" dir="ltr" aria-hidden="true"><canvas data-you="{{@ib.ins.you}}" data-total="{{@ib.ins.total}}" data-net="{{@ib.ins.net}}" data-comm="{{@ib.ins.comm}}" data-top="{{@ib.ins.top}}" data-dormant="{{@ib.ins.dormant}}"></canvas></div>
         </div>
-      </div>
-    </section>
-
-    <!-- Why TradeQuo: the comparison (partials/compare.html, as on /programs/ and /partner-terms/) -->
-    <section id="why" class="tp-sec tq-cmp-sec" data-screen-label="Partner Network · Why TradeQuo">
-      <div class="tp-wrap">
-        <div class="tp-head"><h2 class="tp-h2 tq-h2" data-fitw>{{net.why.title}}</h2></div>
-{{> compare}}
       </div>
     </section>
 

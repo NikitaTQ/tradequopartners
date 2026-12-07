@@ -1217,7 +1217,8 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .net-pay__head { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: clamp(30px, 4vw, 52px); text-align: center; }
 .net-pay__h2 { margin: 0; }
 .net-pay__sub { max-width: 34ch; }
-.net-pay.net-pay--flow { background: linear-gradient(180deg, #E9EAEC 0, #E3E5E8 26%, #E3E5E8 calc(100% - var(--tq-half)), #E9EAEC 100%); }
+.net-pay.net-pay--flow { background: linear-gradient(180deg, #FFFFFF 0, #E3E5E8 26%, #E3E5E8 calc(100% - var(--tq-half)), #E9EAEC 100%); }
+.tq-netpage .tq-cmp-sec { background: linear-gradient(180deg, #E9EAEC 0, #FFFFFF var(--tq-half)); }
 .net-chain { display: block; width: 100%; margin: 0 auto; }
 @media (min-width: 901px) {
 .net-pay--flow .net-pay__head { margin-bottom: clamp(20px, 2.2vw, 32px); }
@@ -1315,12 +1316,12 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 
 
   <!-- Partner Network (November 2026): the program's own page, in development, private (README: Страница Partner
-       Network). A hybrid: up top what it is and the button, then how it pays, what the partner sees, why us, how to
-       start, the questions. Every claim is the site's own (the program card on /programs/, IB Tools, the comparison):
+       Network). A hybrid: up top what it is and the button, then why us, how a network pays, what the partner sees, how
+       to start, the questions (the owner's order since 7 December 2026). Every claim is the site's own (the program card on /programs/, IB Tools, the comparison):
        no rates per tier are given, the site has none (the figures in the glass of How a network pays are the owner's
        design's, shown as examples). Its blocks are the site's: the Sub-IB network of IB Tools as the
-       first screen (since 29 November 2026 the owner's logo zoom-out hero), its Network insights, the comparison, the
-       three steps, the FAQ, the closing call; the page's own styles in network.css. -->
+       first screen (since 29 November 2026 the owner's logo zoom-out hero), the comparison, the owner's glass of the
+       chain, IB Tools' Network insights, the three steps, the FAQ, the closing call; the page's own styles in network.css. -->
   <main class="tq-netpage">
     <!-- First screen (owner's design "TradeQuo Partners Hero", logo zoom-out, 29 November 2026): the words on the left
          (an eyebrow, the H1 in the headings' face, the line, the button to the form), on the right the canvas of
@@ -1339,8 +1340,45 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
       </div>
     </section>
 
-    <!-- How a network pays (owner's design "TradeQuo Partner Network 31a", 6 December 2026), second, right under the
-         hero: the heading and the line, then the four glass slabs of the design's picture where the chain is built and
+    <!-- Why TradeQuo: the comparison (partials/compare.html, as on /programs/ and /partner-terms/), second, right under
+         the hero (owner's order, 7 December 2026); network.css fades the hero's grey into its white -->
+    <section id="why" class="tp-sec tq-cmp-sec" data-screen-label="Partner Network · Why TradeQuo">
+      <div class="tp-wrap">
+        <div class="tp-head"><h2 class="tp-h2 tq-h2" data-fitw>Why build your network <span style="color: #e7131b;">with TradeQuo</span></h2></div>
+<!-- Other programs vs TradeQuo (the owner's design, November 2026; the same on /programs/ and /partner-terms/): on wide
+     screens a table, the TradeQuo column on a glass card; on phones (up to 899px) only the card, with its CTA, in one
+     screen, each row under a small heading saying what it is (.tq-cmp__k: the row's name; row 5 "Tools", as its name
+     repeats its value). Styles: site.css, "the comparison". Icons: assets/compare/ (tools/compare/make.py). -->
+<div class="tq-cmp" data-cb="0.75">
+    <div class="tq-cmp__card" aria-hidden="true"></div>
+    <i class="tq-cmp__band" data-row="1" style="grid-row: 2;"></i><i class="tq-cmp__band2" data-row="1" style="grid-row: 2;"></i>
+    <i class="tq-cmp__band" data-row="2" style="grid-row: 3;"></i><i class="tq-cmp__band2" data-row="2" style="grid-row: 3;"></i>
+    <i class="tq-cmp__band" data-row="3" style="grid-row: 4;"></i><i class="tq-cmp__band2" data-row="3" style="grid-row: 4;"></i>
+    <i class="tq-cmp__band" data-row="4" style="grid-row: 5;"></i><i class="tq-cmp__band2" data-row="4" style="grid-row: 5;"></i>
+    <i class="tq-cmp__band" data-row="5" style="grid-row: 6;"></i><i class="tq-cmp__band2" data-row="5" style="grid-row: 6;"></i>
+    <i class="tq-cmp__band" data-row="6" style="grid-row: 7;"></i><i class="tq-cmp__band2" data-row="6" style="grid-row: 7;"></i>
+    <div class="tq-cmp__oh"><b>Other programs</b><span>Selected examples</span></div>
+    <div class="tq-cmp__th"><img src="../assets/logo-wordmark-dark.png?v=4e0fc67613" alt="TradeQuo" width="525" height="71" loading="lazy" decoding="async"><span>Our program</span></div>
+    <span class="tq-cmp__n" data-row="1" style="grid-row: 2;">01</span><span class="tq-cmp__l" data-row="1" style="grid-row: 2;">Sub-IB levels</span><span class="tq-cmp__o" data-row="1" style="grid-row: 2;">2 tiers</span>
+    <div class="tq-cmp__t" data-row="1" style="grid-row: 2;"><img src="../assets/compare/tiers.webp?v=45e7c517f2" alt="" width="68" height="68" loading="lazy" decoding="async"><span><i class="tq-cmp__k">Sub-IB levels</i><b>Unlimited tiers</b></span></div>
+    <span class="tq-cmp__n" data-row="2" style="grid-row: 3;">02</span><span class="tq-cmp__l" data-row="2" style="grid-row: 3;">Revenue share</span><span class="tq-cmp__o" data-row="2" style="grid-row: 3;">Up to 40%</span>
+    <div class="tq-cmp__t" data-row="2" style="grid-row: 3;"><img src="../assets/compare/share.webp?v=475badc156" alt="" width="68" height="68" loading="lazy" decoding="async"><span><i class="tq-cmp__k">Revenue share</i><b>Up to <span style="color: #e7131b;">87%</span></b></span></div>
+    <span class="tq-cmp__n" data-row="3" style="grid-row: 4;">03</span><span class="tq-cmp__l" data-row="3" style="grid-row: 4;">Partner protection</span><span class="tq-cmp__o" data-row="3" style="grid-row: 4;">Clients can switch partners</span>
+    <div class="tq-cmp__t" data-row="3" style="grid-row: 4;"><img src="../assets/compare/shield.webp?v=c7cddfd5ec" alt="" width="68" height="68" loading="lazy" decoding="async"><span><i class="tq-cmp__k">Partner protection</i><b>Locked to you</b><small>Protected by PartnerShield</small></span></div>
+    <span class="tq-cmp__n" data-row="4" style="grid-row: 5;">04</span><span class="tq-cmp__l" data-row="4" style="grid-row: 5;">Payouts</span><span class="tq-cmp__o" data-row="4" style="grid-row: 5;">Monthly</span>
+    <div class="tq-cmp__t" data-row="4" style="grid-row: 5;"><img src="../assets/compare/daily.webp?v=d4fd38e114" alt="" width="68" height="68" loading="lazy" decoding="async"><span><i class="tq-cmp__k">Payouts</i><b>Daily</b></span></div>
+    <span class="tq-cmp__n" data-row="5" style="grid-row: 6;">05</span><span class="tq-cmp__l" data-row="5" style="grid-row: 6;">TradingView Premium</span><span class="tq-cmp__o" data-row="5" style="grid-row: 6;">Typically not included</span>
+    <div class="tq-cmp__t" data-row="5" style="grid-row: 6;"><img src="../assets/compare/tv.webp?v=6c43208e4f" alt="" width="68" height="68" loading="lazy" decoding="async"><span><i class="tq-cmp__k">Tools</i><b>TradingView Premium</b><small>Included for free</small></span></div>
+    <span class="tq-cmp__n" data-row="6" style="grid-row: 7;">06</span><span class="tq-cmp__l" data-row="6" style="grid-row: 7;">Rewards</span><span class="tq-cmp__o" data-row="6" style="grid-row: 7;">Points &amp; cash rewards</span>
+    <div class="tq-cmp__t" data-row="6" style="grid-row: 7;"><img src="../assets/compare/trips.webp?v=2f7b121899" alt="" width="68" height="68" loading="lazy" decoding="async"><span><i class="tq-cmp__k">Rewards</i><b>Incentive trips</b></span></div>
+    <a class="tq-cmp__go" href="../#signup" data-page-link><span class="tq-cmp__plus" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><span class="tq-cmp__go-l">Become a partner</span><svg class="tq-cmp__chev" viewBox="0 0 12 21" aria-hidden="true"><path d="M2 2l8 8.5L2 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+
+      </div>
+    </section>
+
+    <!-- How a network pays (owner's design "TradeQuo Partner Network 31a", 6 December 2026), third, under the
+         comparison: the heading and the line, then the four glass slabs of the design's picture where the chain is built and
          the money runs up it (assets/js/net-chain.js, its five scenes under it). network.css .net-pay--flow -->
     <section id="pays" class="net-pay net-pay--flow" data-screen-label="Partner Network · How it pays">
       <div class="net-pay__in">
@@ -1378,42 +1416,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
           </div>
           <div class="tq-ibi__stage" dir="ltr" aria-hidden="true"><canvas data-you="You" data-total="{v} total" data-net="Network net deposits" data-comm="Your commissions · {m}" data-top="By partner" data-dormant="Dormant risk"></canvas></div>
         </div>
-      </div>
-    </section>
-
-    <!-- Why TradeQuo: the comparison (partials/compare.html, as on /programs/ and /partner-terms/) -->
-    <section id="why" class="tp-sec tq-cmp-sec" data-screen-label="Partner Network · Why TradeQuo">
-      <div class="tp-wrap">
-        <div class="tp-head"><h2 class="tp-h2 tq-h2" data-fitw>Why build your network <span style="color: #e7131b;">with TradeQuo</span></h2></div>
-<!-- Other programs vs TradeQuo (the owner's design, November 2026; the same on /programs/ and /partner-terms/): on wide
-     screens a table, the TradeQuo column on a glass card; on phones (up to 899px) only the card, with its CTA, in one
-     screen, each row under a small heading saying what it is (.tq-cmp__k: the row's name; row 5 "Tools", as its name
-     repeats its value). Styles: site.css, "the comparison". Icons: assets/compare/ (tools/compare/make.py). -->
-<div class="tq-cmp" data-cb="0.75">
-    <div class="tq-cmp__card" aria-hidden="true"></div>
-    <i class="tq-cmp__band" data-row="1" style="grid-row: 2;"></i><i class="tq-cmp__band2" data-row="1" style="grid-row: 2;"></i>
-    <i class="tq-cmp__band" data-row="2" style="grid-row: 3;"></i><i class="tq-cmp__band2" data-row="2" style="grid-row: 3;"></i>
-    <i class="tq-cmp__band" data-row="3" style="grid-row: 4;"></i><i class="tq-cmp__band2" data-row="3" style="grid-row: 4;"></i>
-    <i class="tq-cmp__band" data-row="4" style="grid-row: 5;"></i><i class="tq-cmp__band2" data-row="4" style="grid-row: 5;"></i>
-    <i class="tq-cmp__band" data-row="5" style="grid-row: 6;"></i><i class="tq-cmp__band2" data-row="5" style="grid-row: 6;"></i>
-    <i class="tq-cmp__band" data-row="6" style="grid-row: 7;"></i><i class="tq-cmp__band2" data-row="6" style="grid-row: 7;"></i>
-    <div class="tq-cmp__oh"><b>Other programs</b><span>Selected examples</span></div>
-    <div class="tq-cmp__th"><img src="../assets/logo-wordmark-dark.png?v=4e0fc67613" alt="TradeQuo" width="525" height="71" loading="lazy" decoding="async"><span>Our program</span></div>
-    <span class="tq-cmp__n" data-row="1" style="grid-row: 2;">01</span><span class="tq-cmp__l" data-row="1" style="grid-row: 2;">Sub-IB levels</span><span class="tq-cmp__o" data-row="1" style="grid-row: 2;">2 tiers</span>
-    <div class="tq-cmp__t" data-row="1" style="grid-row: 2;"><img src="../assets/compare/tiers.webp?v=45e7c517f2" alt="" width="68" height="68" loading="lazy" decoding="async"><span><i class="tq-cmp__k">Sub-IB levels</i><b>Unlimited tiers</b></span></div>
-    <span class="tq-cmp__n" data-row="2" style="grid-row: 3;">02</span><span class="tq-cmp__l" data-row="2" style="grid-row: 3;">Revenue share</span><span class="tq-cmp__o" data-row="2" style="grid-row: 3;">Up to 40%</span>
-    <div class="tq-cmp__t" data-row="2" style="grid-row: 3;"><img src="../assets/compare/share.webp?v=475badc156" alt="" width="68" height="68" loading="lazy" decoding="async"><span><i class="tq-cmp__k">Revenue share</i><b>Up to <span style="color: #e7131b;">87%</span></b></span></div>
-    <span class="tq-cmp__n" data-row="3" style="grid-row: 4;">03</span><span class="tq-cmp__l" data-row="3" style="grid-row: 4;">Partner protection</span><span class="tq-cmp__o" data-row="3" style="grid-row: 4;">Clients can switch partners</span>
-    <div class="tq-cmp__t" data-row="3" style="grid-row: 4;"><img src="../assets/compare/shield.webp?v=c7cddfd5ec" alt="" width="68" height="68" loading="lazy" decoding="async"><span><i class="tq-cmp__k">Partner protection</i><b>Locked to you</b><small>Protected by PartnerShield</small></span></div>
-    <span class="tq-cmp__n" data-row="4" style="grid-row: 5;">04</span><span class="tq-cmp__l" data-row="4" style="grid-row: 5;">Payouts</span><span class="tq-cmp__o" data-row="4" style="grid-row: 5;">Monthly</span>
-    <div class="tq-cmp__t" data-row="4" style="grid-row: 5;"><img src="../assets/compare/daily.webp?v=d4fd38e114" alt="" width="68" height="68" loading="lazy" decoding="async"><span><i class="tq-cmp__k">Payouts</i><b>Daily</b></span></div>
-    <span class="tq-cmp__n" data-row="5" style="grid-row: 6;">05</span><span class="tq-cmp__l" data-row="5" style="grid-row: 6;">TradingView Premium</span><span class="tq-cmp__o" data-row="5" style="grid-row: 6;">Typically not included</span>
-    <div class="tq-cmp__t" data-row="5" style="grid-row: 6;"><img src="../assets/compare/tv.webp?v=6c43208e4f" alt="" width="68" height="68" loading="lazy" decoding="async"><span><i class="tq-cmp__k">Tools</i><b>TradingView Premium</b><small>Included for free</small></span></div>
-    <span class="tq-cmp__n" data-row="6" style="grid-row: 7;">06</span><span class="tq-cmp__l" data-row="6" style="grid-row: 7;">Rewards</span><span class="tq-cmp__o" data-row="6" style="grid-row: 7;">Points &amp; cash rewards</span>
-    <div class="tq-cmp__t" data-row="6" style="grid-row: 7;"><img src="../assets/compare/trips.webp?v=2f7b121899" alt="" width="68" height="68" loading="lazy" decoding="async"><span><i class="tq-cmp__k">Rewards</i><b>Incentive trips</b></span></div>
-    <a class="tq-cmp__go" href="../#signup" data-page-link><span class="tq-cmp__plus" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><span class="tq-cmp__go-l">Become a partner</span><svg class="tq-cmp__chev" viewBox="0 0 12 21" aria-hidden="true"><path d="M2 2l8 8.5L2 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-</div>
-
       </div>
     </section>
 
@@ -1599,9 +1601,9 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
   <div data-fab="" style="position: fixed; right: 16px; bottom: 16px; z-index: 60; display: none; flex-direction: column; align-items: flex-end; gap: 12px;">
     <div data-fab-list="" style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
       <a class="tq-fab-link" href="#start" data-toc-link style="--i: 0;">Partner Network</a>
-      <a class="tq-fab-link" href="#pays" data-toc-link style="--i: 1;">How it pays</a>
-      <a class="tq-fab-link" href="#branches" data-toc-link style="--i: 2;">Every branch</a>
-      <a class="tq-fab-link" href="#why" data-toc-link style="--i: 3;">Why TradeQuo</a>
+      <a class="tq-fab-link" href="#why" data-toc-link style="--i: 1;">Why TradeQuo</a>
+      <a class="tq-fab-link" href="#pays" data-toc-link style="--i: 2;">How it pays</a>
+      <a class="tq-fab-link" href="#branches" data-toc-link style="--i: 3;">Every branch</a>
       <a class="tq-fab-link" href="#how" data-toc-link style="--i: 4;">How it works</a>
       <a class="tq-fab-link" href="#questions" data-toc-link style="--i: 5;">FAQ</a>
     </div>
@@ -1626,34 +1628,34 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
         </a>
       </div>
       <div class="tq-fan-item" style="--i: 1; --ri: 4;">
-        <a class="hv-fan-blade" href="#pays" data-toc-link style="position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; color: #0a0a0a; text-decoration: none; filter: drop-shadow(0 1px 1px rgba(10,10,10,.08)) drop-shadow(0 16px 16px rgba(10,10,10,.16)); transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .3s ease;">
+        <a class="hv-fan-blade" href="#why" data-toc-link style="position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; color: #0a0a0a; text-decoration: none; filter: drop-shadow(0 1px 1px rgba(10,10,10,.08)) drop-shadow(0 16px 16px rgba(10,10,10,.16)); transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .3s ease;">
           <span aria-hidden="true" style="position: absolute; inset: 0; clip-path: path('M26 0 L226 12 A14 14 0 0 1 226 40 L26 52 A26 26 0 0 1 26 0 Z'); background: conic-gradient(from 200deg, #ffffff 0deg, #cfd2d7 28deg, #f6f7f8 52deg, #aeb2b9 86deg, #eff0f2 118deg, #ffffff 150deg, #c4c7cd 190deg, #f3f4f6 228deg, #a3a7ae 262deg, #e6e8eb 300deg, #ffffff 330deg, #ffffff 360deg);"></span>
           <span aria-hidden="true" style="position: absolute; inset: 2.5px; clip-path: path('M23.5 0 L223.5 12 A11.5 11.5 0 0 1 223.5 35 L23.5 47 A23.5 23.5 0 0 1 23.5 0 Z'); background: linear-gradient(200deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 42%), linear-gradient(112deg, rgba(255,255,255,0) 58%, rgba(226,228,232,.5) 58.2%, rgba(238,240,243,.25) 74%, rgba(255,255,255,0) 74.2%), linear-gradient(180deg, #ffffff 0%, #f1f2f4 100%);"></span>
           <span style="position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding: 0 44px 0 6px;">
             <span class="tq-fan-num" style="display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(180deg, #1e1e21 0%, #0a0a0a 100%); color: #fff; font-family: 'Inter', sans-serif; font-size: 11.5px; letter-spacing: .06em; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 6px 14px -8px rgba(10,10,10,.6);">02</span>
-            <span data-fan-label style="min-width: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance;">How it pays</span>
+            <span data-fan-label style="min-width: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance;">Why TradeQuo</span>
           </span>
           <span aria-hidden="true" style="position: absolute; right: 16px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #e7131b;"></span>
         </a>
       </div>
       <div class="tq-fan-item" style="--i: 2; --ri: 3;">
-        <a class="hv-fan-blade" href="#branches" data-toc-link style="position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; color: #0a0a0a; text-decoration: none; filter: drop-shadow(0 1px 1px rgba(10,10,10,.08)) drop-shadow(0 16px 16px rgba(10,10,10,.16)); transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .3s ease;">
+        <a class="hv-fan-blade" href="#pays" data-toc-link style="position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; color: #0a0a0a; text-decoration: none; filter: drop-shadow(0 1px 1px rgba(10,10,10,.08)) drop-shadow(0 16px 16px rgba(10,10,10,.16)); transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .3s ease;">
           <span aria-hidden="true" style="position: absolute; inset: 0; clip-path: path('M26 0 L226 12 A14 14 0 0 1 226 40 L26 52 A26 26 0 0 1 26 0 Z'); background: conic-gradient(from 200deg, #ffffff 0deg, #cfd2d7 28deg, #f6f7f8 52deg, #aeb2b9 86deg, #eff0f2 118deg, #ffffff 150deg, #c4c7cd 190deg, #f3f4f6 228deg, #a3a7ae 262deg, #e6e8eb 300deg, #ffffff 330deg, #ffffff 360deg);"></span>
           <span aria-hidden="true" style="position: absolute; inset: 2.5px; clip-path: path('M23.5 0 L223.5 12 A11.5 11.5 0 0 1 223.5 35 L23.5 47 A23.5 23.5 0 0 1 23.5 0 Z'); background: linear-gradient(200deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 42%), linear-gradient(112deg, rgba(255,255,255,0) 58%, rgba(226,228,232,.5) 58.2%, rgba(238,240,243,.25) 74%, rgba(255,255,255,0) 74.2%), linear-gradient(180deg, #ffffff 0%, #f1f2f4 100%);"></span>
           <span style="position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding: 0 44px 0 6px;">
             <span class="tq-fan-num" style="display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(180deg, #1e1e21 0%, #0a0a0a 100%); color: #fff; font-family: 'Inter', sans-serif; font-size: 11.5px; letter-spacing: .06em; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 6px 14px -8px rgba(10,10,10,.6);">03</span>
-            <span data-fan-label style="min-width: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance;">Every branch</span>
+            <span data-fan-label style="min-width: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance;">How it pays</span>
           </span>
           <span aria-hidden="true" style="position: absolute; right: 16px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #e7131b;"></span>
         </a>
       </div>
       <div class="tq-fan-item" style="--i: 3; --ri: 2;">
-        <a class="hv-fan-blade" href="#why" data-toc-link style="position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; color: #0a0a0a; text-decoration: none; filter: drop-shadow(0 1px 1px rgba(10,10,10,.08)) drop-shadow(0 16px 16px rgba(10,10,10,.16)); transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .3s ease;">
+        <a class="hv-fan-blade" href="#branches" data-toc-link style="position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; color: #0a0a0a; text-decoration: none; filter: drop-shadow(0 1px 1px rgba(10,10,10,.08)) drop-shadow(0 16px 16px rgba(10,10,10,.16)); transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .3s ease;">
           <span aria-hidden="true" style="position: absolute; inset: 0; clip-path: path('M26 0 L226 12 A14 14 0 0 1 226 40 L26 52 A26 26 0 0 1 26 0 Z'); background: conic-gradient(from 200deg, #ffffff 0deg, #cfd2d7 28deg, #f6f7f8 52deg, #aeb2b9 86deg, #eff0f2 118deg, #ffffff 150deg, #c4c7cd 190deg, #f3f4f6 228deg, #a3a7ae 262deg, #e6e8eb 300deg, #ffffff 330deg, #ffffff 360deg);"></span>
           <span aria-hidden="true" style="position: absolute; inset: 2.5px; clip-path: path('M23.5 0 L223.5 12 A11.5 11.5 0 0 1 223.5 35 L23.5 47 A23.5 23.5 0 0 1 23.5 0 Z'); background: linear-gradient(200deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 42%), linear-gradient(112deg, rgba(255,255,255,0) 58%, rgba(226,228,232,.5) 58.2%, rgba(238,240,243,.25) 74%, rgba(255,255,255,0) 74.2%), linear-gradient(180deg, #ffffff 0%, #f1f2f4 100%);"></span>
           <span style="position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding: 0 44px 0 6px;">
             <span class="tq-fan-num" style="display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(180deg, #1e1e21 0%, #0a0a0a 100%); color: #fff; font-family: 'Inter', sans-serif; font-size: 11.5px; letter-spacing: .06em; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 6px 14px -8px rgba(10,10,10,.6);">04</span>
-            <span data-fan-label style="min-width: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance;">Why TradeQuo</span>
+            <span data-fan-label style="min-width: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance;">Every branch</span>
           </span>
           <span aria-hidden="true" style="position: absolute; right: 16px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #e7131b;"></span>
         </a>
