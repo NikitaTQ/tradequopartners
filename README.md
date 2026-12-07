@@ -505,15 +505,13 @@ HTTPS (Let's Encrypt) Netlify включит сам.
    - **Нагрузка:** работает только пока блок на экране. В тесте: телефон с замедлением CPU ×4 — 57 кадров/с.
    - При «уменьшить движение» — неподвижный последний кадр.
    - Прежний вариант блока (стекло 22b, `net-flow.js`) снят; его исходник остался в `tools/network/partner-network-22b-design.html`.
-3. **Три карточки** (`#tiers`, без своего заголовка, сразу под стеклом):
-   - Your clients — до 87% спреда;
-   - Your partners — ∞ tiers, на любой глубине;
-   - Your payouts — Daily, без минимума и комиссий.
-4. **«See what every branch earns you.» (`#branches`)** — блок Network insights с IB Tools (дерево, рейтинг, доход по партнёрам; `ib-insights.js`); кнопка «Explore IB Tools» ведёт на /ib-tools/. Его серый внизу переходит в белый.
-5. **«Why build your network with TradeQuo» (`#why`)** — общее сравнение «Other programs vs TradeQuo».
-6. **Три шага** (общий блок «How it works»).
-7. **FAQ из 7 вопросов** (`net.faq.*`): глубина сети, доход со своих клиентов, выплаты, видимость партнёров в IB Tools, перенос своей сети, PartnerShield, менеджер.
-8. **Финальный призыв** «Start your partner network»: кнопка регистрации и «Compare partner programs» → /programs/.
+3. **«See what every branch earns you.» (`#branches`)** — блок Network insights с IB Tools (дерево, рейтинг, доход по партнёрам; `ib-insights.js`); кнопка «Explore IB Tools» ведёт на /ib-tools/. Его серый внизу переходит в белый.
+4. **«Why build your network with TradeQuo» (`#why`)** — общее сравнение «Other programs vs TradeQuo».
+5. **Три шага** (общий блок «How it works»).
+6. **FAQ из 7 вопросов** (`net.faq.*`): глубина сети, доход со своих клиентов, выплаты, видимость партнёров в IB Tools, перенос своей сети, PartnerShield, менеджер.
+7. **Финальный призыв** «Start your partner network»: кнопка регистрации и «Compare partner programs» → /programs/.
+
+Три стеклянные карточки (87% / ∞ tiers / Daily), стоявшие под стеклом, удалены по просьбе владельца 7 декабря 2026 вместе со стилями `.net-card` и ключами `net.pay.1–3.*`.
 
 **Анимации вне экрана (6 декабря 2026):** хиро (`logo-zoom.js`) и Network insights (`ib-insights.js`, он же на IB Tools) раньше держали пустой цикл кадров, даже когда их пролистали. Теперь цикл останавливается, а когда блок снова на экране, его запускает IntersectionObserver.
 
