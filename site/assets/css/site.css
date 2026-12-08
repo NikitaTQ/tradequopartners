@@ -88,7 +88,11 @@ html:lang(zh-Hant) { --h1f: 'TQ H1 Noto TC'; --h2f: 'TQ H2 Noto TC'; }
   font-weight: 700; font-synthesis: none; line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; text-wrap: balance; }
 :lang(ar) .tq-h2, :lang(th) .tq-h2, :lang(ja) .tq-h2, :lang(ko) .tq-h2, :lang(zh) .tq-h2 { --h2k: 1.3; padding-inline-start: 0; text-transform: none; }
 
-html, body { margin: 0; padding: 0; background: #ffffff; }
+/* The site's one background (owner's reference picture, 8 December 2026): a cool blue-grey satin, lighter towards the
+   left and right edges. It is painted once, here on the root; body, page wrappers, sections and the footer have no
+   background of their own and show it (only cards, panels and dark blocks paint their own). */
+html { background: #CDD6E5 linear-gradient(90deg, #EBF2FD 0%, #E1E8F6 5.5%, #D6E0ED 12%, #D0D9E7 22%, #CDD6E5 40%, #CDD6E5 62%, #D1DAE7 83%, #DDE4F1 92%, #E4EBF8 100%); }
+html, body { margin: 0; padding: 0; }
 /* Nothing on the site scrolls sideways. The page wrappers clip with overflow: clip, which
    Safari < 16 ignores; on the root this reaches the viewport in every browser (sticky still
    works) and stops the sideways rubber-band on trackpads. */
@@ -1461,7 +1465,7 @@ html.tq-liquid .tq-glass, html.tq-liquid .tp-glass { backdrop-filter: url(#tq-li
   .tq-cmp__t { gap: 14px; padding: 0 22px 0 26px; }
   .tq-cmp__t img { width: 38px; }
   .tq-cmp__t small { font-size: 14px; }
-  .tq-cmp__k { display: block; margin-bottom: 1px; font: 600 10px/1.3 'Inter', sans-serif; font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: #8a8b92; }   /* owner's wish: on its own the card did not say what each line is */
+  .tq-cmp__k { display: block; margin-bottom: 1px; font: 600 10px/1.3 'Inter', sans-serif; font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: #55575e; }   /* (#55575e: 4.9:1 on the site's background) owner's wish: on its own the card did not say what each line is */
   :lang(ar) .tq-cmp__k, :lang(th) .tq-cmp__k, :lang(ja) .tq-cmp__k, :lang(ko) .tq-cmp__k, :lang(zh) .tq-cmp__k { letter-spacing: .02em; font-size: 11px; }
   .tq-cmp__go { margin: 10px 22px 26px; height: 54px; }
   [dir="rtl"] .tq-cmp__t { padding: 0 26px 0 22px; }
