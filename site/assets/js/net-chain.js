@@ -1,18 +1,21 @@
 /* Partner Network, "How a network pays" (/partner-network/, second block; owner's design "TradeQuo Partner Network
    31a", December 2026): <net-chain controls>. The look is the design's picture's (tools/network/chain-src/
-   design-31a.webp): its four glass slabs, the phone, the rings and the studio floor are that picture's own pixels, cut
-   into layers by tools/network/chain_scene.py (assets/network/chain/*.webp; the picture's 1649 x 954 is this block's
+   design-31a.webp): its four glass slabs with their mirror images on the floor, the phone and the rings are that
+   picture's own pixels, cut into layers by tools/network/chain_scene.py (no studio backdrop round them, owner's wish
+   of 8 December 2026: the slabs stand on the page's grey) (assets/network/chain/*.webp; the picture's 1649 x 954 is this block's
    world). The logic is the design's HTML's (chain-src/glass-network-31a.js, variant "n"), and what moves or reads is
    drawn here: the words, the phone's screen, the avatars, the pills, the tubes and their lights, the caption.
-   Five scenes, one client's chain each time (Catalyst, Pablo, Milionario in turn; a tap on a client plays that one):
-   01 you join (your slab lights up from your phone), 02 Dominguero joins with your link (the tube grows to level 1,
-   its slab lights up), 03 Dominguero invites Kingdom (level 2), 04 Kingdom brings in clients (their slab), 05 a
-   client places an order and the commission runs up every level at once (the red light back up the tubes, each
-   level's pill shows what it earned, your slab turns red, your phone gets the row and the sums count up); then the
-   picture fades and the next client's chain begins. Under the picture: pause/play, the five scenes (a tap picks one
+   Five scenes: 01 you join (your slab lights up from your phone), 02 Dominguero joins with your link (the tube grows
+   to level 1, its slab lights up), 03 Dominguero invites Kingdom (level 2), 04 Kingdom brings in clients (their slab),
+   05 all three clients place an order at once (owner's wish, 8 December 2026: one scene for the three) and the
+   commissions run up every level (three couriers with the clients' avatars along their tubes to Kingdom, then one
+   after another up to Dominguero and to you; each level's pill shows what the three orders earned it, your slab
+   turns red, your phone gets the three rows and the sums count up); then the picture fades and the chain is built
+   again. Under the picture: pause/play, the five scenes (a tap picks one
    and holds at its end, a drag scrubs) and "next scene".
    Changes from the design (the site's rules): the level 2 Sub-IB is "Kingdom" (as on /for-influencers/) and wears the
-   site's avatar of him (the design's carried words); a client "places an order" (not the design's word); the scene
+   site's avatar of him (the design's carried words); a client "places an order" (not the design's word); no pill of
+   the order by each client (three at once would cover the tubes); the scene
    numbers and the phone's small capitals are in Inter (the site's faces are Inter and Syncopate only).
    On phones the caption may take two lines (it keeps inside the window).
    Sizes: the whole picture where the block is wide enough (from 890px); narrower, a window onto it (on phones 629 of
@@ -43,7 +46,7 @@
   const TG = [['01', 'You invite'], ['02', 'Level 1 joins'], ['03', 'Level 2 joins'], ['04', 'Clients arrive'], ['05', 'Money flows up']];
 
   /* the layers (chain_scene.py prints where each one sits) and the nodes, in the picture's pixels */
-  const SL = { you: [19, 19, 'you'], youR: [19, 19, 'you-red'], l1: [441, 52, 'l1'], l2: [852, 77, 'l2'], cl: [1250, 103, 'cl'] };
+  const SL = { you: [19, 19, 'you'], youR: [19, 19, 'you-red'], l1: [442, 52, 'l1'], l2: [852, 77, 'l2'], cl: [1250, 103, 'cl'] };
   const N = {
     you: { cx: 241, cy: 481, L: 103, R: 374 },
     l1: { cx: 657, cy: 487, r: 89.5, L: 572, R: 742 },
@@ -71,9 +74,9 @@
       + p('wtr', 'stroke="#FF2A36" stroke-opacity=".75" stroke-width="11.6" filter="url(#wbl)"') + p('wtr', 'stroke="#FF4651" stroke-width="3.4"')
       + p('wcr', 'stroke="#FF2A36" stroke-opacity=".55" stroke-width="11.6" filter="url(#wbl)"') + p('wcr', 'stroke="#E7131B" stroke-width="3.6"') + p('wcr', 'stroke="#FFC2C6" stroke-width="1"', -0.8);
   };
-  /* the invite's light (a red bead) and the money's courier (the client's avatar in a red disc), at the picture's scale */
+  /* the invite's light (a red bead) and the money's couriers (each client's avatar in a red disc), at the picture's scale */
   const INV = '<g class="dinv" style="display:none"><circle r="15.5" fill="#FF2A36" fill-opacity=".32" filter="url(#wbl)"/><circle r="6.4" fill="#FF2A36"/><circle r="2.8" fill="#FFFFFF"/></g>';
-  const COURIER = '<g class="dot" style="display:none"><circle r="36" fill="#FF2A36" fill-opacity=".22"/><circle r="23.8" fill="#FFFFFF"/><circle r="21.4" fill="#E7131B"/><clipPath id="cav"><circle r="18.8"/></clipPath><circle r="18.8" fill="#3A3C42"/><image class="dim" x="-18.8" y="-18.8" width="37.6" height="37.6" clip-path="url(#cav)" preserveAspectRatio="xMidYMid slice"/></g>';
+  const COURIER = i => `<g class="dot" style="display:none"><circle r="36" fill="#FF2A36" fill-opacity=".22"/><circle r="23.8" fill="#FFFFFF"/><circle r="21.4" fill="#E7131B"/><clipPath id="cav${i}"><circle r="18.8"/></clipPath><circle r="18.8" fill="#3A3C42"/><image x="-18.8" y="-18.8" width="37.6" height="37.6" clip-path="url(#cav${i})" preserveAspectRatio="xMidYMid slice" href="${P['c' + i].img}"/></g>`;
 
   const avatar = o => o.img ? `<img class="av" src="${o.img}" alt="">` : `<div class="av ini">${o.ini}</div>`;
   const logo = '<span class="lg"><img src="' + MARK + '" alt=""></span>';
@@ -111,7 +114,6 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .pf .ph{position:absolute;border-radius:50%;object-fit:cover;display:block}
 .pf .rg{position:absolute;display:block;pointer-events:none}
 .pf .shd{position:absolute;left:8%;right:8%;bottom:-6%;height:24%;border-radius:50%;background:rgba(20,22,28,.28);filter:blur(10px)}
-.cli{cursor:pointer}
 .cli .on-ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 3px #E7131B,0 0 14px 3px rgba(231,19,27,.5);opacity:0;transition:opacity .3s}
 .cli.on .on-ring{opacity:1}
 .pfn{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);font:700 19.3px/1.2 Inter,sans-serif;color:#111214;white-space:nowrap}
@@ -148,6 +150,9 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .chip b{font-weight:500;color:#FF4651}
 .chip .amt{font-weight:700;color:#FF4651;font-variant-numeric:tabular-nums}
 .chip .av{width:31px;height:31px}
+.chip .stk{display:flex;flex:none}
+.chip .stk .av{width:29px;height:29px;box-shadow:0 0 0 2px #232428}
+.chip .stk .av+.av{margin-left:-10px}
 .chip .ini{font-size:12px}
 .lg{flex:none;width:31px;height:31px;border-radius:50%;background:#E7131B;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
 .lg img{width:58%;height:auto;display:block;transform:translateX(5%)}
@@ -205,11 +210,11 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
         + disc('l1', `<img src="${IMG('disc-l1')}" alt="" style="left:-.5px;top:-.5px;width:181px;height:181px">`)
         + disc('l2', `<img class="ph" src="${PR.l2.img}" alt="" style="left:${76.5 - 64.5}px;top:${76.5 - 64.5}px;width:129px;height:129px"><img class="rg" src="${IMG('ring-l2')}" alt="" style="left:-.5px;top:-.5px;width:155px;height:155px">`)
         + ['c0', 'c1', 'c2'].map(c => disc(c, `<img class="ph" src="${P[c].img}" alt="" style="left:${41.5 - 38.5}px;top:${41.5 - 38.5}px;width:77px;height:77px"><img class="rg" src="${IMG('ring-c')}" alt="" style="left:-.5px;top:-.5px;width:85px;height:85px"><i class="on-ring"></i><div class="pfn">${P[c].name}</div>`)).join('');
-      root.innerHTML = `<style>${CSS}</style><div class="fit"><div class="stage"><div class="bgw"><img class="base" src="${IMG('base')}" alt="">${panes}</div>`
-        + `<svg class="wr" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><filter id="wbl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.3"/></filter></defs><g class="wa">${act}</g>${COURIER}${INV}</svg>`
+      root.innerHTML = `<style>${CSS}</style><div class="fit"><div class="stage"><div class="bgw">${panes}</div>`
+        + `<svg class="wr" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><filter id="wbl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.3"/></filter></defs><g class="wa">${act}</g>${[0, 1, 2].map(COURIER).join('')}${INV}</svg>`
         + `<div class="devs">${devs}</div><div class="pops"></div></div><div class="capbox"><div class="cap"><span class="ck"></span><span class="cm"></span></div></div></div>${this.hasAttribute('controls') ? CTLHTML : ''}`;
       const $ = s => root.querySelector(s);
-      const stage = $('.stage'), capbox = $('.capbox'), capEl = $('.cap'), capK = $('.cap .ck'), capM = $('.cap .cm'), svg = $('svg.wr'), waG = $('.wa'), dotG = $('.dot'), invG = $('.dinv'), dIm = $('.dim'), popsEl = $('.pops');
+      const stage = $('.stage'), capbox = $('.capbox'), capEl = $('.cap'), capK = $('.cap .ck'), capM = $('.cap .cm'), svg = $('svg.wr'), waG = $('.wa'), dotG = [...root.querySelectorAll('.dot')], invG = $('.dinv'), popsEl = $('.pops');
       const CTL = this.hasAttribute('controls');
 
       /* panes: each slab's layer and words, shown through a growing circle from the node that lit it */
@@ -220,12 +225,10 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
       const DV = {};
       root.querySelectorAll('.dv').forEach(el => { DV[el.dataset.n] = { el }; });
       const yb = $('.yb'), ytb = $('.yt b'), yl = $('.yl'), lastBar = $('.ybars i:last-child');
-      ['c0', 'c1', 'c2'].forEach((c, i) => DV[c].el.addEventListener('click', () => play(i)));
-      /* pills: above level 1 and level 2, left of each client */
+      /* pills: above level 1 and level 2 */
       const POP = {};
       const mkPop = (id, css, side) => { const d = document.createElement('div'); d.className = 'chip' + (side ? ' side' : ''); d.style.cssText = css; popsEl.appendChild(d); POP[id] = { el: d }; };
       mkPop('l1', 'left:657px;top:386px'); mkPop('l2', 'left:1063px;top:399px');
-      ['c0', 'c1', 'c2'].forEach(c => mkPop(c, `left:1400px;top:${N[c].cy - (c === 'c0' ? 10 : 0)}px`, 1));
 
       /* the tubes */
       const W_ = {};
@@ -236,7 +239,7 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
         W_[k] = { c, cs, hs, ts, len, oc: len, oh: len };
       }
       const so = (els, w, key, off) => { if (Math.abs(w[key] - off) < 0.05) return; w[key] = off; els.forEach(el => { el.style.strokeDashoffset = off; }); };
-      const hideDots = () => { dotG.style.display = 'none'; invG.style.display = 'none'; };
+      const hideDots = () => { dotG.forEach(g => { g.style.display = 'none'; }); invG.style.display = 'none'; };
 
       /* the fit: Ww = how much of the picture's width shows, s = the scale, camX = the window's left edge */
       let Ww = W, s = 1, camX = 0, focus = N.you.cx;
@@ -279,22 +282,23 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
       const setCap = (k, m) => { capEl.classList.add('sw'); later(220, () => { capK.textContent = k; capM.innerHTML = m; capEl.classList.remove('sw'); }); };
       const devOn = id => { const e = DV[id].el; e.classList.add('on', 'hot'); later(1400, () => e.classList.remove('hot')); };
       const ignite = (pid, nid) => { const p = PS[pid], n = N[nid]; p.ox = Math.round(n.cx); p.oy = Math.round(n.cy); p.r = 0; tweenTo(p, 'r', 1500 * K, 1.7, eo); };
-      let today = YOU.today, bal = YOU.bal, barH = BARS[BARS.length - 1], curK = 1;
-      const youGets = (row, amt) => {
-        const t0 = today; today += amt; tweenFn(t0, today, 1.0, x => { ytb.textContent = '+' + money(x); });
-        yl.insertAdjacentHTML('afterbegin', rowHTML(row, true)); const r = yl.firstElementChild;
-        requestAnimationFrame(() => requestAnimationFrame(() => r.classList.remove('new'))); later(1700, () => r.classList.remove('hl'));
-        const b0 = bal; bal += amt; tweenFn(b0, bal, 1.0, x => { yb.textContent = money(x); });
+      let today = YOU.today, bal = YOU.bal, barH = BARS[BARS.length - 1];
+      /* your phone: a row per client's order (one after another), the sums counting up by all three */
+      const youGets = (rows) => {
+        const amt = rows.reduce((a, r) => a + r.a, 0);
+        const t0 = today; today += amt; tweenFn(t0, today, 1.2, x => { ytb.textContent = '+' + money(x); });
+        rows.forEach((row, i) => later(i * 160, () => {
+          yl.insertAdjacentHTML('afterbegin', rowHTML(row, true)); const r = yl.firstElementChild;
+          requestAnimationFrame(() => requestAnimationFrame(() => r.classList.remove('new'))); later(1700, () => r.classList.remove('hl'));
+        }));
+        const b0 = bal; bal += amt; tweenFn(b0, bal, 1.2, x => { yb.textContent = money(x); });
         barH = Math.min(100, barH + amt * 8); lastBar.style.height = barH + '%';
       };
       const say = (id, html) => { const p = POP[id]; if (!p) return; p.el.classList.remove('s'); later(140, () => { p.el.innerHTML = html; p.el.classList.add('s'); }); };
-      const chipHTML = id => {
-        const c = P['c' + curK];
-        if (PR[id]) return `${avatar(c)}<span>${c.name}’s order</span><span class="amt">+${money(PR[id].amt)}</span>`;
-        return `${logo}<span>Buy <b>EURUSD</b> · 1.00 lot</span>`;
-      };
+      /* a level's pill when the three orders reach it: the three clients' avatars, "3 orders" and what they earned it */
+      const chipHTML = id => `<span class="stk">${[0, 1, 2].map(i => avatar(P['c' + i])).join('')}</span><span>3 orders</span><span class="amt">+${money(PR[id].amt * 3)}</span>`;
       const join = (id, html) => { if (!/^c\d$/.test(id)) devOn(id); ignite(paneOf(id), id); focus = /^c\d$/.test(id) ? 1445 : N[id].cx; if (html) later(300, () => say(id, html)); };
-      const earn = (id, row, amt) => { devOn(id); later(300, () => { if (id === 'you') youGets(row, amt); else say(id, chipHTML(id)); }); };
+      const earn = (id, rows) => { devOn(id); later(300, () => { if (id === 'you') youGets(rows); else say(id, chipHTML(id)); }); };
       const fadeOut = () => {
         rvLock = true; for (const id in DV) { RVS[id] = false; DV[id].el.classList.remove('vis'); }
         for (const id in DV) DV[id].el.classList.remove('on', 'hot');
@@ -309,48 +313,46 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
         for (const k in W_) { const w = W_[k]; so(w.cs, w, 'oc', w.len); so(w.hs, w, 'oh', w.len); w.ts.forEach(el => { el.style.strokeDashoffset = TR; }); }
         waG.style.transition = 'none'; waG.style.opacity = 1;
         youV.textContent = '';
-        dIm.setAttribute('href', P['c' + curK].img);
         paint();
       };
 
-      const plan = k => {
-        const c = 'c' + k, nm = P[c].name;
-        return {
-          end: 15.8,
-          segs: [{ k: 'you>l1', t0: 1.2, d: 1.3, f: 'inv' }, { k: 'l1>l2', t0: 3.9, d: 1.1, f: 'inv' }].concat(['c0', 'c1', 'c2'].map(x => ({ k: 'l2>' + x, t0: 6.5, d: 1.1, f: 'inv' })),
-            [{ k: 'l2>' + c, t0: 10.8, d: 0.4, f: 'mon', lin: 1 }, { k: 'l1>l2', t0: 11.2, d: 0.4, f: 'mon', lin: 1 }, { k: 'you>l1', t0: 11.6, d: 0.4, f: 'mon', lin: 1 }]),
-          ev: [
-            [0, () => { setCap('01 / 05', 'You join as a partner and share your invite link'); join('you'); }],
-            [2.6, () => { setCap('02 / 05', 'Dominguero joins with your link and becomes your sub-IB'); join('l1', `${logo}<span>Joined via <b>your link</b></span>`); }],
-            [5.2, () => { setCap('03 / 05', 'Dominguero invites Kingdom, one level deeper'); join('l2', `${avatar(PR.l1)}<span>Invited by <b>Dominguero</b></span>`); }],
-            [7.8, () => { setCap('04 / 05', 'Kingdom brings in clients of its own'); join(c); }],
-            [10.4, () => { setCap('05 / 05', `${nm}, a client of Kingdom, places an order`); focus = 1445; earn(c); }],
-            [11.2, () => { setCap('05 / 05', 'The commission runs up every level at once'); earn('l2'); }],
-            [11.6, () => { earn('l1'); }],
-            [12, () => { setCap('05 / 05', 'You earn <b>+$1.20</b> from an order two levels down'); youV.textContent = '+$1.20'; ignite('youR', 'you'); focus = N.you.cx; earn('you', { img: P[c].img, n: nm, r: 'via Kingdom', a: 1.2 }, 1.2); }],
-            [15, fadeOut]
-          ]
-        };
-      };
-      const SC = [{ a: 0, b: 2.6, h: 2.5 }, { a: 2.6, b: 5.2, h: 5.1 }, { a: 5.2, b: 7.8, h: 7.7 }, { a: 7.8, b: 10.4, h: 10.3 }, { a: 10.4, b: 15.8, h: 14.9 }];
-      const SEQ = [1, 0, 2];
-      let cur = null, si = 1, gap = 0.6, fired = 0, paused = false, holdAt = null;
+      /* the design's timeline (variant "n", in its seconds; it runs 1.6x): the tubes growing (inv) and the money running
+         up them (mon: three couriers on the clients' tubes at once, then one after another up the chain) */
+      const ST = 0.08;   /* the gap between the three couriers on one tube */
+      const mon = (k, t0, i, d) => ({ k, t0, d: d || 0.4, f: 'mon', lin: 1, i });
+      const plan = () => ({
+        end: 16.1,
+        segs: [{ k: 'you>l1', t0: 1.2, d: 1.3, f: 'inv' }, { k: 'l1>l2', t0: 3.9, d: 1.1, f: 'inv' }].concat(['c0', 'c1', 'c2'].map(x => ({ k: 'l2>' + x, t0: 6.5, d: 1.1, f: 'inv' })),
+          [0, 1, 2].map(i => mon('l2>c' + i, 10.8, i)), [0, 1, 2].map(i => mon('l1>l2', 11.2 + i * ST, i)), [0, 1, 2].map(i => mon('you>l1', 11.76 + i * ST, i))),
+        ev: [
+          [0, () => { setCap('01 / 05', 'You join as a partner and share your invite link'); join('you'); }],
+          [2.6, () => { setCap('02 / 05', 'Dominguero joins with your link and becomes your sub-IB'); join('l1', `${logo}<span>Joined via <b>your link</b></span>`); }],
+          [5.2, () => { setCap('03 / 05', 'Dominguero invites Kingdom, one level deeper'); join('l2', `${avatar(PR.l1)}<span>Invited by <b>Dominguero</b></span>`); }],
+          [7.8, () => { setCap('04 / 05', 'Kingdom brings in clients of its own'); join('c1'); }],
+          [10.4, () => { setCap('05 / 05', 'Pablo, Catalyst and Milionario each place an order'); focus = 1445; devOn('c0'); devOn('c1'); devOn('c2'); }],
+          [11.2, () => { setCap('05 / 05', 'The commissions run up every level at once'); earn('l2'); }],
+          [11.76, () => { earn('l1'); }],
+          [12.32, () => { setCap('05 / 05', 'You earn <b>+$3.60</b> from three orders two levels down'); youV.textContent = '+$3.60'; ignite('youR', 'you'); focus = N.you.cx; earn('you', [0, 1, 2].map(i => ({ img: P['c' + i].img, n: P['c' + i].name, r: 'via Kingdom', a: 1.2 }))); }],
+          [15.3, fadeOut]
+        ]
+      });
+      const SC = [{ a: 0, b: 2.6, h: 2.5 }, { a: 2.6, b: 5.2, h: 5.1 }, { a: 5.2, b: 7.8, h: 7.7 }, { a: 7.8, b: 10.4, h: 10.3 }, { a: 10.4, b: 16.1, h: 15.2 }];
+      let cur = null, gap = 0.6, fired = 0, paused = false, holdAt = null;
       const resetYou = () => {
         today = YOU.today; bal = YOU.bal; barH = BARS[BARS.length - 1];
         yl.innerHTML = ROWS0.map(r => rowHTML(r)).join(''); yb.textContent = money(bal); ytb.textContent = '+' + money(today); lastBar.style.height = barH + '%';
       };
-      const begin = k => {
-        timers.length = 0; tw.length = 0; curK = k; cur = plan(k); t = 0; fired = 0;
+      const begin = () => {
+        timers.length = 0; tw.length = 0; cur = plan(); t = 0; fired = 0;
         for (const id in DV) DV[id].el.classList.remove('on', 'hot');
         for (const id in POP) POP[id].el.classList.remove('s');
         resetYou(); resetVis(); hideDots();
         capEl.classList.remove('sw');
       };
-      const play = k => { fadeOut(); begin(k); paused = false; holdAt = null; };
-      const seek = tt => { begin(curK); let n = 0; while (t < tt - 1e-4 && n++ < 2000) frame(Math.min(1 / 30, tt - t)); };
+      const seek = tt => { begin(); let n = 0; while (t < tt - 1e-4 && n++ < 2000) frame(Math.min(1 / 30, tt - t)); };
       const sceneAt = () => { if (!cur) return 4; let c = 0; SC.forEach((x, i) => { if (t >= x.a) c = i; }); return c; };
       const go = i => { seek(SC[i].a); holdAt = SC[i].h; paused = false; };
-      const nextScene = () => { const c = sceneAt(); if (cur && c < 4) go(c + 1); else { fadeOut(); begin(SEQ[si++ % SEQ.length]); holdAt = SC[0].h; paused = false; } };
+      const nextScene = () => { const c = sceneAt(); if (cur && c < 4) go(c + 1); else { fadeOut(); begin(); holdAt = SC[0].h; paused = false; } };
       let ui = () => {};
       if (CTL) {
         const scEl = $('.scn'), tabs = [...root.querySelectorAll('.tab')], fills = tabs.map(x => x.querySelector('.bar b')), pp = $('.pp'), curL = $('.cur-l');
@@ -377,32 +379,29 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
           t += dt;
           if (timers.length) { const due = timers.filter(x => t >= x.at); due.forEach(x => timers.splice(timers.indexOf(x), 1)); due.forEach(x => x.f()); }
           while (fired < cur.ev.length && t >= cur.ev[fired][0]) { cur.ev[fired][1](); fired++; }
-          let active = null;
+          let inv = null; const live = [];
           cur.segs.forEach(sg => {
             if (t < sg.t0) return; const p = sat((t - sg.t0) / sg.d), e = sg.lin ? p : eio(p), w = W_[sg.k];
-            if (sg.f === 'inv') { so(w.hs, w, 'oh', w.len * (1 - e)); const o = TR - (w.len + TR) * e; w.ts.forEach(el => { el.style.strokeDashoffset = o; }); }
-            else so(w.cs, w, 'oc', -w.len * (1 - e));
-            if (p < 1) active = { sg, p: e };
+            if (sg.f === 'inv') { so(w.hs, w, 'oh', w.len * (1 - e)); const o = TR - (w.len + TR) * e; w.ts.forEach(el => { el.style.strokeDashoffset = o; }); if (p < 1) inv = { w, p: e }; }
+            else { if (sg.i === 0 || sg.k.indexOf('>c') > 0) so(w.cs, w, 'oc', -w.len * (1 - e)); if (p < 1) live.push({ w, p: e, i: sg.i }); }
           });
-          if (active) {
-            const w = W_[active.sg.k], mon = active.sg.f === 'mon', pt = w.c.getPointAtLength(w.len * (mon ? 1 - active.p : active.p)), g = mon ? dotG : invG;
-            hideDots(); g.style.display = ''; g.setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
-            fx = pt.x;
-          } else hideDots();
+          hideDots();
+          if (inv) { const pt = inv.w.c.getPointAtLength(inv.w.len * inv.p); invG.style.display = ''; invG.setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`); fx = pt.x; }
+          live.forEach(l => { const pt = l.w.c.getPointAtLength(l.w.len * (1 - l.p)), g = dotG[l.i]; g.style.display = ''; g.setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`); if (l.i === 1) fx = pt.x; });
           if (t >= cur.end) { cur = null; gap = 0.6; }
-        } else { gap -= dt; if (gap <= 0) begin(SEQ[si++ % SEQ.length]); }
+        } else { gap -= dt; if (gap <= 0) begin(); }
         paint();
         /* the window (narrow screens) follows the chain: the light on a tube while one runs, else the last node reached */
         if (Ww < W) { const tg = Math.max(0, Math.min(W - Ww, fx - Ww / 2)); camX += (tg - camX) * (1 - Math.exp(-dt * 2.6)); place(); }
       };
-      begin(SEQ[0]);
+      begin();
       /* reduce motion: the last scene, still (every level paid); the scenes can still be picked */
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { seek(SC[4].h); paused = true; camX = 0; place(); }
       let raf = 0, last = 0, running = false;
       const loop = now => { raf = requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!paused) frame(dt * 1.6); if (holdAt != null && cur && t >= holdAt) { paused = true; holdAt = null; } ui(); };
       const run = on => { if (on === running) return; running = on; if (on) { last = performance.now(); raf = requestAnimationFrame(loop); } else cancelAnimationFrame(raf); };
       const io = new IntersectionObserver(es => run(es[0].isIntersecting), { threshold: 0 }); io.observe(this);
-      this._seek = tt => { seek(tt); paused = true; }; this._go = go; this._play = play;
+      this._seek = tt => { seek(tt); paused = true; }; this._go = go;
       this._state = () => ({ t: +t.toFixed(2), paused, sc: sceneAt(), camX: +camX.toFixed(1) });
       this._stop = () => { run(false); io.disconnect(); ro.disconnect(); };
     }
