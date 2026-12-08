@@ -19,14 +19,15 @@ export default async (request, context) => {
     } });
   }
   const c = /(?:^|;\s*)tq_preview=([^;]+)/.exec(request.headers.get('cookie') || '');
-  if (c && (await sha256(decodeURIComponent(c[1]))) === HASH) {
+  let ck = ''; try { ck = c ? decodeURIComponent(c[1]) : ''; } catch (e) {}   /* a broken cookie is no key (not a 500) */
+  if (ck && (await sha256(ck)) === HASH) {
     const res = await context.next();
     res.headers.set('x-robots-tag', 'noindex, nofollow');
     res.headers.set('cache-control', 'private, no-store');
     return res;
   }
-  const nf = await fetch(new URL('/404.html', url));
-  return new Response(nf.body, { status: 404, headers: {
+  const nf = await fetch(new URL('/404.html', url)).catch(() => null);   /* the 404 page itself unreachable: a bare 404, not a 500 */
+  return new Response(nf && nf.ok ? nf.body : 'Not found', { status: 404, headers: {
     'content-type': 'text/html; charset=utf-8', 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex',
   } });
 };

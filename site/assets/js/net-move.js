@@ -22,7 +22,8 @@
   const hsh = i => { const x = Math.sin(i * 127.1 + 31.7) * 43758.5453; return x - Math.floor(x); };
   const mmss = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const LIVE = new Set();
-  const RES = (k, p) => SITE + ({ tqMark: 'assets/network/move/tq-mark.webp', tqWordmark: 'assets/network/move/tq-wordmark.webp' }[k] || p);
+  /* the logos' version (/assets/ is cached for a year and these paths are not stamped by the build): bump it with them */
+  const RES = (k, p) => SITE + ({ tqMark: 'assets/network/move/tq-mark.webp?v=20261208', tqWordmark: 'assets/network/move/tq-wordmark.webp?v=20261208' }[k] || p);
   let THREEP = null;
   const loadThree = () => THREEP || (THREEP = import(VENDOR));
   const RUN = 118, PX = 3.3, K = 1.2, deg = Math.PI / 180, RED = '#E7131B';

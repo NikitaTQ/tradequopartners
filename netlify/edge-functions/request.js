@@ -14,6 +14,9 @@
 //
 // What is read: name, email, phone (+ its country code), the visit's utm_* tags, the page and its language; a filled
 // hidden "bot-field" (bots fill every field) is answered "ok" and dropped. Nothing is stored here.
+// Guards (technical audit, 8 December 2026): a POST from another site (its Origin is not this site's own host) is
+// refused, so no other page can make its visitors' browsers create contacts; a body over 16 KB is refused; only the
+// CRM's status is logged, never what it answered (it can hold the visitor's email or phone).
 
 const env = (k) => {
   try { return (globalThis.Netlify && Netlify.env.get(k)) || Deno.env.get(k) || ''; } catch (e) { return ''; }
@@ -32,21 +35,25 @@ export default async (request, context) => {
   const ready = !!(hook || (token && location));
   if (request.method === 'GET') return json(200, { ready });
   if (request.method !== 'POST') return json(405, { ok: false });
+  const origin = request.headers.get('origin');
+  if (origin) { let same = false; try { same = new URL(origin).host === new URL(request.url).host; } catch (e) {} if (!same) return json(403, { ok: false }); }
+  if ((+request.headers.get('content-length') || 0) > 16384) return json(413, { ok: false });
 
   /* the fields, from the page's form (urlencoded) or JSON */
   let f = {};
   try {
-    const type = request.headers.get('content-type') || '';
-    if (type.includes('application/json')) f = await request.json();
-    else f = Object.fromEntries(new URLSearchParams(await request.text()));
+    const type = request.headers.get('content-type') || '', text = await request.text();
+    if (text.length > 16384) return json(413, { ok: false });
+    f = type.includes('application/json') ? JSON.parse(text) : Object.fromEntries(new URLSearchParams(text));
   } catch (e) { return json(400, { ok: false }); }
+  if (!f || typeof f !== 'object' || Array.isArray(f)) return json(400, { ok: false });
   if (cut(f['bot-field'], 10)) return json(200, { ok: true });
   const name = cut(f.name, 120), email = cut(f.email, 160).toLowerCase(), phoneRaw = cut(f.phone, 40), code = cut(f.phone_code, 20);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(422, { ok: false, field: 'email' });
   if (!ready) return json(503, { ok: false, ready: false });
 
   /* the phone in full international form (+971501234567): the country code picked on the form, unless typed in */
-  const digits = phoneRaw.replace(/[^\d+]/g, ''), dial = (code.split(' ')[1] || '').replace(/[^\d+]/g, '');
+  const digits = phoneRaw.replace(/[^\d+]/g, ''), dial = (code.match(/\+\d+/) || [''])[0];
   const phone = !digits ? '' : digits.startsWith('+') ? digits : (dial ? dial + digits.replace(/^0+/, '') : digits);
   const parts = name.split(/\s+/).filter(Boolean);
   const utm = {}; UTM.forEach((k) => { const v = cut(f[k], 200); if (v) utm[k] = v; });
@@ -67,7 +74,7 @@ export default async (request, context) => {
     const body = { locationId: location, name, firstName: parts[0] || '', lastName: parts.slice(1).join(' '), email, source: 'tradequopartners.com' + (utm.utm_source ? ' · ' + utm.utm_source : ''), tags };
     if (phone) body.phone = phone;
     const r = await withTimeout('https://services.leadconnectorhq.com/contacts/upsert', { method: 'POST', headers: H, body: JSON.stringify(body) }, 8000);
-    if (!r.ok) throw new Error('upsert ' + r.status + ' ' + (await r.text()).slice(0, 300));
+    if (!r.ok) throw new Error('upsert ' + r.status);
     const d = await r.json().catch(() => ({}));
     /* a note on the contact: where the request came from (after the answer, so the page does not wait for it) */
     const id = d && d.contact && d.contact.id;
