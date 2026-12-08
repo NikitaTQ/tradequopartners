@@ -55,7 +55,7 @@
 </div>
 
 <three-d-stage name="tradequo-crystals" background="#ffffff"></three-d-stage>
-<script src="i18n.js?v=a35edf15c5"></script>
+<script src="i18n.js?v=a9eeb21259"></script>
 <script src="crystals-stage.js?v=1d0991c6ab"></script>
 <script type="module">
 const P = new URLSearchParams(location.search);
@@ -71,7 +71,7 @@ if (EMBED) ['.toolbar', '.note'].forEach((sel) => { const el = stage.shadowRoot 
  * Inter has Latin, Cyrillic, Vietnamese; Arabic and Thai come in i18n.js declared as 'Inter', CJK as 'TQ CJK'. */
 const LANG = (window.TQ_I18N || {})[P.get('lang')] ? P.get('lang') : 'en';
 const T = Object.assign({ 'crys.partners': 'PARTNERS', 'crys.payouts': 'PAID TO PARTNERS MONTHLY', 'crys.revshare': 'MAX REVENUE SHARE',
-  'crys.rating': 'TRUSTPILOT RATING', 'crys.traders': 'CLIENTS', 'crys.trips': 'INCENTIVE TRIPS', _script: 'latin' },
+  'crys.rating': 'TRUSTPILOT RATING', 'crys.clients': 'CLIENTS', 'crys.trips': 'INCENTIVE TRIPS', _script: 'latin' },
   (window.TQ_I18N || {})[LANG] || {});
 if (T._fonts) { const st = document.createElement('style'); st.textContent = T._fonts; document.head.appendChild(st); }
 const CAP_FONT = "'Inter', 'TQ CJK', sans-serif";
@@ -80,7 +80,7 @@ const { THREE } = await stage.ready;
 /* the start-up goes in small steps, each a task of its own (a frame can be drawn between any two), one right after the other */
 const step = () => (window.scheduler && scheduler.yield ? scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
 await step();
-const CAP_TEXT = ['partners', 'payouts', 'revshare', 'rating', 'traders', 'trips'].map((k) => T['crys.' + k]).join(' ');
+const CAP_TEXT = ['partners', 'payouts', 'revshare', 'rating', 'clients', 'trips'].map((k) => T['crys.' + k]).join(' ');
 await Promise.all([document.fonts.load('700 200px Inter'), document.fonts.load('700 40px Inter'),
   document.fonts.load('700 40px ' + CAP_FONT, CAP_TEXT)]).catch(() => {});
 
@@ -108,7 +108,7 @@ const METRICS = [
   { id: 'payouts',  num: [['$9M', 0], ['+', 1]],  cap: T['crys.payouts'] },
   { id: 'revshare', num: [['87', 0], ['%', 1]],   cap: T['crys.revshare'] },
   { id: 'rating',   num: [['4.9', 0]],            cap: T['crys.rating'] },
-  { id: 'traders',  num: [['800K', 0], ['+', 1]], cap: T['crys.traders'] },
+  { id: 'clients',  num: [['800K', 0], ['+', 1]], cap: T['crys.clients'] },
   { id: 'trips',    num: [['400', 0], ['+', 1]],  cap: T['crys.trips'] },
 ];
 const N = METRICS.length;

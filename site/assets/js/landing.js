@@ -732,8 +732,8 @@
     if (!inv || !box) return;
     /* one rate per lot, $7.50, as in the design; the same as partner-terms/ (plan.js) */
     const RATE = 7.5;
-    const cfg = { lots: { min: 10, max: 1000 }, traders: { min: 1, max: 300 } };
-    const state = { lots: 130, traders: 60 };
+    const cfg = { lots: { min: 10, max: 1000 }, clients: { min: 1, max: 300 } };
+    const state = { lots: 130, clients: 60 };
     const ranges = {}, sliders = {}, vals = {};
     $$('[data-calc-range]', box).forEach((el) => { ranges[el.dataset.calcRange] = el; });
     $$('[data-calc-slider]', box).forEach((el) => { sliders[el.dataset.calcSlider] = el; });
@@ -797,20 +797,20 @@
     addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => { if (to != null) fit(to); }, 120); });
 
     const render = () => {
-      const { lots, traders } = state;
-      for (const key of ['lots', 'traders']) {
+      const { lots, clients } = state;
+      for (const key of ['lots', 'clients']) {
         const c = cfg[key], s = sliders[key];
         const pct = ((state[key] - c.min) / (c.max - c.min) * 100).toFixed(2) + '%';
         if (s) { $('[data-calc-fill]', s).style.width = pct; $('[data-calc-knob]', s).style.left = pct; }
         if (vals[key]) vals[key].textContent = state[key].toLocaleString(numLocale);
       }
       /* lot count in local style (a day can be a fraction of a lot); $ amounts stay en-US */
-      setText('[data-inv-lots]', (lots * traders * PER[per]).toLocaleString(numLocale, { maximumFractionDigits: 1 }));
-      const no = String(traders).padStart(3, '0');
+      setText('[data-inv-lots]', (lots * clients * PER[per]).toLocaleString(numLocale, { maximumFractionDigits: 1 }));
+      const no = String(clients).padStart(3, '0');
       setText('[data-inv-no]', 'TQ-' + yymm + '-' + no);
       setText('[data-inv-code]', 'TQ ' + yymm + ' ' + no);
       setText('[data-inv-rate]', '$' + RATE.toFixed(2));
-      tween(lots * traders * RATE * PER[per]);
+      tween(lots * clients * RATE * PER[per]);
     };
 
     const perBox = $('[data-inv-per]', box);
@@ -826,7 +826,7 @@
       }));
     }
 
-    for (const key of ['lots', 'traders']) {
+    for (const key of ['lots', 'clients']) {
       const r = ranges[key];
       if (!r) continue;
       state[key] = Number(r.value) || state[key];
@@ -1138,8 +1138,8 @@
    * .tq-liquid; other browsers keep the plain blur. The highlight follows the mouse; on touch the
    * glass simply rests. */
   function startGlass() {
-    if (!$$('.tq-glass, .tp-glass').length) return;
-    if (navigator.userAgentData && $$('.tq-glass, .tp-glass').length && !document.getElementById('tq-liquid')) {
+    if (!$$('.tq-glass').length) return;
+    if (navigator.userAgentData && $$('.tq-glass').length && !document.getElementById('tq-liquid')) {
       const ns = 'http://www.w3.org/2000/svg';
       const svg = document.createElementNS(ns, 'svg');
       svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
@@ -1152,7 +1152,7 @@
       document.documentElement.classList.add('tq-liquid');
     }
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    $$('.tq-glass, .tp-glass').forEach((el) => {
+    $$('.tq-glass').forEach((el) => {
       const set = (k, v) => el.style.setProperty(k, v);
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();

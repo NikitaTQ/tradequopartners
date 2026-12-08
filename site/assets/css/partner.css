@@ -35,7 +35,6 @@
 
 /* ---- program cards ------------------------------------------------------------- */
 .tp-programs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
-@media (min-width: 961px) { .tp-programs { gap: 24px; } }   /* desktops: the design's 24px between the glass cards */
 /* desktops with room to spare: up to twice that (48px), out of room the cards do not need — they keep the size they have
    at 24px (the stage may be up to 48px wider for it); where there is none, 24px. The stage is the container the gap is
    measured against (100cqw = the row's width); the cards' scale (--pu-w) counts the same gap. */
@@ -191,8 +190,6 @@
   content: ''; position: absolute; inset: 0; z-index: -1; opacity: .55; pointer-events: none;
   background-image: radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 28% 68%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 44% 14%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 63% 38%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 78% 18%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 88% 62%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 8% 84%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 52% 88%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 94% 90%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 36% 42%, #fff 50%, transparent 51%);
 }
-.tp-night .tp-h2 { color: #fff; }
-.tp-night .tp-sub { color: #a7a9ae; }
 .tp-night-sec { padding: var(--tq-half) clamp(8px, 2vw, 24px); }
 
 /* ---- final call on Partner Programs (Final CTA Glint Teaser) ----------------------- */
@@ -256,9 +253,6 @@
   .tp-wrap.tp-faq { max-width: none; width: var(--sp-w); grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: var(--sp-gap); }
   .tp-faq__side .tp-h2 { --h2s: var(--sp-h2); }
   .tp-faq__side .tp-sub { max-width: 34em !important; font-size: var(--sp-p); line-height: 1.75; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tp-glass { transition: none; }
 }
 
 /* ---- 3D call-to-action button (CTA_Trust_Dome design) ----
@@ -427,9 +421,6 @@
 @media (max-width: 899px) {
   #pf-who-wrap { padding: 24px 16px; }
   .pf { padding-top: calc(var(--tq-half) - 24px); }   /* the card wrap keeps 24px of its own above the card */
-}
-@media (max-width: 640px) {
-  .pf-fan { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 24px 0; }
 }
 
 /* ---- commission page hero: earnings examples (TradeQuo_Earnings_Hero design) -----------------

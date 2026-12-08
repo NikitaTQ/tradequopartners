@@ -90,7 +90,6 @@
 .stage,.capbox{position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform-origin:0 0}
 .capbox{pointer-events:none}
 .bgw{position:absolute;left:0;top:0;width:${W}px;height:${H}px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30px,#000 ${W - 24}px,transparent ${W}px),linear-gradient(180deg,transparent 0,#000 26px,#000 ${H - 84}px,transparent ${H}px);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30px,#000 ${W - 24}px,transparent ${W}px),linear-gradient(180deg,transparent 0,#000 26px,#000 ${H - 84}px,transparent ${H}px);mask-composite:intersect}
-.base{position:absolute;left:0;top:0;width:${W}px;height:${H}px;display:block}
 .pane{position:absolute;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}
 .pane>img{position:absolute;display:block}
 .lab{position:absolute;white-space:nowrap;color:#0E0E10}
