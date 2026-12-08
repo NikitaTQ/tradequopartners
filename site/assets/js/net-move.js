@@ -29,7 +29,7 @@
   const CL = [6, 7, 5, 4, 6, 5, 5, 4];
   const L1 = { 0: -90, 3: 30, 5: 150 }, L2 = { 1: [-114, 0], 2: [-66, 0], 4: [30, 3], 6: [126, 5], 7: [174, 5] };
   const CSS = `:host{display:block;position:relative;width:100%;height:100%;overflow:hidden}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(transparent,#000 16px,#000 calc(100% - 40px),transparent),linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 16px,#000 calc(100% - 40px),transparent),linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-composite:intersect}
 .fit{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .stage{position:absolute;left:0;top:0;width:1280px;height:680px;transform-origin:0 0;font-family:Inter,system-ui,sans-serif;color:#0A0A0A}
 .ab{position:absolute}.mono{font-family:Inter,sans-serif;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}

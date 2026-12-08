@@ -1230,13 +1230,14 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 }
 .tq-netpage .tq-ibi { background: radial-gradient(40% 50% at 26% 30%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, #e9eaec 0, #e9eaec calc(100% - 160px), #fff 100%); }
 .nm-sec { padding: var(--tq-half) clamp(16px, 4vw, 56px); background: #E9EAEC; }
-.nm { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box; overflow: hidden; border-radius: 24px;
-  background: radial-gradient(80% 90% at 65% 60%, #FFFFFF 0%, #EDEEF0 55%, #DCDDE1 100%); box-shadow: 0 0 0 1px rgba(18,22,30,.08);
+.nm { position: relative; isolation: isolate; width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); grid-template-rows: 1fr auto; grid-template-areas: "top viz" "clock viz";
   height: 50vh; min-height: 440px; font-family: 'Inter', sans-serif; color: #0A0A0A; }
 @supports (height: 100svh) {
 .nm { height: 50svh; }
 }
+.nm::before { content: ""; position: absolute; z-index: -1; inset: -64px -48px; pointer-events: none;
+  background: radial-gradient(closest-side at 64% 56%, #FFFFFF 0%, rgba(255,255,255,.82) 38%, rgba(255,255,255,0) 100%); }
 .nm__top { grid-area: top; display: flex; flex-direction: column; gap: 14px; padding: 44px 16px 0 48px; min-width: 0; }
 .nm__k { font-size: 11px; font-weight: 500; letter-spacing: .18em; color: #55585F; }
 .nm .nm__h2 { margin: 0; display: flex; flex-wrap: wrap; column-gap: .45em; font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.14; text-transform: uppercase; letter-spacing: -.01em; color: #0A0A0A; max-width: none; }
@@ -1250,11 +1251,12 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .nm__clk { grid-area: clk; display: block; min-height: 44px; font-weight: 800; font-size: clamp(48px, 5.3vw, 76px); line-height: .9; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: #0A0A0A; }
 .nm__sub { grid-area: sub; display: block; min-height: 14px; font-size: 10.5px; font-weight: 500; letter-spacing: .14em; color: #55585F; white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 999px) {
-.nm { max-width: 560px; border-radius: 20px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(200px, 1fr) auto; grid-template-areas: "top" "viz" "clock";
+.nm { max-width: 560px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(200px, 1fr) auto; grid-template-areas: "top" "viz" "clock";
     height: 72vh; min-height: 540px; max-height: 680px; }
 @supports (height: 100svh) {
 .nm { height: 72svh; }
 }
+.nm::before { inset: -40px -16px; background: radial-gradient(closest-side at 50% 58%, #FFFFFF 0%, rgba(255,255,255,.82) 38%, rgba(255,255,255,0) 100%); }
 .nm__top { gap: 10px; padding: 22px 20px 4px; }
 .nm__k { font-size: 9.5px; }
 .nm .nm__h2 { font-size: 20px; }
@@ -1770,6 +1772,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 <script src="../assets/js/ib-insights.js?v=265e1f3576" defer></script>
 <script src="../assets/js/logo-zoom.js?v=ce1bc9e2b7" defer></script>
 <script src="../assets/js/net-chain.js?v=2c87e26cbf" defer></script>
-<script src="../assets/js/net-move.js?v=5adc9e1544" defer></script>
+<script src="../assets/js/net-move.js?v=7fc0837fe7" defer></script>
 </body>
 </html>
