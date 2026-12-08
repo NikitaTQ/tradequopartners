@@ -122,8 +122,7 @@ html:lang(zh-Hant) { --h1f: 'TQ H1 Noto TC'; --h2f: 'TQ H2 Noto TC'; }
 .tq-h2 { --h2s: clamp(20px, 2.1vw, 30px); max-width: 100%; padding-inline-start: .15em; font-family: var(--h2f), 'Inter', sans-serif; font-size: calc(var(--h2s) * var(--h2k, 1));
   font-weight: 700; font-synthesis: none; line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; text-wrap: balance; }
 :lang(ar) .tq-h2, :lang(th) .tq-h2, :lang(ja) .tq-h2, :lang(ko) .tq-h2, :lang(zh) .tq-h2 { --h2k: 1.3; padding-inline-start: 0; text-transform: none; }
-html { background: #CDD6E5 linear-gradient(90deg, #EBF2FD 0%, #E1E8F6 5.5%, #D6E0ED 12%, #D0D9E7 22%, #CDD6E5 40%, #CDD6E5 62%, #D1DAE7 83%, #DDE4F1 92%, #E4EBF8 100%); }
-html, body { margin: 0; padding: 0; }
+html, body { margin: 0; padding: 0; background: #ffffff; }
 html { overflow-x: hidden; overscroll-behavior-x: none; }
 * { box-sizing: border-box; }
 :root { --tq-gap: 128px; --tq-half: calc(var(--tq-gap) / 2); }
@@ -1279,7 +1278,7 @@ html:lang(ko) * { word-break: keep-all; }
 <link rel="preload" href="../vendor/three@0.184.0/three.module.min.js" as="fetch" crossorigin fetchpriority="low">
 </head>
 <body>
-<div style="font-family: 'Inter', sans-serif; color: #0a0a0a; overflow: clip; width: 100%; -webkit-font-smoothing: antialiased;">
+<div style="font-family: 'Inter', sans-serif; background: #fff; color: #0a0a0a; overflow: clip; width: 100%; -webkit-font-smoothing: antialiased;">
 
   <header class="tq-head">
     <button type="button" class="tq-head__burger" data-mnav-toggle aria-controls="tq-mnav" aria-expanded="false" aria-label="메뉴"><svg class="tq-head__bi" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg><svg class="tq-head__bx" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
@@ -1534,7 +1533,7 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
 
     <div data-crystals="" style="position: relative; max-width: 860px; margin: clamp(48px, 6.1vw, 88px) auto 0; padding-top: clamp(40px, 5.6vw, 80px);">
         <h2 class="tq-h2" style="margin: clamp(20px, 3vw, 36px) 0 0; text-align: center; color: #0a0a0a;" data-fitw>숫자로 보는 프로그램</h2>
-        <div data-crys-stage style="position: relative; border-radius: clamp(20px, 3vw, 36px); overflow: hidden; background: #fff;">
+        <div data-crys-stage style="position: relative;">
           <picture><source media="(max-width: 640px)" srcset="../assets/posters/crystals-ko-mobile.webp?v=d037274668"><img data-crys-poster fetchpriority="low" src="../assets/posters/crystals-ko-desktop.webp?v=b8bcc59f4f" alt="파트너 30K+, 매월 파트너 지급액 $9M+, 최대 87% 수익 배분, Trustpilot 평점 4.9, 고객 800K+, 인센티브 여행 400+" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></picture>
           <iframe data-embed data-src="../embeds/crystals.html?lang=ko&v=5f9410ddfc" title="숫자로 보는 TradeQuo" style="position: relative; display: block; width: 100%; aspect-ratio: 1.6 / 1; border: 0; background: #fff; pointer-events: none; opacity: 0; transition: opacity .5s ease;"></iframe>
         </div>
@@ -1556,7 +1555,7 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
   <!-- Reviews (November 2026): five cards of light metal standing still, each review once. Wide screens (1180px+):
        all five in one row. Narrower: a row that swipes (touch), drags (mouse: startReviewsRow in landing.js) and
        scrolls sideways (trackpad), each card settling into place. Was a moving marquee of frosted glass. -->
-  <section id="reviews" data-screen-label="Reputation — reviews" style="position: relative; padding: var(--tq-half) 0 calc(var(--tq-half) - 30px); color: #0a0a0a;">
+  <section id="reviews" data-screen-label="Reputation — reviews" style="position: relative; padding: var(--tq-half) 0 calc(var(--tq-half) - 30px); background: #fff; color: #0a0a0a;">
     <div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;">
       <h2 class="tq-h2" style="margin: 0; max-width: 20ch;" data-fitw>고객의 목소리가 모이는 곳의 평가</h2>
     </div>
@@ -1593,7 +1592,7 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
     </div>
   </section>
 
-  <section id="calculator" data-screen-label="Revenue share calculator" style="position: relative; padding: var(--tq-half) clamp(16px, 4vw, 56px) var(--tq-half); color: #0a0a0a;">
+  <section id="calculator" data-screen-label="Revenue share calculator" style="position: relative; padding: var(--tq-half) clamp(16px, 4vw, 56px) var(--tq-half); background: #fff; color: #0a0a0a;">
 <!-- Payout calculator (Payout_Calculator_Receipt_Dark design): a dark panel with the page's heading, a glass
      "terminal" with the two sliders, the Day / Month / Year switch and the CTA, and a receipt printing out of a
      slot. Shared by the landing and partner-terms/: each page puts its own heading (.tq-pc__title,
@@ -1668,7 +1667,7 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
   <!-- How it works: sign-up to first payout in three steps (landing.js startHowLine drives the line).
      Shared by the landing, Partner Programs and Commission Plan: the button scrolls to the form on the
      landing and goes to it from the other pages (signupHref and signupNav in build-i18n.py). -->
-  <section id="how" data-screen-label="How it works — 3 steps" style="position: relative; padding: var(--tq-half) clamp(16px, 4vw, 56px) var(--tq-half); overflow: hidden;">
+  <section id="how" data-screen-label="How it works — 3 steps" style="position: relative; padding: var(--tq-half) clamp(16px, 4vw, 56px) var(--tq-half); background: #fff; overflow: hidden;">
     <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;">
       <h2 class="tq-h2" style="margin: 0; color: #0a0a0a;" data-fitw>가입부터 첫 지급까지<br><span style="color: #e7131b;">3단계로 완료</span></h2>
     </div>
@@ -1714,7 +1713,7 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
   </section>
 
 
-  <section id="film" data-screen-label="Partner film" style="position: relative; padding: var(--tq-half) clamp(16px, 4vw, 56px) var(--tq-film-b, calc(var(--tq-gap) - 115px));">
+  <section id="film" data-screen-label="Partner film" style="position: relative; padding: var(--tq-half) clamp(16px, 4vw, 56px) var(--tq-film-b, calc(var(--tq-gap) - 115px)); background: #fff;">
     <div data-film-box="" data-film-desk="" data-cb="0.5" style="position: relative; width: 100%; max-width: 1240px; margin: 0 auto; aspect-ratio: 16 / 9; max-height: 100svh; border-radius: clamp(18px, 3vw, 40px); overflow: hidden; background: #FFFFFF;">
       <!-- the partner film as a video (24.2 s loop, recorded frame by frame from embeds/tradequo-film.html, which stays as
            the source): it plays while on screen, with the film player's own buttons over it (startFilm in landing.js) -->
@@ -1730,7 +1729,7 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
 
   <div data-flip-track="" data-screen-label="Infinite Flow → What we offer (scroll flip)" style="position: relative; height: 340vh;">
     <span id="dashboard" data-flip-anchor="" aria-hidden="true" style="position: absolute; left: 0; top: calc(100% - 100vh); width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start;"></span>
-    <div data-flip-sticky="" style="position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; perspective: 1800px; padding: 0 clamp(16px, 4vw, 56px); box-sizing: border-box;">
+    <div data-flip-sticky="" style="position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; perspective: 1800px; padding: 0 clamp(16px, 4vw, 56px); box-sizing: border-box; background: #fff;">
       <div data-flip-front="" style="position: relative; width: 100%; max-width: 1240px; transform-origin: 50% 64%; will-change: transform; border-radius: clamp(20px, 3vw, 36px); overflow: hidden; background: #fff;">
         <iframe data-embed data-warm="1" data-src="../embeds/infinite-flow.html?lang=ko&v=6c19d445dd" title="Infinite Flow — 매일 정산되는 커미션" scrolling="no" style="display: block; width: 100%; aspect-ratio: 1.2 / 1; border: 0; background: #fff;"></iframe>
         <div data-flip-shade="" style="position: absolute; inset: 0; background: #0a0a0a; opacity: 0; pointer-events: none;"></div>
@@ -1794,7 +1793,7 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
 
   <!-- the dark tail tucks 2px under the "What we offer" panel above: where the two meet on a fractional pixel (125% / 150% screen scaling)
        a hairline of the white page would show between them -->
-  <div data-dark-tail="" style="position: relative; margin: -2px 0 0; border-radius: 0 0 clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px); background: linear-gradient(180deg, #0a0a0a 0%, #0a0a0a 4.5%, rgba(10,10,10,0.992) 9%, rgba(10,10,10,0.98) 13.6%, rgba(10,10,10,0.955) 18.2%, rgba(10,10,10,0.918) 22.7%, rgba(10,10,10,0.869) 27.3%, rgba(10,10,10,0.812) 31.8%, rgba(10,10,10,0.743) 36.4%, rgba(10,10,10,0.665) 40.9%, rgba(10,10,10,0.584) 45.5%, rgba(10,10,10,0.498) 50%, rgba(10,10,10,0.416) 54.5%, rgba(10,10,10,0.335) 59.1%, rgba(10,10,10,0.257) 63.6%, rgba(10,10,10,0.188) 68.2%, rgba(10,10,10,0.131) 72.7%, rgba(10,10,10,0.082) 77.3%, rgba(10,10,10,0.045) 81.8%, rgba(10,10,10,0.02) 86.4%, rgba(10,10,10,0.008) 90.9%, rgba(10,10,10,0) 95.5%) 0 0 / 100% var(--tq-gap) no-repeat; color: #0a0a0a; overflow: clip;">
+  <div data-dark-tail="" style="position: relative; margin: -2px 0 0; border-radius: 0 0 clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px); background: linear-gradient(180deg, #0a0a0a 0%, #0a0a0a 4.5%, #0c0c0c 9%, #0f0f0f 13.6%, #151515 18.2%, #1e1e1e 22.7%, #2a2a2a 27.3%, #383838 31.8%, #494949 36.4%, #5c5c5c 40.9%, #707070 45.5%, #858585 50%, #999 54.5%, #adadad 59.1%, #c0c0c0 63.6%, #d1d1d1 68.2%, #dfdfdf 72.7%, #ebebeb 77.3%, #f4f4f4 81.8%, #fafafa 86.4%, #fdfdfd 90.9%, #fff 95.5%) 0 0 / 100% var(--tq-gap) no-repeat, #fff; color: #0a0a0a; overflow: clip;">
   <div data-tail-glow="" aria-hidden="true" style="position: absolute; left: 62%; top: calc(-40vh + clamp(8px, 1.4vw, 20px) * .4); width: 60%; height: calc(70vh - clamp(8px, 1.4vw, 20px) * .7); transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(231,19,27,.22), transparent); pointer-events: none;"></div>
   <canvas data-ref="star" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 150px); mask-image: linear-gradient(180deg, transparent 0, #000 150px);"></canvas>
   <section id="faq" data-screen-label="Partner Program FAQ" style="position: relative; padding: var(--tq-gap) clamp(20px, 4vw, 56px) var(--tq-half);">
@@ -1988,7 +1987,7 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
   </div>
 
 
-  <footer style="padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 56px); border-top: 1px solid rgba(10,10,10,.08);">
+  <footer style="padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 56px); background: #fff; border-top: 1px solid #ececee;">
     <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: center;">
       <img loading="lazy" decoding="async" src="../assets/logo-wordmark-dark.png?v=4e0fc67613" alt="TradeQuo" style="height: 20px; width: auto; justify-self: start;">
     </div>
