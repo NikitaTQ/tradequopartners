@@ -3,12 +3,16 @@
   publish = "site"
   command = ""
 
+# Security headers (technical audit, 8 December 2026: HSTS (this host only: subdomains are not ours to vouch for) and Permissions-Policy added; the site uses no camera,
+# microphone, location, payment or USB, so pages and their iframes may not ask for them).
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
+    Strict-Transport-Security = "max-age=31536000"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 
 # Static files are cached for a year. Safe because pages link them as
 # file?v=<content hash> (tools/stamp-assets.py), vendor folders carry the
@@ -85,7 +89,7 @@
 
 [[redirects]]
   from = "/commission-plan/*"
-  to = "/partner-terms/:splat"
+  to = "/partner-terms/"
   status = 301
 
 [[redirects]]
@@ -95,5 +99,5 @@
 
 [[redirects]]
   from = "/:lang/commission-plan/*"
-  to = "/:lang/partner-terms/:splat"
+  to = "/:lang/partner-terms/"
   status = 301

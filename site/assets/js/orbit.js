@@ -340,7 +340,7 @@
 })();
 
 /* /for-influencers/: the earnings calculator (influencers.css .inf-calc). The home page's own sum: clients × lots a
- * client trades a month × $7.50 a lot; a day is a thirtieth of the month, a year twelve months. The counter's drums
+ * client takes a month × $7.50 a lot; a day is a thirtieth of the month, a year twelve months. The counter's drums
  * roll to the clients' number, the slider's filled part follows the knob, the estimate counts to its new value. */
 (function () {
   'use strict';

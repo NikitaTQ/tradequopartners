@@ -189,6 +189,16 @@ def href_from(cur, target, slug=''):
     return (root_of(cur, slug) + ''.join(part + '/' for part in (target['path'], slug) if part)) or './'
 
 
+# the languages each page is built in (filled as the pages are built): a language menu on a page that a language does not
+# have (the English-only private pages) leads to that language's home page instead of a missing page
+BUILT = {}
+
+
+def lang_href(cur, target, slug=''):
+    tslug = slug if (not slug or target['code'] in BUILT.get(slug, ())) else ''
+    return (root_of(cur, slug) + ''.join(part + '/' for part in (target['path'], tslug) if part)) or './'
+
+
 SHORT = {'zh-hans': '简体', 'zh-hant': '繁體'}
 
 
@@ -205,7 +215,7 @@ def switcher(cur, s, slug='', page_id='landing', home=''):
     for t in languages:
         current = ' aria-current="true"' if t['code'] == cur['code'] else ''
         items.append('<li><a href="%s" hreflang="%s" lang="%s"%s>%s</a></li>'
-                     % (href_from(cur, t, slug), t['hreflang'], t.get('html', t['code']), current, html.escape(t['name'])))
+                     % (lang_href(cur, t, slug), t['hreflang'], t.get('html', t['code']), current, html.escape(t['name'])))
     # Browser auto-translate stays allowed; this switch lets a visitor turn it off (landing.js startLang).
     items.append('<li class="tq-lang__opt"><button type="button" role="switch" aria-checked="true" data-translate-toggle>'
                  '<span>%s</span><span class="tq-lang__switch" aria-hidden="true"></span></button></li>'
@@ -239,7 +249,7 @@ def lang_sheet_items(cur, slug=''):
         key = ' '.join((t['name'], EN_NAME[t['code']], t['code'], t['hreflang']))
         items.append('<li data-k="%s"><a class="tq-lsheet__l" href="%s" hreflang="%s" lang="%s"%s>'
                      '<span class="tq-lsheet__f" style="--f: %d" aria-hidden="true"></span><span class="tq-lsheet__n">%s</span></a></li>'
-                     % (html.escape(key), href_from(cur, t, slug), t['hreflang'], t.get('html', t['code']), current, i, html.escape(t['name'])))
+                     % (html.escape(key), lang_href(cur, t, slug), t['hreflang'], t.get('html', t['code']), current, i, html.escape(t['name'])))
     return '\n          '.join(items)
 
 
@@ -320,6 +330,7 @@ for page in PAGES:
     page_strings = load_strings(page['id']) if page['id'] != 'landing' else {}
     page_en = page_strings.get('en', {})
     page['built'] = [t for t in languages if t['code'] in strings and (page['id'] == 'landing' or t['code'] in page_strings)]
+    BUILT[page['slug']] = {t['code'] for t in page['built']}
     slug = page['slug']
     for lang in page['built']:
         code = lang['code']
@@ -368,6 +379,8 @@ for page in PAGES:
         out = (template.replace('{{fanMenu}}', fan_menu(page['id'])).replace('{{siteNav}}', site_nav(home, page['id']))
                .replace('{{fabLinks}}', fab_links(page['id'])))
         out = re.sub(r'\{\{(@?)([A-Za-z0-9_.-]+)\}\}', fill, out)
+        # the tab title: no Thai word joiners there (they keep Thai words whole when lines wrap; a title does not wrap)
+        out = re.sub(r'<title>(.*?)</title>', lambda m: '<title>' + m.group(1).replace('\u2060', '') + '</title>', out, count=1, flags=re.S)
         assert '{{' not in out, out[out.index('{{'):][:80]
         out_dir = os.path.join(SITE, lang['path'], slug)
         os.makedirs(out_dir, exist_ok=True)
@@ -401,6 +414,7 @@ for page in PAGES:
     if page.get('private'):
         continue
     alts = ''.join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (t['hreflang'], url_of(t, page['slug'])) for t in page['built'])
+    alts += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % url_of(languages[0], page['slug'])   # as the pages' own head
     urls += ''.join('\n  <url>\n    <loc>%s</loc>%s\n  </url>' % (url_of(l, page['slug']), alts) for l in page['built'])
 with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '

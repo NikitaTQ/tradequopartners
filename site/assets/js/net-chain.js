@@ -25,9 +25,12 @@
   if (customElements.get('net-chain')) return;
   const SRC = (document.currentScript && document.currentScript.src) || '';
   const ROOT = SRC.replace(/js\/net-chain\.js.*$/, '');
-  const IMG = n => ROOT + 'network/chain/' + n + '.webp';
+  /* the pictures' version: /assets/ is cached for a year, and these paths are built here, not stamped by the build,
+     so a re-cut picture needs a new AV (and with it this file's own stamp changes) */
+  const AV = '?v=20261208';
+  const IMG = n => ROOT + 'network/chain/' + n + '.webp' + AV;
   const AVA = n => ROOT + 'influencers/asm-ava-' + n + '.webp';
-  const MARK = ROOT + 'network/flow-mark.webp';
+  const MARK = ROOT + 'network/flow-mark.webp' + AV;
   const W = 1649, H = 954, K = 1.288;   /* the world; K: the design's 1280px canvas to the picture's 1649px */
   const sat = v => Math.max(0, Math.min(1, v));
   const eo = t => 1 - Math.pow(1 - t, 3), eio = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
