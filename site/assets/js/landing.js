@@ -127,8 +127,9 @@
     /* Touch screens (December 2026: on phones a request took long to send): nothing starts while the request form is
      * on screen or being typed in. A scene's start-up (three.js, its shaders, its geometry) took the phone's main
      * thread for some 6 s, and on phones the page's first scroll or touch, which started them, is the visitor reaching
-     * the form and filling it in; the CRM's form shares that thread. They start once the form is scrolled away. */
-    const fbox = matchMedia('(pointer: coarse)').matches ? $('[data-ghl-box]') : null;
+     * the form and filling it in; the form shares that thread. They start once the form is scrolled away. (The form's
+     * card: the page's own fields since 8 December 2026, or the CRM's iframe in it while the CRM is not set up.) */
+    const fbox = matchMedia('(pointer: coarse)').matches ? $('form[data-agreement]') : null;
     let formOn = !!fbox;
     const atForm = () => formOn || (fbox && fbox.contains(document.activeElement));
     const wake = () => { if (atForm()) return; if (started && !saveData) warm(); embedSettle(); };
@@ -834,12 +835,32 @@
     render();
   }
 
-  /* ---- sign-up form: the envelope flies off the button, then the success screen --- */
+  /* ---- sign-up form: the envelope flies off the button, then the success screen ---
+   * Since 8 December 2026 (owner's wish: the CRM's iframe was slow to send and showed a Cloudflare check) the form is the
+   * page's own again and goes to /api/request (netlify/edge-functions/request.js), which puts the request straight into
+   * GoHighLevel. Until the CRM's key is set in Netlify that answers {ready:false}, and the CRM's own form (kept in the
+   * card as <template data-ghl-tpl>, its iframe and scripts) takes the native fields' place, as before.
+   * ?form=native skips that question (to look at the page's form where /api/request does not run, e.g. locally). */
   function startForm() {
     const form = $('form[data-agreement]');
     const stage = ref('stage'), date = ref('date');
     if (!form || !stage) return;
-    if (form.hasAttribute('data-ghl')) return;   /* since November 2026 the request form is the CRM's (GoHighLevel), in its own iframe: nothing to do here */
+    let crm = false;
+    const useCrmForm = () => {
+      const tpl = $('template[data-ghl-tpl]', form);
+      if (crm || !tpl) return;
+      crm = true;
+      $$('[data-native]', form).forEach((n) => { n.hidden = true; n.style.display = 'none'; });
+      const frag = tpl.content.cloneNode(true), commit = $('[data-commit]', form);
+      const scripts = [...frag.querySelectorAll('script')];
+      form.insertBefore(frag, commit);
+      /* scripts from a template do not run: each is made again, in order (the CRM's sizing script, then its embed) */
+      scripts.forEach((old) => { const s = document.createElement('script'); [...old.attributes].forEach((a) => s.setAttribute(a.name, a.value)); s.textContent = old.textContent; old.replaceWith(s); });
+    };
+    if (!/[?&]form=native(&|$)/.test(location.search)) {
+      fetch('/api/request', { headers: { Accept: 'application/json' }, cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : { ready: false })).then((d) => { if (!d || !d.ready) useCrmForm(); }, useCrmForm);
+    }
     const done = $('[data-form-done]', stage);
     const envBtn = $('.tq-env', form);
     /* copy comes from the page so every language build carries its own */
@@ -891,25 +912,23 @@
       submitted = false;
     };
 
-    /* Delivery: the fields are POSTed to data-endpoint while the envelope flies.
-     * "/" = Netlify Forms (form name "partner-request"); any form backend that
-     * accepts urlencoded POSTs (Formspree, a CRM webhook) works the same way.
-     * The success screen waits for both the envelope and the server's answer.
+    /* Delivery: the fields are POSTed to data-endpoint (/api/request, straight into the CRM) while the envelope flies;
+     * the success screen waits for both the envelope (1 s) and the server's answer (well under a second).
      * ?preview=sent skips the POST, to look at the success screen without sending anything. */
     const endpoint = form.dataset.endpoint;
-    /* what is sent: the fields as they are, the phone number with its country code in front ("+370 52595646"), so the
-       request reads as a full number wherever it lands (Netlify's e-mail, a CRM); phone_code stays as it was ("LT +370") */
+    /* what is sent: the fields as typed (the phone and its country code apart, "LT +370"; /api/request makes the full
+       international number of them) */
     const formBody = (f) => {
       const body = new URLSearchParams(new FormData(f));
-      const num = (body.get('phone') || '').trim(), dial = (body.get('phone_code') || '').split(' ')[1] || '';
-      if (num && dial && !num.startsWith('+')) body.set('phone', dial + ' ' + num);
-      /* the source of the link the visitor came by in the last 30 days (utm_source from the cookie tq_utm, set in
-         partials/head.html); the cookie keeps all five tags, the request carries only this one */
+      /* the tags of the link the visitor came by in the last 30 days (cookie tq_utm, partials/head.html), then this
+         page's address; and the page and its language, so the CRM shows where the request came from */
       try {
         const c = /(?:^|; )tq_utm=([^;]*)/.exec(document.cookie);
         const u = c ? JSON.parse(decodeURIComponent(c[1])) : {};
-        if (u.utm_source) body.set('utm_source', String(u.utm_source));
+        for (const k in u) if (/^utm_[a-z]+$/.test(k) && u[k]) body.set(k, String(u[k]));
       } catch (e) {}
+      new URLSearchParams(location.search).forEach((v, k) => { if (/^utm_[a-z]+$/.test(k) && v) body.set(k, v); });
+      body.set('page', location.pathname); body.set('lang', document.documentElement.lang || '');
       return body;
     };
     const preview = /[?&]preview=sent(&|$)/.test(location.search);
@@ -926,8 +945,8 @@
       const settle = () => { if (flown && ok !== null) (ok ? showSuccess : fail)(); };
       const request = (!endpoint || preview) ? Promise.resolve()
         : fetch(endpoint, { method: 'POST', body: formBody(form), headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' } })
-          .then((r) => { if (!r.ok) throw new Error(r.status); });
-      /* a failed send names its cause in the console (e.g. 404 = the form isn't registered on Netlify) */
+          .then((r) => { if (r.status === 503) { useCrmForm(); throw new Error('the CRM is not set up yet'); } if (!r.ok) throw new Error(r.status); });
+      /* a failed send names its cause in the console */
       request.then(() => { ok = true; settle(); }, (err) => { ok = false; console.warn('[TradeQuo] form not sent:', (err && err.message) || err); settle(); });
 
       if (envBtn) { envBtn.classList.add('is-sealed'); envBtn.setAttribute('aria-busy', 'true'); }
