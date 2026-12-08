@@ -65,6 +65,27 @@
       </div>
     </section>
 
+    <!-- Move your network (owner's design "Network_Move_Block", 8 December 2026), fourth: a card, on the left the
+         eyebrow, the heading (its last line red), the line and the transfer clock; on the right the three.js scene
+         (assets/js/net-move.js) where the whole network is dragged from any broker onto TradeQuo while the clock counts
+         to 1:58. Under 1000px the design's narrow card: the words, the scene, the clock in a bar at the foot.
+         network.css .nm -->
+    <section id="move" class="nm-sec" data-screen-label="Partner Network · Move your network">
+      <div class="nm" data-nm-block>
+        <div class="nm__top">
+          <span class="nm__k">{{net.move.k}}</span>
+          <h2 class="nm__h2 tq-h2"><span>{{net.move.h1}}</span> <span>{{net.move.h2}}</span> <span class="nm__red">{{net.move.h3}}</span></h2>
+          <p class="nm__p"><strong>{{net.move.lead1}}</strong> {{net.move.lead2}}</p>
+        </div>
+        <div class="nm__viz"><net-move variant="tree" hud="external"></net-move></div>
+        <div class="nm__clock">
+          <span class="nm__k nm__lab">{{net.move.time}}</span>
+          <span class="nm__clk" data-nm-clock></span>
+          <span class="nm__sub" data-nm-sub></span>
+        </div>
+      </div>
+    </section>
+
     <!-- What the partner sees: the Network insights block of IB Tools (assets/js/ib-insights.js), its button to IB Tools -->
     <section id="branches" class="tq-ibi" data-ib-ins data-screen-label="Partner Network · Every branch">
       <div class="tq-ibi__wrap">
@@ -152,5 +173,6 @@
 <script src="{{root}}assets/js/ib-insights.js" defer></script>
 <script src="{{root}}assets/js/logo-zoom.js" defer></script>
 <script src="{{root}}assets/js/net-chain.js" defer></script>
+<script src="{{root}}assets/js/net-move.js" defer></script>
 </body>
 </html>

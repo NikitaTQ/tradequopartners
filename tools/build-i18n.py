@@ -56,7 +56,7 @@ TOC = {
     'programs': [('programs', 'pp.nav.programs'), ('who', 'toc.who'), ('benefits', 'pp.nav.benefits'), ('why', 'pp.nav.why'), ('how', 'nav.how'), ('questions', 'nav.faq')],
     'commission': [('earnings', 'toc.earnings'), ('calculator', 'nav.calc'), ('payouts', 'cp.nav.payouts'), ('perks', 'nav.perks'), ('how', 'nav.how'), ('questions', 'nav.faq')],
     # Partner Network (private): its blocks in order; labels net.toc.*
-    'network': [('start', 'net.toc.start'), ('why', 'net.toc.why'), ('pays', 'net.toc.pays'), ('branches', 'net.toc.br'), ('how', 'nav.how'), ('questions', 'nav.faq')],
+    'network': [('start', 'net.toc.start'), ('why', 'net.toc.why'), ('pays', 'net.toc.pays'), ('move', 'net.toc.move'), ('branches', 'net.toc.br'), ('how', 'nav.how'), ('questions', 'nav.faq')],
     # IB Tools (November 2026): its blocks in order (the closing call is not listed, as on the other pages); labels ib.toc.*
     'ibtools': [('desk', 'ib.toc.desk'), ('network', 'ib.toc.net'), ('flow', 'ib.toc.act'), ('insights', 'ib.toc.ins'), ('copy', 'ib.toc.cp'), ('outlooks', 'ib.toc.sig'), ('premium', 'ib.toc.tv'), ('questions', 'nav.faq')],
 }
