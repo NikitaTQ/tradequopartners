@@ -6,9 +6,10 @@ So the glass is taken from the picture itself, and everything that moves or read
 (assets/js/net-chain.js): the words, the phone's screen, the avatars, the pills, the tubes, the caption.
 This cuts the picture into the layers the page puts together, in the picture's own pixels (1649 x 954 is the page's
 world):
-  base.webp       the studio and its floor without the slabs (each slab, its rim and its mirror image on the floor
-                  filled with the smooth surface round it)
-  you/l1/l2/cl    each slab with its mirror image, the words, pills, avatars, tubes and phone wiped off its glass
+  you/l1/l2/cl    each slab alone with its mirror image on the floor, the words, pills, avatars, tubes and phone
+                  wiped off its glass. The studio round them is not kept (owner's wish, 8 December 2026: no metallic
+                  backdrop; the slabs stand on the page's own grey): each layer is the slab, its rim's glow fading
+                  out over 6px, and its mirror image fading out over 105px below it
   you-red         the YOU slab turned red (the design's last scene: you earn), its highlights kept white
   phone           the phone (its frame and glass), without its screen: the page writes the screen
   disc-l1         Dominguero's avatar in its red-rimmed glass ring, as in the picture
@@ -163,17 +164,6 @@ M_rim = mask_of(rims)
 C = colfill(A.copy(), M_tube & M_rim)
 C = harmonic(C, (M_tube & ~M_rim) | M_other | M_phone_d)
 
-# 2. each slab's region: its box 8px out (its rim and the background at its cut corners) and its mirror image on
-#    the floor below it, down to the picture's edge
-#    (side by side they meet halfway across the gaps between them)
-REG = {}
-X = {'you': (28, 449), 'l1': (450, 860), 'l2': (861, 1258), 'cl': (1259, 1631)}
-for k, (x1, y1, x2, y2, c) in SLAB.items():
-    REG[k] = mask_of(lambda d, k=k, y1=y1: d.rectangle((X[k][0], y1 - 8, X[k][1], H), fill=255))
-ALL = REG['you'] | REG['l1'] | REG['l2'] | REG['cl']
-B = harmonic(C.copy(), ALL)
-rng = np.random.default_rng(5)
-B[ALL] += rng.normal(0, 0.9, (H, W, 1))[ALL]   # the picture's faint grain over the smooth fill
 
 
 def save(arr, name, alpha=None, q=88):
@@ -196,9 +186,16 @@ def feather(m, px):
     return np.maximum(a, m.astype(np.float64))
 
 
-save(B, 'base', q=90)
-for k in SLAB:
-    save(C, k, feather(REG[k], 4))
+# 2. each slab's layer: the glass (its outline 3px out) whole, its rim's glow fading out over 6px round it, and its
+#    mirror image on the floor below it fading out over 105px (and over 10px at its sides); no studio round it
+yy, xx = np.mgrid[0:H, 0:W]
+ALPHA = {}
+for k, (x1, y1, x2, y2, c) in SLAB.items():
+    glass = mask_of(lambda d, p=octo(x1, y1, x2, y2, c, 3): d.polygon(p, fill=255))
+    v = np.clip(1 - (yy - y2) / 105.0, 0, 1) ** 1.6 * (yy >= y2 - 4)
+    hz = np.clip((xx - (x1 - 2)) / 10.0, 0, 1) * np.clip(((x2 + 2) - xx) / 10.0, 0, 1)
+    ALPHA[k] = np.maximum(feather(glass, 6), 0.92 * v * hz)
+    save(C, k, ALPHA[k])
 
 # 3. the red YOU slab: the dark glass's light turned into the design's red (#B80E15 deep, #F2262F lit), its brightest
 #    highlights kept white
@@ -206,7 +203,6 @@ for k in SLAB:
 #    light added over it, its brightest highlights kept white. Outside the slab only what is darker than the floor
 #    (its mirror image) turns red; the floor itself stays as it is
 x1, y1, x2, y2, cc = SLAB['you']
-yy, xx = np.mgrid[0:H, 0:W]
 rr = np.hypot((xx - (x1 + 0.82 * (x2 - x1))) / (0.9 * (x2 - x1)), (yy - (y1 + 0.18 * (y2 - y1))) / (0.8 * (y2 - y1)))
 g1, g2, g3 = np.array([242, 38, 47.0]), np.array([218, 17, 27.0]), np.array([184, 14, 21.0])
 f = np.clip(rr / 0.5, 0, 1)[..., None]; f2 = np.clip((rr - 0.5) / 0.5, 0, 1)[..., None]
@@ -221,7 +217,7 @@ ins = feather(inside, 2)
 mirror = np.clip((0.78 - L) / 0.25, 0, 1) * (yy > y2)
 wr = np.maximum(ins, mirror)[..., None]
 red = C + (red - C) * wr
-save(red, 'you-red', feather(REG['you'], 4))
+save(red, 'you-red', ALPHA['you'])
 
 # 4. the phone: its frame and glass from the picture, its screen left for the page (transparent)
 M_screen = mask_of(lambda d: d.rounded_rectangle(SCREEN[:4], radius=SCREEN[4], fill=255))

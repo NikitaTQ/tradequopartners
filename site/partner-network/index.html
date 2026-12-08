@@ -1185,8 +1185,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .nh__viz { position: absolute; inset: 0; display: block; }
 .nh__copy { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(24px, 6vw, 96px); pointer-events: none; }
 .nh__col { display: flex; flex-direction: column; gap: clamp(20px, 2.4vw, 32px); max-width: 600px; pointer-events: auto; }
-.nh__eye { display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; font-size: 12px; line-height: 1.2; letter-spacing: .32em; color: #55555e; }
-.nh__eye::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #e7131b; }
 .nh__h1 { margin: 0; padding: 0; font-size: clamp(34px, 4.6vw, 72px); line-height: 1.02; letter-spacing: -.01em; color: #0e0e10; text-wrap: nowrap; max-width: none; }
 .nh__red { color: #e7131b; }
 .nh__p { margin: 0; max-width: 460px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; color: #3e3e46; text-wrap: pretty; }
@@ -1205,7 +1203,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .nh { --hh: 80px; min-height: 480px; }
 .nh__copy { justify-content: stretch; padding: 26px 20px 28px; }
 .nh__col { height: 100%; max-width: none; justify-content: space-between; gap: 0; }
-.nh__eye, .nh__p { display: none; }
+.nh__p { display: none; }
 .nh__h1 { font-size: clamp(30px, 10.4vw, 44px); }
 .nh__cta { align-self: stretch; justify-content: center; height: 60px; font-size: 18px; }
 .nh__chev { margin-left: auto; }
@@ -1324,7 +1322,8 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
        chain, IB Tools' Network insights, the three steps, the FAQ, the closing call; the page's own styles in network.css. -->
   <main class="tq-netpage">
     <!-- First screen (owner's design "TradeQuo Partners Hero", logo zoom-out, 29 November 2026): the words on the left
-         (an eyebrow, the H1 in the headings' face, the line, the button to the form), on the right the canvas of
+         (the H1 in the headings' face, the line, the button to the form; its eyebrow "TradeQuo Partners" removed
+         by the owner, 8 December 2026), on the right the canvas of
          assets/js/logo-zoom.js: one Sub-IB tree up close, the camera pulling out until the trees are the whole TradeQuo
          mark, and back. One screen under the header. Phones (owner's wish): the heading, the scene, the button, nothing
          else, on one screen; 641-819px the design's narrow layout (the scene above, the words under it). network.css. -->
@@ -1332,7 +1331,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
       <logo-zoom class="nh__viz" data-src="../assets/network/logo-mark.webp?v=5ace1ac0eb" aria-hidden="true"></logo-zoom>
       <div class="nh__copy">
         <div class="nh__col">
-          <span class="nh__eye tq-h2" data-lz-word translate="no">TradeQuo Partners</span>
           <h1 class="nh__h1 tq-h2">Unlimited<br><span class="nh__red">Sub-IBs.</span></h1>
           <p class="nh__p">Invite as many Sub-IBs as you want. They invite theirs. Every new branch, at every level, connects back to you.</p>
           <a class="nh__cta" href="../#signup" data-page-link><span class="nh__plus" aria-hidden="true">+</span><span class="nh__cta-t">Become a partner</span><span class="nh__chev" aria-hidden="true">›</span></a>
@@ -1703,6 +1701,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 <script src="../assets/js/landing.js?v=8926eae223" defer></script>
 <script src="../assets/js/ib-insights.js?v=265e1f3576" defer></script>
 <script src="../assets/js/logo-zoom.js?v=ce1bc9e2b7" defer></script>
-<script src="../assets/js/net-chain.js?v=ccbd8c9a51" defer></script>
+<script src="../assets/js/net-chain.js?v=2c87e26cbf" defer></script>
 </body>
 </html>
