@@ -250,7 +250,6 @@
         const P0 = [p.wx, y0], P1 = [p.wx, y0 + dy * 0.55], P2 = [n.wx, y1 - dy * 0.55], P3 = [n.wx, y1];
         return [u * u * u * P0[0] + 3 * u * u * t * P1[0] + 3 * u * t * t * P2[0] + t * t * t * P3[0], u * u * u * P0[1] + 3 * u * u * t * P1[1] + 3 * u * t * t * P2[1] + t * t * t * P3[1]];
       };
-      const LZ = Math.log(1);
       const minDt = 0;   /* the design held touch screens to 30 fps: the zoom-out stepped visibly; LITE drawing keeps 60 cheap */
 
       let time = 0, last = performance.now(), lastDraw = 0, loopIdx = -1;

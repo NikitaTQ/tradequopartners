@@ -26,8 +26,6 @@
   let THREEP = null;
   const loadThree = () => THREEP || (THREEP = import(VENDOR));
   const RUN = 118, PX = 3.3, K = 1.2, deg = Math.PI / 180, RED = '#E7131B';
-  const CL = [6, 7, 5, 4, 6, 5, 5, 4];
-  const L1 = { 0: -90, 3: 30, 5: 150 }, L2 = { 1: [-114, 0], 2: [-66, 0], 4: [30, 3], 6: [126, 5], 7: [174, 5] };
   const CSS = `:host{display:block;position:relative;width:100%;height:100%;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(transparent,#000 16px,#000 calc(100% - 40px),transparent),linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 16px,#000 calc(100% - 40px),transparent),linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-composite:intersect}
 .fit{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -43,32 +41,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
 <span class="mono sub" style="font-size:11px;letter-spacing:.14em;color:#55585F"></span></div>
 <div class="ab zm" style="display:none;opacity:0;transform:translate(-50%,-50%);flex-direction:column;align-items:center;gap:10px"><img src="assets/logos/tradequo-mark.png" alt="" style="height:52px;display:block"><span class="mono" style="font-size:10px;letter-spacing:.16em;color:#55585F">DROP HERE</span></div>
 <span class="ab mono lab" style="font-size:10.5px;letter-spacing:.16em;color:#6E7178;transform:translateX(-50%)">OLD BROKER</span>
-<span class="ab mono lab" style="font-size:10.5px;letter-spacing:.16em;color:#0A0A0A;transform:translateX(-50%)">HERE</span>
-<div class="ab fl" style="left:0;top:0;width:1280px;height:680px;background:#FFFFFF;opacity:0"></div>
-<div class="ab lt" style="left:-128px;top:0;width:1536px;height:390px;background:#0A0A0A;border-radius:0 0 50% 50%/0 0 100% 100%;transform:translateY(-102%)"></div>
-<div class="ab lb" style="left:-128px;bottom:0;width:1536px;height:390px;background:#0A0A0A;border-radius:50% 50% 0 0/100% 100% 0 0;transform:translateY(102%)"></div>`;
-
-  function model() {
-    const pol = (r, a, y) => [r * Math.cos(a * deg), y, r * Math.sin(a * deg)];
-    const N = [{ p: [0, 2.25, 0], r: .3, k: 'root', par: -1, sub: -1 }];
-    for (let i = 0; i < 8; i++) { const l1 = i in L1, a = l1 ? L1[i] : L2[i][0]; N.push({ p: l1 ? pol(.95, a, 1.5) : pol(1.62, a, .95), r: l1 ? .19 : .145, k: l1 ? 'l1' : 'l2', par: l1 ? 0 : 1 + L2[i][1], sub: i, a }); }
-    for (let i = 0; i < 8; i++) {
-      const s = N[1 + i], c = CL[i], rr = .27;
-      for (let j = 0; j < c; j++) { const b = (j / c) * 360 + i * 23; N.push({ p: [s.p[0] + rr * Math.cos(b * deg), s.p[1] - .46 + .05 * Math.sin(j * 2.3 + i), s.p[2] + rr * Math.sin(b * deg)], r: .055, k: j % 3 === 0 ? 'cb' : 'cw', par: 1 + i, sub: i, j }); }
-    }
-    N.forEach((n, i) => { n.p = n.p.map(v => v * K); n.r *= K; n.ph = hsh(i) * 6.28; n.d = n.k === 'root' ? 0 : n.k === 'l1' ? 1 : n.k === 'l2' ? 2 : 3; n.br = n.d === 0 ? -1 : n.d === 1 ? i : N[n.par].br; if (n.d === 3) n.w = (N[n.par].sub % 2 ? -1 : 1) * (.35 + .1 * (N[n.par].sub % 3)); });
-    return N;
-  }
-
-  function genNet(c) {
-    const pol = (r, a, y) => [r * Math.cos(a * deg), y, r * Math.sin(a * deg)];
-    const N = [{ p: [0, c.ry, 0], r: .3, k: 'root', par: -1, sub: -1 }], subs = [];
-    for (let i = 0; i < c.n1; i++) { const a = -90 + i * 360 / c.n1; N.push({ p: pol(c.r1, a, c.y1), r: .19, k: 'l1', par: 0, sub: subs.length, a }); subs.push(N.length - 1); }
-    for (let i = 0; i < c.n2; i++) { const a = -90 + (i + .5) * 360 / c.n2; let b = 1, bd = 1e9; for (let j = 1; j <= c.n1; j++) { const d = Math.abs(((a - N[j].a) % 360 + 540) % 360 - 180); if (d < bd) { bd = d; b = j; } } N.push({ p: pol(c.r2, a, c.y2), r: .145, k: 'l2', par: b, sub: subs.length, a }); subs.push(N.length - 1); }
-    subs.forEach((si, i) => { const s = N[si], cnt = c.cl(i, s); for (let j = 0; j < cnt; j++) { const b = (j / cnt) * 360 + i * 23; N.push({ p: [s.p[0] + c.cr * Math.cos(b * deg), s.p[1] - .46 + .05 * Math.sin(j * 2.3 + i), s.p[2] + c.cr * Math.sin(b * deg)], r: c.rc, k: j % 3 === 0 ? 'cb' : 'cw', par: si, sub: i, j }); } });
-    N.forEach((n, i) => { n.p = n.p.map(v => v * c.K); n.r *= c.K; n.ph = hsh(i) * 6.28; n.d = n.k === 'root' ? 0 : n.k === 'l1' ? 1 : n.k === 'l2' ? 2 : 3; n.br = n.d === 0 ? -1 : n.d === 1 ? i : N[n.par].br; if (n.d === 3) n.w = (N[n.par].sub % 2 ? -1 : 1) * (.35 + .1 * (N[n.par].sub % 3)); });
-    return N;
-  }
+<span class="ab mono lab" style="font-size:10.5px;letter-spacing:.16em;color:#0A0A0A;transform:translateX(-50%)">HERE</span>`;
 
   class NetworkMove3D extends HTMLElement {
     connectedCallback() {
@@ -140,7 +113,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
       };
       let N, NN, rank, M, TB, Wp, S, stg = .014, curLab = '8 SUB-IBS · 42 CLIENTS', curRun = RUN, rpS = 1;
       const use = o => { ({ N, NN, rank, M, TB, Wp, S, stg } = o); };
-      if (!DX) use(makeNet(model()));
       const dv = new THREE.Vector3(), tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
       const placeTube = (m, a, b, rad) => { dv.subVectors(a, b); const L = dv.length() || 1e-4; m.position.copy(b).addScaledVector(dv, .5); m.quaternion.setFromUnitVectors(UP, dv.divideScalar(L)); m.scale.set(rad, L, rad); m.visible = rad > 1e-4; return L; };
       const rotY = (v, a) => { const c = Math.cos(a), s = Math.sin(a), x = v.x * c - v.z * s; v.z = v.x * s + v.z * c; v.x = x; return v; };
@@ -164,37 +136,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
       };
       let V, TLB = null, YOU = null, wideT = true, ppu = 50, LGW = .5, LR = .014, TTOP = 7, TZF = 2, LY = 3.4, NARW = false, OXU = 0;
 
-      if (JUMP) {
-        // ── 38a Blink / 38b Flash: the move happens between two frames
-        const BL = key === 'blink', TJ = BL ? 2.78 : 2.6, TD = BL ? 3.0 : TJ, fl = $('.fl'), lt = $('.lt'), lb = $('.lb');
-        const posAt = (k, t, sd, o) => { const n = N[k]; if (n.d === 3) { const q = N[n.par]; o.set(n.p[0] - q.p[0], n.p[1] - q.p[1], n.p[2] - q.p[2]); rotY(o, n.w * t); o.x += q.p[0]; o.y += q.p[1]; o.z += q.p[2]; } else o.set(n.p[0], n.p[1], n.p[2]); o.y += .03 * Math.sin(1.5 * t + n.ph); rotY(o, .2 * t); o.x += sd * PX; o.y += GY - .2; return o; };
-        const ghostMat = new THREE.MeshBasicMaterial({ color: 0xb4b8c0, transparent: true, opacity: 0, depthWrite: false });
-        const stR = new THREE.MeshBasicMaterial({ color: 0xE7131B, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }), stG = new THREE.MeshBasicMaterial({ color: 0x9da1a9, transparent: true, opacity: 0, depthWrite: false });
-        const GP = N.map(() => new THREE.Vector3()), GM = N.map(() => { const m = new THREE.Mesh(SPH, ghostMat); m.visible = false; scene.add(m); return m; });
-        const GT = TB.map(e => { const m = new THREE.Mesh(TUBE, ghostMat); m.visible = false; scene.add(m); return { k: e.k, q: e.q, m, rad: e.rad }; });
-        const ST = N.map(n => { const m = new THREE.Mesh(TUBE, n.d === 0 ? stR : stG); m.visible = false; scene.add(m); return m; });
-        const pull = n => .35 * (1 + .25 * n.d);
-        V = {
-          render: t => {
-            cam.position.set(0, 6.4, 18.5); cam.lookAt(0, 1.75, 0); cam.updateMatrixWorld(); labels();
-            const sd = t >= TJ ? 1 : -1, tau = t - TJ;
-            N.forEach((n, k) => {
-              const o = posAt(k, t, sd, Wp[k]);
-              if (!BL) { if (tau < 0) o.x -= pull(n) * eio(seg(t, TJ - .55, TJ)); else { const tk = Math.max(0, tau - .025 * n.d); o.x += .75 * Math.exp(-5.5 * tk) * Math.cos(13 * tk); } }
-              else if (tau > .25) { const tk = tau - .25; o.y += .09 * Math.exp(-5 * tk) * Math.sin(11 * tk); }
-            });
-            drawNet(t);
-            const on = t >= TJ ? 1 : 0, go = on * (BL ? .5 * (1 - seg(t, 3.1, 4.4)) : .6 * (1 - seg(t, TJ, TJ + .8))), so = !BL ? on * .6 * (1 - seg(t, TJ, TJ + .3)) : 0;
-            ghostMat.opacity = go; stR.opacity = stG.opacity = so;
-            if (go > 0) { N.forEach((n, k) => { posAt(k, TJ, -1, GP[k]); if (!BL) GP[k].x -= pull(n); GM[k].position.copy(GP[k]); GM[k].scale.setScalar(n.r); GM[k].visible = true; }); GT.forEach(e => placeTube(e.m, GP[e.k], GP[e.q], e.rad)); }
-            else { GM.forEach(m => m.visible = false); GT.forEach(e => e.m.visible = false); }
-            ST.forEach((m, k) => { if (so <= 0) { m.visible = false; return; } placeTube(m, GP[k], Wp[k], Math.max(1e-4, N[k].r * .55 * S[k])); });
-            fl.style.opacity = (!BL ? on * .5 * (1 - seg(t, TJ, TJ + .22)) : 0).toFixed(3);
-            if (BL) { const c = eio(seg(t, 2.6, 2.75)) * (1 - eio(seg(t, 2.9, 3.12))); lt.style.transform = `translateY(${(-102 * (1 - c)).toFixed(1)}%)`; lb.style.transform = `translateY(${(102 * (1 - c)).toFixed(1)}%)`; }
-            ripple(t, TD); hud(t, TJ - .001, TJ);
-          }
-        };
-      } else if (DX) {
+      if (DX) {   // the page uses variant="tree" only: the design's other variants (blink, flash, drag, mobile, dropx) are left out
         // ── 39a Drop into TradeQuo: any network size, branded drop target
         const TA = 1.3, TB2 = 1.9, TGR = 2.25, TL = 2.4, TR = 4.0, TD = 4.2, CB = new THREE.Vector3(5.8, -1.2, 3.5);
         const zm = $('.zm'); zm.style.display = 'flex';
@@ -209,11 +151,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
         const sh = new THREE.Shape(); [[0, 0], [0, -1], [.23, -.78], [.4, -1.15], [.56, -1.08], [.39, -.72], [.72, -.72]].forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y)); sh.closePath();
         const cur = new THREE.Group(), cm = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .14, bevelEnabled: true, bevelThickness: .045, bevelSize: .04, bevelSegments: 5, curveSegments: 4 }), black);
         cm.position.z = -.16; cur.add(cm); scene.add(cur);
-        const CFG = TREE ? [{ tree: 1, lab: 'WHOLE NETWORK · ALL LEVELS', run: 118 }] : [
-          { N: genNet({ K: 1.3, ry: 2.25, n1: 3, r1: .95, y1: 1.5, n2: 0, cl: i => [5, 4, 3][i], cr: .27, rc: .055 }), lab: '3 SUB-IBS · 12 CLIENTS', run: 106 },
-          { N: model(), lab: '8 SUB-IBS · 42 CLIENTS', run: 112 },
-          { N: genNet({ K: 1.05, ry: 2.4, n1: 5, r1: 1.05, y1: 1.6, n2: 15, r2: 2.05, y2: 1.0, cl: (i, s) => s.k === 'l1' ? 4 : ((i - 5) % 3 === 2 ? 10 : 11), cr: .3, rc: .048 }), lab: '20 SUB-IBS · 180 CLIENTS', run: 118 }
-        ];
+        const CFG = [{ tree: 1, lab: 'WHOLE NETWORK · ALL LEVELS', run: 118 }];
         const KS = TREE ? [0, 70, 55, 42] : [0, 60, 48, 95], CS = KS.map(k => 2 * .3 * Math.sqrt(k)), dt = 1 / 240;
         const SEG = 12, c0 = new THREE.Vector3(), c1 = new THREE.Vector3(), c2 = new THREE.Vector3(), c3 = new THREE.Vector3(), pa = new THREE.Vector3(), pb = new THREE.Vector3();
         const bez = (u, o) => { const v = 1 - u, a = v * v * v, b = 3 * v * v * u, c = 3 * v * u * u, d = u * u * u; return o.set(a * c0.x + b * c1.x + c * c2.x + d * c3.x, a * c0.y + b * c1.y + c * c2.y + d * c3.y, a * c0.z + b * c1.z + c * c2.z + d * c3.z); };
@@ -308,104 +246,6 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
             ripple(t, TD); hud(t, .6, TD);
           }
         };
-      } else if (!MOB) {
-        // ── 37a Drag & drop: select the network, grab it by you, drop it in two minutes
-        const TA = 1.35, TB2 = 2.0, TGR = 2.4, TL = 2.55, TR = 4.25, TD = 4.45, CB = new THREE.Vector3(5.8, -1.2, 3.5);
-        const hx = 2.55, hz = 1.8, rr = .7, poly = [];
-        [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]].forEach(([sx, sz, a0]) => { for (let i = 0; i <= 12; i++) { const a = (a0 + i * 7.5) * deg; poly.push([sx * (hx - rr) + rr * Math.cos(a), sz * (hz - rr) + rr * Math.sin(a)]); } });
-        poly.push(poly[0]); const cum = [0]; for (let i = 1; i < poly.length; i++) cum.push(cum[i - 1] + Math.hypot(poly[i][0] - poly[i - 1][0], poly[i][1] - poly[i - 1][1]));
-        const PL = cum[cum.length - 1], ND = Math.floor(PL / .34), dashMat = new THREE.MeshBasicMaterial({ color: 0x9a9ea6, toneMapped: false });
-        const dash = new THREE.InstancedMesh(new THREE.BoxGeometry(.18, .01, .045), dashMat, ND), dm = new THREE.Object3D();
-        for (let i = 0, s = 0; i < ND; i++, s = i * PL / ND) { let j = 1; while (cum[j] < s) j++; const a = poly[j - 1], b = poly[j], f = (s - cum[j - 1]) / (cum[j] - cum[j - 1] || 1); dm.position.set(PX + a[0] + (b[0] - a[0]) * f, GY + .005, a[1] + (b[1] - a[1]) * f); dm.rotation.set(0, -Math.atan2(b[1] - a[1], b[0] - a[0]), 0); dm.updateMatrix(); dash.setMatrixAt(i, dm.matrix); }
-        scene.add(dash);
-        const sh = new THREE.Shape(); [[0, 0], [0, -1], [.23, -.78], [.4, -1.15], [.56, -1.08], [.39, -.72], [.72, -.72]].forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y)); sh.closePath();
-        const cur = new THREE.Group(), cm = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .14, bevelEnabled: true, bevelThickness: .045, bevelSize: .04, bevelSegments: 5, curveSegments: 4 }), black);
-        cm.position.z = -.16; cur.add(cm); scene.add(cur);
-        const H0 = N.map(n => new THREE.Vector3(n.p[0] - PX, n.p[1] + GY - .2, n.p[2])), REST = N.map((n, k) => n.par < 0 ? null : H0[k].clone().sub(H0[n.par]));
-        const KS = [0, 60, 48, 95], CS = KS.map(k => 2 * .3 * Math.sqrt(k)), P = N.map(() => new THREE.Vector3()), Vv = N.map(() => new THREE.Vector3());
-        const A = new THREE.Vector3(-PX - 2.5, 3.55 + GY, 0), B = new THREE.Vector3(-PX + 2.7, GY - .1, 1.6), dt = 1 / 240;
-        let simT = -1;
-        const rootAt = (t, o) => { const p = se(seg(t, TL, TR)); o.set(H0[0].x + 2 * PX * p, H0[0].y + .03 * Math.sin(1.6 * t) + .5 * eo(seg(t, TGR, TL + .1)) * (1 - eio(seg(t, TR - .1, TD))) + .9 * Math.sin(Math.PI * p), H0[0].z); };
-        const restAt = (k, t, o) => { const n = N[k]; o.copy(REST[k]); if (n.d === 3) rotY(o, n.w * t); return rotY(o, .2 * t); };
-        const reset = () => { rootAt(0, P[0]); for (let k = 1; k < NN; k++) { P[k].copy(P[N[k].par]).add(restAt(k, 0, tmp)); Vv[k].set(0, 0, 0); } simT = 0; };
-        const sim = t => {
-          if (t < simT || simT < 0) reset();
-          let n = 0;
-          while (simT + dt <= t && n++ < 4000) {
-            simT += dt; rootAt(simT, P[0]);
-            for (let k = 1; k < NN; k++) { const d = N[k].d; restAt(k, simT, tmp).add(P[N[k].par]).sub(P[k]); Vv[k].addScaledVector(tmp, KS[d] * dt).multiplyScalar(1 - CS[d] * dt); P[k].addScaledVector(Vv[k], dt); }
-          }
-        };
-        const box = () => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; N.forEach((n, k) => { if (S[k] < .5) return; const [x, y] = sp(P[k]), rp = 10 + (n.d === 0 ? 14 : 4); x0 = Math.min(x0, x - rp); x1 = Math.max(x1, x + rp); y0 = Math.min(y0, y - rp); y1 = Math.max(y1, y + rp); }); return [x0 - 8, y0 - 8, x1 + 8, y1 + 8]; };
-        const curW = new THREE.Vector3();
-        V = {
-          render: t => {
-            const cp = se(seg(t, TL, TR + .4)) * (1 - eio(seg(t, END - 1.4, END - .2)));
-            cam.position.set(-.5 + 1.0 * cp, 6.4, 18); cam.lookAt(-.3 + .6 * cp, 1.75, 0); cam.updateMatrixWorld(); labels();
-            sim(t); N.forEach((n, k) => Wp[k].copy(P[k])); drawNet(t);
-            // cursor path
-            if (t < TA) curW.lerpVectors(CB, A, eio(seg(t, .6, TA)));
-            else if (t < TB2) curW.lerpVectors(A, B, eio(seg(t, TA + .05, TB2 - .05)));
-            else if (t < TGR) curW.lerpVectors(B, P[0], eio(seg(t, TB2, TGR)));
-            else if (t < TD + .35) curW.copy(P[0]);
-            else curW.lerpVectors(P[0], tmp.set(PX + 3.6, 5.4, 1), eio(seg(t, TD + .35, TD + 1.2)));
-            const f = .76; cur.position.copy(cam.position).addScaledVector(tmp.copy(curW).sub(cam.position), f);
-            cur.quaternion.copy(cam.quaternion); cur.rotateY(-.5); cur.rotateX(.18);
-            const press = (t > TA && t < TB2) || (t > TGR && t < TD) ? 1 : 0, cs = .5 * (1 - .1 * press * eo(seg(t, TGR - .05, TGR + .1)) + .06 * Math.sin(Math.PI * seg(t, TD, TD + .3)));
-            const cv = seg(t, .55, .75) * (1 - seg(t, TD + .9, TD + 1.2)); cur.scale.setScalar(Math.max(1e-4, cs * cv)); cur.visible = cv > 1e-3;
-            // marquee
-            let rect = null, mo = 0;
-            if (t >= TA && t < TB2) { const a = sp(A), c = sp(curW); rect = [Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.max(a[0], c[0]), Math.max(a[1], c[1])]; mo = 1; }
-            else if (t >= TB2) { const bb = box(), a = sp(A), b = sp(B), q = eo(seg(t, TB2, TB2 + .3)); rect = [0, 1, 2, 3].map(i => [a[0], a[1], b[0], b[1]][i] * (1 - q) + bb[i] * q); mo = 1 - seg(t, TD + .5, TD + .9); }
-            if (rect) { mq.style.left = rect[0].toFixed(1) + 'px'; mq.style.top = rect[1].toFixed(1) + 'px'; mq.style.width = (rect[2] - rect[0]).toFixed(1) + 'px'; mq.style.height = (rect[3] - rect[1]).toFixed(1) + 'px'; }
-            mq.style.opacity = mo.toFixed(3); chip.style.opacity = seg(t, TB2, TB2 + .25).toFixed(3);
-            const done = t >= TD; dashMat.color.set(done ? 0xE7131B : 0x9a9ea6);
-            ripple(t, TD); hud(t, .6, TD);
-          }
-        };
-      } else {
-        // ── 37b Mobile: the network hangs like a kinetic sculpture and rides a rail across
-        const RAILY = 4.75, WIRE = 1.0, TT0 = 1.2, TT1 = 3.9, TTD = TT1 - TT0, TD = TT1, LW = 2.0;
-        const rail = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, 9.2, 24), chrome); rail.rotation.z = Math.PI / 2; rail.position.y = RAILY; rail.castShadow = true; scene.add(rail);
-        [-4.6, 4.6].forEach(x => { const c = new THREE.Mesh(SPH, chrome); c.scale.setScalar(.075); c.position.set(x, RAILY, 0); scene.add(c); });
-        const stopR = new THREE.MeshStandardMaterial({ color: 0xd8dade, metalness: 1, roughness: .12, emissive: 0xE7131B, emissiveIntensity: 0 });
-        [[-PX, satin], [PX, stopR]].forEach(([x, m]) => { const s = new THREE.Mesh(new THREE.TorusGeometry(.085, .022, 12, 48), m); s.rotation.y = Math.PI / 2; s.position.set(x, RAILY, 0); scene.add(s); });
-        const trolley = new THREE.Group(), tb = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, .42, 32), chrome); tb.rotation.z = Math.PI / 2; trolley.add(tb);
-        const hook = new THREE.Mesh(SPH, satin); hook.scale.setScalar(.05); hook.position.y = -.12; trolley.add(hook); trolley.children.forEach(c => c.castShadow = true); scene.add(trolley);
-        const wire = new THREE.Mesh(TUBE, chrome); wire.castShadow = true; scene.add(wire);
-        const xT = t => -PX + 2 * PX * se(seg(t, TT0, TT1));
-        const aT = t => (t < TT0 || t > TT1) ? 0 : PX * Math.PI * Math.PI / (TTD * TTD) * Math.cos(Math.PI * (t - TT0) / TTD);
-        const KB = [10, 14, 18], CB = 1.1, GB = .22, BI = { 1: 0, 4: 1, 6: 2 }, dt = 1 / 240;
-        let simT = -1, ph = 0, pv = 0; const ps = [0, 0, 0], pw = [0, 0, 0];
-        const sim = t => {
-          if (t < simT || simT < 0) { simT = 0; ph = pv = 0; ps.fill(0); pw.fill(0); }
-          let n = 0;
-          while (simT + dt <= t && n++ < 4000) {
-            simT += dt; const a = aT(simT) * .85, pa = -(9.8 / LW) * Math.sin(ph) - .75 * pv - (a / LW) * Math.cos(ph); pv += pa * dt; ph += pv * dt;
-            for (let i = 0; i < 3; i++) { const q = -KB[i] * ps[i] - CB * pw[i] - GB * (pa + a); pw[i] += q * dt; ps[i] += pw[i] * dt; }
-          }
-        };
-        const r0 = new THREE.Vector3(...N[0].p), piv = new THREE.Vector3();
-        V = {
-          render: t => {
-            const cp = se(seg(t, TT0, TT1 + .3)) * (1 - eio(seg(t, END - 1.4, END - .2)));
-            cam.position.set(-.5 + 1.0 * cp, 5.9, 18.5); cam.lookAt(-.3 + .6 * cp, 3.2, 0); cam.updateMatrixWorld(); labels();
-            sim(t); const x = xT(t), th = .22 * t + .9 * se(seg(t, TT0, TT1 + .6));
-            piv.set(x, RAILY, 0); trolley.position.set(x, RAILY, 0);
-            N.forEach((n, k) => {
-              const o = Wp[k];
-              if (n.d === 3) { const q = N[n.par]; o.set(n.p[0] - q.p[0], n.p[1] - q.p[1], n.p[2] - q.p[2]); rotY(o, n.w * t); o.x += q.p[0] - r0.x; o.y += q.p[1] - r0.y; o.z += q.p[2] - r0.z; }
-              else o.set(n.p[0] - r0.x, n.p[1] - r0.y, n.p[2] - r0.z);
-              o.y += .03 * Math.sin(1.4 * t + n.ph);
-              if (n.br >= 0) { const b = ps[BI[n.br]]; rotZ(o, b); rotX(o, .45 * b); }
-              rotY(o, th); o.y -= WIRE + N[0].r; rotZ(o, ph); o.add(piv);
-            });
-            drawNet(t);
-            placeTube(wire, tmp.set(x, RAILY - .12, 0), Wp[0], Math.max(1e-4, .012 * S[0]));
-            stopR.emissiveIntensity = t >= TD ? (.8 + 2.6 * (1 - seg(t, TD, TD + .9))) * (1 - seg(t, END - 1.2, END - .5)) : 0;
-            RP.forEach(m => m.position.x = PX); ripple(t, TD); hud(t, TT0 - .2, TD);
-          }
-        };
       }
 
       const fit = () => {
@@ -439,17 +279,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
           if (!clkE) clk.style.fontSize = Math.max(34, Math.min(84, W * .062)).toFixed(1) + 'px';
           const hw = $('.hudw'); if (NARW) { hw.style.left = hw.style.bottom = 'auto'; hw.style.alignItems = 'flex-end'; hw.style.right = Math.max(12, W * .035).toFixed(1) + 'px'; hw.style.top = Math.max(4, Math.min(24, H * .04)).toFixed(1) + 'px'; } else { hw.style.right = hw.style.top = 'auto'; hw.style.alignItems = 'flex-start'; hw.style.left = Math.max(24, Math.min(48, W * .035)).toFixed(1) + 'px'; hw.style.bottom = Math.max(12, Math.min(28, H * .05)).toFixed(1) + 'px'; }
           $('.zm img').style.height = Math.max(22, Math.min(44, W * .032)).toFixed(1) + 'px';
-        } else {
-          SC = Math.min(W / 1280, H / 680); OX = (W - 1280 * SC) / 2; OY = (H - 680 * SC) / 2;
-          stage.style.transform = `translate(${OX.toFixed(1)}px,${OY.toFixed(1)}px) scale(${SC.toFixed(5)})`;
         }
         cam.updateProjectionMatrix();
       };
       this._ro = new ResizeObserver(fit); this._ro.observe(this); fit();
-      const LS = 'network-move-3d:' + key;
       let t = REDUCE ? END - 1.6 : 0;   /* reduce motion: the network landed on TradeQuo, the clock done (before the loop's fade) */
       const RV = () => V.render(t % END, Math.floor(t / END) % CYC);
-      let last = performance.now(), saved = 0;
+      let last = performance.now();
       this._seek = v => { t = v; RV(); r.render(scene, cam); };
       const loop = now => {
         if (!this._run || !this._live) return;

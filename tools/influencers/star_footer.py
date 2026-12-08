@@ -76,10 +76,8 @@ def fade(img, l, r, t, b):
 full = fade(big, .035, .035, .05, .05)
 cf = fade(cbig, .06, .06, .05, .05)
 cf.save(os.path.join(OUT, 'star-console-680.webp'), quality=90, method=6)
-cimg.save('/tmp/claude-0/-home-claude-repo/1eb0cc2f-95ce-5f1a-8c64-3cfa47139495/scratchpad/sf-console.png')
 # phones: the planet, its ring and the ship (x 520..1415 of the design)
 ph = fade(big.crop((1040, 60, W * 2, H * 2 - 40)), .06, .04, .06, .08)
 for w in (1400, 900):
     ph.resize((w, round(ph.height * w / ph.width)), Image.LANCZOS).save(os.path.join(OUT, 'star-footer-m-%d.webp' % w), quality=86, method=6)
-base.save('/tmp/claude-0/-home-claude-repo/1eb0cc2f-95ce-5f1a-8c64-3cfa47139495/scratchpad/sf-clean.png')
 print(full.size, ph.size)

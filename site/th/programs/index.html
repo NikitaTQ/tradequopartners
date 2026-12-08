@@ -394,7 +394,7 @@ html { scroll-snap-type: none; }
 [data-panel-glow] { bottom: 0 !important; height: 45% !important; }
 [data-faq-side] { position: static !important; }
 [data-faq-art] { max-width: 240px !important; margin: 0 auto !important; }
-#faq button p, #faq p[style*="calc("] { padding-left: 20px !important; }
+#faq p[style*="calc("] { padding-left: 20px !important; }
 [data-flip-track] { height: auto !important; }
 [data-flip-anchor] { top: 0 !important; }
 [data-flip-sticky] { position: static !important; height: auto !important; display: flex !important; flex-direction: column !important; gap: 16px; overflow: visible !important; padding: 0 !important; perspective: none !important; }
@@ -519,7 +519,6 @@ html:not(.tq-gb1) .tp-pc .tq-gbtn:not(.tq-gbtn--light) { background: linear-grad
 @media (max-width: 640px) {
 [data-fan-head] { align-items: center !important; text-align: center; }
 [data-fan-head] > * { align-self: center !important; justify-self: center !important; }
-[data-fan-head] p { max-width: 34ch !important; }
 [data-fan-cta] { justify-self: center !important; align-self: center; }
 [data-faq-side] { align-items: center !important; text-align: center; }
 [data-faq-side] > * { align-self: center !important; }
@@ -615,7 +614,6 @@ header nav { gap: 6px !important; }
 [data-faq-grid] { grid-template-columns: minmax(0, 1fr) !important; }
 [data-faq-side] { position: static !important; }
 [data-fan-head] { grid-template-columns: minmax(0, 1fr) !important; }
-[data-fan-head] > p { grid-column: 1 !important; grid-row: 3 !important; justify-self: start !important; }
 }
 @media (min-width: 1025px) {
 #faq [data-faq-grid] { max-width: none !important; width: var(--sp-w); grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important; gap: var(--sp-gap) !important; }
@@ -626,7 +624,7 @@ header nav { gap: 6px !important; }
 @property --tqgx { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
 @property --tqgy { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
 @property --tqgh { syntax: '<number>'; inherits: true; initial-value: 0; }
-.tq-glass, .tp-glass {
+.tq-glass {
   position: relative; isolation: isolate; overflow: hidden; border-radius: 30px;
   background: rgba(255,255,255,.16);
   -webkit-backdrop-filter: blur(10px) saturate(185%) brightness(1.08); backdrop-filter: blur(10px) saturate(185%) brightness(1.08);
@@ -635,25 +633,24 @@ header nav { gap: 6px !important; }
   transform: translateY(calc(var(--tqgh) * -4px));
   transition: --tqgx .35s ease, --tqgy .35s ease, --tqgh .4s ease, transform .4s cubic-bezier(.2, .8, .2, 1);
 }
-html.tq-liquid .tq-glass, html.tq-liquid .tp-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(185%) brightness(1.08); }
-.tq-glass::before, .tp-glass::before {
+html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(185%) brightness(1.08); }
+.tq-glass::before {
   content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.5px; pointer-events: none;
   background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,.15) 30%, rgba(255,255,255,.05) 60%, rgba(255,255,255,.85) 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
 }
-.tq-glass::after, .tp-glass::after {
+.tq-glass::after {
   content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; mix-blend-mode: screen;
   background: radial-gradient(180px 120px at var(--tqgx) var(--tqgy), rgba(255,255,255,calc(.35 + var(--tqgh) * .3)), rgba(255,255,255,0) 70%);
 }
 .tq-glass--row { border-radius: 20px; }
 @media (prefers-reduced-motion: reduce) {
-.tq-glass, .tp-glass { transform: none; transition: none; }
+.tq-glass { transform: none; transition: none; }
 }
 @media (max-width: 640px) {
 header a:has(> img:only-child) { padding: 13px 0; margin: -13px 0; }
 .tp-progdots, .tq-earn__dots { gap: 0 !important; }
 .tp-progdots button, .tq-earn__dots button { width: 44px !important; height: 44px !important; }
-footer p { font-size: 12px !important; }
 }
 [data-film-box] { container-type: inline-size; }
 .tq-head { --g: 36px; position: sticky; top: 0; z-index: 50; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px;
@@ -743,7 +740,6 @@ html.tq-mnav-on .tq-head { transform: none !important; }
 .tq-mnav.is-open .tq-mnav__list li:nth-child(2) { transition-delay: .03s; }
 .tq-mnav.is-open .tq-mnav__list li:nth-child(3) { transition-delay: .06s; }
 .tq-mnav.is-open .tq-mnav__list li:nth-child(4) { transition-delay: .09s; }
-.tq-mnav.is-open .tq-mnav__list li:nth-child(5) { transition-delay: .12s; }
 .tq-mnav__a { display: flex; align-items: center; gap: 18px; min-height: 62px; padding: 8px 10px; box-sizing: border-box; color: #bebec3; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color .2s ease; }
 .tq-mnav__a:hover, .tq-mnav__a:active { color: #fff; }
 .tq-mnav__a:focus-visible { outline: 2px solid #e7131b; outline-offset: -2px; border-radius: 10px; }
@@ -992,9 +988,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tp-hero .tp-h1 > span { display: block; }
 .tp-programs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
 @media (min-width: 961px) {
-.tp-programs { gap: 24px; }
-}
-@media (min-width: 961px) {
 .tp-hero .tp-stage { container-type: inline-size; }
 .tp-programs { --tp-gap: calc(24px + clamp(0px, (100cqw - 1208px) / 2, 24px)); gap: var(--tp-gap); }
 }
@@ -1129,8 +1122,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
   content: ''; position: absolute; inset: 0; z-index: -1; opacity: .55; pointer-events: none;
   background-image: radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 28% 68%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 44% 14%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 63% 38%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 78% 18%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 88% 62%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 8% 84%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 52% 88%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 94% 90%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 36% 42%, #fff 50%, transparent 51%);
 }
-.tp-night .tp-h2 { color: #fff; }
-.tp-night .tp-sub { color: #a7a9ae; }
 .tp-night-sec { padding: var(--tq-half) clamp(8px, 2vw, 24px); }
 .tp-final { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .tp-final__title { margin: 0; color: #fff; }
@@ -1184,9 +1175,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tp-wrap.tp-faq { max-width: none; width: var(--sp-w); grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: var(--sp-gap); }
 .tp-faq__side .tp-h2 { --h2s: var(--sp-h2); }
 .tp-faq__side .tp-sub { max-width: 34em !important; font-size: var(--sp-p); line-height: 1.75; }
-}
-@media (prefers-reduced-motion: reduce) {
-.tp-glass { transition: none; }
 }
 @property --ch { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --cd { syntax: '<number>'; inherits: true; initial-value: 0; }
@@ -1753,7 +1741,7 @@ h1, h2 { line-height: 1.2 !important; }
         <div class="tp-dome" data-dome>
           <div class="tp-dome__stage">
             <img class="tp-dome__poster" data-poster src="../../assets/posters/trust-dome.webp?v=cd64cd2f23" alt="" width="900" height="780" loading="lazy" decoding="async">
-            <iframe class="tp-dome__3d" data-embed data-src="../../embeds/trust-dome.html?lang=th&v=6cb45a8feb" title="ทำไมต้อง TradeQuo" aria-hidden="true" tabindex="-1"></iframe>
+            <iframe class="tp-dome__3d" data-embed data-src="../../embeds/trust-dome.html?lang=th&v=3ac9e253d4" title="ทำไมต้อง TradeQuo" aria-hidden="true" tabindex="-1"></iframe>
           </div>
           <div class="tp-dome__stat" data-stat="tl"><b>800K<i>+</i></b><span>ลูกค้า</span></div>
           <div class="tp-dome__stat" data-stat="tr"><b>4.9<i>★</i></b><span>คะแนน Trustpilot</span></div>
@@ -2018,6 +2006,6 @@ h1, h2 { line-height: 1.2 !important; }
 </div>
 
 <script src="../../assets/js/transition.js?v=f60783e549" defer></script>
-<script src="../../assets/js/landing.js?v=bc67d2cafa" defer></script>
+<script src="../../assets/js/landing.js?v=9a0611f956" defer></script>
 </body>
 </html>

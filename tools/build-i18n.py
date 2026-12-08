@@ -193,7 +193,7 @@ SHORT = {'zh-hans': '简体', 'zh-hant': '繁體'}
 
 
 def switcher(cur, s, slug='', page_id='landing', home=''):
-    # below 1140px the site navigation lives here: the five pages first, then "Language" and the languages
+    # below 1140px the site navigation lives here: the four pages first, then "Language" and the languages
     items = []
     for pid, path, key in NAV:
         if pid == page_id:
@@ -244,7 +244,7 @@ def lang_sheet_items(cur, slug=''):
 
 
 def mnav_links(home, page_id, s):
-    """phones: the menu's five pages, numbered; the page you are on is marked (and takes you back to its top)"""
+    """phones: the menu's four pages, numbered; the page you are on is marked (and takes you back to its top)"""
     out = []
     for i, (pid, path, key) in enumerate(NAV):
         inner = '<span class="tq-mnav__n">%02d</span><span class="tq-mnav__t">%s</span>' % (i + 1, html.escape(s(key)))
@@ -272,7 +272,7 @@ def page_href(home, path):
 
 
 def site_nav(home, page_id):
-    """The header's links to the five pages; the page you are on is marked (and takes you back to its top)."""
+    """The header's links to the four pages; the page you are on is marked (and takes you back to its top)."""
     out = []
     for pid, path, key in NAV:
         if pid == page_id:

@@ -192,7 +192,4 @@ fade(cbig, .06, .06, .05, .05).save(os.path.join(OUT, 'star-scene-console-770.we
 for w in (4334, 2900, 2000, 1400):
     o = bimg if w == bimg.width else bimg.resize((w, round(bimg.height * w / bimg.width)), Image.LANCZOS)
     o.save(os.path.join(OUT, 'star-band-%d.webp' % w), quality=86, method=6)
-bimg.resize((BW, BH), Image.LANCZOS).save('/tmp/claude-0/-home-claude-repo/1eb0cc2f-95ce-5f1a-8c64-3cfa47139495/scratchpad/ss-band.png')
-Image.fromarray(np.clip(scene_np, 0, 255).astype(np.uint8)).save('/tmp/claude-0/-home-claude-repo/1eb0cc2f-95ce-5f1a-8c64-3cfa47139495/scratchpad/ss-clean.png')
-cimg.save('/tmp/claude-0/-home-claude-repo/1eb0cc2f-95ce-5f1a-8c64-3cfa47139495/scratchpad/ss-console.png')
 print(bimg.size, cbig.size)

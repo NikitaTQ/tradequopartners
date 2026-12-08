@@ -177,15 +177,8 @@
       for (const sp of sparks) { let d = Math.abs(th - sp.a) % PI2; if (d > Math.PI) d = PI2 - d; const env = sp.t < 0.12 ? sp.t / 0.12 : Math.pow(Math.max(0, 1 - (sp.t - 0.12) / 0.48), 2); w += 0.04 * env * Math.exp(-d * d / 0.22); }
       return w;
     };
-    const rrect = (x, y, w, h, r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); };
 
     const HEXV = [0, 1, 2, 3, 4, 5].map(i => { const t = -Math.PI / 2 + i * Math.PI / 3; return [Math.cos(t), Math.sin(t)]; });
-    const hex = (s, rr) => {
-      ctx.beginPath(); const v = HEXV;
-      ctx.moveTo((v[5][0] + v[0][0]) / 2 * s, (v[5][1] + v[0][1]) / 2 * s);
-      for (let i = 0; i < 6; i++) { const a = v[i], b = v[(i + 1) % 6]; ctx.arcTo(a[0] * s, a[1] * s, b[0] * s, b[1] * s, rr); }
-      ctx.closePath();
-    };
     const gemDraw = (c, style, s, dark) => {
       const C = dark === 2 ? CRY.red : dark ? CRY.black : CRY.silver, rr = s * 0.1;
       const hx = (S, r) => { c.beginPath(); const v = HEXV; c.moveTo((v[5][0] + v[0][0]) / 2 * S, (v[5][1] + v[0][1]) / 2 * S); for (let i = 0; i < 6; i++) { const a = v[i], b = v[(i + 1) % 6]; c.arcTo(a[0] * S, a[1] * S, b[0] * S, b[1] * S, r); } c.closePath(); };
@@ -354,14 +347,6 @@
         }
         ctx.setLineDash([]);
       }
-      ctx.globalAlpha = 1;
-    };
-    const caption = (th, a, left, right) => {
-      if (a <= 0) return;
-      const y = cy - gh / 2 - 16;
-      ctx.globalAlpha = a; ctx.textBaseline = 'alphabetic';
-      ctx.font = '700 11px Inter, sans-serif'; ctx.letterSpacing = '1.8px'; ctx.fillStyle = th.mute; ctx.textAlign = 'left'; ctx.fillText(left, cx - gw / 2, y);
-      ctx.font = '500 11px Inter, sans-serif'; ctx.letterSpacing = '0px'; ctx.fillStyle = RED; ctx.textAlign = 'right'; ctx.fillText(right, cx + gw / 2, y);
       ctx.globalAlpha = 1;
     };
     const pulse = u => {

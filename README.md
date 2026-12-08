@@ -4,16 +4,20 @@
 
 ```
 site/
-  index.html                 лендинг (Partner Program v2)
-  commission-plans/ dashboard/ marketing-hub/ academy/ success-stories/
-                             концепт-страницы, у каждой свой URL
+  index.html                 главная (английская); programs/ partner-terms/ ib-tools/ — страницы
+  for-influencers/ partner-network/   закрытые страницы (только английский, их прячет netlify/edge-functions/preview.js)
+  ar/ de/ … zh-hant/         те же страницы на остальных 17 языках
+  dashboard/ marketing-hub/ academy/ success-stories/
+                             концепт-страницы, у каждой свой URL (commission-plans/ теперь только редирект)
   embeds/                    3D-блоки и ролики (iframe, грузятся при подходе к экрану)
   vendor/                    three.js и React — свои копии, без внешних CDN
-  assets/css/site.css        стили (перенесены из дизайна один в один; в index.html встроены автоматически)
+  assets/css/*.css           стили: site.css (все страницы), partner.css, network.css, influencers.css; при сборке встраиваются в каждую страницу
   assets/fonts/              шрифты (свои копии Google Fonts, без запросов к Google)
-  assets/js/landing.js       логика лендинга: калькулятор, форма с подписью, FAQ, флип, звёзды…
-  assets/js/transition.js    переход между страницами через лоадер
+  assets/js/landing.js       логика страниц: калькулятор, форма заявки, FAQ, флип, звёзды…
+  assets/js/transition.js    подгрузка следующей страницы при наведении на ссылку
+netlify/edge-functions/      серверные функции: приём заявки (request.js), закрытые страницы (preview.js)
 tools/
+  build-i18n.py              собирает все страницы на 18 языках из шаблонов tools/i18n/
   pages.json                 тексты концепт-страниц
   build-pages.py             пересобирает концепт-страницы из pages.json
 ```
@@ -35,7 +39,7 @@ cd site && python3 -m http.server 8000
 2. В Netlify нажмите **Add new site → Import an existing project → GitHub** и выберите репозиторий. Поля сборки оставьте как есть: Netlify возьмёт их из `netlify.toml`.
 3. Нажмите **Deploy**.
 
-**Вариант 2. Вручную, без GitHub.** Откройте https://app.netlify.com/drop и перетащите туда папку `site/` или архив `tradequo-partners-site.zip`.
+**Вариант 2. Вручную, без GitHub.** Откройте https://app.netlify.com/drop и перетащите туда папку `site/`.
 
 **Домен tradequopartners.com.** В Netlify откройте **Domain management → Add a domain** и добавьте `tradequopartners.com`. Дальше одно из двух:
 - перенесите домен на DNS Netlify: у регистратора замените NS-серверы на те, что покажет Netlify;
@@ -54,6 +58,21 @@ HTTPS (Let's Encrypt) Netlify включит сам.
 - **файлы:** старые картинки карточек (`assets/offer-*.webp`, `assets/programs/link|temple|network|who-slab.webp`, `assets/perks/perk-glass.webp`), ролик прежнего первого экрана IB Tools (`ib-film.js`, `ib-film-phone.mp4/.webp`), неподключённые встройки (`tradequo-film-mobile`, `tradequo-loader`, `tradequo-glass-logo`) и инструменты, которые всё это делали (`tools/ib-film/`, `build-ib-film.mjs`, `render-ib-film.mjs`, `tools/perk-glass/`, `tools/who-slab/`).
 
 Тексты страниц-концептов (`tools/pages.json`) приведены к тому, что уже стоит на сайте (без «traded» / «trading»), чтобы пересборка их не вернула.
+
+**Вторая чистка (8 декабря 2026, по аудиту кода):**
+- **стили:** правила, которые не применяет ни одна страница: `[data-fan-head] p`, `header nav > a.hv-red-bg`, `footer p`, пятый пункт мобильного меню, `#faq button p`, класс `.tp-glass` (его нет ни у одного элемента), `.tp-night .tp-h2/.tp-sub`, `.pf-fan`; объявления, которые ниже в том же блоке перекрыты целиком (`.tp-programs { gap: 24px }`, дубли в `influencers.css`); фоны секций (см. «Фон сайта: один на всё»);
+- **скрипты:**
+  - из `net-move.js` убраны варианты макета, которые страница не использует (blink, flash, drag, mobile, dropx): осталось только `variant="tree"`, файл 49 → 33 КБ;
+  - из `ib-hole.js` убраны три функции рисования, которые никто не вызывает (`rrect`, `hex`, `caption`);
+  - из `net-chain.js` — правило `.base` (подложки больше нет), из `logo-zoom.js` — константа `LZ`;
+- **файлы:** `assets/head/logo.webp` (шапка давно на `logo-partners*.webp`);
+- **инструменты:** `tools/influencers/star_footer.py` и `star_scene.py` сохраняли отладочные картинки в папку одной сессии Claude и на любой другой машине падали — эти строки убраны; в `check-strings.py` и комментариях `build-i18n.py` — актуальные названия (четыре страницы в меню, без Marketing Tools).
+
+**Оставлено, решает владелец** (аудит пометил «проверить»):
+- `site/embeds/tradequo-film.html` + `tradequo-film.app.js` + `vendor/react@18.3.1/` (~440 КБ) — исходник ролика: страницы его не грузят, но по нему снимают видео (`tools/render-film.mjs`).
+- Концепт-страницы `academy/`, `dashboard/`, `marketing-hub/`, `success-stories/` (~180 КБ, `noindex`, ни одна живая страница на них не ссылается).
+- Экспорт 3D-моделей (`GLTFExporter.js`, `OBJExporter.js`, ~96 КБ) — нужен только скрытым кнопкам дизайн-инструмента (`?ui`).
+- Лента всплывающих уведомлений (`assets/js/toasts/*.js`, `startToasts`, ~45 КБ) — выключена по просьбе владельца «пока»; файлы не скачиваются.
 
 ## Что нужно решить до публичного запуска
 
@@ -106,7 +125,7 @@ HTTPS (Let's Encrypt) Netlify включит сам.
 
 ### Логотип возле FAQ — картинка
 
-Стеклянный логотип TradeQuo в левой колонке FAQ на главной — статичный кадр, а не 3D-сцена: `site/assets/faq-logo.webp` (800×744, вдвое больше блока 400×372; прозрачный фон, 79 КБ). Кадр снят со сцены `site/embeds/tradequo-glass-logo.html` в покое, повёрнутой на −0,25 рад, чтобы были видны толщина и фаски, вместе с её фоном (светлые полосы, красное свечение у точки). На странице это обычный `<img>` с подписью `faq.frame`; three.js и WebGL ради него больше не грузятся. Сама сцена осталась в `site/embeds/`: чтобы вернуть её, поставьте вместо картинки прежний `<iframe data-embed data-src="{{root}}embeds/tradequo-glass-logo.html" …>` в `landing.html`. Чтобы переснять кадр: откройте сцену в окне 400×372 с масштабом 2 и «уменьшить движение», выставьте `tqGlassLogo.logo.rotation.y`, отрисуйте и сохраните скриншот с прозрачным фоном в WebP (quality 80, alpha_quality 100: при сжатии прозрачности мягкое свечение идёт полосами).
+Стеклянный логотип TradeQuo в левой колонке FAQ на главной — статичный кадр, а не 3D-сцена: `site/assets/faq-logo.webp` (800×744, вдвое больше блока 400×372; прозрачный фон, 79 КБ). Кадр снят со сцены `site/embeds/tradequo-glass-logo.html` (сама сцена удалена при чистке в ноябре 2026) в покое, повёрнутой на −0,25 рад, чтобы были видны толщина и фаски, вместе с её фоном (светлые полосы, красное свечение у точки). На странице это обычный `<img>` с подписью `faq.frame`; three.js и WebGL ради него больше не грузятся. Сама сцена осталась в `site/embeds/`: чтобы вернуть её, поставьте вместо картинки прежний `<iframe data-embed data-src="{{root}}embeds/tradequo-glass-logo.html" …>` в `landing.html`. Чтобы переснять кадр: откройте сцену в окне 400×372 с масштабом 2 и «уменьшить движение», выставьте `tqGlassLogo.logo.rotation.y`, отрисуйте и сохраните скриншот с прозрачным фоном в WebP (quality 80, alpha_quality 100: при сжатии прозрачности мягкое свечение идёт полосами).
 
 ### Ролик на телефонах
 
@@ -211,6 +230,8 @@ HTTPS (Let's Encrypt) Netlify включит сам.
 
 ## Формулировки: clients, не traders
 
+С 8 декабря 2026 этого слова нет и в коде страниц: ключи `calc.clients`, `calc.clientsUnit`, `cp.earn.clients`, `embed.crys.clients`, атрибуты калькулятора `data-calc-*="clients"`, `id="tq-calc-clients"`. Картинки-заглушки кристаллов (`assets/posters/crystals-<язык>-*.webp`) пересняты (`cd tools && node render-posters.mjs`): на старых ещё было «CLIENT TRADERS».
+
 На всём сайте, на 18 языках, вместо «traders» — «clients» (ноябрь 2026): калькулятор («Lots per client, monthly», «Active clients», «CLIENTS»), карточки на Partner Terms, подписи 3D-блока с кристаллами («800K+ CLIENTS», `embed.crys.traders`), «Rated where clients talk», «Built for people who bring clients» (было «move traders»), «A broker clients trust», мета-описания, уведомления на главной, подпись «CLIENTS» в ролике на главной (`tradequo-film.app.js`, видео перерисовано). Оборот «every lot your clients trade» заменён на «your clients’ market engagement» (шаг «How it works», FAQ на Partner Terms и Partner Programs, подзаголовок главной). Не меняются: названия брендов (TradeQuo, TradingView), внутренние имена в коде (`calc.traders`, `data-calc-val="traders"` — их не видно) и цитаты сторонних отзывов на главной (чужие слова, в кавычках, не правим; отзыв FastBull с «cautious traders» с ноября 2026 заменён другим отзывом FastBull).
 
 ## Формулировки: без trade и trading
@@ -229,7 +250,7 @@ HTTPS (Let's Encrypt) Netlify включит сам.
 
 - `tools/i18n/landing.html`, `programs.html`, `commission.html` — шаблоны. Вместо текста в них ключи `{{ключ}}`, а в атрибутах `{{@ключ}}`. `{{> имя}}` вставляет общий кусок из `tools/i18n/partials/` (шапка, лоадер, веерное меню, футер), `{{faq:префикс:N}}` — N карточек FAQ. `{{lang}}` — язык для атрибута `lang` (`zh-Hans`), `{{code}}` — код языка в путях к файлам (`zh-hans`); кадры-заглушки кристаллов называются по `{{code}}`.
 - `tools/i18n/strings/<язык>.json` — тексты главной и общих частей (меню, футер). Главный файл — `en.json`; если ключа нет в переводе, подставляется английский.
-- `tools/i18n/strings/programs/<язык>.json`, `strings/commission/<язык>.json`, `strings/marketing/<язык>.json` и `strings/ibtools/<язык>.json` — тексты новых страниц.
+- `tools/i18n/strings/programs/<язык>.json`, `strings/commission/<язык>.json` и `strings/ibtools/<язык>.json` (у закрытых страниц — `strings/influencers/` и `strings/network/`, только английский) — тексты новых страниц.
 - Список страниц — `PAGES` в начале `tools/build-i18n.py`; навигация по сайту в шапке — `NAV`, оглавление каждой страницы (веер справа внизу и красное меню на телефоне) — `TOC` там же.
 - `tools/i18n/languages.json` — адреса, названия в переключателе, направление письма.
 - `tools/i18n/TRANSLATION_BRIEF.md` — бриф для переводчиков: тон, глоссарий, ограничения длины.
@@ -318,7 +339,7 @@ HTTPS (Let's Encrypt) Netlify включит сам.
 
 Тексты лежат в `strings/programs/<язык>.json`, стили — раздел «Program cards» в `partner.css`.
 
-Предметы — статичные картинки `site/assets/programs/{link,network,temple}.webp` (прозрачный фон, 2x). Они сняты из макета в его же неподвижных позах: цепь и сеть — сцены TQProgram3D в серебре, храм — MTArt в тёмной теме. Живого 3D в карточках нет.
+Предметы были статичными картинками `site/assets/programs/{link,network,temple}.webp` (прозрачный фон, 2x; удалены при чистке в ноябре 2026, см. «Чистка»). Они сняты из макета в его же неподвижных позах: цепь и сеть — сцены TQProgram3D в серебре, храм — MTArt в тёмной теме. Живого 3D в карточках нет.
 
 Подгонка текста (`startFitWide` в `landing.js`):
 - название переносится раньше, чем дойдёт до предмета (ширина своя у каждой карточки, от `--nf`);
