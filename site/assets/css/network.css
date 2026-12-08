@@ -70,3 +70,39 @@
 
 /* Every branch: the Network insights block, its grey turning white at its foot (the comparison below is on white) */
 .tq-netpage .tq-ibi { background: radial-gradient(40% 50% at 26% 30%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, #e9eaec 0, #e9eaec calc(100% - 160px), #fff 100%); }
+
+/* Move your network (owner's design "Network_Move_Block", 8 December 2026): a card on the page's grey. From 1000px the
+   design's wide card (half the screen's height, at least 440px): the words and the clock on the left, the scene on the
+   right (1 : 1.6); narrower the design's narrow card (72% of the screen's height, 540-680px, at most 560px wide): the
+   words, the scene, the clock in a bar at its foot. The design's DM Sans and Fragment Mono are Inter. */
+.nm-sec { padding: var(--tq-half) clamp(16px, 4vw, 56px); background: #E9EAEC; }
+.nm { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box; overflow: hidden; border-radius: 24px;
+  background: radial-gradient(80% 90% at 65% 60%, #FFFFFF 0%, #EDEEF0 55%, #DCDDE1 100%); box-shadow: 0 0 0 1px rgba(18,22,30,.08);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); grid-template-rows: 1fr auto; grid-template-areas: "top viz" "clock viz";
+  height: 50vh; min-height: 440px; font-family: 'Inter', sans-serif; color: #0A0A0A; }
+@supports (height: 100svh) { .nm { height: 50svh; } }
+.nm__top { grid-area: top; display: flex; flex-direction: column; gap: 14px; padding: 44px 16px 0 48px; min-width: 0; }
+.nm__k { font-size: 11px; font-weight: 500; letter-spacing: .18em; color: #55585F; }
+.nm .nm__h2 { margin: 0; display: flex; flex-wrap: wrap; column-gap: .45em; font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.14; text-transform: uppercase; letter-spacing: -.01em; color: #0A0A0A; max-width: none; }
+.nm__red { flex-basis: 100%; color: #E7131B; }
+.nm__p { margin: 0; font-size: 15px; line-height: 1.5; color: #2E2F33; text-wrap: pretty; }
+.nm__p strong { font-weight: 700; color: #0A0A0A; }
+.nm__viz { grid-area: viz; position: relative; min-width: 0; min-height: 0; }
+.nm__viz net-move { position: absolute; inset: 0; }
+.nm__clock { grid-area: clock; display: grid; grid-template-areas: "lab" "clk" "sub"; row-gap: 6px; padding: 24px 16px 36px 48px; min-width: 0; }
+.nm__lab { grid-area: lab; font-size: 10.5px; letter-spacing: .16em; }
+.nm__clk { grid-area: clk; display: block; min-height: 44px; font-weight: 800; font-size: clamp(48px, 5.3vw, 76px); line-height: .9; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: #0A0A0A; }
+.nm__sub { grid-area: sub; display: block; min-height: 14px; font-size: 10.5px; font-weight: 500; letter-spacing: .14em; color: #55585F; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 999px) {
+  .nm { max-width: 560px; border-radius: 20px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(200px, 1fr) auto; grid-template-areas: "top" "viz" "clock";
+    height: 72vh; min-height: 540px; max-height: 680px; }
+  @supports (height: 100svh) { .nm { height: 72svh; } }
+  .nm__top { gap: 10px; padding: 22px 20px 4px; }
+  .nm__k { font-size: 9.5px; }
+  .nm .nm__h2 { font-size: 20px; }
+  .nm__p { font-size: 14px; }
+  .nm__clock { grid-template-areas: "lab clk" "sub clk"; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; row-gap: 5px; padding: 12px 20px 16px; border-top: 1px solid rgba(10,10,10,.08); }
+  .nm__lab { font-size: 9.5px; align-self: end; }
+  .nm__sub { font-size: 9.5px; letter-spacing: .12em; min-height: 12px; align-self: start; }
+  .nm__clk { font-size: 46px; min-height: 40px; }
+}

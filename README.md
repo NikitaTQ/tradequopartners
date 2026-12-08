@@ -527,10 +527,28 @@ HTTPS (Let's Encrypt) Netlify включит сам.
    - **Нагрузка:** работает только пока блок на экране. В тесте: телефон с замедлением CPU ×4 — 57 кадров/с.
    - При «уменьшить движение» — неподвижный последний кадр.
    - Прежний вариант блока (стекло 22b, `net-flow.js`) снят; его исходник остался в `tools/network/partner-network-22b-design.html`.
-4. **«See what every branch earns you.» (`#branches`)** — блок Network insights с IB Tools (дерево, рейтинг, доход по партнёрам; `ib-insights.js`); кнопка «Explore IB Tools» ведёт на /ib-tools/. Его серый внизу переходит в белый.
-5. **Три шага** (общий блок «How it works»).
-6. **FAQ из 7 вопросов** (`net.faq.*`): глубина сети, доход со своих клиентов, выплаты, видимость партнёров в IB Tools, перенос своей сети, PartnerShield, менеджер.
-7. **Финальный призыв** «Start your partner network»: кнопка регистрации и «Compare partner programs» → /programs/.
+4. **«Any network. Any size. Live in 2 minutes.» (`#move`, с 8 декабря 2026)** — блок по макету владельца «Network_Move_Block» (Claude Design; исходник в `tools/network/move-src/`).
+   - **Карточка:**
+     - слева метка «MOVE YOUR IB NETWORK TO TRADEQUO», заголовок (последняя строка красная), строка «As simple as drag and drop. Sub-IBs, clients and payouts come along as they are.» и часы «TRANSFER TIME»;
+     - справа 3D-сцена на three.js: вся сеть (YOU, Sub-IB 1-го и 2-го уровня, клиенты) стоит на «ANY BROKER», курсор обводит её рамкой «WHOLE NETWORK · ALL LEVELS» и перетаскивает на площадку TradeQuo;
+     - часы тем временем считают 0:00 → 1:58 и краснеют: «DONE · LIVE ON TRADEQUO».
+   - **Код.** Компонент макета перенесён в `site/assets/js/net-move.js` (`<net-move variant="tree" hud="external">`, часы — элементы карточки `[data-nm-clock]`, `[data-nm-sub]`). Тексты — `net.move.*`, стили — `network.css` `.nm`.
+   - **Отличия от макета:**
+     - three.js — копия сайта (`vendor/three@0.184.0`), без CDN; грузится, только когда до блока остаётся 400px прокрутки;
+     - логотипы — файлы `site/assets/network/move/`;
+     - шрифты макета DM Sans и Fragment Mono заменены на Inter;
+     - анимация каждый раз начинается сначала (макет запоминал место в браузере);
+     - при «уменьшить движение» — один кадр: сеть уже на TradeQuo, 1:58;
+     - на сенсорных экранах не больше 1.5× пикселей и тени проще.
+   - **Рисует, только пока блок на экране.** Через 1.2 с после ухода с экрана WebGL-контекст освобождается.
+   - **Раскладка (как в макете):**
+     - от 1000px широкая карточка (половина высоты экрана, не ниже 440px; не шире 1240px);
+     - уже 1000px узкая (72% высоты экрана, 540–680px, не шире 560px): слова, сцена, полоса с часами внизу.
+   - Фон секции — серый #E9EAEC, как у соседних блоков.
+5. **«See what every branch earns you.» (`#branches`)** — блок Network insights с IB Tools (дерево, рейтинг, доход по партнёрам; `ib-insights.js`); кнопка «Explore IB Tools» ведёт на /ib-tools/. Его серый внизу переходит в белый.
+6. **Три шага** (общий блок «How it works»).
+7. **FAQ из 7 вопросов** (`net.faq.*`): глубина сети, доход со своих клиентов, выплаты, видимость партнёров в IB Tools, перенос своей сети, PartnerShield, менеджер.
+8. **Финальный призыв** «Start your partner network»: кнопка регистрации и «Compare partner programs» → /programs/.
 
 Три стеклянные карточки (87% / ∞ tiers / Daily), стоявшие под стеклом, удалены по просьбе владельца 7 декабря 2026 вместе со стилями `.net-card` и ключами `net.pay.1–3.*`.
 
