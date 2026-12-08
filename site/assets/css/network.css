@@ -1,15 +1,13 @@
 /* =============================================================================
    Partner Network (/partner-network/, private, November 2026): this page's own styles. Its blocks are the site's:
    the Sub-IB network and Network insights of IB Tools and the comparison, the FAQ and the closing call (partner.css),
-   the three steps (site.css). The first three blocks sit on IB Tools' grey, the rest on white.
+   the three steps (site.css). All of them sit on the site's one background (site.css, html); none paints its own.
    ============================================================================= */
-.tq-netpage { background: #fff; }
 
 /* the first screen: the owner's logo zoom-out hero (29 November 2026; assets/js/logo-zoom.js draws the scene). One
    screen under the header (88px on desktops, 80px on phones). The design's type: the heading in the headings' face
    (its letters set as the design's, -0.01em), the rest Inter (the design's DM Sans); its dark button with the red tile */
-.nh { --hh: 88px; position: relative; height: calc(100vh - var(--hh)); min-height: 560px; overflow: hidden; color: #0e0e10; font-family: 'Inter', sans-serif;
-  background: radial-gradient(70% 80% at 70% 45%, #d9d9df 0%, rgba(217,217,223,0) 70%), linear-gradient(180deg, #f2f2f5 0%, #e9eaec 100%); }
+.nh { --hh: 88px; position: relative; height: calc(100vh - var(--hh)); min-height: 560px; overflow: hidden; color: #0e0e10; font-family: 'Inter', sans-serif; }
 @supports (height: 100svh) { .nh { height: calc(100svh - var(--hh)); } }
 .nh__viz { position: absolute; inset: 0; display: block; }
 .nh__copy { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(24px, 6vw, 96px); pointer-events: none; }
@@ -41,8 +39,7 @@
 }
 
 /* How a network pays: the heading and the line under it, then the glass of the chain (below) */
-.net-pay { position: relative; overflow: hidden; padding: var(--tq-half) clamp(16px, 4vw, 56px); color: #0a0a0a; font-family: 'Inter', sans-serif;
-  background: radial-gradient(38% 60% at 22% 70%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 70%), radial-gradient(34% 55% at 80% 40%, rgba(255,255,255,.7) 0%, rgba(255,255,255,0) 70%), #e9eaec; }
+.net-pay { position: relative; overflow: hidden; padding: var(--tq-half) clamp(16px, 4vw, 56px); color: #0a0a0a; font-family: 'Inter', sans-serif; }
 .net-pay__in { position: relative; max-width: 1120px; margin: 0 auto; }
 .net-pay__head { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: clamp(30px, 4vw, 52px); text-align: center; }
 .net-pay__h2 { margin: 0; }
@@ -53,11 +50,6 @@
    heading, the line and the picture on one screen), but no narrower than 896px (where the picture's words still read)
    and no wider than 1120px; narrower screens, the whole width; on phones edge to edge (the scenes' bar keeps its own
    16px sides). */
-/* its grey: from the comparison's white above, by the picture the picture's own edge (#E3E5E8), so its edges melt
-   into the block; under the picture the light grey the next block (Network insights) starts on */
-.net-pay.net-pay--flow { background: linear-gradient(180deg, #FFFFFF 0, #E3E5E8 26%, #E3E5E8 calc(100% - var(--tq-half)), #E9EAEC 100%); }
-/* the comparison, second since 7 December 2026, right under the hero: the hero's grey fading into its white */
-.tq-netpage .tq-cmp-sec { background: linear-gradient(180deg, #E9EAEC 0, #FFFFFF var(--tq-half)); }
 .net-chain { display: block; width: 100%; margin: 0 auto; }
 @media (min-width: 901px) {
   .net-pay--flow .net-pay__head { margin-bottom: clamp(20px, 2.2vw, 32px); }
@@ -68,22 +60,17 @@
   .net-chain { width: auto; margin: 0 calc(-1 * clamp(16px, 4vw, 56px)); }
 }
 
-/* Every branch: the Network insights block, its grey turning white at its foot (the comparison below is on white) */
-.tq-netpage .tq-ibi { background: radial-gradient(40% 50% at 26% 30%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 70%), linear-gradient(180deg, #e9eaec 0, #e9eaec calc(100% - 160px), #fff 100%); }
 
 /* Move your network (owner's design "Network_Move_Block", 8 December 2026), with no card: the owner had its grey frame
-   taken off, so the block sits straight on the page's grey and only a soft white light (.nm::before, sized to its
-   nearest sides so it fades out before any edge) stays under the scene. From 1000px the design's wide layout (half the
+   taken off, so the block sits straight on the site's background. From 1000px the design's wide layout (half the
    screen's height, at least 440px): the words and the clock on the left, the scene on the right (1 : 1.6); narrower
    the design's narrow layout (72% of the screen's height, 540-680px, at most 560px wide): the words, the scene, the
    clock under a hairline. The design's DM Sans and Fragment Mono are Inter. */
-.nm-sec { padding: var(--tq-half) clamp(16px, 4vw, 56px); background: #E9EAEC; }
-.nm { position: relative; isolation: isolate; width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box;
+.nm-sec { padding: var(--tq-half) clamp(16px, 4vw, 56px); }
+.nm { position: relative; width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); grid-template-rows: 1fr auto; grid-template-areas: "top viz" "clock viz";
   height: 50vh; min-height: 440px; font-family: 'Inter', sans-serif; color: #0A0A0A; }
 @supports (height: 100svh) { .nm { height: 50svh; } }
-.nm::before { content: ""; position: absolute; z-index: -1; inset: -64px -48px; pointer-events: none;
-  background: radial-gradient(closest-side at 64% 56%, #FFFFFF 0%, rgba(255,255,255,.82) 38%, rgba(255,255,255,0) 100%); }
 .nm__top { grid-area: top; display: flex; flex-direction: column; gap: 14px; padding: 44px 16px 0 48px; min-width: 0; }
 .nm__k { font-size: 11px; font-weight: 500; letter-spacing: .18em; color: #55585F; }
 .nm .nm__h2 { margin: 0; display: flex; flex-wrap: wrap; column-gap: .45em; font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.14; text-transform: uppercase; letter-spacing: -.01em; color: #0A0A0A; max-width: none; }
@@ -100,7 +87,6 @@
   .nm { max-width: 560px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(200px, 1fr) auto; grid-template-areas: "top" "viz" "clock";
     height: 72vh; min-height: 540px; max-height: 680px; }
   @supports (height: 100svh) { .nm { height: 72svh; } }
-  .nm::before { inset: -40px -16px; background: radial-gradient(closest-side at 50% 58%, #FFFFFF 0%, rgba(255,255,255,.82) 38%, rgba(255,255,255,0) 100%); }
   .nm__top { gap: 10px; padding: 22px 20px 4px; }
   .nm__k { font-size: 9.5px; }
   .nm .nm__h2 { font-size: 20px; }
