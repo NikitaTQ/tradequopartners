@@ -857,10 +857,10 @@
       /* scripts from a template do not run: each is made again, in order (the CRM's sizing script, then its embed) */
       scripts.forEach((old) => { const s = document.createElement('script'); [...old.attributes].forEach((a) => s.setAttribute(a.name, a.value)); s.textContent = old.textContent; old.replaceWith(s); });
     };
-    if (!/[?&]form=native(&|$)/.test(location.search)) {
-      fetch('/api/request', { headers: { Accept: 'application/json' }, cache: 'no-store' })
-        .then((r) => (r.ok ? r.json() : { ready: false })).then((d) => { if (!d || !d.ready) useCrmForm(); }, useCrmForm);
-    }
+    /* the CRM's own form (GoHighLevel "TQP-IB") always, at once (owner's wish, 11 December 2026: its submissions stay
+       the CRM's form submissions, with the automations on them), without first asking /api/request; the page's own
+       form only with ?form=native (a test) */
+    if (!/[?&]form=native(&|$)/.test(location.search)) useCrmForm();
     const done = $('[data-form-done]', stage);
     const envBtn = $('.tq-env', form);
     /* copy comes from the page so every language build carries its own */

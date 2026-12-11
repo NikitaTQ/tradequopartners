@@ -1267,6 +1267,10 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tq-ghl-skel i, .tq-ghl-skel b { animation: none; }
 }
 </style>
+<!-- the request form is the CRM's (GoHighLevel): its hosts are opened while the page loads, so the form comes sooner -->
+<link rel="preconnect" href="https://api.leadconnectorhq.com">
+<link rel="preconnect" href="https://link.msgsndr.com">
+<link rel="dns-prefetch" href="https://stcdn.leadconnectorhq.com">
 <!-- three.js for Infinite Flow (further down, in its own frame), fetched while this page loads, at low priority: the frame
      then finds it in the cache and is live by the time anyone scrolls to it -->
 <link rel="preload" href="../vendor/three@0.184.0/three.core.min.js" as="fetch" crossorigin fetchpriority="low">
@@ -1477,6 +1481,13 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
               <button type="submit" class="tq-env tq-env--fill" aria-label="Надіслати"><span class="tq-env__txt">Надіслати</span><span class="tq-env__mail" aria-hidden="true"><span class="tq-env__back"></span><span class="tq-env__flap-open"></span><span class="tq-env__bill">$</span><span class="tq-env__front"></span><span class="tq-env__flap"></span><span class="tq-env__seal"></span></span></button>
             </div>
           </form>
+          <script>/* the CRM's form (GoHighLevel "TQP-IB") in place at once, as the page is read: its iframe starts loading here, not
+   after the whole page and landing.js (owner's wish, 11 December 2026: the CRM's own form, coming as soon as it can).
+   ?form=native keeps the page's own form (a test). */
+(function(){if(/[?&]form=native(&|$)/.test(location.search))return;var f=document.querySelector('form[data-agreement]'),t=f&&f.querySelector('template[data-ghl-tpl]');if(!t)return;
+f.querySelectorAll('[data-native]').forEach(function(n){n.hidden=true;n.style.display='none';});
+var fr=t.content.cloneNode(true),ss=[].slice.call(fr.querySelectorAll('script'));f.insertBefore(fr,f.querySelector('[data-commit]'));t.remove();
+ss.forEach(function(o){var s=document.createElement('script');[].slice.call(o.attributes).forEach(function(a){s.setAttribute(a.name,a.value);});s.textContent=o.textContent;o.replaceWith(s);});})();</script>
           <!-- Success screen after the form is sent (Partner_Form_Success design). Hidden until the
                envelope has left the button and the server has taken the request (startForm in landing.js);
                it then takes the form's place and builds up piece by piece. -->
@@ -1990,6 +2001,6 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
 </div>
 
 <script src="../assets/js/transition.js?v=f60783e549" defer></script>
-<script src="../assets/js/landing.js?v=9a0611f956" defer></script>
+<script src="../assets/js/landing.js?v=d5828f067b" defer></script>
 </body>
 </html>
