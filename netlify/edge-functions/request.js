@@ -14,9 +14,8 @@
 //
 // What is read: name, email, phone (+ its country code), the visit's utm_* tags, the page and its language; a filled
 // hidden "bot-field" (bots fill every field) is answered "ok" and dropped. Nothing is stored here.
-// Guards (technical audit, 8 December 2026): a POST from another site (its Origin is not this site's own host) is
-// refused, so no other page can make its visitors' browsers create contacts; a body over 16 KB is refused; only the
-// CRM's status is logged, never what it answered (it can hold the visitor's email or phone).
+// Only the CRM's status is logged, never what it answered (it can hold the visitor's email or phone). (The audit's
+// Origin check and 16 KB limit were taken out again on the owner's wish, 11 December 2026.)
 
 const env = (k) => {
   try { return (globalThis.Netlify && Netlify.env.get(k)) || Deno.env.get(k) || ''; } catch (e) { return ''; }
@@ -35,15 +34,11 @@ export default async (request, context) => {
   const ready = !!(hook || (token && location));
   if (request.method === 'GET') return json(200, { ready });
   if (request.method !== 'POST') return json(405, { ok: false });
-  const origin = request.headers.get('origin');
-  if (origin) { let same = false; try { same = new URL(origin).host === new URL(request.url).host; } catch (e) {} if (!same) return json(403, { ok: false }); }
-  if ((+request.headers.get('content-length') || 0) > 16384) return json(413, { ok: false });
 
   /* the fields, from the page's form (urlencoded) or JSON */
   let f = {};
   try {
     const type = request.headers.get('content-type') || '', text = await request.text();
-    if (text.length > 16384) return json(413, { ok: false });
     f = type.includes('application/json') ? JSON.parse(text) : Object.fromEntries(new URLSearchParams(text));
   } catch (e) { return json(400, { ok: false }); }
   if (!f || typeof f !== 'object' || Array.isArray(f)) return json(400, { ok: false });
