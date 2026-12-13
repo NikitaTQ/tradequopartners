@@ -51,6 +51,7 @@ try{if(localStorage.getItem('tqNoTranslate')){var d=document.documentElement,m=d
 <script>/* UTM tags from the link the visitor came by, kept 30 days (cookie tq_utm, set here and again by the server: netlify/edge-functions/utm.js) and sent with the form (README: UTM); the server is called only when the link has tags, and a cookie that would pass ~3.5 KB (long non-Latin tags) keeps 60 characters a tag */
 try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(n){var v=q.get(n);if(v){u[n]=v.slice(0,200);h=1}});if(h){var c=encodeURIComponent(JSON.stringify(u));if(c.length>3500){for(var k in u)u[k]=u[k].slice(0,60);c=encodeURIComponent(JSON.stringify(u))}document.cookie='tq_utm='+c+';max-age=2592000;path=/;SameSite=Lax'+(location.protocol=='https:'?';Secure':'');if(window.fetch)fetch('/api/utm?'+new URLSearchParams(u),{keepalive:true}).catch(function(){})}}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2?v=f11d729bb0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-latin-ext.woff2?v=cf3eb50fb2" as="font" type="font/woff2" crossorigin>
 <style id="site-css" data-prefix="../">
 @font-face {
   font-family: 'Inter';
@@ -116,10 +117,16 @@ html:lang(ja) { --h1f: 'TQ H1 Dela Gothic One'; --h2f: 'TQ H2 Dela Gothic One'; 
 html:lang(ko) { --h1f: 'TQ H1 Black Han Sans'; --h2f: 'TQ H2 Black Han Sans'; }
 html:lang(zh-Hans) { --h1f: 'TQ H1 ZCOOL SC'; --h2f: 'TQ H2 ZCOOL SC'; }
 html:lang(zh-Hant) { --h1f: 'TQ H1 Noto TC'; --h2f: 'TQ H2 Noto TC'; }
-.tq-h1 { --h1s: clamp(22px, 3.1vw, 44px); max-width: 100%; padding-inline-start: .15em; font-family: var(--h1f), 'Inter', sans-serif; font-size: calc(var(--h1s) * var(--h1k, 1));
+@font-face { font-family: 'TQ Head Stand-in'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 131.8%; }
+@font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 124.7%; unicode-range: U+0000-03FF, U+1E00-1FFF, U+2000-2BFF; }
+@font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 130.5%; unicode-range: U+0400-052F; }
+html { --hfb: 'TQ Head Stand-in'; }
+html:lang(uk), html:lang(vi), html:lang(ro) { --hfb: 'TQ Head Stand-in U'; }
+html:lang(ar), html:lang(th), html:lang(ja), html:lang(ko), html:lang(zh) { --hfb: 'Inter'; }
+.tq-h1 { --h1s: clamp(22px, 3.1vw, 44px); max-width: 100%; padding-inline-start: .15em; font-family: var(--h1f), var(--hfb), 'Inter', sans-serif; font-size: calc(var(--h1s) * var(--h1k, 1));
   font-weight: 700; font-synthesis: none; line-height: 1.12; letter-spacing: .15em; text-transform: uppercase; text-wrap: balance; }
 :lang(ar) .tq-h1, :lang(th) .tq-h1, :lang(ja) .tq-h1, :lang(ko) .tq-h1, :lang(zh) .tq-h1 { --h1k: 1.45; padding-inline-start: 0; text-transform: none; }
-.tq-h2 { --h2s: clamp(20px, 2.1vw, 30px); max-width: 100%; padding-inline-start: .15em; font-family: var(--h2f), 'Inter', sans-serif; font-size: calc(var(--h2s) * var(--h2k, 1));
+.tq-h2 { --h2s: clamp(20px, 2.1vw, 30px); max-width: 100%; padding-inline-start: .15em; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-size: calc(var(--h2s) * var(--h2k, 1));
   font-weight: 700; font-synthesis: none; line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; text-wrap: balance; }
 :lang(ar) .tq-h2, :lang(th) .tq-h2, :lang(ja) .tq-h2, :lang(ko) .tq-h2, :lang(zh) .tq-h2 { --h2k: 1.3; padding-inline-start: 0; text-transform: none; }
 html, body { margin: 0; padding: 0; background: #ffffff; }
@@ -1359,7 +1366,28 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
   <section id="signup" data-screen-label="Hero — sign up" style="position: relative; padding: clamp(10px, 1.6vw, 22px) clamp(16px, 4vw, 56px) var(--tq-half);">
     <div data-hero-intro="" style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;">
       <h1 class="tq-h1" data-fitw style="margin: 0; color: #0a0a0a;">Până la 87% din spread. Plăți <span style="color: #e7131b;">zilnice.</span></h1>
-      <p data-sub2="" style="margin: 0; max-width: 60ch; font-size: 22px; line-height: 1.5; color: #5b5b5b; text-wrap: pretty;">Recomandă clienți către TradeQuo și câștigă din activitatea lor pe piețe. Comisioanele se decontează zilnic, cu urmărire în timp real și fără taxe de plată.</p>
+      <!-- the line under the H1 in two lines from the first paint: landing.js (startTwoLine) narrows every such line to two,
+           but only after the whole page, by when the first screen has been drawn, and in longer languages this one went from
+           three lines to two and pulled the request card up (technical audit, December 2026). The same steps run here, from
+           inside the line before its words are read (its words, plain, in data-t), so it is never drawn at the wrong width;
+           landing.js measures it again later, with the fonts in. -->
+      <p data-sub2="" data-t="Recomandă clienți către TradeQuo și câștigă din activitatea lor pe piețe. Comisioanele se decontează zilnic, cu urmărire în timp real și fără taxe de plată." style="margin: 0; max-width: 60ch; font-size: 22px; line-height: 1.5; color: #5b5b5b; text-wrap: pretty;"><script>(function(){var sc=document.currentScript,el=sc.parentElement;
+try{var rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,base=parseFloat(getComputedStyle(el).fontSize),room=el.parentElement.clientWidth;
+el.dataset.mw0=el.style.maxWidth||'';el.dataset.fs0=el.style.fontSize||'';
+/* 12% to spare: measured this early, the words may still be in the system's font (Inter, or its Latin-extended or
+   Vietnamese file, is on its way), which is up to ~9% narrower, and a line cut at exactly half would break into three once
+   Inter comes; landing.js evens the two lines out later, with the fonts in (the line keeps its two lines) */
+var ink=1.12;
+var m=document.createElement('span');m.textContent=el.dataset.t;el.appendChild(m);
+var put=function(k,v){if(v)el.style.setProperty(k,v,'important');else el.style.removeProperty(k);};
+var lines=function(){var lh=parseFloat(getComputedStyle(el).lineHeight);return lh?Math.round(el.offsetHeight/lh):0;};
+var ks=[1,.95,.9,.85,.8,.75,.7,.65],ok=false;
+for(var i=0;i<ks.length&&room;i++){var k=ks[i];if(base*k<15)break;if(k<1)put('font-size',(base*k).toFixed(1)+'px');
+m.style.whiteSpace='nowrap';put('max-width','none');var one=m.offsetWidth;m.style.whiteSpace='';
+var w=Math.min(one/2*ink+8,room);put('max-width',(w/rem).toFixed(2)+'rem');for(var j=0;j<12&&lines()>2&&w<room;j++){w=Math.min(room,w+one*.03);put('max-width',(w/rem).toFixed(2)+'rem');}
+if(lines()<=2){ok=true;break;}}
+if(!ok){el.style.removeProperty('font-size');if(el.dataset.fs0)el.style.fontSize=el.dataset.fs0;el.style.removeProperty('max-width');if(el.dataset.mw0)el.style.maxWidth=el.dataset.mw0;}
+m.remove();}catch(e){}sc.remove();})();</script>Recomandă clienți către TradeQuo și câștigă din activitatea lor pe piețe. Comisioanele se decontează zilnic, cu urmărire în timp real și fără taxe de plată.</p>
     </div>
 
     <div data-hero-panel="" style="position: relative; max-width: 1240px; margin: clamp(16px, 2vw, 26px) auto 0; padding: clamp(24px, 3.5vw, 48px) clamp(16px, 3vw, 40px) clamp(48px, 7vw, 96px); border-radius: clamp(28px, 4vw, 48px); background: linear-gradient(160deg, #f4f4f5 0%, #ececee 100%); overflow: hidden;">

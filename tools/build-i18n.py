@@ -351,6 +351,9 @@ for page in PAGES:
         root = root_of(lang, slug)
         home = '../' if slug else ''
         faces, preload = font_css(lang.get('script'), root)
+        if code in ('tr', 'pl', 'ro'):   # their letters (ş ğ İ, ą ę ł, ă ș ț) are in Inter's Latin-extended file: fetched
+            # with the page, so the first screen's lines are measured and broken with them (technical audit, December 2026)
+            preload += '\n<link rel="preload" href="%sassets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>' % root
         hreflang = '\n'.join('<link rel="alternate" hreflang="%s" href="%s">' % (t['hreflang'], url_of(t, slug)) for t in page['built'])
         hreflang += '\n<link rel="alternate" hreflang="x-default" href="%s">' % url_of(languages[0], slug)
         system = {

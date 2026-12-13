@@ -50,7 +50,28 @@
   <section id="signup" data-screen-label="Hero — sign up" style="position: relative; padding: clamp(10px, 1.6vw, 22px) clamp(16px, 4vw, 56px) var(--tq-half);">
     <div data-hero-intro="" style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;">
       <h1 class="tq-h1" data-fitw style="margin: 0; color: #0a0a0a;">{{hero.h1}}</h1>
-      <p data-sub2="" style="margin: 0; max-width: 60ch; font-size: 22px; line-height: 1.5; color: #5b5b5b; text-wrap: pretty;">{{hero.sub}}</p>
+      <!-- the line under the H1 in two lines from the first paint: landing.js (startTwoLine) narrows every such line to two,
+           but only after the whole page, by when the first screen has been drawn, and in longer languages this one went from
+           three lines to two and pulled the request card up (technical audit, December 2026). The same steps run here, from
+           inside the line before its words are read (its words, plain, in data-t), so it is never drawn at the wrong width;
+           landing.js measures it again later, with the fonts in. -->
+      <p data-sub2="" data-t="{{@hero.sub}}" style="margin: 0; max-width: 60ch; font-size: 22px; line-height: 1.5; color: #5b5b5b; text-wrap: pretty;"><script>(function(){var sc=document.currentScript,el=sc.parentElement;
+try{var rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,base=parseFloat(getComputedStyle(el).fontSize),room=el.parentElement.clientWidth;
+el.dataset.mw0=el.style.maxWidth||'';el.dataset.fs0=el.style.fontSize||'';
+/* 12% to spare: measured this early, the words may still be in the system's font (Inter, or its Latin-extended or
+   Vietnamese file, is on its way), which is up to ~9% narrower, and a line cut at exactly half would break into three once
+   Inter comes; landing.js evens the two lines out later, with the fonts in (the line keeps its two lines) */
+var ink=1.12;
+var m=document.createElement('span');m.textContent=el.dataset.t;el.appendChild(m);
+var put=function(k,v){if(v)el.style.setProperty(k,v,'important');else el.style.removeProperty(k);};
+var lines=function(){var lh=parseFloat(getComputedStyle(el).lineHeight);return lh?Math.round(el.offsetHeight/lh):0;};
+var ks=[1,.95,.9,.85,.8,.75,.7,.65],ok=false;
+for(var i=0;i<ks.length&&room;i++){var k=ks[i];if(base*k<15)break;if(k<1)put('font-size',(base*k).toFixed(1)+'px');
+m.style.whiteSpace='nowrap';put('max-width','none');var one=m.offsetWidth;m.style.whiteSpace='';
+var w=Math.min(one/2*ink+8,room);put('max-width',(w/rem).toFixed(2)+'rem');for(var j=0;j<12&&lines()>2&&w<room;j++){w=Math.min(room,w+one*.03);put('max-width',(w/rem).toFixed(2)+'rem');}
+if(lines()<=2){ok=true;break;}}
+if(!ok){el.style.removeProperty('font-size');if(el.dataset.fs0)el.style.fontSize=el.dataset.fs0;el.style.removeProperty('max-width');if(el.dataset.mw0)el.style.maxWidth=el.dataset.mw0;}
+m.remove();}catch(e){}sc.remove();})();</script>{{hero.sub}}</p>
     </div>
 
     <div data-hero-panel="" style="position: relative; max-width: 1240px; margin: clamp(16px, 2vw, 26px) auto 0; padding: clamp(24px, 3.5vw, 48px) clamp(16px, 3vw, 40px) clamp(48px, 7vw, 96px); border-radius: clamp(28px, 4vw, 48px); background: linear-gradient(160deg, #f4f4f5 0%, #ececee 100%); overflow: hidden;">
