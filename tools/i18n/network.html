@@ -65,7 +65,19 @@
       </div>
     </section>
 
-    <!-- Move your network (owner's design "Network_Move_Block", 8 December 2026), fourth: a card, on the left the
+    <!-- Where to find Sub-IBs (owner's design "Sub-IB Compass", 13 December 2026), fourth: the heading (its second line
+         red) and the line, then the design's picture, the compass round YOU, its blades turning a step at a time; the
+         red one points at a kind of partner, named on the card over the pin (assets/js/net-compass.js; the layers:
+         tools/network/compass_scene.py). A tap on the dial shows the next kind. network.css .nc -->
+    <section id="find" class="nc" data-screen-label="Partner Network · Find partners">
+      <div class="nc__head">
+        <h2 class="tq-h2 nc__h2">{{net.find.h1}}<br><span class="nc__red">{{net.find.h2}}</span></h2>
+        <p class="tp-sub nc__sub">{{net.find.sub}}</p>
+      </div>
+      <net-compass class="nc__dial" data-next="{{@net.find.next}}" data-c0="{{@net.find.c0}}" data-c1="{{@net.find.c1}}" data-c2="{{@net.find.c2}}" data-c3="{{@net.find.c3}}" data-c4="{{@net.find.c4}}" data-c5="{{@net.find.c5}}"></net-compass>
+    </section>
+
+    <!-- Move your network (owner's design "Network_Move_Block", 8 December 2026), fifth: a card, on the left the
          eyebrow, the heading (its last line red), the line and the transfer clock; on the right the three.js scene
          (assets/js/net-move.js) where the whole network is dragged from any broker onto TradeQuo while the clock counts
          to 1:58. Under 1000px the design's narrow card: the words, the scene, the clock in a bar at the foot.
@@ -174,5 +186,6 @@
 <script src="{{root}}assets/js/logo-zoom.js" defer></script>
 <script src="{{root}}assets/js/net-chain.js" defer></script>
 <script src="{{root}}assets/js/net-move.js" defer></script>
+<script src="{{root}}assets/js/net-compass.js" defer></script>
 </body>
 </html>
