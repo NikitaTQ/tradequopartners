@@ -33,6 +33,29 @@
     Cache-Control = "public, max-age=31536000, immutable"
     X-Robots-Tag = "noindex"
 
+# The concept pages (academy, dashboard, marketing-hub, success-stories) were taken off the site "for now" (owner's wish,
+# 13 December 2026): an old link lands on Partner Programs. 302, not 301, so browsers don't keep it if they come back
+# (tools/build-pages.py rebuilds them from tools/pages.json; then these four rules go).
+[[redirects]]
+  from = "/academy/*"
+  to = "/programs/"
+  status = 302
+
+[[redirects]]
+  from = "/dashboard/*"
+  to = "/programs/"
+  status = 302
+
+[[redirects]]
+  from = "/marketing-hub/*"
+  to = "/programs/"
+  status = 302
+
+[[redirects]]
+  from = "/success-stories/*"
+  to = "/programs/"
+  status = 302
+
 # The Commission Plans concept page became the translated commission plan page.
 [[redirects]]
   from = "/commission-plans/*"

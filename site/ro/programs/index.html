@@ -51,6 +51,7 @@ try{if(localStorage.getItem('tqNoTranslate')){var d=document.documentElement,m=d
 <script>/* UTM tags from the link the visitor came by, kept 30 days (cookie tq_utm, set here and again by the server: netlify/edge-functions/utm.js) and sent with the form (README: UTM); the server is called only when the link has tags, and a cookie that would pass ~3.5 KB (long non-Latin tags) keeps 60 characters a tag */
 try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(n){var v=q.get(n);if(v){u[n]=v.slice(0,200);h=1}});if(h){var c=encodeURIComponent(JSON.stringify(u));if(c.length>3500){for(var k in u)u[k]=u[k].slice(0,60);c=encodeURIComponent(JSON.stringify(u))}document.cookie='tq_utm='+c+';max-age=2592000;path=/;SameSite=Lax'+(location.protocol=='https:'?';Secure':'');if(window.fetch)fetch('/api/utm?'+new URLSearchParams(u),{keepalive:true}).catch(function(){})}}catch(e){}</script>
 <link rel="preload" href="../../assets/fonts/inter-latin.woff2?v=f11d729bb0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-latin-ext.woff2?v=cf3eb50fb2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/h1/unbounded-h2.woff2?v=19b12705b2" as="font" type="font/woff2" crossorigin>
 <style id="site-css" data-prefix="../../">
 @font-face {
@@ -117,10 +118,16 @@ html:lang(ja) { --h1f: 'TQ H1 Dela Gothic One'; --h2f: 'TQ H2 Dela Gothic One'; 
 html:lang(ko) { --h1f: 'TQ H1 Black Han Sans'; --h2f: 'TQ H2 Black Han Sans'; }
 html:lang(zh-Hans) { --h1f: 'TQ H1 ZCOOL SC'; --h2f: 'TQ H2 ZCOOL SC'; }
 html:lang(zh-Hant) { --h1f: 'TQ H1 Noto TC'; --h2f: 'TQ H2 Noto TC'; }
-.tq-h1 { --h1s: clamp(22px, 3.1vw, 44px); max-width: 100%; padding-inline-start: .15em; font-family: var(--h1f), 'Inter', sans-serif; font-size: calc(var(--h1s) * var(--h1k, 1));
+@font-face { font-family: 'TQ Head Stand-in'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 131.8%; }
+@font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 124.7%; unicode-range: U+0000-03FF, U+1E00-1FFF, U+2000-2BFF; }
+@font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 130.5%; unicode-range: U+0400-052F; }
+html { --hfb: 'TQ Head Stand-in'; }
+html:lang(uk), html:lang(vi), html:lang(ro) { --hfb: 'TQ Head Stand-in U'; }
+html:lang(ar), html:lang(th), html:lang(ja), html:lang(ko), html:lang(zh) { --hfb: 'Inter'; }
+.tq-h1 { --h1s: clamp(22px, 3.1vw, 44px); max-width: 100%; padding-inline-start: .15em; font-family: var(--h1f), var(--hfb), 'Inter', sans-serif; font-size: calc(var(--h1s) * var(--h1k, 1));
   font-weight: 700; font-synthesis: none; line-height: 1.12; letter-spacing: .15em; text-transform: uppercase; text-wrap: balance; }
 :lang(ar) .tq-h1, :lang(th) .tq-h1, :lang(ja) .tq-h1, :lang(ko) .tq-h1, :lang(zh) .tq-h1 { --h1k: 1.45; padding-inline-start: 0; text-transform: none; }
-.tq-h2 { --h2s: clamp(20px, 2.1vw, 30px); max-width: 100%; padding-inline-start: .15em; font-family: var(--h2f), 'Inter', sans-serif; font-size: calc(var(--h2s) * var(--h2k, 1));
+.tq-h2 { --h2s: clamp(20px, 2.1vw, 30px); max-width: 100%; padding-inline-start: .15em; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-size: calc(var(--h2s) * var(--h2k, 1));
   font-weight: 700; font-synthesis: none; line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; text-wrap: balance; }
 :lang(ar) .tq-h2, :lang(th) .tq-h2, :lang(ja) .tq-h2, :lang(ko) .tq-h2, :lang(zh) .tq-h2 { --h2k: 1.3; padding-inline-start: 0; text-transform: none; }
 html, body { margin: 0; padding: 0; background: #ffffff; }
