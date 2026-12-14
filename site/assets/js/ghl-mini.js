@@ -1,7 +1,8 @@
 /* Mini request forms (owner's GoHighLevel form "TQP-IB - Mini", 14 December 2026): the CRM's own form in its iframe, its
  * fields, button and thank-you screen made in the CRM; requests go into the same funnel as the home page's form.
  *
- * <div class="tq-mini" data-ghl-mini="<form id>" data-ghl-name="<form name>"> (site.css .tq-mini): the iframe goes in
+ * <div class="tq-mini" data-ghl-mini="<form id>" data-ghl-name="<form name>"><div class="tq-mini__in">placeholders</div>
+ * </div> (site.css .tq-mini: the card; .tq-mini__in: the form's room): the iframe goes in
  * when the block is 1200px away, so the CRM's form is usually drawn before it is seen and costs nothing at the page's
  * load. As on the home page: the tags of the link the visitor came by in the last 30 days (cookie tq_utm,
  * partials/head.html) and in this page's address go into the form's address, so the CRM records where the request came
@@ -30,7 +31,8 @@
     const id = box.dataset.ghlMini, name = box.dataset.ghlName || '', K = 'tq_ghl_mini_' + id;
     let last = 0;
     try { last = +localStorage.getItem(K) || 0; } catch (e) { /* private mode */ }
-    if (last > 120 && last < 1600) box.style.height = last + 'px';
+    const room = box.querySelector('.tq-mini__in') || box;
+    if (last > 120 && last < 1600) room.style.height = last + 'px';
 
     const f = document.createElement('iframe');
     const at = {
@@ -43,7 +45,7 @@
     f.style.height = (box.dataset.ghlHeight || 851) + 'px';
 
     let ready = false, h0 = 0, t = 0;
-    const fit = () => { const h = f.offsetHeight; if (h >= 120) box.style.height = h + 'px'; };
+    const fit = () => { const h = f.offsetHeight; if (h >= 120) room.style.height = h + 'px'; };
     const show = () => {
       if (ready) return;
       ready = true;
@@ -63,7 +65,8 @@
 
     const q = tags();
     f.src = 'https://api.leadconnectorhq.com/widget/form/' + id + (q ? '?' + q : '');
-    box.appendChild(f);
+    f.setAttribute('allowtransparency', 'true');
+    room.appendChild(f);
     if (!document.querySelector('script[src="' + EMBED + '"]')) {
       const s = document.createElement('script');
       s.src = EMBED; s.async = true;
@@ -71,9 +74,11 @@
     }
   };
 
-  if (!('IntersectionObserver' in window)) { boxes.forEach(put); return; }
+  if (!('IntersectionObserver' in window)) { boxes.forEach((b) => { put(b); b.classList.add('is-seen'); }); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { io.unobserve(e.target); put(e.target); }
   }), { rootMargin: '1200px 0px' });
-  boxes.forEach((b) => io.observe(b));
+  /* the card's light band sweeps only while the card is on screen */
+  const seen = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-seen', e.isIntersecting)));
+  boxes.forEach((b) => { io.observe(b); seen.observe(b); });
 })();
