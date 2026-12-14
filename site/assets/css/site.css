@@ -1526,6 +1526,18 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 
 /* the home form's placeholders while the CRM's form loads (landing.html, data-ghl-box): field-like bars in the card's
    style, a light sweeping over them; they fade out as the form comes in */
+/* Mini request form (ghl-mini.js): the CRM's iframe as wide as the design's form (600px), the room held while it loads,
+   with field-like placeholders in the design's look (grey fields, the agree line and the round button) */
+.tq-mini { position: relative; max-width: 600px; height: 300px; margin: clamp(40px, 5vw, 64px) auto 0; overflow: hidden; transition: height .35s cubic-bezier(.2,.8,.2,1); }
+.tq-mini iframe { display: block; width: 100%; border: 0; border-radius: 8px; opacity: 0; transition: opacity .45s ease; }
+.tq-mini.is-on iframe { opacity: 1; }
+.tq-mini__skel { position: absolute; left: 0; right: 0; top: 0; z-index: 1; display: flex; flex-direction: column; gap: 20px; transition: opacity .45s ease; pointer-events: none; }
+.tq-mini.is-on .tq-mini__skel { opacity: 0; }
+.tq-mini__skel b { display: block; height: 55px; border-radius: 12px; background: #F5F5F5; }
+.tq-mini__skel span { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.tq-mini__skel i { display: block; width: 52%; height: 14px; border-radius: 4px; background: #F2F2F2; }
+.tq-mini__skel u { display: block; flex: none; width: 200px; height: 48px; border-radius: 24px; background: #F3E3DF; }
+@media (max-width: 560px) { .tq-mini__skel u { width: 150px; } }
 .tq-ghl-skel { position: absolute; left: 0; right: 0; top: 0; z-index: 1; display: flex; flex-direction: column; gap: 10px; padding: 8px 2px; transition: opacity .45s ease; pointer-events: none; }
 .tq-ghl-skel i { display: block; width: 34%; height: 9px; margin-top: 8px; border-radius: 2px; background: #e2e2de; }
 .tq-ghl-skel b { display: block; height: 48px; border: 1px solid #dcdcd8; border-radius: 6px; background: #fff; }
