@@ -22,6 +22,13 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# the heading face for the GoHighLevel request form (tools/ghl/mini-form.css): that form is on GHL's own site, and a
+# font from another site loads only if it says it may
+[[headers]]
+  for = "/assets/fonts/ghl/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
 [[headers]]
   for = "/vendor/*"
   [headers.values]
