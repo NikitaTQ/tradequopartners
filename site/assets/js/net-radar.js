@@ -40,9 +40,10 @@
   ];
   const DARK = 5;                                /* the educators' pin: dark until found (as in the picture) */
   const PERIOD = 10;                             /* one turn, seconds */
-  /* the stage's part shown on wide screens: the cards' and the foot's box (from the found card's corners down), as wide as
-     the page's other blocks: its width follows the screen's height (heading and radar on one screen), 896-1120px */
-  const WIDE = { x0: 96, x1: 1404, y0: 222, y1: 1040, min: 896, max: 1120 };
+  /* the stage's part shown on wide screens: the cards' and the foot's box (from the found card's corners down); its width
+     follows the screen's height, then 80% of that (owner's wish, 14 December 2026: the block at 80% of its size), so
+     717-896px */
+  const WIDE = { x0: 96, x1: 1404, y0: 200, y1: 1040, min: 717, max: 896, k: 0.8 };   /* y0: room for the found card's corners at its larger words */
   const NARROW = { x0: 140, x1: 1360, y0: 338, y1: 985 };
 
   const M = (() => {
@@ -96,7 +97,7 @@
 .pb.on{opacity:1;transform:none}
 .k{position:absolute;width:10px;height:10px;border:0 solid #E7131B}
 .k.tl{left:0;top:0;border-width:2px 0 0 2px}.k.tr{right:0;top:0;border-width:2px 2px 0 0}.k.bl{left:0;bottom:0;border-width:0 0 2px 2px}.k.br{right:0;bottom:0;border-width:0 2px 2px 0}
-.card{position:absolute;box-sizing:border-box;display:flex;align-items:center;height:65px;padding:0 22px 0 18px;border-radius:16px;white-space:nowrap;
+.card{position:absolute;box-sizing:border-box;display:flex;align-items:center;height:calc(65px * var(--tk,1));padding:0 22px 0 18px;border-radius:16px;white-space:nowrap;
  background:rgba(255,255,255,.95);
  border:1.5px solid rgba(255,255,255,.95);box-shadow:0 14px 30px -16px rgba(20,24,32,.32),0 2px 6px rgba(20,24,32,.05);
  transition:height .4s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s,padding .4s}
@@ -104,23 +105,23 @@
 .card .sep{flex:none;width:1px;height:34px;margin:0 16px 0 18px;background:rgba(17,17,17,.13);transition:height .4s,margin .4s}
 .card .tx{display:flex;flex-direction:column;justify-content:center}
 .card .e,.card .s{max-height:0;opacity:0;overflow:hidden;transition:max-height .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.card .e{font-size:13px;font-weight:700;letter-spacing:.22em;line-height:1.3;color:#E7131B}
-.card .t{font-size:22px;font-weight:700;line-height:1.2;letter-spacing:-.012em;color:#0B0B0D;transition:font-size .4s}
-.card .s{font-size:17px;line-height:1.35;color:#4B4E55}
-.card.found{height:90px;padding:0 26px 0 22px;border-color:#E7131B;box-shadow:0 16px 36px -16px rgba(231,19,27,.5),0 0 0 4px rgba(231,19,27,.06)}
+.card .e{font-size:calc(13px * var(--tk,1));font-weight:700;letter-spacing:.22em;line-height:1.3;color:#E7131B}
+.card .t{font-size:calc(22px * var(--tk,1));font-weight:700;line-height:1.2;letter-spacing:-.012em;color:#0B0B0D;transition:font-size .4s}
+.card .s{font-size:calc(17px * var(--tk,1));line-height:1.35;color:#4B4E55}
+.card.found{height:calc(90px * var(--tk,1));padding:0 26px 0 22px;border-color:#E7131B;box-shadow:0 16px 36px -16px rgba(231,19,27,.5),0 0 0 4px rgba(231,19,27,.06)}
 .card.found svg{width:44px;height:44px;stroke:#E7131B;color:#E7131B}
 .card.found .sep{height:50px;margin:0 16px 0 20px}
-.card.found .e,.card.found .s{max-height:24px;opacity:1}
-.card.found .t{font-size:23px}
+.card.found .e,.card.found .s{max-height:calc(24px * var(--tk,1));opacity:1}
+.card.found .t{font-size:calc(23px * var(--tk,1))}
 .card .cb{position:absolute;inset:-9px;opacity:0;transform:scale(1.06);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .card.found .cb{opacity:1;transform:none}
 .card .cb .k{width:17px;height:17px;border-width:0}
 .card .cb .k.tl{border-width:3px 0 0 3px}.card .cb .k.tr{border-width:3px 3px 0 0}.card .cb .k.bl{border-width:0 0 3px 3px}.card .cb .k.br{border-width:0 3px 3px 0}
 .foot{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
-.foot .sc,.foot .ct{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;letter-spacing:.3em;color:#26272B;text-transform:uppercase}
+.foot .sc,.foot .ct{display:flex;align-items:center;gap:14px;font-size:calc(15px * var(--tk,1));font-weight:500;letter-spacing:.3em;color:#26272B;text-transform:uppercase}
 .foot .sc b{width:12px;height:12px;border-radius:50%;background:#E7131B;box-shadow:0 0 10px rgba(231,19,27,.6);animation:bl 1.4s ease-in-out infinite}
 @keyframes bl{50%{opacity:.25}}
-.foot .ct em{font-style:normal;font-size:30px;font-weight:600;letter-spacing:.06em;color:#E7131B;font-variant-numeric:tabular-nums}
+.foot .ct em{font-style:normal;font-size:calc(30px * var(--tk,1));font-weight:600;letter-spacing:.06em;color:#E7131B;font-variant-numeric:tabular-nums}
 .narrow .card:not(.found),.narrow .ln{display:none}
 .narrow .foot{flex-direction:column;justify-content:flex-end;gap:4px}
 .narrow .foot .sc,.narrow .foot .ct{font-size:11px;letter-spacing:.18em;gap:8px}
@@ -221,12 +222,14 @@
       this.fit.classList.toggle('narrow', this.narrow);
       if (!this.narrow) {
         const cw = WIDE.x1 - WIDE.x0, ch = WIDE.y1 - WIDE.y0;
-        const wv = Math.min(W, Math.max(WIDE.min, Math.min(WIDE.max, (innerHeight - 300) * cw / ch)));
+        const wv = Math.min(W, Math.max(WIDE.min, Math.min(WIDE.max, (innerHeight - 300) * cw / ch * WIDE.k)));
         const s = wv / cw, x = -WIDE.x0 * s;
         this.s = s;
+        /* the cards' and the foot's words stay readable on the smaller box: up to 1.3 times the design's size */
+        this.fit.style.setProperty('--tk', Math.min(1.3, Math.max(1, 0.75 / s)).toFixed(3));
         Object.assign(this.fit.style, { width: wv.toFixed(1) + 'px', margin: '0 auto', height: (ch * s).toFixed(1) + 'px' });   /* the box clips the picture */
         this.stage.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (-WIDE.y0 * s).toFixed(1) + 'px) scale(' + s.toFixed(5) + ')';
-        this.fades(WIDE.x0, WIDE.x1, WIDE.y0, WIDE.y1, 110, 50, 30);
+        this.fades(WIDE.x0, WIDE.x1, 228, WIDE.y1, 110, 44, 30);   /* (the picture's own words end at 215: covered) */
         /* the foot: at the design's height, along the box's edges, on the stage's scale */
         Object.assign(this.foot.style, { left: (x + (WIDE.x0 + 26) * s).toFixed(1) + 'px', right: 'auto', top: ((1003 - WIDE.y0) * s).toFixed(1) + 'px', bottom: 'auto', transform: 'translateY(-50%) scale(' + s.toFixed(5) + ')', transformOrigin: '0 50%', width: (cw - 52) + 'px', padding: '0' });
         this.cardEls.forEach((el) => this.home(el));
@@ -234,6 +237,7 @@
         const s = W / (NARROW.x1 - NARROW.x0), top = 104, x = -NARROW.x0 * s;
         this.s = s;
         Object.assign(this.fit.style, { width: '100%', margin: '0' });
+        this.fit.style.setProperty('--tk', '1');
         const dialH = (NARROW.y1 - NARROW.y0) * s;
         this.fit.style.height = (top + dialH + 62).toFixed(1) + 'px';
         this.stage.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (top - NARROW.y0 * s).toFixed(1) + 'px) scale(' + s.toFixed(5) + ')';
