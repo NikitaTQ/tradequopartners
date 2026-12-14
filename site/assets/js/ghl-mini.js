@@ -2,13 +2,13 @@
  * fields, button and thank-you screen made in the CRM; requests go into the same funnel as the home page's form.
  *
  * <div class="tq-mini" data-ghl-mini="<form id>" data-ghl-name="<form name>"><div class="tq-mini__in">placeholders</div>
- * </div> (site.css .tq-mini: the card; .tq-mini__in: the form's room): the iframe goes in
- * when the block is 1200px away, so the CRM's form is usually drawn before it is seen and costs nothing at the page's
- * load. As on the home page: the tags of the link the visitor came by in the last 30 days (cookie tq_utm,
+ * </div> (site.css .tq-mini: the card; .tq-mini__in: the form's room): the iframe goes in early (14 December 2026,
+ * owner's wish "faster"): once the page has loaded and is idle, or when the block is 2500px away, so the CRM's form is
+ * drawn before it is reached and costs nothing at the page's first paint. As on the home page: the tags of the link the visitor came by in the last 30 days (cookie tq_utm,
  * partials/head.html) and in this page's address go into the form's address, so the CRM records where the request came
  * from; the CRM's script (form_embed.js) sets the iframe's height to its form. The block holds the room (the form's
  * height last time, kept in this browser, else the CSS height), shows field-like placeholders in it, and the form takes
- * their place once the CRM's script has given it its height and that height has held for 0.3 s (1.5 s after the form
+ * their place once the CRM's script has given it its height and that height has held for 0.15 s (1.5 s after the form
  * loaded, 5 s at most, if it never does); then the block follows it smoothly (the thank-you screen). */
 (() => {
   const boxes = [...document.querySelectorAll('[data-ghl-mini]')];
@@ -54,7 +54,7 @@
       try { localStorage.setItem(K, f.offsetHeight); } catch (e) { /* private mode */ }
       setTimeout(() => { const sk = box.querySelector('.tq-mini__skel'); if (sk) sk.remove(); }, 600);
     };
-    const settle = () => { clearTimeout(t); t = setTimeout(() => { if (f.offsetHeight >= 120) show(); }, 300); };
+    const settle = () => { clearTimeout(t); t = setTimeout(() => { if (f.offsetHeight >= 120) show(); }, 150); };
     if (window.ResizeObserver) new ResizeObserver(() => {
       const h = f.offsetHeight;
       if (!h0) { h0 = h; return; }
@@ -75,9 +75,14 @@
   };
 
   if (!('IntersectionObserver' in window)) { boxes.forEach((b) => { put(b); b.classList.add('is-seen'); }); return; }
+  /* early, so the CRM's form is drawn before it is reached: once the page has loaded and is idle (3 s at the latest),
+     or as soon as the block is 2500px away */
+  const early = () => boxes.forEach(put);
+  const idle = () => (window.requestIdleCallback ? requestIdleCallback(early, { timeout: 3000 }) : setTimeout(early, 1500));
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { io.unobserve(e.target); put(e.target); }
-  }), { rootMargin: '1200px 0px' });
+  }), { rootMargin: '2500px 0px' });
   /* the card's light band sweeps only while the card is on screen */
   const seen = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-seen', e.isIntersecting)));
   boxes.forEach((b) => { io.observe(b); seen.observe(b); });
