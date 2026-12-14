@@ -65,16 +65,16 @@
       </div>
     </section>
 
-    <!-- Where to find Sub-IBs (owner's design "Sub-IB Compass", 13 December 2026), fourth: the heading (its second line
-         red) and the line, then the design's picture, the compass round YOU, its blades turning a step at a time; the
-         red one points at a kind of partner, named on the card over the pin (assets/js/net-compass.js; the layers:
-         tools/network/compass_scene.py). A tap on the dial shows the next kind. network.css .nc -->
+    <!-- Where to find Sub-IBs (owner's design "partner radar", 14 December 2026; before it the "Sub-IB Compass"), fourth:
+         the heading (its second line red) and the line, then the design's picture, the radar round YOU, its beam
+         sweeping round; each partner it passes is found: its card opens, red corners close on it, the count at the foot
+         moves on (assets/js/net-radar.js; the layers: tools/network/radar_scene.py). network.css .nc -->
     <section id="find" class="nc" data-screen-label="Partner Network · Find partners">
       <div class="nc__head">
         <h2 class="tq-h2 nc__h2">{{net.find.h1}}<br><span class="nc__red">{{net.find.h2}}</span></h2>
         <p class="tp-sub nc__sub">{{net.find.sub}}</p>
       </div>
-      <net-compass class="nc__dial" data-next="{{@net.find.next}}" data-c0="{{@net.find.c0}}" data-c1="{{@net.find.c1}}" data-c2="{{@net.find.c2}}" data-c3="{{@net.find.c3}}" data-c4="{{@net.find.c4}}" data-c5="{{@net.find.c5}}"></net-compass>
+      <net-radar class="nc__dial" data-found="{{@net.find.found}}" data-scan="{{@net.find.scan}}" data-count="{{@net.find.count}}" data-c0="{{@net.find.c0}}" data-c1="{{@net.find.c1}}" data-c2="{{@net.find.c2}}" data-c3="{{@net.find.c3}}" data-c4="{{@net.find.c4}}" data-c5="{{@net.find.c5}}"></net-radar>
     </section>
 
     <!-- Move your network (owner's design "Network_Move_Block", 8 December 2026), fifth: a card, on the left the
@@ -186,6 +186,6 @@
 <script src="{{root}}assets/js/logo-zoom.js" defer></script>
 <script src="{{root}}assets/js/net-chain.js" defer></script>
 <script src="{{root}}assets/js/net-move.js" defer></script>
-<script src="{{root}}assets/js/net-compass.js" defer></script>
+<script src="{{root}}assets/js/net-radar.js" defer></script>
 </body>
 </html>
