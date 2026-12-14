@@ -40,7 +40,9 @@
   ];
   const DARK = 5;                                /* the educators' pin: dark until found (as in the picture) */
   const PERIOD = 10;                             /* one turn, seconds */
-  const WIDE_Y0 = 222;                           /* the stage's part shown on wide screens: from the found card's corners */
+  /* the stage's part shown on wide screens: the cards' and the foot's box (from the found card's corners down), as wide as
+     the page's other blocks: its width follows the screen's height (heading and radar on one screen), 896-1120px */
+  const WIDE = { x0: 96, x1: 1404, y0: 222, y1: 1040, min: 896, max: 1120 };
   const NARROW = { x0: 140, x1: 1360, y0: 338, y1: 985 };
 
   const M = (() => {
@@ -61,10 +63,8 @@
   const CSS = `:host{display:block;position:relative;font-family:'Inter',system-ui,sans-serif;color:#0B0B0D;-webkit-user-select:none;user-select:none}
 .fit{position:relative;width:100%;overflow:hidden}
 .stage{position:absolute;left:0;top:0;width:${SW}px;height:${SH}px;transform-origin:0 0}
-.pic{position:absolute;inset:0;--y0:${WIDE_Y0}px;--x0:0px;--x1:${SW}px;--fx:200px;--fy:60px;
- -webkit-mask-image:linear-gradient(90deg,transparent var(--x0),#000 calc(var(--x0) + var(--fx)),#000 calc(var(--x1) - var(--fx)),transparent var(--x1)),linear-gradient(180deg,transparent var(--y0),#000 calc(var(--y0) + var(--fy)),#000 calc(100% - 30px),transparent);
- mask-image:linear-gradient(90deg,transparent var(--x0),#000 calc(var(--x0) + var(--fx)),#000 calc(var(--x1) - var(--fx)),transparent var(--x1)),linear-gradient(180deg,transparent var(--y0),#000 calc(var(--y0) + var(--fy)),#000 calc(100% - 30px),transparent);
- -webkit-mask-composite:source-in;mask-composite:intersect;opacity:0;transition:opacity .5s ease}
+.pic{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+.fade{position:absolute;pointer-events:none}
 .on .pic{opacity:1}
 .base{position:absolute;left:0;top:0;width:${SW}px;height:${SH}px;display:block}
 .plane{position:absolute;left:0;top:0;width:1000px;height:1000px;transform-origin:0 0;pointer-events:none}
@@ -86,9 +86,9 @@
 .dot{position:absolute;width:13px;height:10px;margin:-5px 0 0 -6.5px;border-radius:50%;background:radial-gradient(60% 60% at 40% 35%,#ff5a60,#E7131B 55%,#b80d14);box-shadow:0 0 0 2.4px #fff,0 1px 2px 2.6px rgba(0,0,0,.14),0 0 10px 3px rgba(231,19,27,.25);transition:background .35s,box-shadow .35s}
 .dot.dark:not(.found){background:radial-gradient(60% 60% at 40% 35%,#4a4a4f,#151517 60%);box-shadow:0 0 0 2.4px #fff,0 1px 2px 2.6px rgba(0,0,0,.16)}
 .dot.found{box-shadow:0 0 0 2.4px #fff,0 1px 2px 2.6px rgba(0,0,0,.14),0 0 16px 6px rgba(231,19,27,.45)}
-.p .pu{width:16px;height:16px;border:2px solid rgba(var(--cr),.7);opacity:0}
+.p .pu{width:100px;height:100px;border:1.6px solid rgba(var(--cr),.7);opacity:0;transform:translate(-50%,-50%) scale(.16)}
 .p.found .pu{animation:pu 1.6s cubic-bezier(.2,.7,.3,1) infinite}
-@keyframes pu{0%{width:16px;height:16px;opacity:.8}100%{width:100px;height:100px;opacity:0}}
+@keyframes pu{0%{transform:translate(-50%,-50%) scale(.16);opacity:.8}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 .ln{position:absolute;width:2px;margin-left:-1px;background:#E7131B;transition:background .35s}
 .ln.dark:not(.found){background:#151517}
 .ln::before{content:'';position:absolute;left:-2px;top:-3px;width:6px;height:6px;border-radius:50%;background:inherit}
@@ -97,7 +97,7 @@
 .k{position:absolute;width:10px;height:10px;border:0 solid #E7131B}
 .k.tl{left:0;top:0;border-width:2px 0 0 2px}.k.tr{right:0;top:0;border-width:2px 2px 0 0}.k.bl{left:0;bottom:0;border-width:0 0 2px 2px}.k.br{right:0;bottom:0;border-width:0 2px 2px 0}
 .card{position:absolute;box-sizing:border-box;display:flex;align-items:center;height:65px;padding:0 22px 0 18px;border-radius:16px;white-space:nowrap;
- background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ background:rgba(255,255,255,.95);
  border:1.5px solid rgba(255,255,255,.95);box-shadow:0 14px 30px -16px rgba(20,24,32,.32),0 2px 6px rgba(20,24,32,.05);
  transition:height .4s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s,padding .4s}
 .card svg{flex:none;width:34px;height:34px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#111;transition:width .4s,height .4s,stroke .35s}
@@ -147,7 +147,7 @@
       }).join('');
       R.innerHTML = '<style>' + CSS + '</style><div class="fit"><div class="stage">' +
         '<div class="pic"><img class="base" alt="" decoding="async"><div class="plane" style="transform:' + M + '"><div class="sw"><img alt="" decoding="async"><i class="bm"></i></div>' + pins + '</div><img class="hub" alt="" decoding="async"></div>' +
-        lines + dots + '<div class="pb"><i class="k tl"></i><i class="k tr"></i><i class="k bl"></i><i class="k br"></i></div>' + cards +
+        '<i class="fade fl"></i><i class="fade fr"></i><i class="fade ft"></i><i class="fade fb"></i>' + lines + dots + '<div class="pb"><i class="k tl"></i><i class="k tr"></i><i class="k bl"></i><i class="k br"></i></div>' + cards +
         '</div><div class="foot"><span class="sc"><b></b>' + esc(this.getAttribute('data-scan') || 'SCANNING FOR PARTNERS') + '</span><span class="ct">' + esc(this.getAttribute('data-count') || 'PARTNERS FOUND') + ' <em>1 / 6</em></span></div></div>';
       const $ = (s) => R.querySelector(s), $$ = (s) => [...R.querySelectorAll(s)];
       this.fit = $('.fit'); this.stage = $('.stage'); this.pic = $('.pic'); this.foot = $('.foot'); this.num = $('.foot em');
@@ -157,6 +157,8 @@
       this.setFound(0);
       this.frame(0);
       new ResizeObserver(() => this.layout()).observe(this);
+      let rq = 0;
+      addEventListener('resize', () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; this.layout(); }); });   /* its size follows the screen's height too */
       this.layout();
       const load = () => {
         if (this._loaded) return; this._loaded = true;
@@ -164,16 +166,14 @@
         Promise.all(ims.map(([el, n]) => new Promise((ok) => { el.onload = el.onerror = ok; el.src = IMG(n); })))
           .then(() => { this.fit.classList.add('on'); this.live = true; this.kick(); });
       };
-      this.io = new IntersectionObserver((es) => es.forEach((e) => {
-        if (e.isIntersecting) load();
-        this.vis = e.isIntersecting;
-        if (this.vis) this.kick();
-      }), { rootMargin: '600px 0px' });
-      this.io.observe(this);
+      /* the layers come when the block is 600px away; it turns only while it is on screen */
+      this.io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) load(); }), { rootMargin: '600px 0px' });
+      this.io2 = new IntersectionObserver((es) => es.forEach((e) => { this.vis = e.isIntersecting; if (this.vis) this.kick(); }));
+      this.io.observe(this); this.io2.observe(this);
       this.onVis = () => this.kick();
       document.addEventListener('visibilitychange', this.onVis);
     }
-    disconnectedCallback() { cancelAnimationFrame(this.raf); this.raf = 0; if (this.io) this.io.disconnect(); document.removeEventListener('visibilitychange', this.onVis); }
+    disconnectedCallback() { cancelAnimationFrame(this.raf); this.raf = 0; if (this.io) { this.io.disconnect(); this.io2.disconnect(); } document.removeEventListener('visibilitychange', this.onVis); }
 
     /* partner i (in the beam's order) found: its card opens, the corners close on it and on its pin, the count moves on */
     setFound(i) {
@@ -219,29 +219,42 @@
       const W = this.clientWidth; if (!W) return;
       this.narrow = W < 900;
       this.fit.classList.toggle('narrow', this.narrow);
-      const st = this.pic.style;
       if (!this.narrow) {
-        const s = Math.min(1, W / SW), x = (W - SW * s) / 2;
+        const cw = WIDE.x1 - WIDE.x0, ch = WIDE.y1 - WIDE.y0;
+        const wv = Math.min(W, Math.max(WIDE.min, Math.min(WIDE.max, (innerHeight - 300) * cw / ch)));
+        const s = wv / cw, x = -WIDE.x0 * s;
         this.s = s;
-        const h = (SH - WIDE_Y0) * s;
-        this.fit.style.height = h.toFixed(1) + 'px';
-        this.stage.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (-WIDE_Y0 * s).toFixed(1) + 'px) scale(' + s.toFixed(5) + ')';
-        st.setProperty('--y0', WIDE_Y0 + 'px'); st.setProperty('--x0', '0px'); st.setProperty('--x1', SW + 'px'); st.setProperty('--fx', '200px'); st.setProperty('--fy', '60px');
-        /* the foot: where the design has it, on the stage's scale */
-        Object.assign(this.foot.style, { left: (x + 42 * s) + 'px', right: (W - x - (SW - 36) * s) + 'px', top: ((1003 - WIDE_Y0) * s) + 'px', bottom: 'auto', transform: 'translateY(-50%) scale(' + s + ')', transformOrigin: '0 50%', width: ((SW - 78) + 'px'), padding: '0' });
-        this.foot.style.right = 'auto';
+        Object.assign(this.fit.style, { width: wv.toFixed(1) + 'px', margin: '0 auto', height: (ch * s).toFixed(1) + 'px' });   /* the box clips the picture */
+        this.stage.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (-WIDE.y0 * s).toFixed(1) + 'px) scale(' + s.toFixed(5) + ')';
+        this.fades(WIDE.x0, WIDE.x1, WIDE.y0, WIDE.y1, 110, 50, 30);
+        /* the foot: at the design's height, along the box's edges, on the stage's scale */
+        Object.assign(this.foot.style, { left: (x + (WIDE.x0 + 26) * s).toFixed(1) + 'px', right: 'auto', top: ((1003 - WIDE.y0) * s).toFixed(1) + 'px', bottom: 'auto', transform: 'translateY(-50%) scale(' + s.toFixed(5) + ')', transformOrigin: '0 50%', width: (cw - 52) + 'px', padding: '0' });
         this.cardEls.forEach((el) => this.home(el));
       } else {
         const s = W / (NARROW.x1 - NARROW.x0), top = 104, x = -NARROW.x0 * s;
         this.s = s;
+        Object.assign(this.fit.style, { width: '100%', margin: '0' });
         const dialH = (NARROW.y1 - NARROW.y0) * s;
         this.fit.style.height = (top + dialH + 62).toFixed(1) + 'px';
         this.stage.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (top - NARROW.y0 * s).toFixed(1) + 'px) scale(' + s.toFixed(5) + ')';
-        st.setProperty('--y0', (NARROW.y0 - 30) + 'px'); st.setProperty('--x0', NARROW.x0 + 'px'); st.setProperty('--x1', NARROW.x1 + 'px'); st.setProperty('--fx', '30px'); st.setProperty('--fy', '40px');
+        this.fades(NARROW.x0, NARROW.x1, NARROW.y0 - 30, SH, 30, 40, 0);
         Object.assign(this.foot.style, { left: '16px', right: '16px', top: 'auto', bottom: '8px', transform: 'none', width: 'auto' });
         this.narrowTop = top;
         this.placeNarrowCard();
       }
+    }
+    /* the picture's edges fade into the section's grey (#E9EAEC): bands of it over the picture, under the cards */
+    fades(x0, x1, y0, y1, fx, fy, fb) {
+      const g = (dir) => 'linear-gradient(' + dir + ',#E9EAEC,rgba(233,234,236,0))';
+      const set = (el, l, t, w, h, dir) => Object.assign(el.style, { left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px', background: g(dir) });
+      const R = this._root;
+      set(R.querySelector('.fl'), x0 - 2, y0 - 2, fx, y1 - y0 + 4, 'to right');
+      set(R.querySelector('.fr'), x1 - fx + 2, y0 - 2, fx, y1 - y0 + 4, 'to left');
+      /* the top band also covers all above the box (on phones the room over the dial for the card: the picture's own
+         heading must not show there) */
+      set(R.querySelector('.ft'), x0 - 2, -2, x1 - x0 + 4, y0 + fy, 'to bottom');
+      R.querySelector('.ft').style.background = 'linear-gradient(to bottom,#E9EAEC ' + (y0 + 2) + 'px,rgba(233,234,236,0))';
+      set(R.querySelector('.fb'), x0 - 2, y1 - fb + 2, x1 - x0 + 4, Math.max(fb, 0), 'to top');
     }
     /* narrow screens: the found card at its own size over the dial, centred */
     placeNarrowCard() {
