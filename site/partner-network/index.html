@@ -1232,7 +1232,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .nc__h2 { margin: 0; }
 .nc__red { color: #E7131B; }
 .nc__sub { max-width: 44ch; color: #1E1F23; }
-.nc__dial { display: block; max-width: 1440px; margin: clamp(8px, 1.8vw, 24px) auto 0; }
+.nc__dial { display: block; max-width: 1499px; margin: clamp(8px, 1.8vw, 24px) auto 0; }
 .nm-sec { padding: var(--tq-half) clamp(16px, 4vw, 56px); background: #E9EAEC; }
 .nm { position: relative; isolation: isolate; width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); grid-template-rows: 1fr auto; grid-template-areas: "top viz" "clock viz";
@@ -1429,16 +1429,16 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
       </div>
     </section>
 
-    <!-- Where to find Sub-IBs (owner's design "Sub-IB Compass", 13 December 2026), fourth: the heading (its second line
-         red) and the line, then the design's picture, the compass round YOU, its blades turning a step at a time; the
-         red one points at a kind of partner, named on the card over the pin (assets/js/net-compass.js; the layers:
-         tools/network/compass_scene.py). A tap on the dial shows the next kind. network.css .nc -->
+    <!-- Where to find Sub-IBs (owner's design "partner radar", 14 December 2026; before it the "Sub-IB Compass"), fourth:
+         the heading (its second line red) and the line, then the design's picture, the radar round YOU, its beam
+         sweeping round; each partner it passes is found: its card opens, red corners close on it, the count at the foot
+         moves on (assets/js/net-radar.js; the layers: tools/network/radar_scene.py). network.css .nc -->
     <section id="find" class="nc" data-screen-label="Partner Network · Find partners">
       <div class="nc__head">
         <h2 class="tq-h2 nc__h2">Your next partners<br><span class="nc__red">are already out there.</span></h2>
         <p class="tp-sub nc__sub">Look for people who already bring clients: educators, channel owners, creators, IBs at other brokers. Sign one, and they become your Sub-IB.</p>
       </div>
-      <net-compass class="nc__dial" data-next="Show the next partner type" data-c0="Educators|Schools|Mentors" data-c1="Channel owners|Telegram|Discord" data-c2="Finance creators|YouTube|X|TikTok" data-c3="IBs at other brokers|Bring a network" data-c4="Strategy providers|Copied by followers" data-c5="Your top clients|They already refer"></net-compass>
+      <net-radar class="nc__dial" data-found="PARTNER FOUND" data-scan="SCANNING FOR PARTNERS" data-count="PARTNERS FOUND" data-c0="Educators|Schools|Mentors" data-c1="Channel owners|Telegram|Discord" data-c2="Finance creators|YouTube|X|TikTok" data-c3="IBs at other brokers|Bring a network" data-c4="Strategy providers|Copied by followers" data-c5="Your top clients|They already refer"></net-radar>
     </section>
 
     <!-- Move your network (owner's design "Network_Move_Block", 8 December 2026), fifth: a card, on the left the
@@ -1801,6 +1801,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 <script src="../assets/js/logo-zoom.js?v=62ee3849ac" defer></script>
 <script src="../assets/js/net-chain.js?v=4ebcc4e7cd" defer></script>
 <script src="../assets/js/net-move.js?v=d18e0e4fc7" defer></script>
-<script src="../assets/js/net-compass.js?v=49a45aac5c" defer></script>
+<script src="../assets/js/net-radar.js?v=43ad2b61db" defer></script>
 </body>
 </html>
