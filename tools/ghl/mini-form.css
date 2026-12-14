@@ -4,7 +4,11 @@
    glass, its button red glass, as the site's buttons (.tp-glint).
    In GHL also: Styles -> Colors & Background: the form's background transparent; Advanced -> Form: border 0, radius 0,
    shadow 0; Layout: width 600, padding 24 all round, margin 0.
-   GHL's Preview shows the form on a white page: white words on white there. Check it on the site. */
+   It changes only the look (colours, sizes, borders, backgrounds, fonts): fields, their names, required marks, hidden
+   UTM fields, sending, workflows and notifications are untouched; CSS cannot change them.
+   GHL's Preview shows the form on a white page: white words on white there. Check it on the site.
+   The thank-you screen's picture (the envelope) should be a PNG with a transparent background: a white one shows as a
+   white box on the dark card. */
 
 html, body, form, #_builder-form, .form-builder--wrap { background: transparent !important; box-shadow: none !important; }
 body, input, textarea, select, button { font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif !important; }
@@ -44,15 +48,30 @@ input[type="checkbox"]:checked::before {
   content: ''; width: 10px; height: 5px;
   border: solid #fff; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg);
 }
-label, p, span { color: rgba(255, 255, 255, .88); }
+
+/* everything that is not a control has no background of its own and white words: the form's wrappers, the agree
+   line, and the thank-you screen after sending (its white box and black words, set in GHL's message editor, become
+   the card's dark glass and white) */
+body *:not(input):not(select):not(textarea):not(button):not(ul):not(li):not([role="listbox"]):not([role="option"]):not(img) {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+body, body *:not(input):not(select):not(textarea):not(button):not(img) { color: #fff !important; }
 
 /* the phone field's country list: dark, as the card (its words are white) */
 ul, [role="listbox"], .dropdown-menu { background: #18191d !important; border: 1px solid rgba(255, 255, 255, .18) !important; border-radius: 12px !important; color: #fff !important; }
+li, [role="option"] { color: #fff !important; }
 li:hover, [role="option"]:hover, [aria-selected="true"] { background: rgba(255, 255, 255, .08) !important; }
 a { color: #fff !important; text-decoration: underline !important; text-underline-offset: 3px; }
 
-/* the button: red glass */
-button[type="submit"], #_builder-form .btn {
+/* the button: red glass, as the site's buttons (GHL's own button colours and gradient are overridden). Its words stay
+   what is set in GHL (click the button in the builder -> its text) */
+button[type="submit"],
+form button:not([type="button"]),
+#_builder-form .btn,
+.btn-dark,
+.btn-primary,
+.button-element {
   width: 100% !important; height: 58px !important;
   color: #fff !important; font-size: 18px !important; font-weight: 600 !important; letter-spacing: -.01em;
   border: 1px solid rgba(255, 120, 125, .55) !important; border-radius: 16px !important;
@@ -61,7 +80,12 @@ button[type="submit"], #_builder-form .btn {
   text-shadow: 0 1px 1px rgba(0, 0, 0, .25);
   cursor: pointer; transition: transform .2s, box-shadow .3s;
 }
-button[type="submit"]:hover, #_builder-form .btn:hover {
+button[type="submit"]:hover,
+form button:not([type="button"]):hover,
+#_builder-form .btn:hover,
+.btn-dark:hover,
+.btn-primary:hover,
+.button-element:hover {
   transform: translateY(-1px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -10px 18px rgba(0, 0, 0, .2), 0 20px 44px -14px rgba(231, 19, 27, .9) !important;
 }
