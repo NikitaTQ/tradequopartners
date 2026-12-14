@@ -1,7 +1,7 @@
 /* TradeQuo Partners: the look of the GoHighLevel form "TQP-IB - Mini" (14 December 2026).
    Paste all of it into GHL: the form -> Advanced -> Custom CSS -> Save.
    The form sits on the site's dark glass card (site.css .tq-mini), so the form itself is transparent; its fields are
-   glass, its button the site's light glass button (.tq-gbtn--light).
+   glass, its button red glass with silver ends (the owner's design, as the site's glass buttons).
    In GHL also: Styles -> Colors & Background: the form's background transparent; Advanced -> Form: border 0, radius 0,
    shadow 0; Layout: width 600, padding 24 all round, margin 0.
    It changes only the look (colours, sizes, borders, backgrounds, fonts): fields, their names, required marks, hidden
@@ -64,10 +64,10 @@ li, [role="option"] { color: #fff !important; }
 li:hover, [role="option"]:hover, [aria-selected="true"] { background: rgba(255, 255, 255, .08) !important; }
 a { color: #fff !important; text-decoration: underline !important; text-underline-offset: 3px; }
 
-/* the button: the site's light glass button ("Become a partner", site.css .tq-gbtn--light): the design's own plate
-   (tradequopartners.com/assets/cta/glass-light.webp) laid on as a three-part border-image, its chamfered ends and red
-   glints kept, its middle stretched to the form's width; dark words, the site's chevron after them. GHL's own button
-   colours are overridden; its words stay what is set in GHL. */
+/* the button: the owner's red glass button (14 December 2026; tools/cta-glass/design-red.webp, its words taken out by
+   tools/cta-glass/make.py): the plate (tradequopartners.com/assets/cta/glass-red.webp) laid on as a three-part
+   border-image, its chamfered ends and silver glints kept, its middle stretched to the form's width; white words, the
+   site's chevron after them. GHL's own button colours are overridden; its words stay what is set in GHL. */
 button[type="submit"],
 form button:not([type="button"]),
 #_builder-form .btn,
@@ -80,9 +80,9 @@ form button:not([type="button"]),
   margin: 4px 0 0 !important; padding: 0 calc(var(--h) * .72) 0 calc(var(--h) * .95) !important;
   background: none !important; box-shadow: none !important; border-radius: 0 !important; outline: 0;
   border: 0 solid transparent !important;
-  border-image: url(https://tradequopartners.com/assets/cta/glass-light.webp) 219 380 fill / 50% calc(var(--h) * .868) stretch !important;
-  color: #0a0a0a !important; font-size: 19px !important; font-weight: 700 !important; letter-spacing: -.012em !important; line-height: 1 !important;
-  text-shadow: none !important; white-space: nowrap;
+  border-image: url(https://tradequopartners.com/assets/cta/glass-red.webp) 125 300 fill / 50% calc(var(--h) * 1.205) stretch !important;
+  color: #fff !important; font-size: 19px !important; font-weight: 700 !important; letter-spacing: -.012em !important; line-height: 1 !important;
+  text-shadow: 0 1px 2px rgba(80, 0, 0, .35) !important; white-space: nowrap;
   cursor: pointer; transition: transform .25s cubic-bezier(.2, .8, .2, 1), filter .25s ease;
 }
 button[type="submit"]::after,
@@ -92,7 +92,7 @@ form button:not([type="button"])::after,
 .btn-primary::after,
 .button-element::after {
   content: ''; flex: none; width: 12px; height: 21px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 22'%3E%3Cpath d='M2 2l8.5 9L2 20' fill='none' stroke='%230a0a0a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 22'%3E%3Cpath d='M2 2l8.5 9L2 20' fill='none' stroke='%23ffffff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 button[type="submit"]:hover,
 form button:not([type="button"]):hover,
