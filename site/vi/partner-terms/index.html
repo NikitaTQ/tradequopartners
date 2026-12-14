@@ -1119,6 +1119,18 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 @media (prefers-reduced-motion: reduce) {
 .tq-cmp__band, .tq-cmp__band2, .tq-cmp__o, .tq-cmp__t > span { transition: none !important; }
 }
+.tq-mini { position: relative; max-width: 600px; height: 300px; margin: clamp(40px, 5vw, 64px) auto 0; overflow: hidden; transition: height .35s cubic-bezier(.2,.8,.2,1); }
+.tq-mini iframe { display: block; width: 100%; border: 0; border-radius: 8px; opacity: 0; transition: opacity .45s ease; }
+.tq-mini.is-on iframe { opacity: 1; }
+.tq-mini__skel { position: absolute; left: 0; right: 0; top: 0; z-index: 1; display: flex; flex-direction: column; gap: 20px; transition: opacity .45s ease; pointer-events: none; }
+.tq-mini.is-on .tq-mini__skel { opacity: 0; }
+.tq-mini__skel b { display: block; height: 55px; border-radius: 12px; background: #F5F5F5; }
+.tq-mini__skel span { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.tq-mini__skel i { display: block; width: 52%; height: 14px; border-radius: 4px; background: #F2F2F2; }
+.tq-mini__skel u { display: block; flex: none; width: 200px; height: 48px; border-radius: 24px; background: #F3E3DF; }
+@media (max-width: 560px) {
+.tq-mini__skel u { width: 150px; }
+}
 @keyframes tqGhlSweep { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 </style>
 <style id="partner-css" data-prefix="../../">
@@ -1820,6 +1832,12 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
     <a class="tq-cmp__go" href="../#signup" data-page-link><span class="tq-cmp__plus" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><span class="tq-cmp__go-l">Trở thành đối tác</span><svg class="tq-cmp__chev" viewBox="0 0 12 21" aria-hidden="true"><path d="M2 2l8 8.5L2 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>
 
+        <!-- Mini request form (owner's GoHighLevel form "TQP-IB - Mini", 14 December 2026), under the comparison: the CRM's
+             own form in its iframe; requests go into the same funnel as the home page's form. assets/js/ghl-mini.js puts
+             it in when the block is near; site.css .tq-mini -->
+        <div class="tq-mini" data-ghl-mini="SWdgmgN5VI6OTZJv7JWT" data-ghl-name="TQP-IB  - Mini" data-ghl-height="851">
+          <div class="tq-mini__skel" aria-hidden="true"><b></b><b></b><b></b><span><i></i><u></u></span></div>
+        </div>
       </div>
     </section>
 
@@ -2092,5 +2110,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 <script src="../../assets/js/transition.js?v=f60783e549" defer></script>
 <script src="../../assets/js/landing.js?v=d5828f067b" defer></script>
 <script src="../../assets/js/plan.js?v=80defb0ea6" defer></script>
+<script src="../../assets/js/ghl-mini.js?v=d48c57e5f4" defer></script>
 </body>
 </html>
