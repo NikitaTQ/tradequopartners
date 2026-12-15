@@ -406,6 +406,10 @@ for page in PAGES:
 
         out = (template.replace('{{fanMenu}}', fan_menu(page['id'])).replace('{{siteNav}}', site_nav(home, page['id']))
                .replace('{{fabLinks}}', fab_links(page['id'])))
+        # {{json:prefix}}: the strings under a prefix as JSON, for a page's scripts that draw words themselves (the
+        # network page's scenes: <script type="application/json" id="tq-t">), '<' escaped for a script element
+        out = re.sub(r'\{\{json:([A-Za-z0-9_.-]+)\}\}', lambda m: json.dumps(
+            {k: s(k) for k in sorted(set(page_en) | set(EN)) if k.startswith(m.group(1))}, ensure_ascii=False).replace('<', '\\u003c'), out)
         out = re.sub(r'\{\{(@?)([A-Za-z0-9_.-]+)\}\}', fill, out)
         # the tab title: no Thai word joiners there (they keep Thai words whole when lines wrap; a title does not wrap)
         out = re.sub(r'<title>(.*?)</title>', lambda m: '<title>' + m.group(1).replace('\u2060', '') + '</title>', out, count=1, flags=re.S)

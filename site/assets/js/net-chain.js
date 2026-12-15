@@ -22,6 +22,10 @@
    its 1649px) that follows the chain, scene by scene; the caption stays in the window's middle; the element's height
    follows its width. It runs only while on screen; with "reduce motion" it shows the last scene, still. */
 (function () {
+  /* the page's words for this script (the page's <script type="application/json" id="tq-t">, its language; English
+     where it has none) */
+  const TQT = (() => { try { return JSON.parse(document.getElementById('tq-t').textContent) || {}; } catch (e) { return {}; } })();
+  const tt = (k, en, v) => { let s = TQT[k] || en; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
   if (customElements.get('net-chain')) return;
   const SRC = (document.currentScript && document.currentScript.src) || '';
   const ROOT = SRC.replace(/js\/net-chain\.js.*$/, '');
@@ -42,11 +46,11 @@
   const YOU = { bal: 12480.2, today: 184.6 };
   const BARS = [30, 42, 38, 55, 48, 60, 52, 66, 58, 70, 64, 74, 68, 40];
   const ROWS0 = [
-    { img: AVA('dominguero'), n: 'Dominguero', r: 'Your partner', a: 3.2 },
-    { img: AVA('milionario'), n: 'Milionario', r: 'via Kingdom', a: 0.9 },
-    { ini: 'AR', n: 'Alex R.', r: 'via Dominguero', a: 1.6 }
+    { img: AVA('dominguero'), n: 'Dominguero', r: tt('net.js.ch.partner', 'Your partner'), a: 3.2 },
+    { img: AVA('milionario'), n: 'Milionario', r: tt('net.js.ch.via', 'via {name}', { name: 'Kingdom' }), a: 0.9 },
+    { ini: 'AR', n: 'Alex R.', r: tt('net.js.ch.via', 'via {name}', { name: 'Dominguero' }), a: 1.6 }
   ];
-  const TG = [['01', 'You invite'], ['02', 'Level 1 joins'], ['03', 'Level 2 joins'], ['04', 'Clients arrive'], ['05', 'Money flows up']];
+  const TG = [['01', tt('net.js.ch.tab1', 'You invite')], ['02', tt('net.js.ch.tab2', 'Level 1 joins')], ['03', tt('net.js.ch.tab3', 'Level 2 joins')], ['04', tt('net.js.ch.tab4', 'Clients arrive')], ['05', tt('net.js.ch.tab5', 'Money flows up')]];
 
   /* the layers (chain_scene.py prints where each one sits) and the nodes, in the picture's pixels */
   const SL = { you: [19, 19, 'you'], youR: [19, 19, 'you-red'], l1: [442, 52, 'l1'], l2: [852, 77, 'l2'], cl: [1250, 103, 'cl'] };
@@ -57,10 +61,10 @@
     c0: { cx: 1453, cy: 322, r: 41.5, L: 1414 }, c1: { cx: 1453, cy: 494, r: 41.5, L: 1414 }, c2: { cx: 1453, cy: 663, r: 41.5, L: 1414 }
   };
   const LAB = {
-    you: { x: 88, y: 90, k: 'YOU · IB', s: 'earn on every level below', w: 1 },
-    l1: { x: 505, y: 111, k: 'SUB-IB · LEVEL 1', n: 'Dominguero', s: 'invited by you' },
-    l2: { x: 919, y: 135, k: 'SUB-IB · LEVEL 2', n: 'Kingdom', s: 'invited by Dominguero' },
-    cl: { x: 1318, y: 158, k: 'THEIR CLIENTS', s: 'brought by Kingdom' }
+    you: { x: 88, y: 90, k: tt('net.js.ch.youK', 'YOU · IB'), s: tt('net.js.ch.youS', 'earn on every level below'), w: 1 },
+    l1: { x: 505, y: 111, k: tt('net.js.ch.lvK', 'SUB-IB · LEVEL {n}', { n: 1 }), n: 'Dominguero', s: tt('net.js.ch.l1S', 'invited by you') },
+    l2: { x: 919, y: 135, k: tt('net.js.ch.lvK', 'SUB-IB · LEVEL {n}', { n: 2 }), n: 'Kingdom', s: tt('net.js.ch.invBy', 'invited by {name}', { name: 'Dominguero' }) },
+    cl: { x: 1318, y: 158, k: tt('net.js.ch.clK', 'THEIR CLIENTS'), s: tt('net.js.ch.clS', 'brought by {name}', { name: 'Kingdom' }) }
   };
   const sd = (ax, ay, bx, by) => { const dx = (bx - ax) * 0.5; return `M${f1(ax)} ${f1(ay)} C${f1(ax + dx)} ${f1(ay)} ${f1(bx - dx)} ${f1(by)} ${f1(bx)} ${f1(by)}`; };
   const WIRES = { 'you>l1': sd(N.you.R, 487, N.l1.L, 487), 'l1>l2': sd(N.l1.R, 487, N.l2.L, 487) };
@@ -194,9 +198,9 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 :host(.nar) .tab{gap:7px}
 `;
 
-  const CTLHTML = '<div class="ctl"><button class="pp" aria-label="Pause"><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 3 1.5z" fill="currentColor"/></svg></button><div class="mid"><div class="cur-l" aria-hidden="true"></div><div class="scn">'
+  const CTLHTML = '<div class="ctl"><button class="pp" aria-label="' + tt('net.js.ch.pause', 'Pause') + '"><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 3 1.5z" fill="currentColor"/></svg></button><div class="mid"><div class="cur-l" aria-hidden="true"></div><div class="scn">'
     + TG.map(([n, l]) => `<div class="tab"><div class="hd"><span class="n">${n}</span><span class="l">${l}</span></div><i class="bar"><b></b></i></div>`).join('')
-    + '</div></div><button class="nx" aria-label="Next scene"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
+    + '</div></div><button class="nx" aria-label="' + tt('net.js.ch.next', 'Next scene') + '"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
 
   class NetChain extends HTMLElement {
     connectedCallback() { if (this._on) return; this._on = true; setTimeout(() => { if (this._on) this._build(); }, 0); }
@@ -208,7 +212,7 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
       for (const id in SL) { const [x, y, f] = SL[id]; panes += `<div class="pane" data-p="${id}"><img src="${IMG(f)}" alt="" style="left:${x}px;top:${y}px" decoding="async">${labHTML(LAB[id === 'youR' ? 'you' : id], id === 'youR')}</div>`; }
       let act = ''; for (const k in WIRES) act += tube(k, WIRES[k]);
       const disc = (id, inner) => { const n = N[id]; return `<div class="dv pf${/^c/.test(id) ? ' cli' : ''}" data-n="${id}" style="left:${n.cx - n.r}px;top:${n.cy - n.r}px;width:${n.r * 2}px;height:${n.r * 2}px"><div class="halo"></div><i class="shd"></i>${inner}</div>`; };
-      const devs = `<div class="dv phn" data-n="you" style="left:103px;top:205px;width:277px;height:553px"><div class="halo"></div><img src="${IMG('phone')}" alt="" style="left:0;top:0;width:277px;height:553px"><div class="scr"><div class="sb">9:41</div><i class="isl"></i><i class="bat"></i><div class="yh">PARTNER COMMISSIONS</div><div class="yb"></div><div class="yt">Today <b></b></div><div class="yl"></div><div class="ycap">LAST 14 DAYS</div><div class="ybars">${BARS.map(v => `<i style="height:${v}%"></i>`).join('')}</div><div class="glow"></div></div></div>`
+      const devs = `<div class="dv phn" data-n="you" style="left:103px;top:205px;width:277px;height:553px"><div class="halo"></div><img src="${IMG('phone')}" alt="" style="left:0;top:0;width:277px;height:553px"><div class="scr"><div class="sb">9:41</div><i class="isl"></i><i class="bat"></i><div class="yh">${tt('net.js.ch.comm', 'PARTNER COMMISSIONS')}</div><div class="yb"></div><div class="yt">${tt('net.js.ch.today', 'Today')} <b></b></div><div class="yl"></div><div class="ycap">${tt('net.js.ch.days', 'LAST {n} DAYS', { n: 14 })}</div><div class="ybars">${BARS.map(v => `<i style="height:${v}%"></i>`).join('')}</div><div class="glow"></div></div></div>`
         + disc('l1', `<img src="${IMG('disc-l1')}" alt="" style="left:-.5px;top:-.5px;width:181px;height:181px">`)
         + disc('l2', `<img class="ph" src="${PR.l2.img}" alt="" style="left:${76.5 - 64.5}px;top:${76.5 - 64.5}px;width:129px;height:129px"><img class="rg" src="${IMG('ring-l2')}" alt="" style="left:-.5px;top:-.5px;width:155px;height:155px">`)
         + ['c0', 'c1', 'c2'].map(c => disc(c, `<img class="ph" src="${P[c].img}" alt="" style="left:${41.5 - 38.5}px;top:${41.5 - 38.5}px;width:77px;height:77px"><img class="rg" src="${IMG('ring-c')}" alt="" style="left:-.5px;top:-.5px;width:85px;height:85px"><i class="on-ring"></i><div class="pfn">${P[c].name}</div>`)).join('');
@@ -298,7 +302,7 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
       };
       const say = (id, html) => { const p = POP[id]; if (!p) return; p.el.classList.remove('s'); later(140, () => { p.el.innerHTML = html; p.el.classList.add('s'); }); };
       /* a level's pill when the three orders reach it: the three clients' avatars, "3 orders" and what they earned it */
-      const chipHTML = id => `<span class="stk">${[0, 1, 2].map(i => avatar(P['c' + i])).join('')}</span><span>3 orders</span><span class="amt">+${money(PR[id].amt * 3)}</span>`;
+      const chipHTML = id => `<span class="stk">${[0, 1, 2].map(i => avatar(P['c' + i])).join('')}</span><span>${tt('net.js.ch.orders', '{n} orders', { n: 3 })}</span><span class="amt">+${money(PR[id].amt * 3)}</span>`;
       const join = (id, html) => { if (!/^c\d$/.test(id)) devOn(id); ignite(paneOf(id), id); focus = /^c\d$/.test(id) ? 1445 : N[id].cx; if (html) later(300, () => say(id, html)); };
       const earn = (id, rows) => { devOn(id); later(300, () => { if (id === 'you') youGets(rows); else say(id, chipHTML(id)); }); };
       const fadeOut = () => {
@@ -327,14 +331,14 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
         segs: [{ k: 'you>l1', t0: 1.2, d: 1.3, f: 'inv' }, { k: 'l1>l2', t0: 3.9, d: 1.1, f: 'inv' }].concat(['c0', 'c1', 'c2'].map(x => ({ k: 'l2>' + x, t0: 6.5, d: 1.1, f: 'inv' })),
           [0, 1, 2].map(i => mon('l2>c' + i, 10.8, i)), [0, 1, 2].map(i => mon('l1>l2', 11.2 + i * ST, i)), [0, 1, 2].map(i => mon('you>l1', 11.76 + i * ST, i))),
         ev: [
-          [0, () => { setCap('01 / 05', 'You join as a partner and share your invite link'); join('you'); }],
-          [2.6, () => { setCap('02 / 05', 'Dominguero joins with your link and becomes your sub-IB'); join('l1', `${logo}<span>Joined via <b>your link</b></span>`); }],
-          [5.2, () => { setCap('03 / 05', 'Dominguero invites Kingdom, one level deeper'); join('l2', `${avatar(PR.l1)}<span>Invited by <b>Dominguero</b></span>`); }],
-          [7.8, () => { setCap('04 / 05', 'Kingdom brings in clients of its own'); join('c1'); }],
-          [10.4, () => { setCap('05 / 05', 'Pablo, Catalyst and Milionario each place an order'); focus = 1445; devOn('c0'); devOn('c1'); devOn('c2'); }],
-          [11.2, () => { setCap('05 / 05', 'The commissions run up every level at once'); earn('l2'); }],
+          [0, () => { setCap('01 / 05', tt('net.js.ch.c1', 'You join as a partner and share your invite link')); join('you'); }],
+          [2.6, () => { setCap('02 / 05', tt('net.js.ch.c2', '{name} joins with your link and becomes your sub-IB', { name: 'Dominguero' })); join('l1', `${logo}<span>${tt('net.js.ch.joined', 'Joined via <b>your link</b>')}</span>`); }],
+          [5.2, () => { setCap('03 / 05', tt('net.js.ch.c3', '{a} invites {b}, one level deeper', { a: 'Dominguero', b: 'Kingdom' })); join('l2', `${avatar(PR.l1)}<span>${tt('net.js.ch.invited', 'Invited by <b>{name}</b>', { name: 'Dominguero' })}</span>`); }],
+          [7.8, () => { setCap('04 / 05', tt('net.js.ch.c4', '{name} brings in clients of its own', { name: 'Kingdom' })); join('c1'); }],
+          [10.4, () => { setCap('05 / 05', tt('net.js.ch.c5', '{a}, {b} and {c} each place an order', { a: 'Pablo', b: 'Catalyst', c: 'Milionario' })); focus = 1445; devOn('c0'); devOn('c1'); devOn('c2'); }],
+          [11.2, () => { setCap('05 / 05', tt('net.js.ch.c6', 'The commissions run up every level at once')); earn('l2'); }],
           [11.76, () => { earn('l1'); }],
-          [12.32, () => { setCap('05 / 05', 'You earn <b>+$3.60</b> from three orders two levels down'); youV.textContent = '+$3.60'; ignite('youR', 'you'); focus = N.you.cx; earn('you', [0, 1, 2].map(i => ({ img: P['c' + i].img, n: P['c' + i].name, r: 'via Kingdom', a: 1.2 }))); }],
+          [12.32, () => { setCap('05 / 05', tt('net.js.ch.c7', 'You earn <b>{amount}</b> from three orders two levels down', { amount: '+$3.60' })); youV.textContent = '+$3.60'; ignite('youR', 'you'); focus = N.you.cx; earn('you', [0, 1, 2].map(i => ({ img: P['c' + i].img, n: P['c' + i].name, r: tt('net.js.ch.via', 'via {name}', { name: 'Kingdom' }), a: 1.2 }))); }],
           [15.3, fadeOut]
         ]
       });
@@ -370,7 +374,7 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
           const c = sceneAt();
           if (c !== curC) { curC = c; curL.innerHTML = tabs[c].querySelector('.hd').innerHTML; }
           tabs.forEach((tb, i) => { const x = SC[i], f = !cur ? 1 : sat((t - x.a) / (x.b - x.a)); fills[i].style.width = (f * 100).toFixed(1) + '%'; tb.classList.toggle('cur', i === c); });
-          pp.classList.toggle('paused', paused); pp.setAttribute('aria-label', paused ? 'Play' : 'Pause');
+          pp.classList.toggle('paused', paused); pp.setAttribute('aria-label', paused ? tt('net.js.ch.play', 'Play') : tt('net.js.ch.pause', 'Pause'));
         };
       }
 
