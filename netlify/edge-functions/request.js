@@ -25,8 +25,9 @@ const cut = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
 const withTimeout = (url, opts, ms) => {
-  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
-  return fetch(url, Object.assign({}, opts, { signal: c.signal })).finally(() => clearTimeout(t));
+  let t;
+  const late = new Promise((_, no) => { t = setTimeout(() => no(new Error('timeout')), ms); });
+  return Promise.race([fetch(url, opts), late]).finally(() => clearTimeout(t));
 };
 
 export default async (request, context) => {

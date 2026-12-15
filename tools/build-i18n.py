@@ -100,7 +100,7 @@ TOKEN = re.compile(r'<(/?)([a-z]+)(/?)>')
 
 
 # Thai has no spaces; the browser breaks lines with a dictionary that doesn't know
-# trading loanwords, so it can split them (ของส|เปรด). A word joiner between their
+# market loanwords, so it can split them (ของส|เปรด). A word joiner between their
 # base letters keeps them whole (never before a combining vowel/tone mark).
 THAI_KEEP = ['คอมมิชชั่น', 'พาร์ทเนอร์', 'เทรดเดอร์', 'สเปรด', 'รีเบท', 'ล็อต', 'ทริป', 'เทรด']
 
@@ -367,7 +367,7 @@ for page in PAGES:
         swap = {'dock.l': 'dock.r', 'dock.r': 'dock.l'} if lang.get('dir') == 'rtl' else {}
 
         def s(key, S=S):
-            key = swap.get(key, key)   # RTL: the split CTA keeps its LTR mechanics, so its halves trade places
+            key = swap.get(key, key)   # RTL: the split CTA keeps its LTR mechanics, so its halves swap places
             for source in (S, page_en, EN):
                 if key in source:
                     return source[key]
