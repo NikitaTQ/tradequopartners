@@ -5,7 +5,7 @@
 ```
 site/
   index.html                 главная (английская); programs/ partner-terms/ ib-tools/ — страницы
-  for-influencers/ partner-network/   закрытые страницы (только английский, их прячет netlify/edge-functions/preview.js)
+  for-influencers/ partner-network/   страницы For Influencers и Partner Network (только английский; открыты и в меню с 15 декабря 2026)
   ar/ de/ … zh-hant/         те же страницы на остальных 17 языках
                              (концепт-страницы academy/, dashboard/, marketing-hub/, success-stories/ сняты
                              с сайта 13 декабря 2026; commission-plans/ — только редирект)
@@ -15,7 +15,7 @@ site/
   assets/fonts/              шрифты (свои копии Google Fonts, без запросов к Google)
   assets/js/landing.js       логика страниц: калькулятор, форма заявки, FAQ, флип, звёзды…
   assets/js/transition.js    подгрузка следующей страницы при наведении на ссылку
-netlify/edge-functions/      серверные функции: приём заявки (request.js), закрытые страницы (preview.js)
+netlify/edge-functions/      серверные функции: приём заявки (request.js) и др. (закрытые страницы, preview.js, сняты 15 декабря 2026)
 tools/
   build-i18n.py              собирает все страницы на 18 языках из шаблонов tools/i18n/
   pages.json                 тексты концепт-страниц
@@ -439,7 +439,9 @@ HTTPS (Let's Encrypt) Netlify включит сам.
 
 Страницу Marketing Tools (`/marketing-tools/`, какое-то время `/partner-tools/`) убрали целиком по решению владельца сайта: шаблон `marketing.html`, её строки (`strings/marketing/`), сцена с занавесом (`assets/js/stage.js`) и замороженная 3D-сцена первого экрана (`assets/js/mt-hero.js`), её картинки (`assets/marketing/hero-*.webp`), её стили в `partner.css` (первый экран, кнопка Candle Window, промо-материалы Cut Glass, сцена, Data and people, How to get them) и скрипты в `landing.js` (`startLiveDash`, `startCutGlass`), пункт в навигации (`NAV`, `fan.marketing`) и в карте сайта. Остались общие части: блок TradingView Premium (`tp-tv`, его использует IB Tools; картинки `assets/marketing/tradingview*.webp`) и шаги, загорающиеся по очереди (`startSteppers`, Partner Terms). Старые адреса `/marketing-tools/` и `/partner-tools/` (на всех языках) ведут на Partner Programs (`netlify.toml`, 301).
 
-### Закрытая страница /for-influencers/ (в разработке, ноябрь 2026)
+### Страница /for-influencers/ (ноябрь 2026; открыта с 15 декабря 2026)
+
+**Открыта и в меню с 15 декабря 2026 (просьба владельца):** закрытие (`netlify/edge-functions/preview.js`) снято вместе с файлом, `noindex` убран, страница в `sitemap.xml` и в меню шапки — «Influencers» (на всех 18 языках, `fan.influencers`). Сама страница только на английском: в меню других языков ссылка ведёт на английскую. Ниже — как было, пока страница была закрыта.
 
 Новая страница «For influencers» (в работе). Стили — свой файл `site/assets/css/influencers.css` (`'css': 'influencers'` в `PAGES`), инлайнится как остальные.
 
@@ -539,13 +541,14 @@ HTTPS (Let's Encrypt) Netlify включит сам.
 
 **Запуск страницы:** убрать `'private': True` в `PAGES`, строку `<meta name="robots" …>` в шаблоне, путь `/for-influencers` из `config.path` в `preview.js` (или весь файл, если закрытых страниц больше нет), добавить страницу в `NAV` и `TOC`, если нужна в меню, и тексты на 18 языков.
 
-### Закрытая страница Partner Network (`/partner-network/`, в разработке, ноябрь 2026)
+### Страница Partner Network (`/partner-network/`, ноябрь 2026; открыта с 15 декабря 2026)
+
+**Открыта и в меню с 15 декабря 2026:** как /for-influencers/ — без закрытия и `noindex`, в `sitemap.xml`, в меню шапки «Partner Network» (`fan.network`, 18 языков); страница только на английском, меню других языков ведёт на неё.
 
 Отдельная страница программы Partner Network. Главная остаётся страницей Introducing Broker; страница White Label — следующая.
 
-**Доступ и настройки** — как у /for-influencers/:
-- закрыта: `netlify/edge-functions/preview.js`, тот же ключ и та же cookie — кто уже открывал /for-influencers/, видит и эту;
-- `noindex`, нет в `sitemap.xml` и в меню шапки (`'private': True` в `PAGES`);
+**Настройки:**
+- (до 15 декабря 2026 была закрыта, `noindex`, не в `sitemap.xml` и не в меню);
 - собирается только на английском (`tools/i18n/strings/network/en.json`);
 - шаблон — `tools/i18n/network.html`, стили — `site/assets/css/network.css`, оглавление — `TOC['network']`.
 
@@ -766,6 +769,12 @@ HTTPS (Let's Encrypt) Netlify включит сам.
 - **Метки:** как у формы на главной: UTM-метки ссылки, по которой пришёл посетитель (cookie `tq_utm`, 30 дней), и метки из адреса страницы уходят в адрес формы.
 - **Воронка и Telegram:** форма — дубликат, поэтому её нужно добавить в триггер workflow «Form Submitted» в GHL (Form is → TQP-IB - Mini), иначе заявки с неё не запустят цепочку и не уйдут в Telegram.
 - **Проверка:** из рабочей среды сервера GHL недоступны, поэтому сам вид формы внутри окна проверяется только на живом сайте.
+
+### Меню шапки: шесть страниц (15 декабря 2026)
+
+В меню: Home, Partner Programs, Partner Network, Influencers, Partner Terms, IB Tools (`NAV` в `tools/build-i18n.py`; новые подписи `fan.network`, `fan.influencers` на 18 языках). Partner Network и For Influencers есть только на английском: в меню других языков ссылка ведёт на английскую страницу (`nav_href`, языки каждой страницы — по файлам её строк, `PAGE_LANGS`).
+
+Шесть пунктов не везде помещаются в шапку рядом с логотипом, кнопкой языка и «Become a partner». Поэтому скрипт шапки (`tools/i18n/partials/navfit.html`, в шапке всех страниц) меряет её сразу, после загрузки шрифтов и при изменении окна: если кнопка выходит за край или пункты наезжают на логотип, ставит `html.tq-navmenu`, и страницы уходят в меню (☰ у кнопки языка), как ниже 1140px. От 1140 до 1599px пункты компактнее (14px, промежутки 16px). Проверено на 10 языках на 1141–1920px: кнопка нигде не обрезается.
 
 ### Объёмная кнопка на /programs/
 

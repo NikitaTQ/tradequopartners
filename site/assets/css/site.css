@@ -560,7 +560,7 @@ html { scroll-snap-type: y proximity; }
   [data-navlinks] { display: none !important; }
   [data-fab] { display: flex !important; }
 }
-/* The site navigation fits the header from 1140px (every language); there the fan bottom right is this page's table of contents.
+/* The site navigation fits the header from 1140px (every language; with six pages, from where it fits: html.tq-navmenu below); there the fan bottom right is this page's table of contents.
    Narrower (and on a phone on its side) the five pages move into the header's language button, which turns into a
    menu (☰: the pages, then "Language" and the languages), and the red button bottom right is the table of contents. */
 @media (max-width: 1139px), (max-height: 460px) {
@@ -571,7 +571,14 @@ html { scroll-snap-type: y proximity; }
   .tq-lang__menu .tq-lang__page { display: block; }
 }
 /* (header .tq-nav-link: the base 15px is declared further down and would win over a bare .tq-nav-link here) */
-@media (min-width: 1140px) and (max-width: 1279px) { header nav { gap: 16px !important; } header .tq-nav-link { font-size: 14px; } }
+@media (min-width: 1140px) and (max-width: 1599px) { header nav { gap: 16px !important; } header .tq-nav-link { font-size: 14px; } }   /* six pages since 15 December 2026: compact up to 1599px */
+/* wherever the row of pages does not fit the header (six pages; the longer languages), they move into the menu as below
+   1140px: the header's own script (partials/page-header-end.html) sets html.tq-navmenu */
+html.tq-navmenu [data-fanmenu], html.tq-navmenu [data-fanveil], html.tq-navmenu [data-navlinks] { display: none !important; }
+html.tq-navmenu [data-fab] { display: flex !important; }
+html.tq-navmenu .tq-lang__btn .tq-lang__globe { display: none; }
+html.tq-navmenu .tq-lang__btn .tq-lang__burger { display: block; }
+html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
 /* five pages in the row: the longest languages (es, pt, pl, uk) keep that compact row up to 1439px, and below 1260px
    they use the menu, as every language does below 1140px (Vietnamese below 1180px): the steel plate's ends take room */
 @media (min-width: 1280px) and (max-width: 1439px) { html:lang(es) header nav, html:lang(pt) header nav, html:lang(pl) header nav, html:lang(uk) header nav { gap: 16px !important; } html:lang(es) .tq-nav-link, html:lang(pt) .tq-nav-link, html:lang(pl) .tq-nav-link, html:lang(uk) .tq-nav-link { font-size: 14px; } }

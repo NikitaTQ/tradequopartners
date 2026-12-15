@@ -35,18 +35,21 @@ PAGES = [
     # IB Tools: its table of contents (fan, FAB) is TOC['ibtools'] below. ('display': 'h2' preloads the H2 face instead
     # of the H1 one, for a page whose display text is section-heading type, as with the earlier devices-film hero)
     {'id': 'ibtools', 'template': 'ibtools.html', 'slug': 'ib-tools', 'css': 'partner'},
-    # For influencers (November 2026): in development, private. 'private' keeps it out of the sitemap (and it is not in
-    # NAV); it is built only in the languages that have strings/influencers/<lang>.json (English for now); the server
-    # shows it only to the owner (netlify/edge-functions/preview.js, README: Закрытая страница /for-influencers/).
-    {'id': 'influencers', 'template': 'influencers.html', 'slug': 'for-influencers', 'css': ['partner', 'influencers'], 'private': True},   # partner.css: the closing call,
-    # Partner Network (November 2026): the program's own page, in development, private like the one above (English only
-    # for now; README: Страница Partner Network). Its table of contents is TOC['network'].
-    {'id': 'network', 'template': 'network.html', 'slug': 'partner-network', 'css': ['partner', 'network'], 'private': True},
+    # For influencers (November 2026; public and in the header since 15 December 2026): built only in the languages that
+    # have strings/influencers/<lang>.json (English for now); the other languages' menus link to the English page.
+    {'id': 'influencers', 'template': 'influencers.html', 'slug': 'for-influencers', 'css': ['partner', 'influencers']},   # partner.css: the closing call,
+    # Partner Network (November 2026; public and in the header since 15 December 2026): the program's own page, English
+    # only for now, like the one above (README: Страница Partner Network). Its table of contents is TOC['network'].
+    {'id': 'network', 'template': 'network.html', 'slug': 'partner-network', 'css': ['partner', 'network']},
 ]
-# The site navigation in the header: the four pages, in this order (Marketing Tools was removed in November 2026) (page id, path under the language root, label).
+# The site navigation in the header: the pages, in this order (Marketing Tools was removed in November 2026; Partner
+# Network and For Influencers added on 15 December 2026, after Partner Programs: they are programs) (page id, path under
+# the language root, label).
 NAV = [
     ('landing', '', 'fan.home'),
     ('programs', 'programs/', 'fan.programs'),
+    ('network', 'partner-network/', 'fan.network'),
+    ('influencers', 'for-influencers/', 'fan.influencers'),
     ('commission', 'partner-terms/', 'fan.commission'),
     ('ibtools', 'ib-tools/', 'fan.ibtools'),
 ]
@@ -210,7 +213,7 @@ def switcher(cur, s, slug='', page_id='landing', home=''):
             items.append('<li class="tq-lang__page"><a href="#" aria-current="page" data-to-top>%s</a></li>' % html.escape(s(key)))
         else:
             items.append('<li class="tq-lang__page"><a href="%s" data-page-link>%s</a></li>'
-                         % (page_href(home, path), html.escape(s(key))))
+                         % (nav_href(home, pid, path), html.escape(s(key))))
     items.append('<li class="tq-lang__page tq-lang__label" aria-hidden="true">%s</li>' % html.escape(s('lang.label')))
     for t in languages:
         current = ' aria-current="true"' if t['code'] == cur['code'] else ''
@@ -262,7 +265,7 @@ def mnav_links(home, page_id, s):
             out.append('<li><a class="tq-mnav__a" href="#" aria-current="page" data-to-top>%s</a></li>' % inner)
         else:
             out.append('<li><a class="tq-mnav__a" href="%s" data-page-link>%s</a></li>'
-                       % (page_href(home, path), inner))
+                       % (nav_href(home, pid, path), inner))
     return '\n      '.join(out)
 
 
@@ -281,6 +284,27 @@ def page_href(home, path):
     return (home + path) or './'
 
 
+# the languages each page is built in, known before any is built (every page's menu links every page): a page with its
+# own strings folder exists in the languages it has files for, the others in all
+def _page_langs(p):
+    d = os.path.join(I18N, 'strings', p['id'])
+    if p['id'] == 'landing' or not os.path.isdir(d):
+        return {l['code'] for l in languages}
+    return {f[:-5] for f in os.listdir(d) if f.endswith('.json')}
+
+
+PAGE_LANGS = {p['id']: _page_langs(p) for p in PAGES}
+NAV_LANG = {'code': 'en', 'path': ''}   # the language being built (set in the render loop)
+
+
+def nav_href(home, pid, path):
+    """a menu link: to this language's page, or, for a page this language does not have (Partner Network and For
+    Influencers are English only), to the English one"""
+    if NAV_LANG['code'] in PAGE_LANGS.get(pid, ()):
+        return page_href(home, path)
+    return ((home + ('../' if NAV_LANG['path'] else '')) + path) or './'
+
+
 def site_nav(home, page_id):
     """The header's links to the four pages; the page you are on is marked (and takes you back to its top)."""
     out = []
@@ -289,7 +313,7 @@ def site_nav(home, page_id):
             out.append('<a class="hv-red tq-nav-link" href="#" aria-current="page" data-to-top>{{%s}}</a>' % key)
         else:
             out.append('<a class="hv-red tq-nav-link" href="%s" data-page-link>{{%s}}</a>'
-                       % (page_href(home, path), key))
+                       % (nav_href(home, pid, path), key))
     return '\n        '.join(out)
 
 
@@ -334,6 +358,7 @@ for page in PAGES:
     slug = page['slug']
     for lang in page['built']:
         code = lang['code']
+        NAV_LANG.update(code=code, path=lang['path'])
         S = dict(strings[code], **page_strings.get(code, {}))
         missing = [k for k in list(EN) + list(page_en) if k not in S]
         if missing:
