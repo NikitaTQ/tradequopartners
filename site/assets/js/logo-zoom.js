@@ -8,6 +8,10 @@
  * above and below it; under reduced motion one still frame (the whole glossy mark). Draws only while on screen and
  * the tab is shown; touch screens a lower resolution (as the design does) and a lighter drawing (LITE, below). */
 (function () {
+  /* the page's words for this script (the page's <script type="application/json" id="tq-t">, its language; English
+     where it has none) */
+  const TQT = (() => { try { return JSON.parse(document.getElementById('tq-t').textContent) || {}; } catch (e) { return {}; } })();
+  const tt = (k, en, v) => { let s = TQT[k] || en; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
   if (customElements.get('logo-zoom')) return;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -33,7 +37,7 @@
   const mix = (a, b, t) => 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')';
 
   const HERO = [
-    { x: 0, y: -5, r: 1.25, kind: 'you', name: 'YOU', lv: 0, p: -1, t: 0 },
+    { x: 0, y: -5, r: 1.25, kind: 'you', name: tt('net.js.hz.you', 'YOU'), lv: 0, p: -1, t: 0 },
     { x: -4.8, y: -1.2, r: 0.95, kind: 'red', name: 'Northline', lv: 1, p: 0, t: 0.5 },
     { x: 0, y: -1.2, r: 0.95, kind: 'w', name: 'Meridian', lv: 1, p: 0, t: 0.7 },
     { x: 4.8, y: -1.2, r: 0.95, kind: 'w', name: 'Harbor FX', lv: 1, p: 0, t: 0.9 },
@@ -364,7 +368,7 @@
               if (n.kind === 'you') {
                 ctx.globalAlpha = al * (1 - T);
                 ctx.font = '700 ' + Math.max(8, rp * 0.42) + 'px ' + HF(); ctx.fillStyle = '#FFFFFF'; ctx.textBaseline = 'middle';
-                ctx.fillText('YOU', sx, sy + 1);
+                ctx.fillText(tt('net.js.hz.you', 'YOU'), sx, sy + 1);
               } else {
                 const fs = Math.min(15, 0.42 * Z);
                 if (fs < 8) continue;
@@ -372,7 +376,7 @@
                 ctx.font = '700 ' + fs + 'px Inter, sans-serif'; ctx.textBaseline = 'top'; ctx.fillStyle = '#0E0E10';
                 ctx.fillText(n.name, sx, sy + rp + fs * 0.45);
                 ctx.font = '500 ' + (fs * 0.86) + 'px Inter, sans-serif'; ctx.fillStyle = n.kind === 'red' ? '#E7131B' : '#6E6E78';
-                ctx.fillText(fs >= 11 ? 'Sub-IB · L' + n.lv : 'L' + n.lv, sx, sy + rp + fs * 1.62);
+                ctx.fillText(fs >= 11 ? tt('net.js.hz.lv', 'Sub-IB · L{n}', { n: n.lv }) : tt('net.js.hz.lvs', 'L{n}', { n: n.lv }), sx, sy + rp + fs * 1.62);
               }
             }
             ctx.globalAlpha = 1;
@@ -409,7 +413,7 @@
               ctx.beginPath(); ctx.moveTo(dx, dy + DOT.r * Z * 0.55); ctx.lineTo(dx, py - 14); ctx.stroke();
               ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(dx, dy + DOT.r * Z * 0.55, 3, 0, Math.PI * 2); ctx.fill();
               ctx.globalAlpha = 1;
-              pill(dx, py, 'YOU', '#0E0E10', pa);
+              pill(dx, py, tt('net.js.hz.you', 'YOU'), '#0E0E10', pa);
             }
           }
         }

@@ -10,6 +10,10 @@
    browser); with "reduce motion" one still frame (the network landed); touch screens draw at no more than 1.5x pixels
    and with lighter shadows. It draws only while on screen (and frees its WebGL context 1.2 s after leaving). */
 (() => {
+  /* the page's words for this script (the page's <script type="application/json" id="tq-t">, its language; English
+     where it has none) */
+  const TQT = (() => { try { return JSON.parse(document.getElementById('tq-t').textContent) || {}; } catch (e) { return {}; } })();
+  const tt = (k, en, v) => { let s = TQT[k] || en; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
   if (customElements.get('net-move')) return;
   const SRC = (document.currentScript && document.currentScript.src) || '';
   const SITE = SRC.replace(/assets\/js\/net-move\.js.*$/, '');
@@ -37,12 +41,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
 <span class="hd" style="left:-5px;top:-5px"></span><span class="hd" style="right:-5px;top:-5px"></span><span class="hd" style="left:-5px;bottom:-5px"></span><span class="hd" style="right:-5px;bottom:-5px"></span>
 <span class="ab mono chip" style="left:-1.5px;bottom:100%;margin-bottom:8px;background:${RED};color:#fff;font-size:10px;letter-spacing:.12em;padding:5px 8px;border-radius:5px;opacity:0">8 SUB-IBS · 42 CLIENTS</span></div>
 <div class="ab hudw" style="right:64px;top:56px;display:flex;flex-direction:column;align-items:flex-end;gap:10px">
-<span class="mono" style="font-size:11px;letter-spacing:.16em;color:#55585F">TRANSFER TIME</span>
+<span class="mono" style="font-size:11px;letter-spacing:.16em;color:#55585F">${tt('net.js.mv.time', 'TRANSFER TIME')}</span>
 <span class="clk" style="font-weight:800;font-size:96px;line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap">0:00</span>
 <span class="mono sub" style="font-size:11px;letter-spacing:.14em;color:#55585F"></span></div>
-<div class="ab zm" style="display:none;opacity:0;transform:translate(-50%,-50%);flex-direction:column;align-items:center;gap:10px"><img src="assets/logos/tradequo-mark.png" alt="" style="height:52px;display:block"><span class="mono" style="font-size:10px;letter-spacing:.16em;color:#55585F">DROP HERE</span></div>
-<span class="ab mono lab" style="font-size:10.5px;letter-spacing:.16em;color:#6E7178;transform:translateX(-50%)">OLD BROKER</span>
-<span class="ab mono lab" style="font-size:10.5px;letter-spacing:.16em;color:#0A0A0A;transform:translateX(-50%)">HERE</span>`;
+<div class="ab zm" style="display:none;opacity:0;transform:translate(-50%,-50%);flex-direction:column;align-items:center;gap:10px"><img src="assets/logos/tradequo-mark.png" alt="" style="height:52px;display:block"><span class="mono" style="font-size:10px;letter-spacing:.16em;color:#55585F">${tt('net.js.mv.drop', 'DROP HERE')}</span></div>
+<span class="ab mono lab" style="font-size:10.5px;letter-spacing:.16em;color:#6E7178;transform:translateX(-50%)">${tt('net.js.mv.old', 'OLD BROKER')}</span>
+<span class="ab mono lab" style="font-size:10.5px;letter-spacing:.16em;color:#0A0A0A;transform:translateX(-50%)">${tt('net.js.mv.here', 'HERE')}</span>`;
 
   class NetworkMove3D extends HTMLElement {
     connectedCallback() {
@@ -126,8 +130,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
       const labels = () => LP.forEach((v, i) => { const [x, y] = sp(v); lab[i].style.left = x.toFixed(1) + 'px'; lab[i].style.top = (y + 14).toFixed(1) + 'px'; });
       const hud = (t, T0, TD) => {
         const done = t >= TD; clk.textContent = mmss(curRun * seg(t, T0, TD)); clk.style.color = done ? RED : '#0A0A0A';
-        const nw = NARW && !clkE; sub.textContent = done ? (DX ? (nw ? 'DONE' : 'DONE · LIVE ON TRADEQUO') : 'DONE · SAME STRUCTURE, NEW HOME') : (DX && nw ? '' : curLab); sub.style.color = done ? RED : '#55585F';
-        lab[1].style.color = done ? RED : '#0A0A0A'; if (key === 'drag') lab[1].textContent = done ? 'HERE' : 'DROP HERE';
+        const nw = NARW && !clkE; sub.textContent = done ? (DX ? (nw ? tt('net.js.mv.done', 'DONE') : tt('net.js.mv.live', 'DONE · LIVE ON TRADEQUO')) : tt('net.js.mv.same', 'DONE · SAME STRUCTURE, NEW HOME')) : (DX && nw ? '' : curLab); sub.style.color = done ? RED : '#55585F';
+        lab[1].style.color = done ? RED : '#0A0A0A'; if (key === 'drag') lab[1].textContent = done ? tt('net.js.mv.here', 'HERE') : tt('net.js.mv.drop', 'DROP HERE');
       };
       const ripple = (t, TD) => RP.forEach((m, j) => { const q = seg(t - TD, j * .2, j * .2 + 1.3), on = q > 0 && q < 1; m.visible = on; if (on) { const s = (.5 + 2.6 * eo(q)) * rpS; m.scale.set(s, s, 1); m.material.opacity = .9 * Math.pow(1 - q, 1.4); } });
       const drawNet = (t) => {
@@ -141,7 +145,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
         // ── 39a Drop into TradeQuo: any network size, branded drop target
         const TA = 1.3, TB2 = 1.9, TGR = 2.25, TL = 2.4, TR = 4.0, TD = 4.2, CB = new THREE.Vector3(5.8, -1.2, 3.5);
         const zm = $('.zm'); zm.style.display = 'flex';
-        lab[0].textContent = 'ANY BROKER'; lab[1].innerHTML = '<img src="' + RES('tqWordmark', 'assets/logos/tradequo-wordmark-dark.png') + '" alt="TradeQuo" style="height:17px;display:block">';
+        lab[0].textContent = tt('net.js.mv.any', 'ANY BROKER'); lab[1].innerHTML = '<img src="' + RES('tqWordmark', 'assets/logos/tradequo-wordmark-dark.png') + '" alt="TradeQuo" style="height:17px;display:block">';
         const hx = 2.55, hz = 1.8, rr = .7, poly = [];
         [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]].forEach(([sx, sz, a0]) => { for (let i = 0; i <= 12; i++) { const a = (a0 + i * 7.5) * deg; poly.push([sx * (hx - rr) + rr * Math.cos(a), sz * (hz - rr) + rr * Math.sin(a)]); } });
         poly.push(poly[0]); const cum = [0]; for (let i = 1; i < poly.length; i++) cum.push(cum[i - 1] + Math.hypot(poly[i][0] - poly[i - 1][0], poly[i][1] - poly[i - 1][1]));
@@ -152,7 +156,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
         const sh = new THREE.Shape(); [[0, 0], [0, -1], [.23, -.78], [.4, -1.15], [.56, -1.08], [.39, -.72], [.72, -.72]].forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y)); sh.closePath();
         const cur = new THREE.Group(), cm = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .14, bevelEnabled: true, bevelThickness: .045, bevelSize: .04, bevelSegments: 5, curveSegments: 4 }), black);
         cm.position.z = -.16; cur.add(cm); scene.add(cur);
-        const CFG = [{ tree: 1, lab: 'WHOLE NETWORK · ALL LEVELS', run: 118 }];
+        const CFG = [{ tree: 1, lab: tt('net.js.mv.whole', 'WHOLE NETWORK · ALL LEVELS'), run: 118 }];
         const KS = TREE ? [0, 70, 55, 42] : [0, 60, 48, 95], CS = KS.map(k => 2 * .3 * Math.sqrt(k)), dt = 1 / 240;
         const SEG = 12, c0 = new THREE.Vector3(), c1 = new THREE.Vector3(), c2 = new THREE.Vector3(), c3 = new THREE.Vector3(), pa = new THREE.Vector3(), pb = new THREE.Vector3();
         const bez = (u, o) => { const v = 1 - u, a = v * v * v, b = 3 * v * v * u, c = 3 * v * u * u, d = u * u * u; return o.set(a * c0.x + b * c1.x + c * c2.x + d * c3.x, a * c0.y + b * c1.y + c * c2.y + d * c3.y, a * c0.z + b * c1.z + c * c2.z + d * c3.z); };
