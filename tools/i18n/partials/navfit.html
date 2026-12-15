@@ -1,0 +1,8 @@
+<script>/* the header's row of pages (six since 15 December 2026): where it does not fit beside the logo, the language
+     button and the call (the longer languages, the narrower screens), the pages move into the menu, as below 1140px
+     (html.tq-navmenu, site.css); measured now (before the page is drawn), when the fonts are in, and on resizing */
+  (function(){var d=document.documentElement,h=document.querySelector('.tq-head'),n=h&&h.querySelector('.tq-head__nav'),l=h&&h.querySelector('.tq-head__home');if(!n||!l)return;
+  function fit(){d.classList.remove('tq-navmenu');if(innerWidth<1140)return;var c=n.lastElementChild.getBoundingClientRect(),hr=h.getBoundingClientRect(),lr=l.getBoundingClientRect(),nr=n.getBoundingClientRect();
+  /* the call past either edge, or the row over the logo (either side: Arabic is right to left) */
+  if(c.right>hr.right-4||c.left<hr.left+4||(nr.left<lr.right+16&&nr.right>lr.left-16)||h.scrollWidth>h.clientWidth+1)d.classList.add('tq-navmenu');}
+  fit();var q=0;addEventListener('resize',function(){if(!q)q=requestAnimationFrame(function(){q=0;fit();});});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();</script>
