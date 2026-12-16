@@ -1,6 +1,7 @@
 """The /for-influencers/ hero scene since November 2026 (owner's design: hero-youtube-design.webp, 1219 x 1290):
 Instagram, Telegram and YouTube posts of "your channel" in glass, wired to the dark "Your commissions" panel (its rows:
-Instagram, Telegram, YouTube referrals). Its words need no change (none of the words the site never uses). Made ready:
+Instagram, Telegram, YouTube referrals). Its words need no change (none of the words the site never uses); its posts'
+logo is the site's TRADEQUO PARTNERS lockup (below). Made ready:
   - its background (about #eceaf6, a shade darker at the edges) brought to the hero's flat #f3f2f7: the design's own
     background measured round the scene (a smooth surface fitted to the margin), every pixel's channels scaled by it
     (up to it; above it eased to white, so no glint clips): the picture's edge does not show on the page, the shadows
@@ -20,6 +21,39 @@ PAD = 36
 BG, TO = np.array([237, 236, 247]), np.array([243, 242, 247])   # the design's background (about), the hero's
 
 a = np.asarray(Image.open(os.path.join(HERE, 'hero-youtube-design.webp')).convert('RGB')).astype(float)
+
+# the posts' logo "'r. TRADEQUO" (on the Instagram post, the Telegram banner and the YouTube thumbnail) becomes the site's
+# TRADEQUO PARTNERS lockup (owner, 16 December 2026; site/assets/logo-partners-light.png: white, PARTNERS and the dot
+# red): the old logo wiped (a smooth fill through its dark card round it), the lockup laid on its centre, as wide as
+# the card allows (84% of it)
+LOCK = Image.open(os.path.join(OUT, '..', 'logo-partners-light.png')).convert('RGBA')
+_la = np.asarray(LOCK)[..., 3]; _ly, _lx = np.nonzero(_la > 40)
+LOCK = LOCK.crop((_lx.min(), _ly.min(), _lx.max() + 1, _ly.max() + 1))
+POSTS = (((116, 370, 311, 396), (75, 343)), ((515, 390, 688, 416), (472, 722)), ((898, 326, 1099, 353), (845, 1148)))
+
+
+def _harmonic(img, mask, iters=900):
+    ys, xs = np.nonzero(mask)
+    for y in np.unique(ys):
+        row = mask[y]; idx = np.arange(row.size)
+        for c in range(3):
+            img[y, row, c] = np.interp(idx[row], idx[~row], img[y, ~row, c])
+    par = (ys + xs) % 2
+    for _ in range(iters):
+        for p_ in (0, 1):
+            s_ = par == p_; Y, X = ys[s_], xs[s_]
+            img[Y, X] += 1.9 * ((img[Y - 1, X] + img[Y + 1, X] + img[Y, X - 1] + img[Y, X + 1]) / 4 - img[Y, X])
+    return img
+
+
+for (bx0, by0, bx1, by1), (cx0, cx1) in POSTS:
+    m_ = np.zeros(a.shape[:2], bool); m_[by0 - 4:by1 + 4, bx0 - 5:bx1 + 5] = True
+    a = _harmonic(a, m_)
+    w_ = round((cx1 - cx0) * 0.84); h_ = round(LOCK.height * w_ / LOCK.width)
+    lk = LOCK.resize((w_, h_), Image.LANCZOS)
+    ox_, oy_ = round((bx0 + bx1) / 2 - w_ / 2), round((by0 + by1) / 2 - h_ / 2)
+    t_ = Image.fromarray(np.clip(a + 0.5, 0, 255).astype(np.uint8)).convert('RGBA'); t_.alpha_composite(lk, (ox_, oy_))
+    a = np.asarray(t_.convert('RGB')).astype(float)
 H, W = a.shape[:2]
 x0, y0, x1, y1 = CROP
 yy, xx = np.mgrid[0:H, 0:W]

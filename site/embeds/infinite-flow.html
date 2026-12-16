@@ -34,8 +34,8 @@
      scene's first seconds (.if-motion, tools/flow-poster/motion.cjs; its frame 0 is the still) plays while the block is
      on screen, so the scene moves from the first moment; the live scene starts from the film's moment and fades in over
      them, which go once it is fully in */
-  .if-poster { position: absolute; inset: 0; background: url(../assets/flow/poster-wide.webp?v=d80b95d1a7) center / 100% 100% no-repeat; pointer-events: none; }
-  @media (max-width: 640px) { .if-poster { background-image: url(../assets/flow/poster-square.webp?v=6778e6ad17); } }
+  .if-poster { position: absolute; inset: 0; background: url(../assets/flow/poster-wide.webp?v=ab77412744) center / 100% 100% no-repeat; pointer-events: none; }
+  @media (max-width: 640px) { .if-poster { background-image: url(../assets/flow/poster-square.webp?v=38af40a938); } }
   /* white under the scene's own see-through parts (its soft shadows and reflections), as the still and the film show them:
      the fade-in is then an exact cross-fade, with nothing of the film showing through */
   .if-scene canvas { opacity: 0; transition: opacity .6s ease; background: #fff; }
@@ -501,6 +501,8 @@ function mount(el, opts = {}) {
   api.ready = (async () => {
     await ensureFonts();
     const logoImg = await new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = P.logoUrl; });
+    /* the engraving on the pedestal: the site's TRADEQUO PARTNERS lockup (tools/head-logo/lockups.py; owner, 16 December 2026) */
+    const lockImg = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = '../assets/logo-partners-light.png?v=20261216'; });
     if (dead) return;
     await step(); makeRenderer(); el.appendChild(vignette); el.appendChild(labelLayer);   /* over the canvas, as before */
     await step();
@@ -611,43 +613,42 @@ function mount(el, opts = {}) {
 
     // engraved logo on the front face
     const logoTex = (() => {
-      const c = cnv(1024, 160), g = c.getContext('2d');
-      let mark = null;
-      if (logoImg) {
-        const S = 200, m = cnv(S, S), mg = m.getContext('2d', { willReadFrequently: true });
-        mg.drawImage(logoImg, 0, 0, S, S);
-        const d = mg.getImageData(0, 0, S, S); let x0 = S, y0 = S, x1 = 0, y1 = 0;
-        for (let p = 0; p < S * S; p++) {
+      const c = cnv(1280, 160), g = c.getContext('2d');
+      /* TRADEQUO PARTNERS, as in the header: TRADEQUO in the engraving's grey, PARTNERS and the mark's dot red; the
+         lockup's own letters (its picture), its silhouette for the engraving's shadow and lit lip */
+      const LH = 104;
+      let lw = 0, sil = null, ink = null;
+      if (lockImg) {
+        lw = Math.round(lockImg.naturalWidth * LH / lockImg.naturalHeight);
+        ink = cnv(lw, LH); const ig = ink.getContext('2d', { willReadFrequently: true });
+        ig.drawImage(lockImg, 0, 0, lw, LH);
+        const d = ig.getImageData(0, 0, lw, LH), gr = [181, 181, 181];
+        for (let p = 0; p < lw * LH; p++) {
           const r = d.data[p * 4], gg = d.data[p * 4 + 1];
-          const al = Math.max(clamp01((gg - 90) / 90), clamp01((r - gg - 60) / 90));
-          d.data[p * 4] = d.data[p * 4 + 1] = d.data[p * 4 + 2] = 255; d.data[p * 4 + 3] = al * 255;
-          if (al > 0.5) { const x = p % S, y = p / S | 0; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+          if (r - gg < 80) { d.data[p * 4] = gr[0]; d.data[p * 4 + 1] = gr[1]; d.data[p * 4 + 2] = gr[2]; }
+          else { d.data[p * 4] = 214; d.data[p * 4 + 1] = 22; d.data[p * 4 + 2] = 30; }
         }
-        mg.putImageData(d, 0, 0);
-        mark = { c: m, sx: x0, sy: y0, sw: x1 - x0 + 1, sh: y1 - y0 + 1 };
+        ig.putImageData(d, 0, 0);
+        sil = cnv(lw, LH);
       }
       const draw = (col, dy) => {
-        g.save();
-        g.font = '700 92px "Inter", sans-serif'; g.letterSpacing = '14px';
-        const tw = g.measureText('TRADEQUO').width - 14;
-        const mh = 104, mw = mark ? mark.sw * mh / mark.sh : 0, gap = mark ? 36 : 0;
-        const x = (1024 - (mw + gap + tw)) / 2, base = 80 + mh / 2 - 6 + dy;
-        if (mark) {
-          const t = cnv(Math.ceil(mw), mh), tg = t.getContext('2d');
-          tg.drawImage(mark.c, mark.sx, mark.sy, mark.sw, mark.sh, 0, 0, mw, mh);
-          tg.globalCompositeOperation = 'source-in'; tg.fillStyle = col; tg.fillRect(0, 0, mw, mh);
-          g.drawImage(t, x, 80 - mh / 2 + dy);
+        const x = (c.width - lw) / 2, y = 80 - LH / 2 + dy;
+        if (!lockImg) {                                   // no picture: the words in Inter
+          g.save(); g.font = '700 84px "Inter", sans-serif'; g.letterSpacing = '10px'; g.textAlign = 'center';
+          g.fillStyle = col || C.logo; g.fillText('TRADEQUO PARTNERS', c.width / 2, 80 + 30 + dy); g.restore(); return;
         }
-        g.fillStyle = col; g.fillText('TRADEQUO', x + mw + gap, base);
-        g.restore();
+        if (!col) { g.drawImage(ink, x, y); return; }
+        const sg = sil.getContext('2d'); sg.globalCompositeOperation = 'copy'; sg.drawImage(lockImg, 0, 0, lw, LH);
+        sg.globalCompositeOperation = 'source-in'; sg.fillStyle = col; sg.fillRect(0, 0, lw, LH);
+        g.drawImage(sil, x, y);
       };
       draw('rgba(0,0,0,0.9)', -3);            // engraved: shadow on the upper lip
       draw('rgba(255,255,255,0.22)', 3);      // light catching the lower lip
-      draw(C.logo, 0);
+      draw(null, 0);
       return ctex(c);
     })();
     const logoH = 0.085;
-    const logo = new THREE.Mesh(new THREE.PlaneGeometry(logoH * 6.4, logoH), new THREE.MeshBasicMaterial({ name: 'pedestal_logo_engraving', map: logoTex, transparent: true, toneMapped: false, depthWrite: false }));
+    const logo = new THREE.Mesh(new THREE.PlaneGeometry(logoH * 8, logoH), new THREE.MeshBasicMaterial({ name: 'pedestal_logo_engraving', map: logoTex, transparent: true, toneMapped: false, depthWrite: false }));
     logo.name = 'pedestal_logo'; logo.position.set(0, PH / 2, PD / 2 + 0.0008); pedestal.add(logo);
 
     // soft contact shadow under the pedestal

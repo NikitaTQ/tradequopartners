@@ -910,8 +910,13 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tp-tv__mark img { display: block; width: auto; max-width: none; height: 360px; }
 .tp-tv__duo { display: flex; align-items: center; gap: 18px; padding: 14px 22px; border-radius: 999px; direction: ltr;
   background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.14); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
-.tp-tv__duo img { display: block; width: auto; height: 15px; }
+.tp-tv__duo img { display: block; width: auto; height: 17px; }
 .tp-tv__duo img:last-child { height: 17px; }
+@media (max-width: 640px) {
+.tp-tv__duo { gap: 10px; padding: 12px 16px; }
+.tp-tv__duo img { height: 12px; }
+.tp-tv__duo img:last-child { height: 13px; }
+}
 .tp-tv__duo span { font-family: 'Inter', sans-serif; font-size: 13px; color: #8a8a93; }
 .tp-tv__h { margin: 0; max-width: 880px; color: #fff; }
 .tp-tv__bill { margin-top: 40px; width: 100%; max-width: 880px; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, .9fr); overflow: hidden; text-align: start;
@@ -1645,8 +1650,8 @@ h1, h2 { line-height: 1.2 !important; }
 h1, h2, h3, p { line-break: strict; }
 html:lang(ko) * { word-break: keep-all; }
 </style>
-<link rel="preload" href="../../assets/ib/hero-vs.webp?v=ed67410b3b" as="image" media="(min-width: 641px)" fetchpriority="high">
-<link rel="preload" href="../../assets/ib/hero-vs-m.webp?v=5f5e2a17b4" as="image" media="(max-width: 640px)" fetchpriority="high">
+<link rel="preload" href="../../assets/ib/hero-vs.webp?v=a47a2e0d55" as="image" media="(min-width: 641px)" fetchpriority="high">
+<link rel="preload" href="../../assets/ib/hero-vs-m.webp?v=df6a692abb" as="image" media="(max-width: 640px)" fetchpriority="high">
 </head>
 <body>
 <div class="tp">
@@ -1765,7 +1770,7 @@ html:lang(ko) * { word-break: keep-all; }
         </div>
         <div class="tq-ibtp__vis">
           <div class="tq-ibvs" dir="ltr">
-            <picture><source media="(max-width: 640px)" srcset="../../assets/ib/hero-vs-m.webp?v=5f5e2a17b4" width="923" height="1080"><img class="tq-ibvs__img" src="../../assets/ib/hero-vs.webp?v=ed67410b3b" width="1292" height="1217" alt="" fetchpriority="high"></picture>
+            <picture><source media="(max-width: 640px)" srcset="../../assets/ib/hero-vs-m.webp?v=df6a692abb" width="923" height="1080"><img class="tq-ibvs__img" src="../../assets/ib/hero-vs.webp?v=a47a2e0d55" width="1292" height="1217" alt="" fetchpriority="high"></picture>
             <script>/* the full picture in: the light copy under it (partner.css, .tq-ibvs::before) goes */(function(){var v=document.currentScript.parentNode,i=v.querySelector('.tq-ibvs__img'),on=function(){v.classList.add('is-in');};if(i.complete&&i.naturalWidth)on();else{i.addEventListener('load',on);i.addEventListener('error',on);}})();</script>
             <div class="tq-ibvs__w tq-ibvs__w--them" dir="ltr">
               <span class="tq-ibvs__th" style="--x:116.5;--b:291.2;--r:500" data-fitw>其他计划</span>
@@ -2283,7 +2288,7 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
         <div class="tp-tv" data-cb="0.8">
           <div class="tp-tv__glow" aria-hidden="true"></div>
           <div class="tp-tv__mark" aria-hidden="true"><img src="../../assets/marketing/tradingview.webp?v=b2dac21ca8" alt="" width="969" height="134" loading="lazy" decoding="async"></div>
-          <div class="tp-tv__duo"><img src="../../assets/logo-wordmark-light.png?v=3a415b95bb" alt="TradeQuo" width="525" height="71" loading="lazy" decoding="async"><span aria-hidden="true">×</span><img src="../../assets/marketing/tradingview.webp?v=b2dac21ca8" alt="TradingView" width="969" height="134" loading="lazy" decoding="async"></div>
+          <div class="tp-tv__duo"><img src="../../assets/logo-partners-light.png?v=c1b19d7b98" alt="TradeQuo Partners" width="1200" height="110" loading="lazy" decoding="async"><span aria-hidden="true">×</span><img src="../../assets/marketing/tradingview.webp?v=b2dac21ca8" alt="TradingView" width="969" height="134" loading="lazy" decoding="async"></div>
           <div class="tq-ibtv__zero" aria-hidden="true"><b>$</b><img src="../../assets/ib/tv-zero.webp?v=f2b7efc601" alt="" width="515" height="713" loading="lazy" decoding="async"></div>
           <h2 class="tp-tv__h tq-h2" data-fitw>TradingView Premium。永久。由我们买单。</h2>
           <div class="tp-tv__bill">
@@ -2525,7 +2530,7 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
 
   <footer style="padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 56px); background: #fff; border-top: 1px solid #ececee;">
     <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: center;">
-      <img loading="lazy" decoding="async" src="../../assets/logo-wordmark-dark.png?v=4e0fc67613" alt="TradeQuo" style="height: 20px; width: auto; justify-self: start;">
+      <img loading="lazy" decoding="async" src="../../assets/logo-partners-dark.png?v=4b14b1515a" alt="TradeQuo Partners" width="1200" height="110" style="height: 20px; width: auto; justify-self: start;">
     </div>
   </footer>
 </div>
