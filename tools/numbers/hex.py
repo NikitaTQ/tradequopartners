@@ -12,7 +12,9 @@ glass with its own live text, so every language reads its captions:
   site/assets/numbers/cta.webp       the pill: left cap | one clean column of pill repeated | the hex
                                      end with its "%" (kept: a sign, the same in every language). The
                                      page stretches the middle with border-image to fit each label.
-                                     Slices in design px: left 62, right 173, height 167.
+                                     Slices in design px: left 62, right 173, height 167. Since 16 December
+                                     2026 the pill is red (its own light mapped to reds), the hexagon
+                                     clear, the picture transparent round them (RGBA).
 
 The page is white (#fff) where the block sits and the design's white is 254, so the picture is lifted
 by 255/254: no box shows around the glass. Run: python3 tools/numbers/hex.py
@@ -86,8 +88,8 @@ def finish(crop, feather=12):
     return 255 - (255 - out) * k
 
 
-def save(arr, name, up=UP):
-    im = Image.fromarray(np.clip(arr + 0.5, 0, 255).astype(np.uint8))
+def save(arr, name, up=UP, mode='RGB'):
+    im = Image.fromarray(np.clip(arr + 0.5, 0, 255).astype(np.uint8), mode)
     if up != 1:
         im = im.resize((round(im.width * up), round(im.height * up)), Image.LANCZOS)
         im = im.filter(ImageFilter.UnsharpMask(radius=1.2, percent=40, threshold=1))
@@ -118,4 +120,50 @@ for j in range(n):
     x = LEFT - CX0 - n + j
     cta[:, x] = cta[:, x] * (1 - t) + prof * t
 print('cta slices (design px): left', LEFT - CX0, 'right', CX1 - RIGHT, 'height', CY1 - CY0)
-save(finish(cta, 10), 'cta.webp')
+
+# the owner's wish (16 December 2026): the pill red, its words white; the "%" hexagon stays clear glass. The pill's glass
+# is recoloured by its own light (a gradient map: its dark rim lines dark red, its flat face the site's red, its
+# highlights pink to white), so its rims and shading stay as drawn. Round the pill and the hexagon the picture is
+# transparent, the shadow under them a dark tint with opacity: no box shows on any background.
+SS = 4                                                         # masks drawn 4x finer, for smooth edges
+yy, xx = np.mgrid[0:(CY1 - CY0) * SS, 0:(CX1 - CX0) * SS].astype(np.float64)
+X, Y = xx / SS + CX0 + 0.5 / SS, yy / SS + CY0 + 0.5 / SS
+HEXP = [(841.5, 1014), (873, 952.5), (953, 952.5), (984.5, 1014), (954, 1076.5), (871, 1076.5)]   # the hexagon (+1.5 px)
+
+
+def inside(poly):
+    m = np.ones(X.shape, bool)
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+        m &= (x1 - x0) * (Y - y0) - (y1 - y0) * (X - x0) >= 0
+    return m
+
+
+def down(m):
+    h, w = m.shape[0] // SS, m.shape[1] // SS
+    return m.reshape(h, SS, w, SS).mean((1, 3))
+
+
+hexm = down(inside(HEXP).astype(np.float64))
+PX0, PX1, PY0, PY1 = 408, 905, 966, 1063.5                     # the pill (its end goes on under the hexagon)
+R_ = (PY1 - PY0) / 2
+cx = np.clip(X, PX0 + R_, PX1 - R_); cy = (PY0 + PY1) / 2
+pillm = down(((X - cx) ** 2 + (Y - cy) ** 2 <= R_ * R_).astype(np.float64))
+w = (pillm * (1 - hexm))[..., None]
+Lc = cta.mean(2)
+STOPS = [(150, (96, 4, 10)), (175, (128, 8, 14)), (205, (172, 12, 20)), (230, (206, 17, 25)), (245, (225, 22, 30)),
+         (249.5, (230, 24, 32)), (252, (235, 38, 46)), (254.5, (246, 118, 124)), (256, (255, 206, 208))]   # the face's
+# tiny steps of light (247-251) kept close together, so its rows do not show as streaks
+red = np.stack([np.interp(Lc, [s_[0] for s_ in STOPS], [s_[1][c] for s_ in STOPS]) for c in range(3)], 2)
+rgb = cta * (1 - w) + red * w
+obj = np.maximum(pillm, hexm)[..., None]
+TINT = np.array([40, 44, 52], np.float64)
+# the shadow: only what is darker than the design's paper round it (252: its faint mottling dropped), and fading out
+# over the last 16 design px to the picture's edges, so it never ends in a line
+hh, ww = Lc.shape
+dist = np.minimum.reduce([np.arange(hh)[:, None] + 0 * np.arange(ww)[None, :], (hh - 1 - np.arange(hh))[:, None] + 0 * np.arange(ww)[None, :],
+                          np.arange(ww)[None, :] + 0 * np.arange(hh)[:, None], (ww - 1 - np.arange(ww))[None, :] + 0 * np.arange(hh)[:, None]])
+fade = np.clip(dist / 16, 0, 1); fade = fade * fade * (3 - 2 * fade)
+sh = (np.clip((252 - Lc) / (252 - TINT.mean()), 0, 1) * fade)[..., None]
+alpha = obj + (1 - obj) * sh
+col = (obj * rgb + (1 - obj) * sh * TINT) / np.maximum(alpha, 1e-6)
+save(np.dstack([col, alpha[..., 0] * 255]), 'cta.webp', mode='RGBA')
