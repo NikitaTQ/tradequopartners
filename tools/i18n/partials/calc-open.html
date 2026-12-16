@@ -1,9 +1,9 @@
-<!-- Payout calculator (Payout_Calculator_Receipt_Dark design): a dark panel with the page's heading, a glass
-     "terminal" with the two sliders, the Day / Month / Year switch and the CTA, and a receipt printing out of a
-     slot. Shared by the landing and partner-terms/: each page puts its own heading (.tq-pc__title,
-     no caption) between calc-open and calc-body, then the receipt's foot (calc-foot: the pale red "Adjust the sliders" note with
-     an arrow to the sliders) and calc-close. startCalculator in landing.js drives it. -->
+<!-- Payout calculator (owner's design, December 2026: tools/calc/design.webp): a black panel with the page's heading,
+     a dark "terminal" with the two sliders (label and figure on one line, a ruled scale, the design's metal knob), the
+     Day / Month / Year switch and the CTA, and a receipt coming out of a silver printer bar (the design's picture,
+     words wiped: tools/calc/receipt.py): the lockup, statement, the estimated payout big in the middle, the two lines.
+     Shared by the landing and partner-terms/: each page puts its own heading (.tq-pc__title) between calc-open and
+     calc-body, then calc-close. Every size is in the design's px (site.css --k). startCalculator in landing.js drives it. -->
+    <div class="tq-pcw">
     <div class="tq-pc" data-calc="" data-cb="0.8">
-      <span class="tq-pc__edge" aria-hidden="true"></span>
-      <span class="tq-pc__glow" aria-hidden="true"></span>
       <div class="tq-pc__head">

@@ -743,7 +743,6 @@
     try { numLocale = Intl.NumberFormat.supportedLocalesOf([document.documentElement.lang + '-u-nu-latn'])[0] || 'en-US'; } catch (e) {}
     const setText = (sel, v, root) => { const el = $(sel, root || inv); if (el) el.textContent = v; };
     setText('[data-inv-issued]', pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear());
-    setText('[data-calc-tid]', 'TQ-' + yymm, box);
     /* the receipt covers a day, a month or a year (the Day / Month / Year switch): the amounts, the lot
        count, the PERIOD field and the caption over the total follow it. A day is a thirtieth of the month,
        a year twelve months. */

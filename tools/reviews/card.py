@@ -1,8 +1,10 @@
-"""The home page's reviews ("Rated where clients talk"): the cards' glass from the owner's design (16 December 2026,
-cards-design.webp, 2000 x 667: five frosted-glass cards, a bevelled rim, faint vertical ribbing, a soft shadow under
-each, on white). The page writes the cards' contents (logos, stars, quotes, bylines: live text); this cuts the first
-card's glass out of the design for the page to draw every card with it (a 9-slice border-image, site.css "reviews"):
-  - the card (design px 48-416 x 118-562) with the room round it for its glow and its shadow (20, 20, 16 and 38 px);
+"""The home page's reviews ("Rated where clients talk"): the cards' glass from the owner's design (second version,
+16 December 2026, cards-design.webp, 2000 x 667: five frosted-glass cards, a bright bevelled rim, reeded glass whose
+vertical ribs grow toward the right edge, a soft shadow under each, on white). The page writes the cards' contents
+(logos, stars, quotes, bylines: live text); this cuts the second card's glass (the one with the most empty face) out of
+the design for the page to draw every card with it (a 9-slice border-image, site.css "reviews"):
+  - the card (design px 444-785 x 107-531, corner radius 20) with the room round it for its glow and its shadow
+    (20, 20, 20 and 38 px);
   - its face wiped of the design's words and logo: rebuilt as a smooth field, row by row (each row's level: the median
     of its face pixels, the words being dark and few) plus the face's vertical ribbing (each column's offset, measured
     in rows the design leaves empty, between the quote and the byline), blended in over 4 px at the edges.
@@ -15,9 +17,10 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'site', 'assets', 'reviews', 'card-glass.webp')
 a = np.asarray(Image.open(os.path.join(HERE, 'cards-design.webp')).convert('RGB')).astype(np.float32)
-CROP = (28, 98, 432, 600)                    # the card (48-416 x 118-562) and its glow and shadow
-IN = (72, 142, 397, 538)                     # its face, inside the rim: what is rebuilt
-EMPTY = (412, 448)                           # rows with nothing written on them (between the quote and the byline)
+CROP = (424, 87, 805, 569)                   # the card (444-785 x 107-531) and its glow and shadow
+IN = (458, 121, 771, 518)                    # its face, inside the rim: what is rebuilt
+EMPTY = (356, 426)                           # rows with nothing written on them (between the quote and the divider)
+DIVIDER = (430, 442)                         # the design's divider line: its rows are taken from their neighbours
 
 x0, y0, x1, y1 = IN
 face = a[y0:y1, x0:x1]
@@ -26,6 +29,8 @@ rows = np.zeros((y1 - y0, 3), np.float32)
 for i in range(y1 - y0):
     ok = (lum[i] > 225) & (np.ptp(face[i], 1) < 8)   # the face: bright and grey (not the words, the red stars' fringes)
     rows[i] = np.median(face[i][ok], 0) if ok.sum() > 20 else np.nan
+    if DIVIDER[0] <= y0 + i < DIVIDER[1]:
+        rows[i] = np.nan
 idx = np.arange(len(rows))
 for c in range(3):                           # rows that are mostly words (rare): from their neighbours
     bad = np.isnan(rows[:, c])
@@ -49,7 +54,7 @@ pic = Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8)).crop(CROP)
 # white (alpha = (255 - grey) / (255 - tint)): the cards stand close, and one card's room must not paint over the next
 p = np.asarray(pic).astype(np.float32)
 h, w = p.shape[:2]
-R, CX0, CY0, CX1, CY1 = 23, 20, 20, 20 + 368, 20 + 444           # the card's box in the picture, its corner radius
+R, CX0, CY0, CX1, CY1 = 20, 20, 20, 20 + 341, 20 + 424           # the card's box in the picture, its corner radius
 yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
 dx = np.maximum(np.maximum(CX0 + R - xx, xx - (CX1 - R)), 0); dy = np.maximum(np.maximum(CY0 + R - yy, yy - (CY1 - R)), 0)
 inside = (xx >= CX0) & (xx <= CX1) & (yy >= CY0) & (yy <= CY1)
