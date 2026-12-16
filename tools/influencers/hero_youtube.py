@@ -54,6 +54,41 @@ for (bx0, by0, bx1, by1), (cx0, cx1) in POSTS:
     ox_, oy_ = round((bx0 + bx1) / 2 - w_ / 2), round((by0 + by1) / 2 - h_ / 2)
     t_ = Image.fromarray(np.clip(a + 0.5, 0, 255).astype(np.uint8)).convert('RGBA'); t_.alpha_composite(lk, (ox_, oy_))
     a = np.asarray(t_.convert('RGB')).astype(float)
+
+# the posts' words that name the brand (owner, 16 December 2026: "TradeQuo Partners", not "TradeQuo"): the Telegram
+# post's button "Open TradeQuo" and the YouTube video's title "My TradeQuo experience" wiped (a smooth fill) and written
+# again with Partners, in Inter at the design's size (fitted to the room the card has)
+from PIL import ImageDraw, ImageFont
+_FD = '/usr/share/fonts/opentype/inter/'
+for x0_, y0_, x1_, y1_ in ((512, 494, 692, 521), (846, 439, 1060, 465)):
+    m_ = np.zeros(a.shape[:2], bool); m_[y0_:y1_, x0_:x1_] = True
+    a = _harmonic(a, m_)
+t_ = Image.fromarray(np.clip(a + 0.5, 0, 255).astype(np.uint8)).convert('RGBA')
+d_ = ImageDraw.Draw(t_)
+
+
+def _fit(fn, text, size, room):
+    while size > 8:
+        f_ = ImageFont.truetype(_FD + fn, size)
+        if f_.getlength(text) <= room: return f_
+        size -= 0.25
+    return f_
+
+
+# the button (x 469-726): the words and the arrow centred, as the design has them
+f_ = _fit('Inter-Regular.otf', 'Open TradeQuo Partners', 18.4, 257 - 2 * 18 - 22)
+tw_ = f_.getlength('Open TradeQuo Partners'); gap_, aw_ = 10, 11
+x_ = 469 + (257 - (tw_ + gap_ + aw_)) / 2
+cap_ = f_.getbbox('O')
+d_.text((x_, 498 - cap_[1]), 'Open TradeQuo Partners', font=f_, fill=(246, 248, 249, 255))
+ax_ = x_ + tw_ + gap_; ay_ = 515                                  # the arrow: up and to the right, as the design's
+d_.line([(ax_, ay_), (ax_ + aw_, ay_ - aw_)], fill=(246, 248, 249, 255), width=2)
+d_.line([(ax_ + 2, ay_ - aw_), (ax_ + aw_, ay_ - aw_), (ax_ + aw_, ay_ - aw_ + 9)], fill=(246, 248, 249, 255), width=2)
+# the video's title, from its left edge (x 849), its capitals' top at y 443
+f_ = _fit('Inter-Bold.otf', 'My TradeQuo Partners experience', 16.8, 1140 - 849)
+cap_ = f_.getbbox('M')
+d_.text((849, 443 - cap_[1]), 'My TradeQuo Partners experience', font=f_, fill=(10, 10, 10, 255))
+a = np.asarray(t_.convert('RGB')).astype(float)
 H, W = a.shape[:2]
 x0, y0, x1, y1 = CROP
 yy, xx = np.mgrid[0:H, 0:W]
