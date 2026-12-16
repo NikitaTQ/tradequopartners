@@ -83,7 +83,7 @@ def render(i, p):
 <body>
 <div style="min-height: 100vh; background: #fff; color: #0a0a0a; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased;">
   <header data-page-bar style="position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(16px, 4vw, 56px); background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid #ececee;">
-    <a href="../" data-page-link style="display: inline-flex; flex-shrink: 0;"><img src="../assets/logo-wordmark-dark.png" alt="TradeQuo Partner Program" style="height: 21px; width: auto;"></a>
+    <a href="../" data-page-link style="display: inline-flex; flex-shrink: 0;"><img src="../assets/logo-partners-dark.png" alt="TradeQuo Partners" style="height: 19px; width: auto;"></a>
     <nav aria-label="Partner Program pages" style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center;">
       <a href="../" data-page-link class="hv-red" style="padding: 8px 14px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: #45474d; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; letter-spacing: -.01em; white-space: nowrap;">Partner Program</a>
           {nav}

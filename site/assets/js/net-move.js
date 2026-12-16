@@ -27,7 +27,7 @@
   const mmss = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const LIVE = new Set();
   /* the logos' version (/assets/ is cached for a year and these paths are not stamped by the build): bump it with them */
-  const RES = (k, p) => SITE + ({ tqMark: 'assets/network/move/tq-mark.webp?v=20261208', tqWordmark: 'assets/network/move/tq-wordmark.webp?v=20261208' }[k] || p);
+  const RES = (k, p) => SITE + ({ tqMark: 'assets/network/move/tq-mark.webp?v=20261208', tqWordmark: 'assets/logo-partners-dark.png?v=20261216' }[k] || p);
   let THREEP = null;
   const loadThree = () => THREEP || (THREEP = import(VENDOR));
   const RUN = 118, PX = 3.3, K = 1.2, deg = Math.PI / 180, RED = '#E7131B';
@@ -145,7 +145,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
         // ── 39a Drop into TradeQuo: any network size, branded drop target
         const TA = 1.3, TB2 = 1.9, TGR = 2.25, TL = 2.4, TR = 4.0, TD = 4.2, CB = new THREE.Vector3(5.8, -1.2, 3.5);
         const zm = $('.zm'); zm.style.display = 'flex';
-        lab[0].textContent = tt('net.js.mv.any', 'ANY BROKER'); lab[1].innerHTML = '<img src="' + RES('tqWordmark', 'assets/logos/tradequo-wordmark-dark.png') + '" alt="TradeQuo" style="height:17px;display:block">';
+        lab[0].textContent = tt('net.js.mv.any', 'ANY BROKER'); lab[1].innerHTML = '<img src="' + RES('tqWordmark', 'assets/logos/tradequo-wordmark-dark.png') + '" alt="TradeQuo Partners" style="height:15px;display:block">';
         const hx = 2.55, hz = 1.8, rr = .7, poly = [];
         [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]].forEach(([sx, sz, a0]) => { for (let i = 0; i <= 12; i++) { const a = (a0 + i * 7.5) * deg; poly.push([sx * (hx - rr) + rr * Math.cos(a), sz * (hz - rr) + rr * Math.sin(a)]); } });
         poly.push(poly[0]); const cum = [0]; for (let i = 1; i < poly.length; i++) cum.push(cum[i - 1] + Math.hypot(poly[i][0] - poly[i - 1][0], poly[i][1] - poly[i - 1][1]));
