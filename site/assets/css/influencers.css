@@ -179,20 +179,18 @@
 @keyframes inf-belt-click { 40% { transform: translateY(.375cqw) scale(.97); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .inf-belt * { transition: none !important; animation: none !important; } }
 
-/* ---- Next star (owner's design, 27 November 2026: the TradeQuo planet, its ring and a ship in the night), the last block ---
-   Phones (from 641px the second design, below). A band of night in the design's own colour (#011325): out of the page's light colour above, into the footer's white
-   below (long eased gradients), stars on a canvas (orbit.js) fading in and out with it; across it, full width up to
-   1600px, the design's picture (tools/influencers/star_footer.py: its words and console wiped, its edges fading into the
-   same night) and over it, exactly where the design has them (in % of the picture's width: cqw, measured off the design
-   and fitted to the headings' face: cap heights and widths), "WANT TO BE OUR NEXT STAR?" in red, "INVITED. / SEE YOU
-   SOON." in the design's silver, and the launch console. Phones: the words, the planet's part of the picture, the
-   console. */
-.inf-star { --night: #011325; --pt: clamp(120px, 13vw, 220px); --pb: clamp(140px, 15vw, 240px); position: relative; overflow: hidden; padding: var(--pt) 0 var(--pb); font-family: 'Inter', sans-serif;
+/* ---- Next star, the last block (owner's third design, 16 December 2026: a black night with stars, a red nebula low on
+   the left, a galaxy, the TradeQuo planet with the site's mark in silver and a red gem, its ring and a ship;
+   tools/influencers/star_black.py). Phones: a band of the design's night (#020204) out of the page's light colour above,
+   into the footer's white below (long eased gradients), stars on a canvas (orbit.js) fading in and out with it; on it
+   the words (red kicker, the design's silver), the planet's part of the picture (star-footer-m-*.webp) and the launch
+   console (star-console-680.webp). From 641px, below. */
+.inf-star { --night: #020204; --pt: clamp(120px, 13vw, 220px); --pb: clamp(140px, 15vw, 240px); position: relative; overflow: hidden; padding: var(--pt) 0 var(--pb); font-family: 'Inter', sans-serif;
   /* the light-to-night and night-to-white within the paddings, so the picture always sits on the full night */
-  background: linear-gradient(180deg, #f3f2f7 0, #dfe2ea calc(var(--pt) * .1), #b8bfcc calc(var(--pt) * .22), #7f8aa0 calc(var(--pt) * .36), #45526c calc(var(--pt) * .5),
-    #1a2740 calc(var(--pt) * .64), #061a33 calc(var(--pt) * .78), var(--night) calc(var(--pt) * .9),
-    var(--night) calc(100% - var(--pb) * .9), #061a33 calc(100% - var(--pb) * .78), #1a2740 calc(100% - var(--pb) * .64), #45526c calc(100% - var(--pb) * .5),
-    #7f8aa0 calc(100% - var(--pb) * .36), #b8bfcc calc(100% - var(--pb) * .22), #e3e6ec calc(100% - var(--pb) * .1), #fff 100%); }
+  background: linear-gradient(180deg, #f3f2f7 0, #dcdde2 calc(var(--pt) * .1), #b5b7bd calc(var(--pt) * .22), #7b7e86 calc(var(--pt) * .36), #42444b calc(var(--pt) * .5),
+    #17181c calc(var(--pt) * .64), #08080b calc(var(--pt) * .78), var(--night) calc(var(--pt) * .9),
+    var(--night) calc(100% - var(--pb) * .9), #08080b calc(100% - var(--pb) * .78), #17181c calc(100% - var(--pb) * .64), #42444b calc(100% - var(--pb) * .5),
+    #7b7e86 calc(100% - var(--pb) * .36), #b5b7bd calc(100% - var(--pb) * .22), #e3e4e8 calc(100% - var(--pb) * .1), #fff 100%); }
 .inf-star__sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
   -webkit-mask-image: linear-gradient(180deg, transparent calc(var(--pt) * .3), #000 var(--pt), #000 calc(100% - var(--pb)), transparent calc(100% - var(--pb) * .3));
   mask-image: linear-gradient(180deg, transparent calc(var(--pt) * .3), #000 var(--pt), #000 calc(100% - var(--pb)), transparent calc(100% - var(--pb) * .3)); }
@@ -201,9 +199,9 @@
 .inf-star__img { display: block; width: 100%; height: auto; }
 .inf-star__h2 { position: absolute; inset: 0; z-index: 1; margin: 0; text-align: left; pointer-events: none; }
 .inf-star__h2 > span { position: absolute; display: block; margin: 0; padding: 0; white-space: nowrap; text-wrap: nowrap; line-height: 1; }
-.inf-star__kick { left: 2.05cqw; top: 10.34cqw; font-size: 1.383cqw; letter-spacing: .0808em; color: #e61f33; }
+.inf-star__kick { left: 2.05cqw; top: 10.34cqw; font-size: 1.383cqw; letter-spacing: .0808em; color: #cf131a; }
 .inf-star__big { left: 1.70cqw; top: 13.53cqw; font-size: 4.882cqw; letter-spacing: .0076em;
-  background: linear-gradient(180deg, #e2e5ea 8.5%, #eff2f6 14%, #e8ebf1 25.5%, #dae3eb 37%, #bdcad8 42.5%, #7e8ea0 48%, #a6b7c9 56%, #c2d0de 66.3%, #d3e0ec 76.5%);
+  background: linear-gradient(180deg, #f2f3f3 11.2%, #ebecee 16.8%, #e6e7e9 23.1%, #dedfe1 28.7%, #d5d7da 34.3%, #c8cace 40.6%, #8b8e94 46.2%, #7c7f87 52.5%, #96999f 58.1%, #a0a2a7 63.7%, #c8cacd 70%, #e2e4e6 75.6%);
   -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 .18cqw .2cqw rgba(0, 0, 0, .7)); }
 .inf-star__big--2 { left: 1.83cqw; top: 18.60cqw; letter-spacing: -.0492em; }
 .inf-star__cta { position: absolute; z-index: 2; left: 1.555cqw; top: 34.77cqw; width: 24.03cqw; }   /* the launch console («Buttons»: the design's own, star-console-680.webp), where the design has it */
@@ -219,15 +217,13 @@ footer { border-top-color: transparent !important; }
   .inf-star__img { margin-top: 4px; }
   .inf-star__cta { position: relative; left: auto; top: auto; width: min(100% - 40px, 360px); margin: -8px auto 0; }
 }
-/* From 641px, the owner's second design (29 November 2026, tools/influencers/star_scene.py): across the whole width,
-   the composition at 0.8 (owner's wish, 29 November 2026: the planet, the ship, the words and the console 20% smaller,
-   the block as wide as before): the picture is the scene at 0.8 in the middle and at the top of a band of its own night
-   (star-band-*.webp, 2167 x 1133 design px, the design's proportions). As tall as the picture up to the site's standard
-   block (site.css --cb-h, 893px from 1660px wide: about 1706px of width); wider, it still fills the width and its foot
-   (empty night) is cut, down to 85% of its height on the widest screens. The planet runs off the block's right edge,
-   a little below its top (owner's wish). Its top and foot fade into the page's light colour and the footer's white. Over it, where the design
-   has them (cqw of the band, measured off the design and fitted to the headings' face: each word's edges, cap heights,
-   then x 0.8 and moved by the scene's place in the band), the words and the launch console (its picture cut from the
+/* From 641px: across the whole width, the design's picture across the band (star-band-*.webp, 4334 x 2266: the design
+   at its full width, night above and below it; the block's size as before). As tall as the picture up to the site's
+   standard block (site.css --cb-h, 893px from 1660px wide: about 1706px of width); wider, it still fills the width and
+   its foot (night) is cut, down to 85% of its height on the widest screens. The planet runs off the block's right edge.
+   Its top and foot fade into the page's light colour and the footer's white. Over it, where the design has them (cqw of
+   the band: each word's edges measured off the design, its words 0.93 of the second design's, so that design's fits of
+   size and spacing to the headings' face hold, scaled), the words and the launch console (its picture cut from the
    band). No band of night, no stars canvas round it: the picture's night is its own. */
 @media (min-width: 641px) {
   .inf-star { --sh: calc(100cqw / 1.9126); --sv: max(min(var(--sh), var(--cb-h, 893px)), var(--sh) * .85);
@@ -237,12 +233,10 @@ footer { border-top-color: transparent !important; }
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
     mask-image: linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
   .inf-star__win { margin-top: 0; }   /* a cut on the widest screens comes off the foot (empty night): the planet's top stays */
-  .inf-star__kick { left: 12.573cqw; top: 8.302cqw; font-size: 1.038cqw; letter-spacing: .0588em; color: #d71c2c; }
-  .inf-star__big { left: 12.318cqw; top: 10.416cqw; font-size: 3.493cqw; letter-spacing: .0285em;
-    background: linear-gradient(180deg, #eef1f5 13%, #ebeef3 25%, #dce1e7 33%, #d2dae1 40%, #a9b5c5 44.5%, #7e90a3 48.5%, #8a9caf 52.5%, #a1b2c1 57%, #a8b8c6 62%, #c0cad5 67%, #dce2e7 71%, #eef0f4 76%);
-    -webkit-background-clip: text; background-clip: text; }
-  .inf-star__big--2 { left: 12.432cqw; top: 14.001cqw; font-size: 3.583cqw; letter-spacing: -.0464em; }
-  .inf-star__cta { left: 12.136cqw; top: 25.889cqw; width: 17.767cqw; }
+  .inf-star__kick { left: 10.626cqw; top: 10.524cqw; font-size: 1.052cqw; letter-spacing: .0588em; }
+  .inf-star__big { left: 10.371cqw; top: 12.688cqw; font-size: 3.537cqw; letter-spacing: .0285em; }
+  .inf-star__big--2 { left: 10.486cqw; top: 16.289cqw; font-size: 3.632cqw; letter-spacing: -.0464em; }
+  .inf-star__cta { left: 10.677cqw; top: 28.165cqw; width: 18.022cqw; }
 }
 
 /* ---- Three numbers (owner's design, the light glass version, November 2026) --------------------------------------
