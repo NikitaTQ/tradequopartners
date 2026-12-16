@@ -130,7 +130,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
       const labels = () => LP.forEach((v, i) => { const [x, y] = sp(v); lab[i].style.left = x.toFixed(1) + 'px'; lab[i].style.top = (y + 14).toFixed(1) + 'px'; });
       const hud = (t, T0, TD) => {
         const done = t >= TD; clk.textContent = mmss(curRun * seg(t, T0, TD)); clk.style.color = done ? RED : '#0A0A0A';
-        const nw = NARW && !clkE; sub.textContent = done ? (DX ? (nw ? tt('net.js.mv.done', 'DONE') : tt('net.js.mv.live', 'DONE · LIVE ON TRADEQUO')) : tt('net.js.mv.same', 'DONE · SAME STRUCTURE, NEW HOME')) : (DX && nw ? '' : curLab); sub.style.color = done ? RED : '#55585F';
+        const nw = NARW && !clkE; sub.textContent = done ? (DX ? (nw ? tt('net.js.mv.done', 'DONE') : tt('net.js.mv.live', 'DONE · LIVE ON TRADEQUO PARTNERS')) : tt('net.js.mv.same', 'DONE · SAME STRUCTURE, NEW HOME')) : (DX && nw ? '' : curLab); sub.style.color = done ? RED : '#55585F';
         lab[1].style.color = done ? RED : '#0A0A0A'; if (key === 'drag') lab[1].textContent = done ? tt('net.js.mv.here', 'HERE') : tt('net.js.mv.drop', 'DROP HERE');
       };
       const ripple = (t, TD) => RP.forEach((m, j) => { const q = seg(t - TD, j * .2, j * .2 + 1.3), on = q > 0 && q < 1; m.visible = on; if (on) { const s = (.5 + 2.6 * eo(q)) * rpS; m.scale.set(s, s, 1); m.material.opacity = .9 * Math.pow(1 - q, 1.4); } });
