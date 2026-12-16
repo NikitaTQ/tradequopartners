@@ -680,7 +680,8 @@ html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
   .tq-num__go { width: 87.5%; margin-inline: auto; }
   .tq-num__l { width: 78cqw; font-size: 6.8cqw; letter-spacing: .05em; }
 }
-/* the button: the design's glass pill ending in its "%" hexagon (numbers/cta.webp, 615 x 167 design px). Left cap
+/* the button: the design's glass pill ending in its "%" hexagon (numbers/cta.webp, 615 x 167 design px; the pill red, its
+ * words white, the hexagon clear, transparent round them: owner's wish, 16 December 2026). Left cap
  * 62 and the hex end 173 keep their shape; the pill's middle (one clean column) stretches to each label. --u is
  * one design px: 0.67px beside the 860px grid, never under 0.5px on phones. */
 .tq-num { container-type: inline-size; }
@@ -688,10 +689,10 @@ html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
 .tq-ncta { --u: clamp(0.5px, 100cqw / 1284, 0.67px); position: relative; display: inline-flex; align-items: flex-start; box-sizing: border-box; height: calc(167 * var(--u)); max-width: 100%;
   border-style: solid; border-color: transparent; border-width: 0 calc(173 * var(--u)) 0 calc(62 * var(--u));
   border-image: url(../numbers/cta.webp) 0 259 0 93 fill / 0 calc(173 * var(--u)) 0 calc(62 * var(--u)) stretch;
-  padding: calc(49.4 * var(--u)) calc(11 * var(--u)) 0 0; color: #060606; font-family: 'Inter', system-ui, sans-serif; font-weight: 700;
+  padding: calc(49.4 * var(--u)) calc(11 * var(--u)) 0 0; color: #fff; text-shadow: 0 1px 1px rgba(90, 0, 6, .35); font-family: 'Inter', system-ui, sans-serif; font-weight: 700;
   font-size: calc(33.7 * var(--u)); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; -webkit-tap-highlight-color: transparent;
   transition: transform .35s cubic-bezier(.2, .9, .25, 1), filter .35s ease; }
-.tq-ncta:hover { transform: translateY(-2px); filter: drop-shadow(0 6px 10px rgba(20, 24, 32, .08)); color: #060606; }
+.tq-ncta:hover { transform: translateY(-2px); filter: drop-shadow(0 6px 12px rgba(231, 19, 27, .18)); color: #fff; }
 .tq-ncta:active { transform: translateY(1px); transition-duration: .1s; }
 .tq-ncta:focus-visible { outline: 2px solid #E7131B; outline-offset: 2px; border-radius: 40px; }
 @media (prefers-reduced-motion: reduce) { .tq-ncta { transition: none; } }
