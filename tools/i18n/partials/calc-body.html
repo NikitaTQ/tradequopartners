@@ -1,10 +1,9 @@
       </div>
       <div class="tq-pc__grid">
         <div class="tq-pc__term">
-          <span class="tq-pc__tag">{{calc.terminal}} · <span data-calc-tid="">TQ-0000</span></span>
           <div class="tq-pc__field">
             <span class="tq-pc__label" id="tq-calc-lots">{{calc.lots}}</span>
-            <span class="tq-pc__val"><b data-calc-val="lots">130</b><span>{{calc.lotsUnit}}</span></span>
+            <span class="tq-pc__val"><b data-calc-val="lots">130</b></span>
             <div class="tq-pc__slider" data-calc-slider="lots">
               <span class="tq-pc__ticks" aria-hidden="true"></span><span class="tq-pc__base" aria-hidden="true"></span>
               <span class="tq-pc__fill" data-calc-fill="" aria-hidden="true" style="width: 12.12%;"></span>
@@ -14,7 +13,7 @@
           </div>
           <div class="tq-pc__field">
             <span class="tq-pc__label" id="tq-calc-clients">{{calc.clients}}</span>
-            <span class="tq-pc__val"><b data-calc-val="clients">60</b><span>{{calc.clientsUnit}}</span></span>
+            <span class="tq-pc__val"><b data-calc-val="clients">60</b></span>
             <div class="tq-pc__slider" data-calc-slider="clients">
               <span class="tq-pc__ticks" aria-hidden="true"></span><span class="tq-pc__base" aria-hidden="true"></span>
               <span class="tq-pc__fill" data-calc-fill="" aria-hidden="true" style="width: 19.73%;"></span>
@@ -26,21 +25,18 @@
           <a class="tq-pc__go tq-gbtn tq-gbtn--light" href="{{signupHref}}"{{signupNav}}><span>{{nav.cta}}</span><svg class="tq-gbtn__chev" viewBox="0 0 12 22" aria-hidden="true" focusable="false"><path d="M2 2l8.5 9L2 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
         </div>
         <div class="tq-pc__printer">
-          <div class="tq-pc__slot" aria-hidden="true"><span></span></div>
           <div class="tq-pc__paper" data-ref="inv" data-invoice="">
-            <span class="tq-pc__shade" aria-hidden="true"></span>
             <div class="tq-pc__top">
               <span class="tq-pc__brand"><img src="{{root}}assets/logo-partners-dark.png" alt="TradeQuo Partners" width="1200" height="110"></span>
-              <span class="tq-pc__doc" data-fitw="">{{inv.title}}</span>
             </div>
             <div class="tq-pc__meta">
               <div><span>{{inv.no}}</span><span data-inv-no=""></span></div>
               <div><span>{{inv.issued}}</span><span data-inv-issued=""></span></div>
               <div><span>{{inv.period}}</span><span data-inv-period=""></span></div>
             </div>
-            <div class="tq-pc__row"><div><span>{{inv.rebate}}</span><span>{{inv.rebateCalc}}</span></div><span data-inv-money=""></span></div>
-            <div class="tq-pc__row tq-pc__row--last"><div><span>{{inv.fees}}</span><span>{{inv.feesNote}}</span></div><span>$0.00</span></div>
             <div class="tq-pc__total" data-inv-totals="">
               <span data-inv-cap="" data-day="{{@inv.totDay}}" data-month="{{@inv.totMonth}}" data-year="{{@inv.totYear}}">{{inv.totMonth}}</span>
               <span data-inv-money="" data-inv-total=""></span>
             </div>
+            <div class="tq-pc__row tq-pc__row--first"><div><span>{{inv.rebate}}</span><span>{{inv.rebateCalc}}</span></div><span data-inv-money=""></span></div>
+            <div class="tq-pc__row"><div><span>{{inv.fees}}</span><span>{{inv.feesNote}}</span></div><span>$0.00</span></div>
