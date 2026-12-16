@@ -617,9 +617,10 @@ html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
 .tq-logo__coin .tq-logo__flash { inset: auto; left: 75%; top: 69%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: radial-gradient(circle, #FFFFFF 0%, rgba(255,190,190,.85) 16%, rgba(231,19,27,.5) 36%, rgba(231,19,27,0) 66%); opacity: calc(var(--tqh) * var(--tqh) * (1 - var(--tqh)) * 6.75); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .tq-logo { animation: none; transition-duration: .01s; } }
 
-/* ---- reviews: five cards of light metal, standing still (November 2026; was a moving marquee of frosted glass) ----------
-   A brushed light-steel face (a soft sheen from the top left, darker towards the foot), a bright top edge and a fine
-   steel rim, so the cards stand out on the white page under the crystals. Narrower than 1180px: a row that swipes,
+/* ---- reviews: five cards of frosted glass, standing still (owner's design, 16 December 2026; before: light metal) ----
+   Each card is the design's own glass (tools/reviews/card.py: card-glass.webp, its first card wiped of words): a
+   bevelled rim, a white face with faint vertical ribbing, a soft shadow under it, drawn as a 9-slice border-image (the
+   rim 18px, the glow and shadow outside the box: 14 / 11 / 26 / 14px); the contents are the page's. Narrower than 1180px: a row that swipes,
    drags (startReviewsRow) and snaps card by card; 1180px and up: all five in one row. Nothing moves by itself. */
 .tq-rv-row { --rv-pad: clamp(16px, 4vw, 56px); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rv-pad);
   scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -630,13 +631,9 @@ html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
 @media (hover: hover) and (pointer: fine) { .tq-rv-row[data-rep-live] { cursor: grab; } }
 .tq-rv-track { display: flex; gap: 16px; width: max-content; box-sizing: border-box; padding: 8px var(--rv-pad) 30px; }
 .tq-rv { position: relative; flex: none; width: min(80vw, 330px); scroll-snap-align: start; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px;
-  padding: 22px 20px 18px; border-radius: 20px; text-align: left; color: #0a0a0a;
-  background:
-    linear-gradient(122deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,.18) 34%, rgba(255,255,255,0) 52%),
-    repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, rgba(40,46,56,.025) 1px 2px, rgba(255,255,255,0) 2px 4px),
-    linear-gradient(180deg, #eef0f3 0%, #e2e5ea 58%, #d5d9df 100%);
-  border: 1px solid #c6cbd3;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.4), 0 1px 2px rgba(18,22,30,.07), 0 20px 30px -22px rgba(18,22,30,.45); }
+  padding: 6px 2px 8px 4px; text-align: left; color: #0a0a0a;
+  border: 18px solid transparent;
+  border-image: url(../reviews/card-glass.webp) 46 42 64 46 fill / 32px 29px 44px 32px / 14px 11px 26px 14px stretch; }
 .tq-rv-q { margin: 0; font-size: 15px; line-height: 1.5; color: #0a0a0a; text-wrap: pretty; }
 @media (min-width: 1180px) {   /* one row of five; each card's head, quote and byline share rows (subgrid), so the quotes and the bylines line up */
   .tq-rv-row { overflow: visible; }
@@ -653,14 +650,20 @@ html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
 .tq-rv-stars { white-space: nowrap; font-size: 14px; line-height: 24px; letter-spacing: 2px; color: #e7131b; }
 .tq-rv-off { color: #b3b8c0; }
 .tq-rv-half { color: transparent; background: linear-gradient(90deg, #e7131b 50%, #b3b8c0 50%); -webkit-background-clip: text; background-clip: text; }
-.tq-rv-pill { white-space: nowrap; font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: .13em; color: #e7131b; padding: 4px 8px; border-radius: 999px;
-  border: 1px solid rgba(231,19,27,.35); background: rgba(255,255,255,.62); }
-.tq-rv-by { margin-top: auto; display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(110,118,130,.26); box-shadow: inset 0 1px 0 rgba(255,255,255,.75); }
+.tq-rv-pill { white-space: nowrap; font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: .13em; color: #e7131b; padding: 4px 9px; border-radius: 999px;
+  border: 1.2px solid rgba(231,19,27,.85); background: rgba(255,255,255,.85); }
+.tq-rv-by { margin-top: auto; display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(110,118,130,.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.85); }
 .tq-rv-av { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #0a0a0a;
-  background: linear-gradient(150deg, #ffffff 0%, #c8cbd1 40%, #f3f4f6 62%, #a2a7af 100%); box-shadow: inset 0 0 0 1px rgba(18,22,30,.1), 0 1px 2px rgba(18,22,30,.12); }
+  background: radial-gradient(circle at 36% 28%, #ffffff 0%, #f7f8fa 45%, #e3e6ea 100%);   /* the design's white glass bead */
+  box-shadow: 0 2px 6px rgba(18,22,30,.14), inset 0 -1px 2px rgba(18,22,30,.08), inset 0 0 0 1px rgba(255,255,255,.9); }
 .tq-rv-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .tq-rv-who b { font-size: 13.5px; font-weight: 700; }
 .tq-rv-who > span { font-size: 11.5px; color: #5b5f67; text-wrap: balance; }
+@media (min-width: 1180px) {   /* five in a row: the stars and the verdict on one line, as in the design (from ~1440px) */
+  .tq-rv-meta { gap: 8px; }
+  .tq-rv-stars { letter-spacing: 1px; }
+  .tq-rv-pill { padding: 4px 7px; font-size: 9px; letter-spacing: .08em; }
+}
 @keyframes tq-crys-idle { from { --tqo: -1; } to { --tqo: 1; } }
 .tq-crys { position: relative; display: inline-flex; align-items: center; color: #0A0A0A; font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; border-radius: 999px; -webkit-tap-highlight-color: transparent; transform: translate(var(--tqx), var(--tqy)) scale(calc(1 - var(--tqd) * 0.03)); animation: tq-crys-idle 2.25s ease-in-out infinite alternate; transition: --tqh .65s cubic-bezier(.3, 1.3, .5, 1), --tqx .45s cubic-bezier(.2, .9, .25, 1), --tqy .45s cubic-bezier(.2, .9, .25, 1), --tqd .14s ease-out; }
 .tq-crys:hover, .tq-crys:focus-visible { --tqh: 1; animation: none; color: #0A0A0A; }
