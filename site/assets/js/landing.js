@@ -281,9 +281,7 @@
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => en.target.toggleAttribute('data-offscreen', !en.isIntersecting));
     }, { rootMargin: '100px 0px' });
-    /* [data-crystals]: the crystal button under the request form idles on its own, not with the form's section (on
-       phones it "breathed" 60 times a second, out of sight, while the visitor filled the form in) */
-    $$('#signup, [data-crystals], #how, #calculator, #reviews, #film, [data-flip-track], #faq, #reach').forEach((el) => io.observe(el));
+    $$('#signup, #how, #calculator, #reviews, #film, [data-flip-track], #faq, #reach').forEach((el) => io.observe(el));
   }
 
   /* ---- mobile: tap an offer card to lift it -------------------------------- */
@@ -1300,6 +1298,25 @@
     addEventListener('resize', () => { clearTimeout(t); t = setTimeout(all, 150); });
   }
 
+  /* ---- home: the numbers button (the design's glass pill, site.css .tq-ncta) keeps its shape ------------
+   * It is sized in design px (--u); where a language's label makes it wider than its column (small phones), --u
+   * steps down so the whole pill fits, cap and "%" end included. Measured again once the fonts are in and on resize. */
+  function startNumbersCta() {
+    const el = $('.tq-ncta');
+    if (!el) return;
+    const fit = () => {
+      el.style.removeProperty('--u');
+      el.style.maxWidth = 'none';
+      const room = el.parentElement.clientWidth, w = el.offsetWidth;
+      if (room && w > room) el.style.setProperty('--u', (el.offsetHeight / 167 * room / w - 0.002).toFixed(4) + 'px');
+      el.style.maxWidth = '';
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    let t = 0;
+    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+  }
+
   /* ---- /programs/ on phones: the three program cards swipe sideways -------------------------
    * The row is a native scroller with snap points (partner.css); this only keeps the dots under it
    * in step with the card in the middle and lets a dot bring its card in. */
@@ -1601,6 +1618,7 @@
   startToasts();
   startProgSwiper();
   startFitWide();
+  startNumbersCta();
   startBlockStd();
   startSteppers();
   startPerkCaptions();
