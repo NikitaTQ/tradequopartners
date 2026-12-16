@@ -512,7 +512,6 @@ html { scroll-snap-type: none; }
 [data-fan-stage] > [data-fan-card]:nth-child(5) { transform-origin: 28% 82% !important; }
 [data-fan-stage] > [data-fan-card]:nth-child(6) { transform-origin: 72% 82% !important; }
 [data-fan-stage] > [data-fan-card][data-fan-card][data-sel], [data-fan-stage] > [data-fan-card][data-fan-card][data-sel]:hover { transform: scale(1.27) !important; z-index: 6 !important; border-color: rgba(231,19,27,.8) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -2px 0 rgba(231,19,27,.9), 0 0 0 1px rgba(231,19,27,.35), 0 0 26px rgba(231,19,27,.42), 0 18px 34px rgba(0,0,0,.6) !important; }
-[data-crystals] iframe { aspect-ratio: 0.72 / 1 !important; }
 #film { display: none !important; }
 [data-how-steps] { grid-template-columns: 1fr !important; row-gap: 14px !important; }
 [data-how-arrow] { display: flex !important; }
@@ -648,6 +647,32 @@ html:lang(vi) .tq-lang__menu .tq-lang__page { display: block; }
 .tq-rv-meta { gap: 8px; }
 .tq-rv-stars { letter-spacing: 1px; }
 .tq-rv-pill { padding: 4px 7px; font-size: 9px; letter-spacing: .08em; }
+}
+.tq-num__grid { list-style: none; margin: clamp(22px, 3.1vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tq-num__hex { position: relative; aspect-ratio: 428 / 385; container-type: inline-size; }
+.tq-num__hex > img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.tq-num__t { position: absolute; left: 0; right: 0; top: 23.5cqw; margin: 0; padding-left: 1.4cqw; display: flex; flex-direction: column; align-items: center; text-align: center; color: #060606; font-family: 'Inter', system-ui, sans-serif; font-weight: 700; }
+.tq-num__n { font-size: 22cqw; line-height: 1; letter-spacing: -0.04em !important; white-space: nowrap; }
+.tq-num__n > b { font-weight: inherit; color: #BC161E; letter-spacing: inherit !important; }
+.tq-num__l { width: 74cqw; font-size: 6.2cqw; line-height: 1.2; letter-spacing: .065em; text-transform: uppercase; overflow-wrap: normal; }
+.tq-num__l:is(:lang(ar), :lang(th), :lang(ja), :lang(ko), :lang(zh)) { letter-spacing: 0; }
+@media (max-width: 640px) {
+.tq-num__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tq-num__l { width: 78cqw; font-size: 6.8cqw; letter-spacing: .05em; }
+}
+.tq-num { container-type: inline-size; }
+.tq-num__go { display: flex; justify-content: center; margin-top: 0; }
+.tq-ncta { --u: clamp(0.5px, 100cqw / 1284, 0.67px); position: relative; display: inline-flex; align-items: flex-start; box-sizing: border-box; height: calc(167 * var(--u)); max-width: 100%;
+  border-style: solid; border-color: transparent; border-width: 0 calc(173 * var(--u)) 0 calc(62 * var(--u));
+  border-image: url(../assets/numbers/cta.webp?v=9d553d708b) 0 259 0 93 fill / 0 calc(173 * var(--u)) 0 calc(62 * var(--u)) stretch;
+  padding: calc(49.4 * var(--u)) calc(11 * var(--u)) 0 0; color: #060606; font-family: 'Inter', system-ui, sans-serif; font-weight: 700;
+  font-size: calc(33.7 * var(--u)); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: transform .35s cubic-bezier(.2, .9, .25, 1), filter .35s ease; }
+.tq-ncta:hover { transform: translateY(-2px); filter: drop-shadow(0 6px 10px rgba(20, 24, 32, .08)); color: #060606; }
+.tq-ncta:active { transform: translateY(1px); transition-duration: .1s; }
+.tq-ncta:focus-visible { outline: 2px solid #E7131B; outline-offset: 2px; border-radius: 40px; }
+@media (prefers-reduced-motion: reduce) {
+.tq-ncta { transition: none; }
 }
 @keyframes tq-crys-idle { from { --tqo: -1; } to { --tqo: 1; } }
 .tq-crys { position: relative; display: inline-flex; align-items: center; color: #0A0A0A; font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; border-radius: 999px; -webkit-tap-highlight-color: transparent; transform: translate(var(--tqx), var(--tqy)) scale(calc(1 - var(--tqd) * 0.03)); animation: tq-crys-idle 2.25s ease-in-out infinite alternate; transition: --tqh .65s cubic-bezier(.3, 1.3, .5, 1), --tqx .45s cubic-bezier(.2, .9, .25, 1), --tqy .45s cubic-bezier(.2, .9, .25, 1), --tqd .14s ease-out; }
@@ -814,7 +839,7 @@ header nav { gap: 10px !important; flex-wrap: nowrap !important; }
 header { gap: 12px !important; }
 }
 [dir="rtl"] .tq-lang__menu a { text-align: right; }
-[dir="rtl"] .tq-dock, [dir="rtl"] .tq-env, [dir="rtl"] .tq-crys, [dir="rtl"] .tq-logo { direction: ltr; }
+[dir="rtl"] .tq-dock, [dir="rtl"] .tq-env, [dir="rtl"] .tq-crys, [dir="rtl"] .tq-ncta, [dir="rtl"] .tq-logo { direction: ltr; }
 [dir="rtl"] .tq-launch__btn svg { transform: scaleX(-1); }
 [dir="rtl"] [data-rep-stage] { direction: ltr; }
 [dir="rtl"] [data-calc-slider] { direction: ltr; }
@@ -1584,14 +1609,19 @@ ss.forEach(function(o){var s=document.createElement('script');[].slice.call(o.at
       </div>
     </div>
 
-    <div data-crystals="" style="position: relative; max-width: 860px; margin: clamp(48px, 6.1vw, 88px) auto 0; padding-top: clamp(40px, 5.6vw, 80px);">
+    <!-- The program in numbers: the owner's glass-hexagon design (tools/numbers/hex.py cuts the glass, words wiped);
+         figures and captions are live text, so every language reads them. 3 across, 2 across on phones. -->
+    <div data-numbers="" class="tq-num" style="position: relative; max-width: 860px; margin: clamp(48px, 6.1vw, 88px) auto 0; padding-top: clamp(40px, 5.6vw, 80px);">
         <h2 class="tq-h2" style="margin: clamp(20px, 3vw, 36px) 0 0; text-align: center; color: #0a0a0a;" data-fitw>Program dalam angka</h2>
-        <div data-crys-stage style="position: relative;">
-          <picture><source media="(max-width: 640px)" srcset="../assets/posters/crystals-id-mobile.webp?v=6ee309173d"><img data-crys-poster fetchpriority="low" src="../assets/posters/crystals-id-desktop.webp?v=ce50718add" alt="30K+ mitra, $9M+ dibayarkan kepada mitra setiap bulan, bagi hasil hingga 87%, rating Trustpilot 4.9, 800K+ klien, 400+ wisata insentif" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"></picture>
-          <iframe data-embed data-src="../embeds/crystals.html?lang=id&v=5f9410ddfc" title="TradeQuo Partners dalam angka" style="position: relative; display: block; width: 100%; aspect-ratio: 1.6 / 1; border: 0; background: #fff; pointer-events: none; opacity: 0; transition: opacity .5s ease;"></iframe>
-        </div>
-      
-      <div data-crys-cta="" style="display: flex; justify-content: center; margin-top: clamp(18px, 2.6vw, 32px);"><a class="tq-crys" href="#calculator" aria-label="Hitung penghasilan Anda"><span class="tq-crys__rim"><span class="tq-crys__face"><span class="tq-crys__label">Hitung penghasilan Anda</span></span></span><span class="tq-crys__gem" aria-hidden="true"><span class="tq-crys__shadow"></span><span class="tq-crys__body"><span class="tq-crys__edge"></span><span class="tq-crys__frost"></span><span class="tq-crys__chrome"></span><span class="tq-crys__f1"></span><span class="tq-crys__f2"></span><span class="tq-crys__f3"></span></span><span class="tq-crys__glyph"><span class="tq-crys__pct">%</span><span class="tq-crys__eq">=</span></span></span></a></div>
+        <ul class="tq-num__grid" aria-label="TradeQuo Partners dalam angka">
+          <li class="tq-num__hex"><img src="../assets/numbers/hex-1.webp?v=c01d904247" alt="" width="642" height="582" loading="lazy" decoding="async"><p class="tq-num__t"><span class="tq-num__n" dir="ltr">30K<b>+</b></span><span class="tq-num__l" data-fitw>MITRA</span></p></li>
+          <li class="tq-num__hex"><img src="../assets/numbers/hex-2.webp?v=507de96034" alt="" width="642" height="582" loading="lazy" decoding="async"><p class="tq-num__t"><span class="tq-num__n" dir="ltr">$9M<b>+</b></span><span class="tq-num__l" data-fitw>UNTUK MITRA TIAP BULAN</span></p></li>
+          <li class="tq-num__hex"><img src="../assets/numbers/hex-3.webp?v=64aca14518" alt="" width="642" height="582" loading="lazy" decoding="async"><p class="tq-num__t"><span class="tq-num__n" dir="ltr">87<b>%</b></span><span class="tq-num__l" data-fitw>BAGI HASIL MAKSIMUM</span></p></li>
+          <li class="tq-num__hex"><img src="../assets/numbers/hex-4.webp?v=f270f77c6d" alt="" width="642" height="582" loading="lazy" decoding="async"><p class="tq-num__t"><span class="tq-num__n" dir="ltr">4.9</span><span class="tq-num__l" data-fitw>RATING TRUSTPILOT</span></p></li>
+          <li class="tq-num__hex"><img src="../assets/numbers/hex-5.webp?v=acf050440b" alt="" width="642" height="582" loading="lazy" decoding="async"><p class="tq-num__t"><span class="tq-num__n" dir="ltr">800K<b>+</b></span><span class="tq-num__l" data-fitw>KLIEN</span></p></li>
+          <li class="tq-num__hex"><img src="../assets/numbers/hex-6.webp?v=48e36a598b" alt="" width="642" height="582" loading="lazy" decoding="async"><p class="tq-num__t"><span class="tq-num__n" dir="ltr">400<b>+</b></span><span class="tq-num__l" data-fitw>WISATA INSENTIF</span></p></li>
+        </ul>
+        <div class="tq-num__go"><a class="tq-ncta" href="#calculator"><span class="tq-ncta__l">Hitung penghasilan Anda</span></a></div>
     </div>
   </section>
 
@@ -1784,7 +1814,7 @@ ss.forEach(function(o){var s=document.createElement('script');[].slice.call(o.at
     <span id="dashboard" data-flip-anchor="" aria-hidden="true" style="position: absolute; left: 0; top: calc(100% - 100vh); width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start;"></span>
     <div data-flip-sticky="" style="position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; perspective: 1800px; padding: 0 clamp(16px, 4vw, 56px); box-sizing: border-box; background: #fff;">
       <div data-flip-front="" style="position: relative; width: 100%; max-width: 1240px; transform-origin: 50% 64%; will-change: transform; border-radius: clamp(20px, 3vw, 36px); overflow: hidden; background: #fff;">
-        <iframe data-embed data-warm="1" data-src="../embeds/infinite-flow.html?lang=id&v=9de25e8370" title="Infinite Flow — komisi dibayarkan setiap hari" scrolling="no" style="display: block; width: 100%; aspect-ratio: 1.2 / 1; border: 0; background: #fff;"></iframe>
+        <iframe data-embed data-warm="1" data-src="../embeds/infinite-flow.html?lang=id&v=363db05712" title="Infinite Flow — komisi dibayarkan setiap hari" scrolling="no" style="display: block; width: 100%; aspect-ratio: 1.2 / 1; border: 0; background: #fff;"></iframe>
         <div data-flip-shade="" style="position: absolute; inset: 0; background: #0a0a0a; opacity: 0; pointer-events: none;"></div>
       </div>
       <div data-flip-back="" style="position: absolute; inset: clamp(8px, 1.4vw, 20px) 0 0; opacity: 0; transform: scale(.9); transform-origin: 50% 50%; visibility: hidden; will-change: transform, opacity;">
@@ -2048,6 +2078,6 @@ ss.forEach(function(o){var s=document.createElement('script');[].slice.call(o.at
 </div>
 
 <script src="../assets/js/transition.js?v=f60783e549" defer></script>
-<script src="../assets/js/landing.js?v=d5828f067b" defer></script>
+<script src="../assets/js/landing.js?v=47c4e5c33f" defer></script>
 </body>
 </html>

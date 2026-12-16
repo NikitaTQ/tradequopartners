@@ -355,7 +355,6 @@ html { scroll-snap-type: none; }
 [data-fan-stage] > [data-fan-card]:nth-child(5) { transform-origin: 28% 82% !important; }
 [data-fan-stage] > [data-fan-card]:nth-child(6) { transform-origin: 72% 82% !important; }
 [data-fan-stage] > [data-fan-card][data-fan-card][data-sel], [data-fan-stage] > [data-fan-card][data-fan-card][data-sel]:hover { transform: scale(1.27) !important; z-index: 6 !important; border-color: rgba(231,19,27,.8) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -2px 0 rgba(231,19,27,.9), 0 0 0 1px rgba(231,19,27,.35), 0 0 26px rgba(231,19,27,.42), 0 18px 34px rgba(0,0,0,.6) !important; }
-[data-crystals] iframe { aspect-ratio: 0.72 / 1 !important; }
 #film { display: none !important; }
 [data-how-steps] { grid-template-columns: 1fr !important; row-gap: 14px !important; }
 [data-how-arrow] { display: flex !important; }
@@ -438,6 +437,18 @@ html:lang(vi) .tq-lang__menu .tq-lang__page { display: block; }
 .tq-logo:focus-visible { outline: 2px solid #0A0A0A; outline-offset: 6px; }
 @media (prefers-reduced-motion: reduce) {
 .tq-logo { animation: none; transition-duration: .01s; }
+}
+.tq-ncta { --u: clamp(0.5px, 100cqw / 1284, 0.67px); position: relative; display: inline-flex; align-items: flex-start; box-sizing: border-box; height: calc(167 * var(--u)); max-width: 100%;
+  border-style: solid; border-color: transparent; border-width: 0 calc(173 * var(--u)) 0 calc(62 * var(--u));
+  border-image: url(../../assets/numbers/cta.webp?v=9d553d708b) 0 259 0 93 fill / 0 calc(173 * var(--u)) 0 calc(62 * var(--u)) stretch;
+  padding: calc(49.4 * var(--u)) calc(11 * var(--u)) 0 0; color: #060606; font-family: 'Inter', system-ui, sans-serif; font-weight: 700;
+  font-size: calc(33.7 * var(--u)); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: transform .35s cubic-bezier(.2, .9, .25, 1), filter .35s ease; }
+.tq-ncta:hover { transform: translateY(-2px); filter: drop-shadow(0 6px 10px rgba(20, 24, 32, .08)); color: #060606; }
+.tq-ncta:active { transform: translateY(1px); transition-duration: .1s; }
+.tq-ncta:focus-visible { outline: 2px solid #E7131B; outline-offset: 2px; border-radius: 40px; }
+@media (prefers-reduced-motion: reduce) {
+.tq-ncta { transition: none; }
 }
 @keyframes tq-crys-idle { from { --tqo: -1; } to { --tqo: 1; } }
 .tq-crys { position: relative; display: inline-flex; align-items: center; color: #0A0A0A; font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; border-radius: 999px; -webkit-tap-highlight-color: transparent; transform: translate(var(--tqx), var(--tqy)) scale(calc(1 - var(--tqd) * 0.03)); animation: tq-crys-idle 2.25s ease-in-out infinite alternate; transition: --tqh .65s cubic-bezier(.3, 1.3, .5, 1), --tqx .45s cubic-bezier(.2, .9, .25, 1), --tqy .45s cubic-bezier(.2, .9, .25, 1), --tqd .14s ease-out; }
@@ -562,7 +573,7 @@ header nav { gap: 10px !important; flex-wrap: nowrap !important; }
 header { gap: 12px !important; }
 }
 [dir="rtl"] .tq-lang__menu a { text-align: right; }
-[dir="rtl"] .tq-dock, [dir="rtl"] .tq-env, [dir="rtl"] .tq-crys, [dir="rtl"] .tq-logo { direction: ltr; }
+[dir="rtl"] .tq-dock, [dir="rtl"] .tq-env, [dir="rtl"] .tq-crys, [dir="rtl"] .tq-ncta, [dir="rtl"] .tq-logo { direction: ltr; }
 [dir="rtl"] .tq-launch__btn svg { transform: scaleX(-1); }
 [dir="rtl"] [data-rep-stage] { direction: ltr; }
 [dir="rtl"] [data-calc-slider] { direction: ltr; }
@@ -1831,7 +1842,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 <!-- the words the scenes draw themselves (net-chain, net-move, logo-zoom), in this page's language -->
 <script type="application/json" id="tq-t">{"net.js.ch.c1": "Sie werden Partner und teilen Ihren Einladungslink", "net.js.ch.c2": "{name} tritt über Ihren Link bei und wird Ihr Sub-IB", "net.js.ch.c3": "{a} lädt {b} ein, eine Ebene tiefer", "net.js.ch.c4": "{name} gewinnt eigene Kunden", "net.js.ch.c5": "{a}, {b} und {c} geben je eine Order auf", "net.js.ch.c6": "Provisionen fließen gleichzeitig alle Ebenen hinauf", "net.js.ch.c7": "Sie verdienen \u003cb>{amount}\u003c/b> mit drei Orders zwei Ebenen tiefer", "net.js.ch.clK": "DEREN KUNDEN", "net.js.ch.clS": "geworben von {name}", "net.js.ch.comm": "PARTNERPROVISIONEN", "net.js.ch.days": "LETZTE {n} TAGE", "net.js.ch.invBy": "eingeladen von {name}", "net.js.ch.invited": "Eingeladen von \u003cb>{name}\u003c/b>", "net.js.ch.joined": "Beigetreten über \u003cb>Ihren Link\u003c/b>", "net.js.ch.l1S": "von Ihnen eingeladen", "net.js.ch.lvK": "SUB-IB · EBENE {n}", "net.js.ch.next": "Nächste Szene", "net.js.ch.orders": "{n} Orders", "net.js.ch.partner": "Ihr Partner", "net.js.ch.pause": "Pause", "net.js.ch.play": "Abspielen", "net.js.ch.tab1": "Sie laden ein", "net.js.ch.tab2": "Ebene 1 tritt bei", "net.js.ch.tab3": "Ebene 2 tritt bei", "net.js.ch.tab4": "Kunden kommen", "net.js.ch.tab5": "Geld fließt hoch", "net.js.ch.today": "Heute", "net.js.ch.via": "über {name}", "net.js.ch.youK": "SIE · IB", "net.js.ch.youS": "Einnahmen aus allen Ebenen", "net.js.hz.lv": "Sub-IB · E{n}", "net.js.hz.lvs": "E{n}", "net.js.hz.you": "SIE", "net.js.mv.any": "JEDER BROKER", "net.js.mv.done": "FERTIG", "net.js.mv.drop": "HIER ABLEGEN", "net.js.mv.here": "HIER", "net.js.mv.live": "FERTIG · LIVE BEI TRADEQUO PARTNERS", "net.js.mv.old": "ALTER BROKER", "net.js.mv.same": "FERTIG · GLEICHE STRUKTUR, NEUES ZUHAUSE", "net.js.mv.time": "TRANSFERZEIT", "net.js.mv.whole": "GANZES NETZWERK · ALLE EBENEN"}</script>
 <script src="../../assets/js/transition.js?v=f60783e549" defer></script>
-<script src="../../assets/js/landing.js?v=d5828f067b" defer></script>
+<script src="../../assets/js/landing.js?v=47c4e5c33f" defer></script>
 <script src="../../assets/js/ib-insights.js?v=265e1f3576" defer></script>
 <script src="../../assets/js/logo-zoom.js?v=fc555b4a5a" defer></script>
 <script src="../../assets/js/net-chain.js?v=fd6334aaac" defer></script>
