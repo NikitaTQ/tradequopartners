@@ -1101,6 +1101,11 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 .tq-head.is-stuck .tq-head__cta { height: 34px; border-image-width: 0 17.3px; }
 .tq-head.is-stuck .tq-nav-link[aria-current="page"]::after { bottom: -8px; }
 @media (prefers-reduced-motion: reduce) { .tq-head, .tq-head::after { transition: none; } }
+/* on desktops the shadow under the bar is 60 % lighter (owner, 19 Dec 2026: too heavy over the light first screen);
+   phones and tablets keep theirs as it was */
+@media (min-width: 1100px) {
+  .tq-head::after { background: linear-gradient(180deg, rgba(9,8,8,.4) 0%, rgba(9,8,8,.288) 14%, rgba(9,8,8,.196) 28%, rgba(9,8,8,.12) 42%, rgba(9,8,8,.064) 56%, rgba(9,8,8,.028) 70%, rgba(9,8,8,.006) 85%, rgba(9,8,8,0) 100%); }
+}
 .tq-head__home { display: inline-flex; flex-shrink: 0; }
 /* the logo (owner's design "TRADEQUO PARTNERS", November 2026, tools/head-logo/make.py): its letters the old TRADEQUO
    logo's and 1.5px more (13.6px capitals; 12px when the bar slims; owner's wish), PARTNERS a brighter red than drawn; phones get it stacked (logo-partners-m.webp, a <picture>),
@@ -1596,7 +1601,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup { padding-top: 0 !important; }
   /* the page's H1 stays for search and screen readers, not shown: the first screen is the design's picture, as given (owner, 18 Dec 2026) */
   #signup [data-hero-intro] { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; margin: 0 !important; padding: 0 !important; }
-  #signup [data-hero-panel] { max-width: 1440px !important; margin-left: auto !important; margin-right: auto !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: calc(var(--u) * 997);
+  #signup [data-hero-panel] { max-width: 1440px !important; margin-left: auto !important; margin-right: auto !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: max(calc(var(--u) * 997), calc(100vh - 88px + var(--u) * 110));
     padding: calc(var(--u) * 44) calc(var(--u) * 45) calc(var(--u) * 40) calc(var(--u) * 70) !important;
     background: none !important; }   /* the design's box up to 1440 px; wider screens keep it at 1440 px in the middle, the steps and the card centred (owner, 19 Dec 2026) */
   #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
@@ -1609,7 +1614,10 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
      shadow (the design's top rows reflected), so there is no line where the picture starts; 110 below, where the waves
      run on and fade. The layer box is the page's width (without the scrollbar), centred on the panel. */
   #signup [data-hero-panel]::before { content: ''; position: absolute; top: calc(var(--u) * -32); bottom: 0; left: 50%; width: var(--hw, 100vw); transform: translateX(-50%); pointer-events: none;
-    background: url(../hero4/bg-l.webp) left 0 / auto calc(var(--u) * 1029) no-repeat, url(../hero4/bg-r.webp) right 0 / auto calc(var(--u) * 1029) no-repeat; }
+    background: url(../hero4/bg-l.webp) left bottom / auto calc(var(--u) * 1029) no-repeat, url(../hero4/bg-r.webp) right 0 / auto calc(var(--u) * 1029) no-repeat; }
+  /* the first screen fills the window (the header's 88 px aside) and 110 of the design's px more, where the folds fade:
+     the left layer lies on the panel's foot, so the folds run into the window's bottom-left corner as in the design,
+     on any window height; the right layer (the swirl) stays at the top */
   #signup [data-hero-field] { z-index: 1; }
   #signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: calc(var(--u) * 30); align-items: start; min-height: 0 !important; }
   #signup [data-hero-stage] { width: 100% !important; transform: none !important; }

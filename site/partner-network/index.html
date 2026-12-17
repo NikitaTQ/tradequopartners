@@ -737,6 +737,9 @@ header a:has(> img:only-child) { padding: 13px 0; margin: -13px 0; }
 @media (prefers-reduced-motion: reduce) {
 .tq-head, .tq-head::after { transition: none; }
 }
+@media (min-width: 1100px) {
+.tq-head::after { background: linear-gradient(180deg, rgba(9,8,8,.4) 0%, rgba(9,8,8,.288) 14%, rgba(9,8,8,.196) 28%, rgba(9,8,8,.12) 42%, rgba(9,8,8,.064) 56%, rgba(9,8,8,.028) 70%, rgba(9,8,8,.006) 85%, rgba(9,8,8,0) 100%); }
+}
 .tq-head__home { display: inline-flex; flex-shrink: 0; }
 .tq-head__home picture { display: block; }
 .tq-head__logo { display: block; flex-shrink: 0; height: 26px; width: auto; transition: height .3s ease; }
@@ -1026,12 +1029,12 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 #signup [data-hero-intro] p[data-sub2] { display: none !important; }
 #signup { padding-top: 0 !important; }
 #signup [data-hero-intro] { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; margin: 0 !important; padding: 0 !important; }
-#signup [data-hero-panel] { max-width: 1440px !important; margin-left: auto !important; margin-right: auto !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: calc(var(--u) * 997);
+#signup [data-hero-panel] { max-width: 1440px !important; margin-left: auto !important; margin-right: auto !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: max(calc(var(--u) * 997), calc(100vh - 88px + var(--u) * 110));
     padding: calc(var(--u) * 44) calc(var(--u) * 45) calc(var(--u) * 40) calc(var(--u) * 70) !important;
     background: none !important; }
 #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
 #signup [data-hero-panel]::before { content: ''; position: absolute; top: calc(var(--u) * -32); bottom: 0; left: 50%; width: var(--hw, 100vw); transform: translateX(-50%); pointer-events: none;
-    background: url(../assets/hero4/bg-l.webp?v=fbc4baa624) left 0 / auto calc(var(--u) * 1029) no-repeat, url(../assets/hero4/bg-r.webp?v=62e4cda00b) right 0 / auto calc(var(--u) * 1029) no-repeat; }
+    background: url(../assets/hero4/bg-l.webp?v=3e5083d633) left bottom / auto calc(var(--u) * 1029) no-repeat, url(../assets/hero4/bg-r.webp?v=a7c94e11dc) right 0 / auto calc(var(--u) * 1029) no-repeat; }
 #signup [data-hero-field] { z-index: 1; }
 #signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: calc(var(--u) * 30); align-items: start; min-height: 0 !important; }
 #signup [data-hero-stage] { width: 100% !important; transform: none !important; }
