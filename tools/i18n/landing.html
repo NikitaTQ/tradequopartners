@@ -87,7 +87,8 @@ m.remove();}catch(e){}sc.remove();})();</script>{{hero.sub}}</p>
         <!-- desktops: HOW IT WORKS and the three steps in large type (owner's design, 18 December 2026,
              tools/hero4/design.webp), the page's words in every language; the glass pill under "via your link" and the
              white waves behind are cut from the design (tools/hero4/make.py). The link icon, the lit word of step 02 and
-             the figure of step 03 glow red in turn ([data-hl], site.css). Hidden on phones and tablets. -->
+             the figure of step 03 glow red in turn ([data-hl], site.css). On phones and tablets (since 20 Dec 2026) the first
+             screen, with a button to the card at its foot. -->
         <div data-glass="" class="tq-hs">
           <h1 class="tq-hw__label tq-hw__h1 tq-hface"><span aria-hidden="true"></span>{{hs.h1}}</h1>
           <ol class="tq-hs__steps">
@@ -95,8 +96,11 @@ m.remove();}catch(e){}sc.remove();})();</script>{{hero.sub}}</p>
             <li class="tq-hs__step"><span class="tq-hs__n" aria-hidden="true">02</span><p class="tq-hs__t tq-hface">{{hs.s2}}</p></li>
             <li class="tq-hs__step"><span class="tq-hs__n" aria-hidden="true">03</span><p class="tq-hs__t tq-hface"><span class="tq-hs__l">{{hs.s3}}</span> <span class="tq-hs__l">{{hs.s3b}}</span></p></li>
           </ol>
+          <!-- phones and tablets: the steps are the first screen, and this button at their foot goes to the glass card with
+               the form under them (owner, 20 Dec 2026); desktops have the card beside the steps and no button here -->
+          <a class="tq-hs__cta" href="#apply"><span>{{nav.cta}}</span></a>
         </div>
-        <div data-ref="stage" data-hero-stage="" style="position:relative; z-index:2; width:min(560px,86%); transform:translateX(4%);">
+        <div data-ref="stage" data-hero-stage="" id="apply" style="position:relative; z-index:2; width:min(560px,86%); transform:translateX(4%);">
           <form data-agreement="" data-msg-sent="{{@form.sent}}" data-msg-email="{{@form.errEmail}}" data-msg-error="{{@form.errSend}}" name="partner-request" action="/api/request" method="post" data-endpoint="/api/request" novalidate style="position:relative; z-index:2; width:100%; padding:clamp(40px,5.4vw,60px) clamp(52px,7vw,78px) clamp(34px,4.4vw,48px) clamp(28px,5.6vw,58px); border-radius:2px; background:linear-gradient(180deg, #fbfbf9 0%, #f5f5f2 100%); box-shadow:0 1px 0 #e9e9e5, 0 50px 90px -34px rgba(10,10,10,.34), 0 2px 8px rgba(10,10,10,.07); display:flex; flex-direction:column; gap:14px; overflow:hidden; animation:tqRise .9s cubic-bezier(.16,1,.3,1) both;">
             <p hidden><label>{{form.honeypot}} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
             <div data-paper="" data-form-frame="" aria-hidden="true" style="position:absolute; inset:16px; border:1px solid #e1e1dd; pointer-events:none;"></div>
@@ -141,8 +145,8 @@ m.remove();}catch(e){}sc.remove();})();</script>{{hero.sub}}</p>
             <div data-paper="" aria-hidden="true" style="position:relative; display:flex; align-items:center; gap:12px; margin:8px 0 6px;"><span style="flex:1; height:1px; background:#d9d9d5;"></span><span style="width:7px; height:7px; transform:rotate(45deg); border:1px solid #c8141b;"></span><span style="flex:1; height:1px; background:#d9d9d5;"></span></div>
             <!-- desktops (1100px and wider): the glass card instead of the paper (owner's form design, 17-18 December 2026;
                  site.css .tq-gcard, its glass tools/glasscard/card.py): its heading here, the TradeQuo Partners logo under
-                 the CRM's form; the paper's parts above ([data-paper]) are hidden there. Phones and tablets keep the
-                 paper card as it was. -->
+                 the CRM's form; the paper's parts above ([data-paper]) are hidden there. Since 20 Dec 2026 phones and
+                 tablets have the glass card too, under the steps. -->
             <h2 data-glass="" class="tq-h2 tq-gcard__title" data-fitw>{{card.title}}</h2>
             <!-- The CRM's own form (GoHighLevel form "TQP-IB" in its iframe) is kept here, unused, for as long as the site
                  cannot reach the CRM itself: landing.js (startForm) asks /api/request whether it is set up (Netlify environment
@@ -166,7 +170,7 @@ m.remove();}catch(e){}sc.remove();})();</script>{{hero.sub}}</p>
 (function(){var f=document.getElementById('inline-oATPdPZdtyA4pG1R67Oi'),box=f.parentNode,q=new URLSearchParams(),K='tq_ghl_h4';
 try{var c=/(?:^|; )tq_utm=([^;]*)/.exec(document.cookie),u=c?JSON.parse(decodeURIComponent(c[1])):{};for(var k in u)if(/^utm_[a-z]+$/.test(k)&&u[k])q.set(k,String(u[k]));}catch(e){}
 new URLSearchParams(location.search).forEach(function(v,k){if(/^utm_[a-z]+$/.test(k)&&v)q.set(k,v);});
-var CUT_T=26,CUT_B=matchMedia('(min-width: 1100px)').matches?16:36;
+var CUT_T=26,CUT_B=16;
 var last=0;try{last=+localStorage.getItem(K)||0;}catch(e){}box.style.height=((last>200&&last<2000?last:455)-CUT_T-CUT_B)+'px';
 var ready=false,loaded=false,moved=false,h0=0,t=0,sk=box.querySelector('.tq-ghl-skel');
 /* the form is shown once its page has loaded whole (its styles, its fonts, its button's picture: all come with its first
@@ -253,6 +257,12 @@ ss.forEach(function(o){var s=document.createElement('script');[].slice.call(o.at
         </ul>
         <div class="tq-num__go"><a class="tq-ncta" href="#calculator"><span class="tq-ncta__l">{{stats.cta}}</span></a></div>
     </div>
+    <script>/* phones and tablets: the first screen is the three steps and the request card is under them; a link to the form
+   (#signup: the header's button, the dock, the calculator's...) goes to the card (#apply), not to the steps above it */
+(function(){var mq=matchMedia('(max-width: 1099.98px)'),card=function(){return document.getElementById('apply');};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#signup"]');if(!a||!mq.matches||!card())return;
+var u=new URL(a.href,location.href);if(u.pathname!==location.pathname)return;e.preventDefault();card().scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(card())card().scrollIntoView({block:'start'});},{once:true});})();</script>
   </section>
 
   <!-- Partner events (Partner_Event_Toasts): a short line of events in the bottom-left corner while the first
