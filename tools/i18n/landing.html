@@ -166,9 +166,13 @@ new URLSearchParams(location.search).forEach(function(v,k){if(/^utm_[a-z]+$/.tes
 var CUT_T=26,CUT_B=matchMedia('(min-width: 1100px)').matches?16:36;
 var last=0;try{last=+localStorage.getItem(K)||0;}catch(e){}box.style.height=((last>200&&last<2000?last:455)-CUT_T-CUT_B)+'px';
 var ready=false,loaded=false,moved=false,h0=0,t=0,sk=box.querySelector('.tq-ghl-skel');
+/* desktops' glass card: the form is shown from the start, over its placeholders (site.css puts them under it, where its fields
+   come): the CRM's page appears the moment it paints (its form comes drawn in its HTML), not once its scripts have run and
+   sent its height; the placeholders go when it has. Phones and tablets keep the fade-in as before. */
+var instant=matchMedia('(min-width: 1100px)').matches;if(instant){f.style.transition='none';f.style.opacity='1';}
 f.style.marginTop=-CUT_T+'px';
-var fit=function(){var h=f.offsetHeight;if(h<200)return;box.style.height=(h-CUT_T-CUT_B)+'px';};   /* the form's own empty room above its first field and under its button (with its card's shadowed edge) is cut off (on desktops' glass card 20px is kept under the button, for its glow): the fields and the perks under them sit closer */
-var show=function(){if(ready)return;ready=true;f.style.opacity='1';if(sk)sk.style.opacity='0';fit();try{localStorage.setItem(K,f.offsetHeight);}catch(e){}setTimeout(function(){if(sk)sk.remove();},300);};
+var fit=function(){var h=f.offsetHeight;if(h<200||(!moved&&h===h0))return;box.style.height=(h-CUT_T-CUT_B)+'px';};   /* not to the iframe's starting height (the embed's default, 1059): only to one the CRM has given */   /* the form's own empty room above its first field and under its button (with its card's shadowed edge) is cut off (on desktops' glass card 20px is kept under the button, for its glow): the fields and the perks under them sit closer */
+var show=function(){if(ready)return;ready=true;f.style.opacity='1';if(sk){if(instant)sk.remove();else sk.style.opacity='0';}fit();try{localStorage.setItem(K,f.offsetHeight);}catch(e){}if(!instant)setTimeout(function(){if(sk)sk.remove();},300);};
 var settle=function(){clearTimeout(t);t=setTimeout(function(){if((loaded||moved)&&f.offsetHeight>=200)show();},60);};
 if(window.ResizeObserver)new ResizeObserver(function(){var h=f.offsetHeight;if(!h0)h0=h;else if(h!==h0)moved=true;if(ready)fit();else settle();}).observe(f);
 f.addEventListener('load',function(){loaded=true;settle();});
