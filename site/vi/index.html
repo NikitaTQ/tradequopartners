@@ -1419,7 +1419,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 }
 .tq-hs__cta { display: none; }
 @media (max-width: 1099.98px) {
-#signup { --tq-hh: 64px; --tq-fab: 0px; --d: min(calc((var(--hw, 100vw) - 32px) / 874), calc((100svh - var(--tq-hh) - var(--tq-fab)) / (1228 * var(--hk, 1))), .62px);   
+#signup { --tq-hh: 64px; --tq-fab: 0px; --d: min(calc((var(--hw, 100vw) - 32px) / 874), calc((100svh - var(--tq-hh) - var(--tq-fab) - 11px) / (1228 * var(--hk, 1))), .62px);   
     --cw: min(560px, calc(var(--hw, 100vw) - 32px)); --gp: clamp(18px, calc(var(--cw) * .06), 34px);
     margin-top: -24px; padding-left: 16px !important; padding-right: 16px !important; }
 #signup [data-hero-panel] { max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; overflow: visible !important; }
@@ -1511,10 +1511,20 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 [dir="rtl"] #signup .tq-hs__cta::after { transform: scaleX(-1); }
 #signup .tq-hs__cta:active { transform: translateY(1px); }
 :lang(ar) #signup .tq-hs__cta, :lang(th) #signup .tq-hs__cta, :lang(ja) #signup .tq-hs__cta, :lang(ko) #signup .tq-hs__cta, :lang(zh) #signup .tq-hs__cta { letter-spacing: .02em; text-transform: none; font-size: calc(var(--d) * 44); }
-#signup .tq-hm__cta { position: relative; max-width: none; height: calc(var(--d) * 152); margin: calc(var(--d) * 64.8) 0 auto; font-size: calc(var(--d) * 38); gap: calc(var(--d) * 34); }
-#signup .tq-hm__cta::after { width: calc(var(--d) * 46); height: calc(var(--d) * 32); }
-#signup .tq-hm__cta::before { content: ''; position: absolute; inset: 0; border-radius: calc(var(--d) * 30); pointer-events: none;
-    background: linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .32) 50%, rgba(255, 255, 255, 0) 60%) 100% 0 / 300% 100% no-repeat; animation: tqHmShine 9s ease-in-out infinite; }
+#signup .tq-hm__cta { position: relative; max-width: none; height: calc(var(--d) * 144); margin: calc(var(--d) * 64.8 + 11px) 0 auto;
+    padding-inline: calc(var(--d) * 60) calc(var(--d) * 150); gap: 0; border: 0; border-image: none !important; border-radius: 999px;
+    background: radial-gradient(120% 150% at 45% 0%, #29292b 0%, #131314 42%, #050506 100%);
+    box-shadow: 0 0 0 1.5px #d9472f, 0 0 12px 1px rgba(217, 71, 47, .36), 0 14px 24px -12px rgba(20, 20, 24, .55), inset 0 1px 0 rgba(255, 255, 255, .08);
+    color: #f7f7f7; font: 800 calc(var(--d) * 35)/1 'Inter', system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; text-shadow: none; }
+#signup .tq-hm__cta::after { position: absolute; top: 50%; right: calc(var(--d) * 18); width: calc(var(--d) * 108); height: calc(var(--d) * 108); transform: translateY(-50%); border-radius: 50%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 7h15M11.5 1.8 17 7l-5.5 5.2'/%3E%3C/svg%3E") no-repeat center / 36% auto,
+      radial-gradient(circle at 36% 28%, #e35b44 0%, #d0402c 46%, #a8291b 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 2px 6px rgba(110, 20, 10, .35); }
+[dir="rtl"] #signup .tq-hm__cta::after { right: auto; left: calc(var(--d) * 18); transform: translateY(-50%) scaleX(-1); }
+:lang(ar) #signup .tq-hm__cta, :lang(th) #signup .tq-hm__cta, :lang(ja) #signup .tq-hm__cta, :lang(ko) #signup .tq-hm__cta, :lang(zh) #signup .tq-hm__cta { font-family: var(--h2f), 'Inter', sans-serif; font-weight: 700; font-size: calc(var(--d) * 38); letter-spacing: .03em; text-transform: none; }
+#signup .tq-hm__cta:active { transform: translateY(1px); }
+#signup .tq-hm__cta::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .11) 50%, rgba(255, 255, 255, 0) 60%) 100% 0 / 300% 100% no-repeat; animation: tqHmShine 9s ease-in-out infinite; }
 #signup [data-hero-stage] { max-width: var(--cw); margin: 28px auto 0; scroll-margin-top: calc(var(--tq-hh, 60px) + 12px); }
 #signup form[data-agreement] { min-height: 0 !important; }
 }
