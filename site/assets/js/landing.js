@@ -129,7 +129,11 @@
      * thread for some 6 s, and on phones the page's first scroll or touch, which started them, is the visitor reaching
      * the form and filling it in; the form shares that thread. They start once the form is scrolled away. (The form's
      * card: the page's own fields since 8 December 2026, or the CRM's iframe in it while the CRM is not set up.) */
-    const fbox = matchMedia('(pointer: coarse)').matches ? $('form[data-agreement]') : null;
+    /* Since 20 December 2026 the phones' first screen is the steps with a button down to the card under them, so the
+     * form is off screen at the first touch (the tap on that button) and the scene started while the page slid to it,
+     * the form waiting (1.1 s of the main thread in a test): the whole first section (#signup: the steps and the card)
+     * counts as the form here. */
+    const fbox = matchMedia('(pointer: coarse)').matches ? ($('#signup') || $('form[data-agreement]')) : null;
     let formOn = !!fbox;
     const atForm = () => formOn || (fbox && fbox.contains(document.activeElement));
     const wake = () => { if (atForm()) return; if (started && !saveData) warm(); embedSettle(); };
@@ -1362,6 +1366,7 @@
   function startDial() {
     const box = $('[data-dial]');
     if (!box) return;
+    if (document.querySelector('#signup iframe')) return;   /* the CRM's form is in place: the page's own phone box is not shown, so no lookup of the visitor's country (/api/geo) either */
     const sel = $('select', box), flag = $('[data-dial-flag]', box), code = $('[data-dial-code]', box);
     const num = $('input[name="phone"]', box.closest('form') || document);
     const lang = document.documentElement.lang || 'en';
