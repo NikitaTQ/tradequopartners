@@ -484,20 +484,13 @@ html { scroll-snap-type: none; }
 #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
 #signup [data-hero-field] { min-height: 0 !important; }
 #signup [data-hero-stage] { width: min(380px, 92%) !important; transform: none !important; }
-#signup form[data-agreement] { padding: 30px 20px 22px !important; gap: 10px !important; }
-#signup form[data-agreement] [data-seal] { display: none !important; }
 #signup form[data-agreement] label { gap: 6px !important; }
 #signup form[data-agreement] label > span:first-child { padding-left: 0 !important; }
 #signup form[data-agreement] label > span + span { height: 46px !important; }
-#signup [data-commit] { display: none !important; }
 #signup form[data-agreement] > div:last-child { grid-template-columns: 1fr !important; gap: 14px !important; }
 #signup form[data-agreement] button[type=submit] { height: 54px; }
 #signup [data-hero-panel] { padding: 8px 4px 28px !important; }
 #signup [data-hero-stage] { width: 100% !important; }
-#signup form[data-agreement] { padding: 30px 20px 22px !important; border-radius: 20px !important; border: 1px solid #ebebe7; box-shadow: 0 18px 36px -24px rgba(10,10,10,.32), 0 1px 3px rgba(10,10,10,.05) !important; }
-#signup [data-form-frame], #signup [data-form-band] { display: none !important; }
-#signup [data-form-corner] { width: 54px !important; height: 54px !important; }
-#signup form[data-agreement] > div:first-of-type { padding-right: 40px !important; }
 #signup form[data-agreement] label { font-size: 11px !important; letter-spacing: .14em !important; }
 #signup form[data-agreement] label > span + span { border-radius: 12px !important; }
 #signup [data-form-auth] { border-radius: 12px !important; padding: 12px 14px 8px !important; background: #fff !important; }
@@ -1106,7 +1099,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 [dir="rtl"] [data-fab] { align-items: flex-start !important; }
 @media (min-width: 900px) {
 #signup form > div:has(> [data-form-auth]) { order: 2; margin-top: 6px !important; }
-#signup form > [data-commit] { order: 3; margin-top: 4px !important; }
+#signup form > [data-commit] { order: 3; }
 #signup form > div:has(> button[type="submit"]) { margin-top: 6px !important; }
 }
 .tq-pcw { container-type: inline-size; }
@@ -1230,16 +1223,31 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 [data-fan-card] > [data-fan-upto] + [data-fan-obj] { margin-top: 0 !important; }
 }
 @keyframes tqMiniSweep { 0%, 55% { transform: translateX(-120%) skewX(-12deg); } 100% { transform: translateX(300%) skewX(-12deg); } }
-.tq-ghl-skel { position: absolute; left: 0; right: 0; top: 0; z-index: 1; display: flex; flex-direction: column; gap: 10px; padding: 8px 2px; transition: opacity .45s ease; pointer-events: none; }
-.tq-ghl-skel i { display: block; width: 34%; height: 9px; margin-top: 8px; border-radius: 2px; background: #e2e2de; }
-.tq-ghl-skel b { display: block; height: 48px; border: 1px solid #dcdcd8; border-radius: 6px; background: #fff; }
-.tq-ghl-skel u { display: block; height: 52px; margin-top: 14px; border-radius: 999px; background: linear-gradient(180deg, #2a2a2e, #0d0d0f); }
-.tq-ghl-skel i, .tq-ghl-skel b { background-image: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.7) 50%, rgba(255,255,255,0) 70%); background-size: 220% 100%; animation: tqGhlSweep 1.4s ease-in-out infinite; }
-.tq-ghl-skel i { background-color: #e2e2de; }
-.tq-ghl-skel b { background-color: #fff; background-image: linear-gradient(100deg, rgba(240,240,236,0) 30%, rgba(236,236,232,.9) 50%, rgba(240,240,236,0) 70%); }
+.tq-ghl-skel { position: absolute; left: 0; right: 0; top: 0; z-index: 1; display: flex; flex-direction: column; padding: 0; transition: opacity .45s ease; pointer-events: none; }
+.tq-ghl-skel i { display: block; width: 32%; height: 12px; margin: 4px 0 14px; border-radius: 3px; background: #dcdcdf; }
+.tq-ghl-skel b { display: block; height: 54px; margin-bottom: 18px; box-sizing: border-box; border: 1px solid #ababae; border-radius: 12px; background: #f9f9fa; box-shadow: inset 0 1px 0 #fff; }
+.tq-ghl-skel u { display: block; height: 65px; margin-top: 10px; border-radius: 20px; background: linear-gradient(180deg, #e13a3a, #a8100f 55%, #c81c18); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 8px 18px -8px rgba(160,10,10,.6); }
+.tq-ghl-skel i, .tq-ghl-skel b { background-image: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.75) 50%, rgba(255,255,255,0) 70%); background-size: 220% 100%; animation: tqGhlSweep 1.4s ease-in-out infinite; }
 @keyframes tqGhlSweep { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 @media (prefers-reduced-motion: reduce) {
 .tq-ghl-skel i, .tq-ghl-skel b { animation: none; }
+}
+.tq-gcard { position: relative; z-index: 2; box-sizing: border-box; width: 100%; display: flex; flex-direction: column;
+  padding: 0 46px 40px; border: 0 solid transparent; border-radius: 53px; background: none;
+  border-image: url(../assets/glasscard/card.webp?v=30d2a4ab9f) 120 112 224 112 fill / 60px 56px 112px 56px stretch;
+  box-shadow: 0 3px 4px -1px rgba(20, 20, 24, .22), 0 16px 26px -12px rgba(20, 20, 24, .32), 0 34px 60px -28px rgba(20, 20, 24, .3), 0 0 40px rgba(20, 20, 24, .05);
+  animation: tqRise .9s cubic-bezier(.16, 1, .3, 1) both; }
+.tq-gcard__title { margin: 47px 0 0; color: #0b0b0c; font-size: 35px; line-height: 40px; letter-spacing: .035em; padding-inline-start: 0; text-wrap: balance; }
+.tq-gcard__fast { display: flex; align-items: center; gap: 9px; margin: 19px 0 29px; color: #1d1d1f; font-size: 16px; font-weight: 500; line-height: 1.35; }
+.tq-gcard__fast svg { flex: none; margin-inline-start: -1px; }
+.tq-gcard__agree { margin: -6px 0 0; color: #1d1d1f; font-size: 14px; line-height: 1.6; text-align: center; text-wrap: balance; }
+.tq-gcard__agree a { color: #0b0b0c; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.tq-gcard__agree a:hover { color: #e7131b; }
+.tq-gcard [data-ghl-box] { margin: 0; }
+@media (max-width: 520px) {
+.tq-gcard { padding: 0 22px 30px; }
+.tq-gcard__title { margin-top: 38px; font-size: 30px; line-height: 35px; }
+.tq-gcard__fast { margin: 16px 0 26px; font-size: 14px; }
 }
 </style>
 <!-- the request form is the CRM's (GoHighLevel): its hosts are opened while the page loads, so the form comes sooner -->
@@ -1376,49 +1384,13 @@ m.remove();}catch(e){}sc.remove();})();</script>Polecaj klientów do TradeQuo Pa
       <div aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(118deg, transparent 58%, rgba(255,255,255,.75) 58.2%, rgba(255,255,255,.35) 70%, transparent 70.2%), linear-gradient(118deg, transparent 18%, rgba(255,255,255,.5) 18.2%, transparent 34%);"></div>
       <div data-hero-field="" style="position: relative; min-height: clamp(620px, 66vw, 900px); display:flex; align-items:center; justify-content:center;">
 
-        <div data-ref="stage" data-hero-stage="" style="position:relative; z-index:2; width:min(560px,86%); transform:translateX(4%);">
-          <form data-agreement="" data-msg-sent="Wysłano" data-msg-email="Podaj prawidłowy adres e-mail." data-msg-error="Nie udało się wysłać wniosku. Odśwież stronę i spróbuj ponownie." name="partner-request" action="/api/request" method="post" data-endpoint="/api/request" novalidate style="position:relative; z-index:2; width:100%; padding:clamp(40px,5.4vw,60px) clamp(52px,7vw,78px) clamp(34px,4.4vw,48px) clamp(28px,5.6vw,58px); border-radius:2px; background:linear-gradient(180deg, #fbfbf9 0%, #f5f5f2 100%); box-shadow:0 1px 0 #e9e9e5, 0 50px 90px -34px rgba(10,10,10,.34), 0 2px 8px rgba(10,10,10,.07); display:flex; flex-direction:column; gap:14px; overflow:hidden; animation:tqRise .9s cubic-bezier(.16,1,.3,1) both;">
+        <div data-ref="stage" data-hero-stage="" style="position:relative; z-index:2; width:min(484px,92%);">
+          <form data-agreement="" data-msg-sent="Wysłano" data-msg-email="Podaj prawidłowy adres e-mail." data-msg-error="Nie udało się wysłać wniosku. Odśwież stronę i spróbuj ponownie." name="partner-request" action="/api/request" method="post" data-endpoint="/api/request" novalidate class="tq-gcard">
             <p hidden><label>Pozostaw to pole puste <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-            <div data-form-frame="" aria-hidden="true" style="position:absolute; inset:16px; border:1px solid #e1e1dd; pointer-events:none;"></div>
-            <div data-form-frame="" aria-hidden="true" style="position:absolute; inset:21px; border:1px solid #ececea; pointer-events:none;"></div>
-            <div data-form-band="" aria-hidden="true" style="position:absolute; top:0; right:0; width:30px; height:min(46%,460px); background:linear-gradient(90deg, #1c1c1e 0%, #0d0d0e 100%); clip-path:polygon(0 90px, 100% 60px, 100% 100%, 0 calc(100% - 30px)); box-shadow:inset 1px 0 0 rgba(255,255,255,.06);"></div>
-            <div data-form-corner="" aria-hidden="true" style="position:absolute; top:0; right:0; width:120px; height:120px; background:linear-gradient(225deg, #ef1820 0%, #c8141b 100%); clip-path:polygon(0 0, 100% 0, 100% 100%);"></div>
-
-            <div style="position:relative; display:flex; align-items:center; justify-content:space-between; gap:12px;">
-              <h2 class="tq-h2" style="margin: 0; color: #090909;" data-fitw>ZOSTAŃ <span style="color: #e7131b;">PARTNEREM</span></h2>
-              <svg data-seal="" aria-hidden="true" width="118" height="118" viewBox="0 0 120 120" style="flex-shrink:0; opacity:.8; mix-blend-mode:multiply; margin-right:-6px;">
-                <defs>
-                  <path id="sealArc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path>
-                  <!-- freshly inked rubber stamp: organic edge, uneven ink load, a hair of bleed into the paper,
-                       darker pooled rims and a wet sheen that catches the light -->
-                  <filter id="sealWet" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="grain"></feTurbulence>
-                    <feDisplacementMap in="SourceGraphic" in2="grain" scale="0.6" xChannelSelector="R" yChannelSelector="G" result="rough"></feDisplacementMap>
-                    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="blot"></feTurbulence>
-                    <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 0.35" result="blotA"></feColorMatrix>
-                    <feComposite in="rough" in2="blotA" operator="in" result="ink"></feComposite>
-                    <feGaussianBlur in="rough" stdDeviation="0.8" result="bleedB"></feGaussianBlur>
-                    <feComponentTransfer in="bleedB" result="bleed"><feFuncA type="linear" slope="0.45"></feFuncA></feComponentTransfer>
-                    <feMorphology in="rough" operator="erode" radius="0.35" result="core"></feMorphology>
-                    <feComposite in="rough" in2="core" operator="out" result="rim"></feComposite>
-                    <feComponentTransfer in="rim" result="rimD"><feFuncR type="linear" slope="0.6"></feFuncR><feFuncG type="linear" slope="0.6"></feFuncG><feFuncB type="linear" slope="0.6"></feFuncB><feFuncA type="linear" slope="0.6"></feFuncA></feComponentTransfer>
-                    <feGaussianBlur in="rough" stdDeviation="0.5" result="h"></feGaussianBlur>
-                    <feSpecularLighting in="h" surfaceScale="2.2" specularConstant="1.7" specularExponent="30" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="235" elevation="50"></feDistantLight></feSpecularLighting>
-                    <feComposite in="spec" in2="core" operator="in" result="gloss0"></feComposite>
-                    <feComponentTransfer in="gloss0" result="gloss"><feFuncA type="linear" slope="1"></feFuncA></feComponentTransfer>
-                    <feMerge><feMergeNode in="bleed"></feMergeNode><feMergeNode in="ink"></feMergeNode><feMergeNode in="rimD"></feMergeNode><feMergeNode in="gloss"></feMergeNode></feMerge>
-                  </filter>
-                </defs>
-                <g filter="url(#sealWet)" transform="rotate(-8 60 60)">
-                  <circle cx="60" cy="60" r="56.5" fill="none" stroke="#9a9aa0" stroke-width="1.6"></circle>
-                  <circle cx="60" cy="60" r="33" fill="none" stroke="#9a9aa0" stroke-width="1.2"></circle>
-                  <text font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="#9a9aa0" direction="ltr" unicode-bidi="embed"><textPath href="#sealArc">TRADEQUO PARTNERS · TRADEQUO PARTNERS ·</textPath></text>
-                  <g fill="#9a9aa0" transform="translate(60 60) scale(.27) translate(-100.75 -99.75)"><path d="M48 58.5H68.5A20.5 20.5 0 0 1 48 79Z"></path><path d="M104.5 58.5H153.5L133 79H110V120L89.5 140.5V77Q93 61 104.5 58.5Z"></path><circle cx="141" cy="130.5" r="10.5"></circle></g>
-                </g>
-              </svg>
-            </div>
-
-            <div aria-hidden="true" style="position:relative; display:flex; align-items:center; gap:12px; margin:8px 0 6px;"><span style="flex:1; height:1px; background:#d9d9d5;"></span><span style="width:7px; height:7px; transform:rotate(45deg); border:1px solid #c8141b;"></span><span style="flex:1; height:1px; background:#d9d9d5;"></span></div>
+            <!-- the glass card (owner's form design, 17 December 2026; site.css .tq-gcard, tools/glasscard/card.py): its
+                 heading, the 24-hour line, the CRM's form, the consent under it -->
+            <h2 class="tq-h2 tq-gcard__title" data-fitw>ZOSTAŃ PARTNEREM<span style="color: #e7131b;">.</span></h2>
+            <p class="tq-gcard__fast"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span>Rozpatrujemy wnioski w ciągu 24 godzin.</span></p>
             <!-- The CRM's own form (GoHighLevel form "TQP-IB" in its iframe) is kept here, unused, for as long as the site
                  cannot reach the CRM itself: landing.js (startForm) asks /api/request whether it is set up (Netlify environment
                  variables, netlify/edge-functions/request.js) and, if not, puts this in the native fields' place. -->
@@ -1428,24 +1400,24 @@ m.remove();}catch(e){}sc.remove();})();</script>Polecaj klientów do TradeQuo Pa
                  its fields, button and thank-you screen are made in the CRM, in its iframe, inside this card. The tags of
                  the link the visitor came by in the last 30 days (cookie tq_utm, partials/head.html) and in this page's
                  address go into the form's address, so the CRM records where the request came from. form_embed.js
-                 (the CRM's) sets the iframe's height to its form. The iframe is laid on the card with multiply (owner's wish):
-                 the form's white body takes the card's paper colour under it, its words, envelope and seal stay as drawn. -->
-            <div data-ghl-box="" style="position:relative; height:1059px; overflow:hidden; transition:height .35s cubic-bezier(.2,.8,.2,1);">
+                 (the CRM's) sets the iframe's height to its form. The form is see-through (tools/ghl/tqp-ib.css): its fields
+                 and button lie on the card's glass. -->
+            <div data-ghl-box="" style="position:relative; height:413px; overflow:hidden; transition:height .35s cubic-bezier(.2,.8,.2,1);">
               <div class="tq-ghl-skel" aria-hidden="true"><i></i><b></b><i></i><b></b><i></i><b></b><u></u></div>
-              <iframe data-src="https://api.leadconnectorhq.com/widget/form/oATPdPZdtyA4pG1R67Oi" style="display:block; width:100%; height:1059px; border:none; border-radius:8px; mix-blend-mode:multiply; opacity:0; transition:opacity .45s ease;" id="inline-oATPdPZdtyA4pG1R67Oi" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="TQP-IB " data-height="1059" data-layout-iframe-id="inline-oATPdPZdtyA4pG1R67Oi" data-form-id="oATPdPZdtyA4pG1R67Oi" data-cookie-consent="true" data-cookie-consent-provider="auto" title="TQP-IB "></iframe>
+              <iframe data-src="https://api.leadconnectorhq.com/widget/form/oATPdPZdtyA4pG1R67Oi" style="display:block; width:100%; height:1059px; border:none; border-radius:0; opacity:0; transition:opacity .45s ease;" id="inline-oATPdPZdtyA4pG1R67Oi" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="TQP-IB " data-height="1059" data-layout-iframe-id="inline-oATPdPZdtyA4pG1R67Oi" data-form-id="oATPdPZdtyA4pG1R67Oi" data-cookie-consent="true" data-cookie-consent-provider="auto" title="TQP-IB "></iframe>
               <script>/* the form's address carries the visit's UTM tags (30-day cookie tq_utm, then this page's address). The CRM's
    script sizes the iframe in steps while the form loads (its default, a collapse, the form's height): the card holds
-   the room (the form's height last time, kept in this browser, else 1059px), shows field-like placeholders in it, and
+   the room (the form's height last time, kept in this browser, else 413px: the form as tools/ghl/tqp-ib.css lays it), shows field-like placeholders in it, and
    the form takes their place once the CRM's script has given it its height (or it has loaded) and that height has
    held for 0.3 s (4 s at most); after that the card follows it smoothly (the thank-you screen), never through a passing collapse. */
-(function(){var f=document.getElementById('inline-oATPdPZdtyA4pG1R67Oi'),box=f.parentNode,q=new URLSearchParams(),K='tq_ghl_h2';
+(function(){var f=document.getElementById('inline-oATPdPZdtyA4pG1R67Oi'),box=f.parentNode,q=new URLSearchParams(),K='tq_ghl_h3';
 try{var c=/(?:^|; )tq_utm=([^;]*)/.exec(document.cookie),u=c?JSON.parse(decodeURIComponent(c[1])):{};for(var k in u)if(/^utm_[a-z]+$/.test(k)&&u[k])q.set(k,String(u[k]));}catch(e){}
 new URLSearchParams(location.search).forEach(function(v,k){if(/^utm_[a-z]+$/.test(k)&&v)q.set(k,v);});
 var last=0;try{last=+localStorage.getItem(K)||0;}catch(e){}if(last>200&&last<2000)box.style.height=last+'px';
 var ready=false,loaded=false,moved=false,h0=0,t=0,sk=box.querySelector('.tq-ghl-skel');
-var CUT_T=26,CUT_B=36;f.style.marginTop=-CUT_T+'px';
-var fit=function(){var h=f.offsetHeight;if(h<200)return;box.style.height=(h-CUT_T-CUT_B)+'px';};   /* the form's own empty room above its first field and under its button (with its card's shadowed edge) is cut off: the fields and the perks under them sit closer */
-var show=function(){if(ready)return;ready=true;f.style.opacity='1';if(sk)sk.style.opacity='0';fit();try{localStorage.setItem(K,f.offsetHeight);}catch(e){}setTimeout(function(){if(sk)sk.remove();},600);};
+var CUT_T=26,CUT_B=16;f.style.marginTop=-CUT_T+'px';
+var fit=function(){var h=f.offsetHeight;if(h<200)return;box.style.height=(h-CUT_T-CUT_B)+'px';};   /* the form's own empty room above its first field and under its button (with its card's shadowed edge) is cut off (20px kept under the button, for its glow): the fields and the consent under them sit closer */
+var show=function(){if(ready)return;ready=true;f.style.opacity='1';if(sk)sk.style.opacity='0';fit();try{localStorage.setItem(K,f.offsetHeight-CUT_T-CUT_B);}catch(e){}setTimeout(function(){if(sk)sk.remove();},600);};
 var settle=function(){clearTimeout(t);t=setTimeout(function(){if((loaded||moved)&&f.offsetHeight>=200)show();},300);};
 if(window.ResizeObserver)new ResizeObserver(function(){var h=f.offsetHeight;if(!h0)h0=h;else if(h!==h0)moved=true;if(ready)fit();else settle();}).observe(f);
 f.addEventListener('load',function(){loaded=true;settle();});
@@ -1468,11 +1440,7 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
               </span>
             </label>
 
-            <div data-commit="" style="position:relative; display:flex; flex-direction:column; gap:8px; margin-top:8px;">
-              <div style="display:flex; align-items:center; gap:12px;"><span style="display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:2px; background:#fff; border:1px solid #e4e4e1; flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8141b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span><span style="font-size:10px; font-weight:700; letter-spacing:.16em; color:#0a0a0a;">DO 87% SPREADU</span></div>
-              <div style="display:flex; align-items:center; gap:12px;"><span style="display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:2px; background:#fff; border:1px solid #e4e4e1; flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8141b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></span><span style="font-size:10px; font-weight:700; letter-spacing:.16em; color:#0a0a0a;">CODZIENNE WYPŁATY BEZ OPŁAT</span></div>
-              <div style="display:flex; align-items:center; gap:12px;"><span style="display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:2px; background:#fff; border:1px solid #e4e4e1; flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8141b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"></path><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"></path><path d="m21 3 1 11h-2"></path><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"></path><path d="M3 4h8"></path></svg></span><span style="font-size:10px; font-weight:700; letter-spacing:.16em; color:#0a0a0a;">OSOBISTY OPIEKUN PARTNERA</span></div>
-            </div>
+            <p data-commit="" class="tq-gcard__agree">Składając wniosek, akceptujesz <a href="./partner-terms/">Warunki dla partnerów</a>.</p>
 
           
             <div data-native="" style="position:relative; display:flex; flex-direction:column; gap:10px; margin-top:10px;">

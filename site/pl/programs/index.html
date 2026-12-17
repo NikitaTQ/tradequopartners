@@ -344,20 +344,13 @@ html { scroll-snap-type: none; }
 #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
 #signup [data-hero-field] { min-height: 0 !important; }
 #signup [data-hero-stage] { width: min(380px, 92%) !important; transform: none !important; }
-#signup form[data-agreement] { padding: 30px 20px 22px !important; gap: 10px !important; }
-#signup form[data-agreement] [data-seal] { display: none !important; }
 #signup form[data-agreement] label { gap: 6px !important; }
 #signup form[data-agreement] label > span:first-child { padding-left: 0 !important; }
 #signup form[data-agreement] label > span + span { height: 46px !important; }
-#signup [data-commit] { display: none !important; }
 #signup form[data-agreement] > div:last-child { grid-template-columns: 1fr !important; gap: 14px !important; }
 #signup form[data-agreement] button[type=submit] { height: 54px; }
 #signup [data-hero-panel] { padding: 8px 4px 28px !important; }
 #signup [data-hero-stage] { width: 100% !important; }
-#signup form[data-agreement] { padding: 30px 20px 22px !important; border-radius: 20px !important; border: 1px solid #ebebe7; box-shadow: 0 18px 36px -24px rgba(10,10,10,.32), 0 1px 3px rgba(10,10,10,.05) !important; }
-#signup [data-form-frame], #signup [data-form-band] { display: none !important; }
-#signup [data-form-corner] { width: 54px !important; height: 54px !important; }
-#signup form[data-agreement] > div:first-of-type { padding-right: 40px !important; }
 #signup form[data-agreement] label { font-size: 11px !important; letter-spacing: .14em !important; }
 #signup form[data-agreement] label > span + span { border-radius: 12px !important; }
 #signup [data-form-auth] { border-radius: 12px !important; padding: 12px 14px 8px !important; background: #fff !important; }
@@ -857,7 +850,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 [dir="rtl"] [data-fab] { align-items: flex-start !important; }
 @media (min-width: 900px) {
 #signup form > div:has(> [data-form-auth]) { order: 2; margin-top: 6px !important; }
-#signup form > [data-commit] { order: 3; margin-top: 4px !important; }
+#signup form > [data-commit] { order: 3; }
 #signup form > div:has(> button[type="submit"]) { margin-top: 6px !important; }
 }
 .tq-toast { position: absolute; left: 0; bottom: 0; box-sizing: border-box; width: max-content; max-width: 100%; min-height: 45px; display: flex; align-items: center; gap: 10px;
