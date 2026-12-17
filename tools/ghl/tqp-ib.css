@@ -1,0 +1,121 @@
+/* TradeQuo Partners: the look of the GoHighLevel request form "TQP-IB" (the home page's form), after the owner's design
+   of 16-17 December 2026 (a light glass card: "Full name", "Email address", "Phone number" over white glass fields with
+   icons, the phone with its country's flag and code, a red glass "APPLY NOW ->").
+   Paste all of it into GHL: the form -> Advanced -> Custom CSS -> Save (keep a copy of what was there before).
+   In GHL also: Styles: the form's background transparent, no border, no shadow, width 100%, padding 0; the font Inter.
+   It changes only the look (colours, sizes, borders, backgrounds, fonts): the fields, their names, required marks, the
+   hidden UTM fields, sending, workflows, notifications and tracking are untouched; CSS cannot change them.
+   The page's card around the form (its heading, the 24-hour line, the consent under the button) is the site's.
+   The form keeps 26px of room above its first label and 36px under its button: the site's card trims exactly that. */
+
+/* the fonts, served by the site for this form (netlify.toml lets other sites load /assets/fonts/ghl/) */
+@font-face { font-family: 'TQ Inter'; font-style: normal; font-weight: 300 700; font-display: swap;
+  src: url(https://tradequopartners.com/assets/fonts/ghl/inter-latin.woff2?v=1) format('woff2'); }
+@font-face { font-family: 'TQ Syncopate'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url(https://tradequopartners.com/assets/fonts/ghl/syncopate-caps.woff2?v=1) format('woff2'); }
+
+/* the form itself: no background, no box of its own */
+html, body, form, #_builder-form, .form-builder--wrap, .ghl-form-wrap { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+body, input, textarea, select, button, label, p, span, div { font-family: 'TQ Inter', 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif !important; }
+#_builder-form, .form-builder--wrap { padding: 26px 0 36px !important; margin: 0 !important; max-width: none !important; width: 100% !important; }
+
+/* rows: GHL's own spacing off; 22px under every field (put on the fields, so hidden UTM fields add none) */
+.form-builder--item, .form-field-wrapper, .field-container { margin: 0 !important; padding: 0 !important; }
+
+/* labels: "Full name", "Email address", "Phone number" */
+label, .label-alignment, .field-label {
+  display: block !important; margin: 0 0 10px !important; padding: 0 !important;
+  color: #0b0b0c !important; font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: -.01em !important;
+}
+label .required, .field-label .required { display: none !important; }   /* no asterisks, as the design (the fields stay required) */
+
+/* fields: white glass, a thin grey rim, 12px corners, 54px tall */
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input:not([type]), textarea, select,
+.vue-tel-input {
+  box-sizing: border-box !important; width: 100% !important; max-width: none !important; height: 54px !important; margin: 0 0 22px !important;
+  padding: 0 18px !important;
+  color: #0b0b0c !important; font-size: 16.5px !important; font-weight: 400 !important;
+  border: 1px solid #c8cbd1 !important; border-radius: 12px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(248, 249, 251, .82) 100%) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(18, 22, 30, .04) !important;
+  caret-color: #e7131b; transition: border-color .2s, box-shadow .2s;
+}
+textarea { height: auto !important; min-height: 112px; padding: 14px 18px !important; }
+input::placeholder, textarea::placeholder { color: #33363c !important; opacity: 1 !important; }
+input:focus, textarea:focus, select:focus, .vue-tel-input:focus-within {
+  outline: 0 !important; border-color: #e7131b !important;
+  box-shadow: 0 0 0 3px rgba(231, 19, 27, .16), inset 0 1px 0 #fff !important;
+}
+input:-webkit-autofill { -webkit-text-fill-color: #0b0b0c !important; -webkit-box-shadow: 0 0 0 1000px #fff inset !important; }
+
+/* the icons: a person in the name field, an envelope in the email field (drawn here, 18px, before the words) */
+input[name*="name"], input[type="email"], input[name*="email"] {
+  padding-left: 50px !important; background-repeat: no-repeat !important; background-position: 17px 50%, 0 0 !important; background-size: 20px 20px, 100% 100% !important;
+}
+input[name*="name"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(248, 249, 251, .82) 100%) !important;
+}
+input[type="email"], input[name*="email"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3.5 6.5 12 13l8.5-6.5'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(248, 249, 251, .82) 100%) !important;
+}
+
+/* the phone: the country's flag and code, a small arrow, a thin line, then the number (GHL draws it with one of two
+   libraries; both are covered) */
+.vue-tel-input { display: flex !important; align-items: center !important; padding: 0 !important; overflow: visible !important; }
+.vue-tel-input input, .vue-tel-input .vti__input { flex: 1 !important; width: auto !important; height: 100% !important; margin: 0 !important; border: 0 !important; border-radius: 0 12px 12px 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 16px !important; }
+.vti__dropdown { display: flex !important; align-items: center !important; height: 100% !important; padding: 0 12px 0 16px !important; border-right: 1px solid #d3d6dc !important; border-radius: 12px 0 0 12px !important; background: transparent !important; }
+.vti__dropdown:hover, .vti__dropdown.open { background: rgba(0, 0, 0, .03) !important; }
+.vti__selection { display: flex !important; align-items: center !important; gap: 6px; font-size: 16px !important; color: #0b0b0c !important; }
+.iti { width: 100% !important; }
+.iti__selected-flag { padding: 0 12px 0 16px !important; border-right: 1px solid #d3d6dc !important; border-radius: 12px 0 0 12px !important; background: transparent !important; }
+.iti__selected-dial-code { margin-left: 8px !important; color: #0b0b0c !important; font-size: 16px !important; }
+.iti--separate-dial-code input[type="tel"], .iti input[type="tel"] { padding-left: 124px !important; }
+.vti__dropdown-list, .iti__country-list, ul[role="listbox"] {
+  background: #fff !important; border: 1px solid #d3d6dc !important; border-radius: 12px !important;
+  box-shadow: 0 16px 32px -12px rgba(18, 22, 30, .25) !important; color: #0b0b0c !important;
+}
+
+/* the agree line, if the form has one */
+input[type="checkbox"] {
+  -webkit-appearance: none; appearance: none; display: inline-grid; place-content: center; flex: none;
+  width: 20px !important; height: 20px !important; margin: 0 10px 0 0 !important;
+  border: 1.5px solid #8d9099 !important; border-radius: 6px !important; background: #fff !important; cursor: pointer;
+}
+input[type="checkbox"]:checked { background: #e7131b !important; border-color: #e7131b !important; }
+input[type="checkbox"]:checked::before { content: ''; width: 10px; height: 5px; border: solid #fff; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+a { color: #0b0b0c !important; font-weight: 600 !important; text-decoration: underline !important; text-underline-offset: 3px; }
+
+/* the button: the design's red glass (tradequopartners.com/assets/ghl/apply-828.webp: its rounded ends kept, its middle
+   stretched to the form's width, its glow under it), white words in the site's heading face, an arrow after them;
+   its words stay what is set in GHL ("Apply now") */
+button[type="submit"], form button:not([type="button"]), #_builder-form .btn, .btn-dark, .btn-primary, .button-element {
+  display: flex !important; align-items: center !important; justify-content: center !important; gap: 16px !important;
+  width: 100% !important; height: 65px !important; box-sizing: border-box !important;
+  margin: 10px 0 0 !important; padding: 0 30px !important;
+  background: none !important; box-shadow: none !important; border-radius: 0 !important; outline: 0;
+  border: 0 solid transparent !important;
+  border-image: url(https://tradequopartners.com/assets/ghl/apply-828.webp) 0 60 0 58 fill / 0 30px 0 29px / 10px 10px 15px 9px stretch !important;
+  color: #fff !important; font-family: 'TQ Syncopate', 'Syncopate', 'Inter', sans-serif !important; font-size: 17px !important; font-weight: 700 !important;
+  letter-spacing: .07em !important; text-transform: uppercase !important; line-height: 1 !important;
+  text-shadow: 0 1px 2px rgba(80, 0, 0, .35) !important; white-space: nowrap; cursor: pointer;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), filter .25s ease;
+}
+button[type="submit"] *, form button:not([type="button"]) *, #_builder-form .btn *, .btn-dark *, .btn-primary *, .button-element * {
+  font-family: 'TQ Syncopate', 'Syncopate', 'Inter', sans-serif !important; font-weight: 700 !important; font-size: 17px !important; color: #fff !important; line-height: 1 !important;
+}
+button[type="submit"]::after, form button:not([type="button"])::after, #_builder-form .btn::after, .btn-dark::after, .btn-primary::after, .button-element::after {
+  content: ''; flex: none; width: 20px; height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+button[type="submit"]:hover, form button:not([type="button"]):hover, #_builder-form .btn:hover, .btn-dark:hover, .btn-primary:hover, .button-element:hover { transform: translateY(-1px); filter: brightness(1.06) saturate(1.05); }
+button[type="submit"]:active, form button:not([type="button"]):active, #_builder-form .btn:active, .btn-dark:active, .btn-primary:active, .button-element:active { transform: scale(.985); }
+
+/* messages under a field (a missing or wrong entry): red, small */
+.error, .text-danger, .invalid-feedback, [role="alert"] { color: #d0121a !important; font-size: 13px !important; margin-top: 6px !important; }
+
+/* the thank-you screen after sending: dark words on the card's light glass, its heading in the site's face */
+.form-builder--wrap h1, .form-builder--wrap h2, .form-builder--wrap h3, h1, h2, h3 {
+  font-family: 'TQ Syncopate', 'Syncopate', 'Inter', sans-serif !important; font-weight: 700 !important; text-transform: uppercase; color: #0b0b0c !important;
+}
