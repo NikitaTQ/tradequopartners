@@ -151,8 +151,8 @@ ring_below = filled[H:H + 110]          # the rings' run on below the design (x 
 #    the screen's own scale, so it keeps hugging the centred card), white between them; up to 1440 px the two meet into
 #    the design exactly.
 #    Below: BELOW rows where the folds run on down to the right (about 1 in 3 at the foot) and fade to white.
-#    Above: TOP rows where the arcs run on up along their own direction: they lie under the header's shadow, so the
-#    ripples go on up under it with no line where the picture starts.
+#    Above: TOP rows, the design's top rows reflected: they lie under the header's shadow, so the ripples run on up
+#    under it with no line where the picture starts.
 BELOW, TOP, FADE = 110, 32, 36
 foot = bg[H - 1]
 xsd = np.arange(W)
@@ -167,23 +167,7 @@ below = 255.0 - (255.0 - below) * (1 - tb) * hx
 # under the card's place: the rings' own run on (step 2), faded the same way
 rb = (xsd >= 1060) & (xsd <= 1756)
 below[:, rb] = 255.0 - (255.0 - ring_below[:, rb]) * (1 - tb)
-# above the design: each arc goes on up along its own direction (not a mirror, which folded the arcs into chevrons
-# under the header: owner, 19 Dec 2026). The arcs' direction at the top is read from the design's first 40 rows (the
-# structure of its detail), each column's row 2 carried up along it.
-from scipy.ndimage import sobel as _sobel, gaussian_filter1d as _g1
-Lt = bg[:60].mean(2)
-ht = _gf(Lt - _gf(Lt, 12), 1.5)
-gxt, gyt = _sobel(ht, 1), _sobel(ht, 0)
-Jxx, Jyy, Jxy = (_gf(gxt * gxt, 6)[2:40].sum(0), _gf(gyt * gyt, 6)[2:40].sum(0), _gf(gxt * gyt, 6)[2:40].sum(0))
-thn = 0.5 * np.arctan2(2 * Jxy, Jxx - Jyy)            # the across-the-arc direction, per column
-coh = np.hypot(Jxx - Jyy, 2 * Jxy)
-tx, ty = -np.sin(thn), np.cos(thn)                    # along the arc
-slope = np.clip(tx / np.where(np.abs(ty) < 1e-3, 1e-3, ty), -3, 3)
-slope = _g1(slope * coh, 10) / np.maximum(_g1(coh, 10), 1e-6)
-xs_ = np.arange(W, dtype=np.float64)
-row2 = bg[2]
-above = np.stack([np.stack([np.interp(xs_ + (k + 2) * slope, xs_, row2[:, c]) for c in range(3)], -1) for k in range(TOP, 0, -1)], 0)
-full = np.concatenate([above, bg, below], axis=0)
+full = np.concatenate([bg[TOP:0:-1], bg, below], axis=0)
 HH = full.shape[0]
 # the whitest path from top to bottom between x 700 and 1000 (at most 1 px across per row), then smoothed
 from scipy.ndimage import gaussian_filter, gaussian_filter1d, minimum_filter1d
