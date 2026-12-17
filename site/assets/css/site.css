@@ -1659,8 +1659,12 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
     border: 0 solid transparent; border-image: url(../glasscard/card.webp) 120 112 224 112 fill / 60px 56px 112px 56px stretch !important;   /* not the border shorthand with !important: it would reset border-image */
     box-shadow: 0 3px 4px -1px rgba(20, 20, 24, .22), 0 16px 26px -12px rgba(20, 20, 24, .32), 0 34px 60px -28px rgba(20, 20, 24, .3), 0 0 40px rgba(20, 20, 24, .05) !important; }
   #signup .tq-gcard__title[data-glass] { display: block; margin: 31px 0 21px; color: #0b0b0c; font-size: calc(var(--cw) * .0723); line-height: 1.143; letter-spacing: .035em; padding-inline-start: 0; text-wrap: balance; }
-  #signup .tq-gcard__brand[data-glass] { display: flex; justify-content: center; order: 4; margin: auto 0 0; padding-top: 10px; }   /* at the card's foot: the card is the design's card's size */
-  .tq-gcard__brand img { display: block; width: auto; height: 22px; }
+  /* at the card's foot (the card is the design's card's size): a short promise instead of the logo (owner, 19 Dec 2026),
+     a clock with a red hand and the time in red */
+  #signup .tq-gcard__note[data-glass] { display: flex; align-items: center; justify-content: center; gap: 8px; order: 4; margin: auto 0 0; padding-top: 10px;
+    color: #2a2a2e; font: 500 15px/1.35 'Inter', system-ui, sans-serif; letter-spacing: -.005em; text-align: center; text-wrap: balance; }
+  #signup .tq-gcard__note svg { flex: 0 0 auto; color: #2a2a2e; }
+  #signup .tq-gcard__note span > span { font-weight: 600; }
   #signup [data-ghl-box] iframe { mix-blend-mode: normal !important; border-radius: 0 !important; }   /* the form is see-through on the glass */
   /* the room's placeholders while the CRM's form loads: the glass card's fields and red button */
   #signup [data-ghl-box] iframe { position: relative; z-index: 1; }   /* the form over its placeholders (see the loader in landing.html) */
