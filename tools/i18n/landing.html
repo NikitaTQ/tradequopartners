@@ -173,12 +173,15 @@ var ready=false,loaded=false,moved=false,h0=0,t=0,sk=box.querySelector('.tq-ghl-
    drawing), in one short fade, never while the CRM's page is still drawing it (shown from its first paint it changed two
    or three times on screen: owner, 19 Dec 2026). Meanwhile its placeholders stand in its place; on desktops' glass card they
    are a copy of the form itself (its labels, the words in its fields, the flag and code, the red glass button: site.css),
-   so the fade from one to the other hardly shows. If its height comes but its page's load does not, 900 ms after. */
-var instant=false,mt=0;f.style.transition='opacity .22s ease';
+   so the fade from one to the other hardly shows. If its height comes but its page's load does not, 900 ms after.
+   The CRM's form first puts the USA in its phone box and about a second later the visitor's own country (owner, 20 Dec
+   2026: "+1" showed for a second): while it is on that first guess, the form's CSS in the CRM (tools/ghl/tqp-ib.css) makes
+   it 2600 px taller; a height of TALL or more is "not ready yet": the placeholders stay, the card keeps its room. */
+var instant=false,mt=0,TALL=2000;f.style.transition='opacity .22s ease';
 f.style.marginTop=-CUT_T+'px';
-var fit=function(){var h=f.offsetHeight;if(h<200||(!moved&&h===h0))return;box.style.height=(h-CUT_T-CUT_B)+'px';};   /* not to the iframe's starting height (the embed's default, 1059): only to one the CRM has given */   /* the form's own empty room above its first field and under its button (with its card's shadowed edge) is cut off (on desktops' glass card 20px is kept under the button, for its glow): the fields and the perks under them sit closer */
-var show=function(){if(ready)return;ready=true;fit();f.style.opacity='1';if(sk){sk.style.transition='opacity .22s ease';sk.style.opacity='0';}try{localStorage.setItem(K,f.offsetHeight);}catch(e){}setTimeout(function(){if(sk)sk.remove();},300);};
-var settle=function(){clearTimeout(t);t=setTimeout(function(){if(f.offsetHeight<200)return;if(loaded)show();else if(moved&&!mt)mt=setTimeout(show,900);},60);};
+var fit=function(){var h=f.offsetHeight;if(h<200||h>=TALL||(!moved&&h===h0))return;box.style.height=(h-CUT_T-CUT_B)+'px';};   /* not to the iframe's starting height (the embed's default, 1059): only to one the CRM has given */   /* the form's own empty room above its first field and under its button (with its card's shadowed edge) is cut off (on desktops' glass card 20px is kept under the button, for its glow): the fields and the perks under them sit closer */
+var show=function(){if(ready)return;ready=true;fit();f.style.opacity='1';if(sk){sk.style.transition='opacity .22s ease';sk.style.opacity='0';}try{if(f.offsetHeight<TALL)localStorage.setItem(K,f.offsetHeight);}catch(e){}setTimeout(function(){if(sk)sk.remove();},300);};
+var settle=function(){clearTimeout(t);t=setTimeout(function(){if(f.offsetHeight<200||f.offsetHeight>=TALL)return;if(loaded)show();else if(moved&&!mt)mt=setTimeout(show,900);},60);};
 if(window.ResizeObserver)new ResizeObserver(function(){var h=f.offsetHeight;if(!h0)h0=h;else if(h!==h0)moved=true;if(ready)fit();else settle();}).observe(f);
 f.addEventListener('load',function(){loaded=true;settle();try{document.documentElement.setAttribute('data-ghl-loaded','');window.dispatchEvent(new Event('tq:ghl'));}catch(e){}});
 setTimeout(show,4000);
