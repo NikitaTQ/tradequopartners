@@ -87,6 +87,8 @@ PAIRED = {
     'line': ('<span class="tq-line">', '</span>'),   # one sentence of a heading (a block of its own where the CSS says so)
     'lots': ('<span data-inv-lots>', '</span>'),
     'rate': ('<span data-inv-rate>', '</span>'),
+    'hl': ('<span class="tq-hs__hl" data-hl="2">', '</span>'),   # the first screen's lit word (step 02)
+    'big': ('<span class="tq-hs__big" data-hl="3">', '</span>'),   # the first screen's big figure (step 03)
 }
 SINGLE = {
     'br': '<br>',
