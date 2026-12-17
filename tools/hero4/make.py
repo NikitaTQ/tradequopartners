@@ -107,31 +107,22 @@ filled = img.copy()
 for c in range(3):
     Fc = np.concatenate([F[..., c], F[:, :1, c]], 1)
     filled[hy, hx, c] = map_coordinates(Fc, [rh, ti], order=1, mode='nearest')
-# only the swirl's own arcs are kept: the outer ones (those that show above the card) and, fading off within about 100
-# px, the ones that show at the card's right; inside, the ground is smooth (owner, 19 Dec 2026: the wave at the top as
-# drawn, no rings like on water). The detail (the picture less its 30 px blur) is weighed and laid on a smooth sheet
-# drawn from what is round the place, so the place meets what is round it exactly.
+# the swirl as if the design had no card (owner, 19 Dec 2026): its arcs go on as a fan over the rings' middle, the way
+# they show above, left and right of the card, and fade out below the middle and at the very middle (no whole rings, no
+# bullseye: "not like water"); where arcs come up to the place's edge (its top half) they run on a little.
 from scipy.ndimage import distance_transform_edt, gaussian_filter as _gf
-low = np.stack([_gf(filled[..., c], 30) for c in range(3)], -1)
-detail = filled - low
-dist, (niy, nix) = distance_transform_edt(hole, return_indices=True)
-# how much relief there is just outside, at the nearest point round the place: arcs that come up to its edge run on a
-# little, a smooth edge (left of the card, below it) brings none in
-Lk = img.mean(2)
+dist = distance_transform_edt(hole)
 kn = (~hole).astype(float)
-mu = _gf(Lk * kn, 12) / np.maximum(_gf(kn, 12), 1e-3)          # the blur of what is round the place only
-relk = _gf(np.abs(Lk - mu) * kn, 4) / np.maximum(_gf(kn, 4), 1e-3)
-rel = np.clip((relk[niy, nix] - 0.6) / 4.0, 0, 1)
 rr2 = np.hypot(xx - CX, yy - CY)
-wr = np.clip((rr2 - 470.0) / 90.0, 0, 1)
+wr = np.clip((rr2 - 330.0) / 110.0, 0, 1)           # only the outer arcs: a band along the top and the right side
 wr = wr * wr * (3 - 2 * wr)
-wv = np.clip((320.0 - yy) / 160.0, 0, 1)            # the outer arcs only up top, where the design shows them
-wv = wv * wv * (3 - 2 * wv)
-wgt = np.maximum(wr * wv, np.exp(-dist / 45.0) * rel)
-# the ground under it: no shading of the rings, a smooth sheet drawn from what is round the place (harmonic, at half
-# size, from the outside pixels lightly smoothed), so it meets them with no step
+wv = np.clip((CY - 110.0 - yy) / 200.0, 0, 1)       # the arcs as a fan over the middle, down to where the design's end
+wv = wv * wv * (3 - 2 * wv)                         # above, left and right of its card; none below (silk is smooth there)
+
+# the ground under it: a smooth sheet drawn from what is round the place (harmonic, at half size, from the outside
+# pixels blurred 20 px), with no shading of the rings
 kn3 = kn[..., None]
-mu3 = np.stack([_gf(img[..., c] * kn, 3) for c in range(3)], -1) / np.maximum(_gf(kn, 3), 1e-3)[..., None]
+mu3 = np.stack([_gf(img[..., c] * kn, 20) for c in range(3)], -1) / np.maximum(_gf(kn, 20), 1e-3)[..., None]
 mu3 = np.where(kn3 > 0, mu3, 254.0)
 h2, w2 = HP // 2, W // 2
 from scipy.ndimage import zoom as _zoom
@@ -140,8 +131,15 @@ holeh = hole[:h2 * 2, :w2 * 2].reshape(h2, 2, w2, 2).any((1, 3))
 sheet = laplace_fill(muh, binary_dilation(holeh, iterations=1))
 sheet = np.stack([_zoom(sheet[..., c], 2, order=3) for c in range(3)], -1)
 sheet = np.pad(sheet, ((0, HP - sheet.shape[0]), (0, W - sheet.shape[1]), (0, 0)), mode='edge')
-base = sheet
-filled = np.where(hole[..., None], base + detail * wgt[..., None], filled)
+# the rings' fill itself meets what is round the place exactly (each ring starts from its own pixels there), so it is
+# kept whole along the place's edge where arcs come in (fading over ~40 px); elsewhere the smooth sheet
+em = np.clip((560.0 - yy) / 160.0, 0, 1)            # the arcs come in at the top half only (lower down, all round
+em = em * em * (3 - 2 * em)                          # the place is smooth and the sheet meets it by itself)
+# the fan's arcs go on as relief only (the fill less its 30 px blur) on the sheet, so their band has no edge of its own
+ring_d = filled - np.stack([_gf(filled[..., c], 30) for c in range(3)], -1)
+eg = (np.exp(-dist / 40.0) * em)[..., None]
+fan = (wr * wv)[..., None]
+filled = np.where(hole[..., None], sheet + eg * (filled - sheet) + (1 - eg) * fan * ring_d, filled)
 bg = filled[:H]
 ring_below = filled[H:H + 110]          # the rings' run on below the design (x 1060..1756), fading into the white ground
 
@@ -149,8 +147,9 @@ ring_below = filled[H:H + 110]          # the rings' run on below the design (x 
 #    (owner, 19 Dec 2026: the waves at the very edges, one fold bottom left and one swirl top right, and no block bigger):
 #    the design is cut along its whitest path between the steps and the card into a left and a right layer, each fading
 #    out over FADE px either side of that path, where the design is white anyway; the page lays the left one at the
-#    screen's left edge and the right one at its right edge, white between them, so up to 1440 px the two meet into the
-#    design exactly and on wider screens the white in the middle just grows.
+#    screen's left edge (at the blocks' scale, at most 1440 / 1774) and the right one, the swirl, at its right edge (at
+#    the screen's own scale, so it keeps hugging the centred card), white between them; up to 1440 px the two meet into
+#    the design exactly.
 #    Below: BELOW rows where the folds run on down to the right (about 1 in 3 at the foot) and fade to white.
 #    Above: TOP rows, the design's top rows reflected: they lie under the header's shadow, so the ripples run on up
 #    under it with no line where the picture starts.
