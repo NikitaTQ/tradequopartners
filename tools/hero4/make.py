@@ -69,7 +69,8 @@ bg = laplace_fill(D, ink)
 #    the waves in the corners untouched). The rings around the card run round a centre under it (CX, CY: where the
 #    visible arcs above, left and right of the card point to); the place is unrolled round that centre and each ring is
 #    carried through it from where it shows either side (linear along the ring); the middle, which no ring outside
-#    reaches, is the rings' own mean (a calm centre). The ground below the design is white, so the rings fade into it.
+#    reaches, is the rings' own mean. The ground below the design is white, so the rings fade into it. Then only the
+#    swirl's outer arcs and the arcs at the card's right edge keep their relief (below).
 from scipy.ndimage import map_coordinates
 CX, CY = 1554.0, 587.0
 PADB = 200
@@ -106,6 +107,41 @@ filled = img.copy()
 for c in range(3):
     Fc = np.concatenate([F[..., c], F[:, :1, c]], 1)
     filled[hy, hx, c] = map_coordinates(Fc, [rh, ti], order=1, mode='nearest')
+# only the swirl's own arcs are kept: the outer ones (those that show above the card) and, fading off within about 100
+# px, the ones that show at the card's right; inside, the ground is smooth (owner, 19 Dec 2026: the wave at the top as
+# drawn, no rings like on water). The detail (the picture less its 30 px blur) is weighed and laid on a smooth sheet
+# drawn from what is round the place, so the place meets what is round it exactly.
+from scipy.ndimage import distance_transform_edt, gaussian_filter as _gf
+low = np.stack([_gf(filled[..., c], 30) for c in range(3)], -1)
+detail = filled - low
+dist, (niy, nix) = distance_transform_edt(hole, return_indices=True)
+# how much relief there is just outside, at the nearest point round the place: arcs that come up to its edge run on a
+# little, a smooth edge (left of the card, below it) brings none in
+Lk = img.mean(2)
+kn = (~hole).astype(float)
+mu = _gf(Lk * kn, 12) / np.maximum(_gf(kn, 12), 1e-3)          # the blur of what is round the place only
+relk = _gf(np.abs(Lk - mu) * kn, 4) / np.maximum(_gf(kn, 4), 1e-3)
+rel = np.clip((relk[niy, nix] - 0.6) / 4.0, 0, 1)
+rr2 = np.hypot(xx - CX, yy - CY)
+wr = np.clip((rr2 - 470.0) / 90.0, 0, 1)
+wr = wr * wr * (3 - 2 * wr)
+wv = np.clip((320.0 - yy) / 160.0, 0, 1)            # the outer arcs only up top, where the design shows them
+wv = wv * wv * (3 - 2 * wv)
+wgt = np.maximum(wr * wv, np.exp(-dist / 45.0) * rel)
+# the ground under it: no shading of the rings, a smooth sheet drawn from what is round the place (harmonic, at half
+# size, from the outside pixels lightly smoothed), so it meets them with no step
+kn3 = kn[..., None]
+mu3 = np.stack([_gf(img[..., c] * kn, 3) for c in range(3)], -1) / np.maximum(_gf(kn, 3), 1e-3)[..., None]
+mu3 = np.where(kn3 > 0, mu3, 254.0)
+h2, w2 = HP // 2, W // 2
+from scipy.ndimage import zoom as _zoom
+muh = mu3[:h2 * 2, :w2 * 2].reshape(h2, 2, w2, 2, 3).mean((1, 3))      # half size, kept in fractions (no banding)
+holeh = hole[:h2 * 2, :w2 * 2].reshape(h2, 2, w2, 2).any((1, 3))
+sheet = laplace_fill(muh, binary_dilation(holeh, iterations=1))
+sheet = np.stack([_zoom(sheet[..., c], 2, order=3) for c in range(3)], -1)
+sheet = np.pad(sheet, ((0, HP - sheet.shape[0]), (0, W - sheet.shape[1]), (0, 0)), mode='edge')
+base = sheet
+filled = np.where(hole[..., None], base + detail * wgt[..., None], filled)
 bg = filled[:H]
 ring_below = filled[H:H + 110]          # the rings' run on below the design (x 1060..1756), fading into the white ground
 
@@ -158,9 +194,16 @@ yz, xz = np.unravel_index(np.argmax(dz), dz.shape)
 print('seam x %d..%d; darkest in the fade zone %.1f (of 255) at x %d, row %d of the design; mean %.2f' % (seam.min(), seam.max(), dz.max(), xz, yz - TOP, (255 - full.min(2))[zone].mean()))
 xl = int(np.ceil(seam.max() + FADE)) + 2
 xr = int(np.floor(seam.min() - FADE)) - 2
+# the left layer lies on the panel's foot and the right one at its top, so on tall windows the left one's top edge and
+# the right one's foot lie on the page's white (255; the design's white is 254): both fade out there over 60 px
+ry = np.arange(HH)[:, None]
+e = np.clip(ry / 60.0, 0, 1); e = e * e * (3 - 2 * e)
+f = np.clip((HH - 1 - ry) / 60.0, 0, 1); f = f * f * (3 - 2 * f)
+tR = t * f                                         # the right layer's alpha fades out at its foot
+t = 1 - (1 - t) * e                                # the left layer's alpha (1 - t) fades in from its top edge
 rgb = np.clip(full + 0.5, 0, 255).astype(np.uint8)
 aL = np.clip((1 - t) * 255 + 0.5, 0, 255).astype(np.uint8)
-aR = np.clip(t * 255 + 0.5, 0, 255).astype(np.uint8)
+aR = np.clip(tR * 255 + 0.5, 0, 255).astype(np.uint8)
 os.makedirs(OUT, exist_ok=True)
 Image.fromarray(np.dstack([rgb[:, :xl], aL[:, :xl]]), 'RGBA').save(os.path.join(OUT, 'bg-l.webp'), 'WEBP', quality=88, alpha_quality=100, method=6)
 Image.fromarray(np.dstack([rgb[:, xr:], aR[:, xr:]]), 'RGBA').save(os.path.join(OUT, 'bg-r.webp'), 'WEBP', quality=88, alpha_quality=100, method=6)
