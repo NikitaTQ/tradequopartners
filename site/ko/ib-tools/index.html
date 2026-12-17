@@ -883,17 +883,17 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 @keyframes tqGhlSweep { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 #signup [data-glass] { display: none; }
 @media (min-width: 1100px) {
-#signup { --u: calc(min(100vw, 1440px) / 1774); --cw: max(400px, calc(var(--u) * 640)); --gp: calc(var(--cw) * .095); padding-left: 0 !important; padding-right: 0 !important; }
+#signup { --u: calc(var(--hw, 100vw) / 1774); --cw: max(400px, calc(var(--u) * 640)); --gp: calc(var(--cw) * .095); padding-left: 0 !important; padding-right: 0 !important; }
 #signup [data-paper] { display: none !important; }
 #signup [data-hero-intro] p[data-sub2] { display: none !important; }
-#signup { padding-top: 0 !important; }
+#signup { padding-top: 18px !important; }
 #signup [data-hero-intro] { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; margin: 0 !important; padding: 0 !important; }
-#signup [data-hero-panel] { max-width: 1440px !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: calc(var(--u) * 887);
+#signup [data-hero-panel] { max-width: none !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: calc(var(--u) * 997);
     padding: calc(var(--u) * 44) calc(var(--u) * 45) calc(var(--u) * 40) calc(var(--u) * 70) !important;
     background: none !important; }
 #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
-#signup [data-hero-panel]::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
-    background: url(../../assets/hero4/bg.webp?v=a05c211575) center 0 / calc(var(--u) * 2974) auto no-repeat; }
+#signup [data-hero-panel]::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; pointer-events: none;
+    background: url(../../assets/hero4/bg.webp?v=3009f524db) center 0 / calc(var(--u) * 2974) auto no-repeat; }
 #signup [data-hero-field] { z-index: 1; }
 #signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: calc(var(--u) * 30); align-items: start; min-height: 0 !important; }
 #signup [data-hero-stage] { width: 100% !important; transform: none !important; }
@@ -907,6 +907,11 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
     box-shadow: 0 3px 4px -1px rgba(20, 20, 24, .22), 0 16px 26px -12px rgba(20, 20, 24, .32), 0 34px 60px -28px rgba(20, 20, 24, .3), 0 0 40px rgba(20, 20, 24, .05) !important; }
 #signup [data-ghl-box] iframe { mix-blend-mode: normal !important; border-radius: 0 !important; }
 #signup [data-ghl-box] iframe { position: relative; z-index: 1; }
+}
+@media (min-width: 1441px) {
+#signup { --cw: 519.4px; }
+#signup [data-hero-field] { grid-template-columns: minmax(0, 1fr) calc(var(--u) * 640) !important; }
+#signup form[data-agreement] { zoom: var(--hz, 1); min-height: 637.2px; }
 }
 </style>
 <style id="partner-css" data-prefix="../../">
