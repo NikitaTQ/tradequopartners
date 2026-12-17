@@ -1733,7 +1733,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
    the form is under the first screen. ---- */
 .tq-hs__cta { display: none; }
 @media (max-width: 1099.98px) {
-  #signup { --tq-hh: 64px; --tq-fab: 0px; --d: min(calc((var(--hw, 100vw) - 32px) / 874), calc((100svh - var(--tq-hh) - var(--tq-fab) - 11px) / (1228 * var(--hk, 1))), .62px);   /* the design's 874 px of words across the window less its 16 px sides */
+  #signup { --tq-hh: 64px; --tq-fab: 0px; --d: min(calc((var(--hw, 100vw) - 32px) / 874), calc((var(--tq-vh, 100svh) - var(--tq-hh) - var(--tq-fab) - 11px) / (1228 * var(--hk, 1))), .62px);   /* the design's 874 px of words across the window less its 16 px sides */
     --cw: min(560px, calc(var(--hw, 100vw) - 32px)); --gp: clamp(18px, calc(var(--cw) * .06), 34px);
     margin-top: -24px; padding-left: 16px !important; padding-right: 16px !important; }   /* right under the header (its 24 px under it in the flow: the bar is 80 px in the flow either way) */
   #signup [data-hero-panel] { max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; overflow: visible !important; }
@@ -1742,7 +1742,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   /* the first screen: the window under the header; what is left over goes half above the label, half under the button
      (owner, 21 Dec 2026: the whole block a little higher than the design's room above it) */
   #signup .tq-hm[data-glass] { position: relative; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; width: min(100%, calc(var(--d) * 874)); margin: 0 auto;
-    min-height: calc(100svh - var(--tq-hh)); padding: calc(var(--d) * 60) 0 calc(var(--tq-fab) + var(--d) * 30); color: #0b0b0c; }
+    min-height: calc(var(--tq-vh, 100svh) - var(--tq-hh)); padding: calc(var(--d) * 60) 0 calc(var(--tq-fab) + var(--d) * 30); color: #0b0b0c; }
   #signup .tq-hm[data-glass]::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: var(--hw, 100vw); transform: translateX(-50%); pointer-events: none;
     background: url(../hero4/bg-l.webp) left bottom / auto 58% no-repeat;
     -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
