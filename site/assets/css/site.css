@@ -1550,7 +1550,9 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 @media (min-width: 1100px) {
   #signup { --cw: clamp(400px, 30vw, 460px); --gp: calc(var(--cw) * .095); }
   #signup [data-paper] { display: none !important; }
-  #signup [data-hero-panel] { max-width: 1440px !important; padding: clamp(28px, 2.8vw, 44px) 0 clamp(36px, 3.4vw, 52px) !important; background: #fff !important; overflow: visible !important; }
+  #signup [data-hero-intro] p[data-sub2] { display: none !important; }   /* no line under the H1 here (owner, 18 December 2026): the ribbons and the form come up */
+  #signup { padding-top: 4px !important; }
+  #signup [data-hero-panel] { max-width: 1440px !important; margin-top: 4px !important; padding: 2px 0 clamp(36px, 3.4vw, 52px) !important; background: #fff !important; overflow: visible !important; }
   #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
   #signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: 32px; align-items: center; min-height: 0 !important; }
   #signup [data-hero-stage] { width: 100% !important; transform: none !important; }
@@ -1565,7 +1567,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup form[data-agreement] { padding: 0 var(--gp) 40px !important; gap: 0 !important; border-radius: 53px !important; background: none !important;
     border: 0 solid transparent; border-image: url(../glasscard/card.webp) 120 112 224 112 fill / 60px 56px 112px 56px stretch !important;   /* not the border shorthand with !important: it would reset border-image */
     box-shadow: 0 3px 4px -1px rgba(20, 20, 24, .22), 0 16px 26px -12px rgba(20, 20, 24, .32), 0 34px 60px -28px rgba(20, 20, 24, .3), 0 0 40px rgba(20, 20, 24, .05) !important; }
-  #signup .tq-gcard__title[data-glass] { display: block; margin: 47px 0 34px; color: #0b0b0c; font-size: calc(var(--cw) * .0723); line-height: 1.143; letter-spacing: .035em; padding-inline-start: 0; text-wrap: balance; }
+  #signup .tq-gcard__title[data-glass] { display: block; margin: 31px 0 21px; color: #0b0b0c; font-size: calc(var(--cw) * .0723); line-height: 1.143; letter-spacing: .035em; padding-inline-start: 0; text-wrap: balance; }
   #signup .tq-gcard__brand[data-glass] { display: flex; justify-content: center; order: 4; margin: 10px 0 0; }
   .tq-gcard__brand img { display: block; width: auto; height: 22px; }
   #signup [data-ghl-box] iframe { mix-blend-mode: normal !important; border-radius: 0 !important; }   /* the form is see-through on the glass */
