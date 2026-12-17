@@ -1599,15 +1599,10 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup [data-paper] { display: none !important; }
   #signup [data-hero-intro] p[data-sub2] { display: none !important; }   /* no line under the H1 here (owner, 18 December 2026): the ribbons and the form come up */
   #signup { padding-top: 0 !important; }
-  /* the page's H1, light, over the steps (owner, 19 Dec 2026: "a light H1 up there, without spoiling the layout"): out of
-     the flow, so nothing moves; it starts where the steps start and stays clear of the card; Inter Light, the one red word
-     of the string kept */
-  #signup [data-hero-intro] { position: absolute !important; z-index: 2; top: calc(var(--u) * 82); left: calc(max(0px, (var(--hw, 100vw) - 1440px) / 2) + var(--u) * 70);
-    width: max-content; max-width: calc(min(var(--hw, 100vw), 1440px) - var(--u) * 175 - var(--cw)) !important; margin: 0 !important; padding: 0 !important;
-    display: block !important; text-align: start !important; }
-  #signup [data-hero-intro] h1 { margin: 0 !important; padding: 0 !important; max-width: none !important; font-family: 'Inter', system-ui, sans-serif !important; font-weight: 300 !important;
-    font-size: calc(var(--u) * 30) !important; line-height: 1.3 !important; letter-spacing: -.01em !important; text-transform: none !important; color: #3d3d42 !important; text-wrap: balance; }
-  /* (in Arabic too: the field keeps the steps on the left and the card on the right) */
+  /* on desktops the page's H1 is "How our partner program works", in the place and look of the design's "HOW IT WORKS"
+     label (owner, 19 Dec 2026: one heading; the line about 87% was the third step over again); the phones' H1 (the
+     paper card's "UP TO 87% OF SPREAD. PAID DAILY.") is not shown here, and this one is not shown on phones */
+  #signup [data-hero-intro] { display: none !important; }
   #signup [data-hero-panel] { max-width: 1440px !important; margin-left: auto !important; margin-right: auto !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: max(calc(var(--u) * 997), calc(100vh - 88px + var(--u) * 110));
     padding: calc(var(--u) * 44) calc(var(--u) * 45) calc(var(--u) * 40) calc(var(--u) * 70) !important;
     background: none !important; }   /* the design's box up to 1440 px; wider screens keep it at 1440 px in the middle, the steps and the card centred (owner, 19 Dec 2026) */
@@ -1635,6 +1630,13 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
     font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--u) * 21); line-height: 1.2; letter-spacing: .24em; text-transform: uppercase; }
   .tq-hw__label span { flex: none; width: calc(var(--u) * 61); height: max(2px, calc(var(--u) * 3)); background: #e7131b; }
   :lang(ar) .tq-hw__label, :lang(th) .tq-hw__label, :lang(ja) .tq-hw__label, :lang(ko) .tq-hw__label, :lang(zh) .tq-hw__label { letter-spacing: .08em; text-transform: none; }
+  .tq-hw__h1 { font-size: calc(var(--u) * 24 * var(--h1hk, 1)); letter-spacing: .2em; }   /* the label, a size up: the page's H1 */
+  .tq-hw__h1 span { align-self: center; }
+  :lang(pt) #signup { --h1hk: .94; }   /* each H1 on one line beside its red rule (measured at 1440 px, ~3% to spare) */
+  :lang(de) #signup { --h1hk: .93; }
+  :lang(ro) #signup { --h1hk: .9; }
+  :lang(fr) #signup { --h1hk: .82; }
+  :lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --h1hk: 1.3; }   /* their scripts read small at the label's size */
   /* the three steps: Inter 800 capitals 48u (u = the design's px), their numbers in the heading face, red */
   .tq-hs__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 82); }
   .tq-hs__step { display: grid; grid-template-columns: calc(var(--u) * 68) minmax(0, 1fr); align-items: start; }
