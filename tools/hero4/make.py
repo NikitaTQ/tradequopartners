@@ -4,10 +4,9 @@ white silk waves, "HOW IT WORKS" and three steps in large type on the left (01 I
 LINK"; 02 THEY ENGAGE WITH THE MARKETS; 03 EARN UP TO 87% OF THE SPREAD. GET PAID DAILY.), the request card on the
 right (the page's glass card, site.css .tq-gcard). The words are the page's (18 languages); this cuts the pictures:
 
-  site/assets/hero4/bg.webp     the background (2974 x 887): the design with the label, the steps, the pill and the card
-                                (with its rim) wiped (a harmonic fill, solved at a quarter size: the white there is even;
-                                the card's place is under the page's card), 600 px more either side (mirrored, below) so
-                                the waves reach the screen's corners, its outer edges and bottom faded to the page's white
+  site/assets/hero4/bg.webp     the background (2974 x 997): the design with its words, numbers, pill and its card's glass
+                                wiped (only those: the ripples, the card's shadow and the folds stay exactly as drawn), 600
+                                px more either side and 110 below (the waves run on, below), the far edges to white
   site/assets/hero4/pill.webp   the glass pill (2x), its icon and words wiped (each row blended from the glass either
                                 side), transparent round it: its shading and shadow taken as a grey veil over the
                                 design's white (254), so it sits on any light ground; the page lays it as a 9-slice
@@ -62,43 +61,49 @@ RED = (D[..., 0] - D[..., 1] > 60) & (D[..., 0] > 120)
 ink = box(55, 188, 1050, 722) & ((L < 200) | RED)
 ink = binary_dilation(ink, iterations=5) | box(558, 284, 1032, 404)
 bg = laplace_fill(D, ink)
-# 2. wider than the design (MARGIN px either side), so the waves reach the screen's corners on screens wider than the
-#    panel. Left: the folds at the design's left edge run down to the right at about 1 px in 2 (measured between its
-#    columns 10 and 60); further left they rise as much: each column out is column 10 lifted along that slope. Right:
-#    the ripples spread from behind the card, about evenly either side of it: what lies right of the design's edge is
-#    what lies as far left of the card's middle (x 1410), mirrored.
-MARGIN = 600
+# 2. the card itself (its glass rim, 1090..1729 x 44..829, 4 px more) wiped: the page's card lies exactly there; its
+#    shadow and the ripples above and beside it stay as drawn (wiping them took the ripples off: owner, 18 Dec 2026)
+cmask = box(1086, 40, 1734, 834)
+q = 4
+small = np.asarray(Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).resize((W // q, H // q), Image.BOX)).astype(np.float64)
+msmall = np.asarray(Image.fromarray(cmask.astype(np.uint8) * 255).resize((W // q, H // q), Image.BOX)) > 0
+fill = laplace_fill(small, msmall)
+fill = np.asarray(Image.fromarray(np.clip(fill, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float64)
+bg = np.where(cmask[..., None], fill, bg)
+# 3. wider than the design (MARGIN px either side) and taller (BELOW px), so the waves reach the screen's corners on
+#    screens wider than the panel and the folds run on under its foot; the design's own box is left exactly as drawn.
+#    Left: the folds at the design's left edge run down to the right at about 1 px in 2 (measured between its columns 10
+#    and 60); further left each column is column 10 lifted along that slope (its first 40 columns eased into that run).
+#    Right: the design's own last 80 columns reflected, then white (the page lays the design across the whole screen, so
+#    the sides only show past 2560 px).
+#    Below: the folds go on down to the right along their slope (about 1 in 3 at the foot); then fade to white.
+MARGIN, BELOW = 600, 110
 ys = np.arange(H)
 left = np.stack([bg[np.clip(ys + int(round(0.5 * (m + 10))), 0, H - 1), 10] for m in range(MARGIN)][::-1], axis=1)
-cx = (1086 + 1734) // 2
-right = np.stack([bg[:, 2 * cx - (W + m)] for m in range(MARGIN)], axis=1)
-# the design's first 40 columns eased into that straight run, so the seam has no step
 bg2 = bg.copy()
 for x in range(40):
     ext = bg[np.clip(ys + int(round(0.5 * (10 - x))), 0, H - 1), 10]
     w = x / 40.0
     bg2[:, x] = ext * (1 - w) + bg[:, x] * w
-right = np.stack([bg2[:, 2 * cx - (W + m)] for m in range(MARGIN)], axis=1)
+reflect = np.stack([bg2[:, W - 1 - min(m, 79)] for m in range(MARGIN)], axis=1)   # the design's last 80 columns, reflected
+wr = np.clip((np.arange(MARGIN) - 40) / 60.0, 0, 1)
+wr = (wr * wr * (3 - 2 * wr))[None, :, None]
+right = reflect * (1 - wr) + 255.0 * wr
 wide = np.concatenate([left, bg2, right], axis=1)
-HH, WW = wide.shape[:2]
-# 3. the card with its shadow (and the seam at the design's right edge) filled on the wide picture, from the ripples all
-#    round it: the page's card lies there (it draws its own shadow); the fill is solved at a quarter size (it is smooth)
-cmask = np.zeros((HH, WW), bool)
-cmask[14:866, MARGIN + 1052:MARGIN + W + 60] = True
-q = 4
-small = np.asarray(Image.fromarray(np.clip(wide, 0, 255).astype(np.uint8)).resize((WW // q, HH // q), Image.BOX)).astype(np.float64)
-msmall = np.asarray(Image.fromarray(cmask.astype(np.uint8) * 255).resize((WW // q, HH // q), Image.BOX)) > 0
-fill = laplace_fill(small, msmall)
-fill = np.asarray(Image.fromarray(np.clip(fill, 0, 255).astype(np.uint8)).resize((WW, HH), Image.BICUBIC)).astype(np.float64)
-feather = np.asarray(Image.fromarray(cmask.astype(np.uint8) * 255).filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(6))).astype(np.float64)[..., None] / 255
-wide = wide * (1 - feather) + fill * feather
-# 4. its outer edges and bottom faded to the page's white (the silk's own soft greys kept, as the design)
+HH0, WW = wide.shape[:2]
+foot = wide[HH0 - 1]
+xsw = np.arange(WW)
+below = np.stack([foot[np.clip(np.round(xsw - k * 3.0).astype(int), 0, WW - 1)] for k in range(1, BELOW + 1)], axis=0)
+tb = np.clip(np.arange(1, BELOW + 1) / float(BELOW), 0, 1)
+tb = (tb * tb * (3 - 2 * tb))[:, None, None]
+below = below * (1 - tb) + 255.0 * tb
+wide = np.concatenate([wide, below], axis=0)
+HH = wide.shape[0]
+# 4. only the far outer edges (beyond the design, on the widest screens) faded to the page's white
 yy, xx = np.mgrid[0:HH, 0:WW]
-fx = np.clip(np.minimum(xx, WW - 1 - xx) / 140.0, 0, 1)
-fy = np.clip((HH - 1 - yy) / 70.0, 0, 1)
-t = (fx * fy)[..., None]
-t = t * t * (3 - 2 * t)
-wide = wide * t + 255.0 * (1 - t)
+fx = np.clip(np.minimum(xx, WW - 1 - xx) / 140.0, 0, 1)[..., None]
+fx = fx * fx * (3 - 2 * fx)
+wide = wide * fx + 255.0 * (1 - fx)
 os.makedirs(OUT, exist_ok=True)
 Image.fromarray(np.clip(wide + 0.5, 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'bg.webp'), 'WEBP', quality=86, method=6)
 

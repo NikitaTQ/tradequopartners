@@ -1590,20 +1590,21 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
    tablets keep the paper card exactly as before, and never see [data-glass]. */
 #signup [data-glass] { display: none; }
 @media (min-width: 1100px) {
-  #signup { --u: calc(min(100vw, 1440px) / 1774); --cw: max(400px, calc(var(--u) * 640)); --gp: calc(var(--cw) * .095); padding-left: 0 !important; padding-right: 0 !important; }
+  #signup { --u: calc(var(--hw, 100vw) / 1774); --cw: max(400px, calc(var(--u) * 640)); --gp: calc(var(--cw) * .095); padding-left: 0 !important; padding-right: 0 !important; }   /* u = the design's px: the picture spans the page (owner, 18 Dec 2026) */
   #signup [data-paper] { display: none !important; }
   #signup [data-hero-intro] p[data-sub2] { display: none !important; }   /* no line under the H1 here (owner, 18 December 2026): the ribbons and the form come up */
-  #signup { padding-top: 0 !important; }
+  #signup { padding-top: 18px !important; }   /* the header's shadow (its lower 16 px) falls on white, not on the picture's ripples */
   /* the page's H1 stays for search and screen readers, not shown: the first screen is the design's picture, as given (owner, 18 Dec 2026) */
   #signup [data-hero-intro] { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; margin: 0 !important; padding: 0 !important; }
-  #signup [data-hero-panel] { max-width: 1440px !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: calc(var(--u) * 887);
+  #signup [data-hero-panel] { max-width: none !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: calc(var(--u) * 997);
     padding: calc(var(--u) * 44) calc(var(--u) * 45) calc(var(--u) * 40) calc(var(--u) * 70) !important;
     background: none !important; }   /* the design's white waves (tools/hero4/make.py), laid in its own units: the page's card lies where its card was */
   #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
   /* the design's white waves (tools/hero4/make.py: 2974 px, the design's 1774 in the middle and 600 more either side), as
-     wide as the screen; the panel is the design's box (1774 x 887 of its px), so its picture, words and card lie where the
-     design has them and the page's card lies right over the design's card's place */
-  #signup [data-hero-panel]::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
+     wide as the page: the panel is the design's box (1774 x 887 of its px, the page's whole width; 110 more below, where
+     the folds run on and fade), so its picture, words and card lie where the design has them, the waves at the page's
+     edges, and the page's card right over the design's card's place */
+  #signup [data-hero-panel]::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; pointer-events: none;
     background: url(../hero4/bg.webp) center 0 / calc(var(--u) * 2974) auto no-repeat; }
   #signup [data-hero-field] { z-index: 1; }
   #signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: calc(var(--u) * 30); align-items: start; min-height: 0 !important; }
@@ -1658,3 +1659,10 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup .tq-ghl-skel u { height: 65px; margin-top: 10px; border-radius: 20px; background: linear-gradient(180deg, #e13a3a, #a8100f 55%, #c81c18); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 8px 18px -8px rgba(160,10,10,.6); }
 }
 @media (min-width: 1100px) and (prefers-reduced-motion: reduce) { .tq-hs [data-hl] { animation: none; color: #e7131b; } }   /* no motion: all three lit, as the round ends */
+/* above 1440 px the request card grows with the picture: the card is laid out at its 1440 px size (519 px wide) and
+   zoomed by the page's width / 1440 (--hz, set in the head of landing.html), its CRM form frame with it */
+@media (min-width: 1441px) {
+  #signup { --cw: 519.4px; }
+  #signup [data-hero-field] { grid-template-columns: minmax(0, 1fr) calc(var(--u) * 640) !important; }
+  #signup form[data-agreement] { zoom: var(--hz, 1); min-height: 637.2px; }   /* its 1440 px size (785 of the design's px), zoomed */
+}
