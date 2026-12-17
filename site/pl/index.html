@@ -188,8 +188,8 @@ try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_mediu
 @font-face { font-family: 'TQ H2 Prompt'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/prompt-h2.woff2?v=9050d80382) format('woff2'); }
 @font-face { font-family: 'TQ H2 Dela Gothic One'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/dela-gothic-one-h2.woff2?v=439e3201bf) format('woff2'); }
 @font-face { font-family: 'TQ H2 Black Han Sans'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/black-han-sans-h2.woff2?v=e1fcf94fa6) format('woff2'); }
-@font-face { font-family: 'TQ H2 ZCOOL SC'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/zcool-qingke-sc-h2.woff2?v=2a71cc2e0d) format('woff2'); }
-@font-face { font-family: 'TQ H2 Noto TC'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/noto-sans-tc-h2.woff2?v=d9b40be662) format('woff2'); }
+@font-face { font-family: 'TQ H2 ZCOOL SC'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/zcool-qingke-sc-h2.woff2?v=27e07b5086) format('woff2'); }
+@font-face { font-family: 'TQ H2 Noto TC'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/noto-sans-tc-h2.woff2?v=718183d9e9) format('woff2'); }
 html { --h1f: 'TQ H1 Syncopate'; --h2f: 'TQ H2 Syncopate'; }
 html:lang(uk), html:lang(vi), html:lang(ro) { --h1f: 'TQ H1 Unbounded'; --h2f: 'TQ H2 Unbounded'; }
 html:lang(ar) { --h1f: 'TQ H1 Reem Kufi'; --h2f: 'TQ H2 Reem Kufi'; }
@@ -1419,49 +1419,104 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 }
 .tq-hs__cta { display: none; }
 @media (max-width: 1099.98px) {
-#signup { --u: min(calc(var(--hw, 100vw) / 650), calc((100svh - var(--tq-hh, 60px)) / 1000), 1.15px); --cw: min(560px, calc(var(--hw, 100vw) - 32px)); --gp: clamp(18px, calc(var(--cw) * .06), 34px);
-    --tq-hh: 64px; margin-top: -24px; padding-left: 16px !important; padding-right: 16px !important; }
+#signup { --tq-hh: 64px; --tq-fab: 0px; --d: min(calc(var(--hw, 100vw) / 950), calc((100svh - var(--tq-hh) - var(--tq-fab)) / (1160 * var(--hk, 1))), .62px);
+    --cw: min(560px, calc(var(--hw, 100vw) - 32px)); --gp: clamp(18px, calc(var(--cw) * .06), 34px);
+    margin-top: -24px; padding-left: 16px !important; padding-right: 16px !important; }
 #signup [data-hero-panel] { max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; overflow: visible !important; }
 #signup [data-hero-field] { display: block !important; min-height: 0 !important; }
-#signup .tq-hs[data-glass] { position: relative; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; max-width: calc(var(--u) * 900); margin: 0 auto;
-    min-height: calc(100svh - var(--tq-hh, 60px)); padding: calc(var(--u) * 46) 0 calc(var(--u) * 40); }
-#signup .tq-hs[data-glass]::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: var(--hw, 100vw); transform: translateX(-50%); pointer-events: none;
+#signup .tq-hs[data-glass] { display: none; }
+#signup .tq-hm[data-glass] { position: relative; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; width: min(100%, calc(var(--d) * 874)); margin: 0 auto;
+    min-height: calc(100svh - var(--tq-hh)); padding: calc(var(--d) * 60) 0 calc(var(--tq-fab) + var(--d) * 30); color: #0b0b0c; }
+#signup .tq-hm[data-glass]::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: var(--hw, 100vw); transform: translateX(-50%); pointer-events: none;
     background: url(../assets/hero4/bg-l.webp?v=658a2af09f) left bottom / auto 58% no-repeat;
     -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
-#signup .tq-hs[data-glass]::after { content: ''; position: absolute; z-index: -1; top: 0; left: 50%; width: var(--hw, 100vw); height: calc(var(--tw) * .62); transform: translateX(-50%) scaleX(-1); pointer-events: none;
+#signup .tq-hm[data-glass]::after { content: ''; position: absolute; z-index: -1; top: 0; left: 50%; width: var(--hw, 100vw); height: calc(var(--tw) * .62); transform: translateX(-50%) scaleX(-1); pointer-events: none;
     --tw: min(var(--hw, 100vw), 640px); --rs: calc(var(--tw) / var(--rk, 820));
     background: url(../assets/hero5/bg-r.webp?v=c3d6510c55) calc(var(--rs) * var(--rx, -150)) calc(var(--rs) * var(--ry, 0)) / auto calc(var(--rs) * 1002) no-repeat;
     -webkit-mask: linear-gradient(to bottom right, #000 var(--m0, 18%), transparent var(--m1, 48%)) left top / calc(var(--tw) * var(--mw, .77)) calc(var(--tw) * var(--mh, .47)) no-repeat;
     mask: linear-gradient(to bottom right, #000 var(--m0, 18%), transparent var(--m1, 48%)) left top / calc(var(--tw) * var(--mw, .77)) calc(var(--tw) * var(--mh, .47)) no-repeat; }
-.tq-hw__label { display: flex; align-items: center; gap: calc(var(--u) * 22); margin: auto 0 calc(var(--u) * 64); color: #0b0b0c;
-    font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; line-height: 1.5; text-transform: uppercase; }
-.tq-hw__h1 { font-size: calc(var(--u) * 23 * var(--h1mk, 1)); letter-spacing: .2em; }
-.tq-hw__label span { flex: none; width: calc(var(--u) * 52); height: max(2px, calc(var(--u) * 3.4)); background: #e7131b; }
-:lang(ar) .tq-hw__label, :lang(th) .tq-hw__label, :lang(ja) .tq-hw__label, :lang(ko) .tq-hw__label, :lang(zh) .tq-hw__label { letter-spacing: .08em; text-transform: none; }
-:lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --h1mk: 1.3; }
-.tq-hs__steps { gap: calc(var(--u) * 66); }
-.tq-hs__step { grid-template-columns: calc(var(--u) * 58) minmax(0, 1fr); }
-.tq-hs__n { margin-top: calc(var(--u) * 6); font-size: calc(var(--u) * 23); }
-.tq-hs__t { font-size: calc(var(--u) * 48 * var(--hsm, .76)); line-height: 1.22; overflow-wrap: anywhere; }
-.tq-hs__t .tq-hs__pill { font-size: calc(var(--u) * 40 * var(--hsm, .76) * var(--pm, 1)); white-space: nowrap; max-width: 100%; }
-.tq-hs__t--1 { margin-top: 0; row-gap: calc(var(--u) * 18); }
-#signup .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * (6 + 24 * var(--hsm, .76))); }
-:lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --hsm: .82; }
-:lang(uk) #signup { --pm: .84; }
-:lang(vi) #signup, :lang(id) #signup { --pm: .92; }
-#signup .tq-hs__cta { display: flex; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; width: 100%; max-width: 560px; height: clamp(56px, calc(var(--u) * 102), 76px); margin: auto auto 0; padding: 0 22px;
+.tq-hm__label { display: flex; align-items: center; gap: calc(var(--d) * 24); margin: auto 0 0; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none;
+    font-size: calc(var(--d) * 34.3 * var(--lk, 1)); line-height: 1; letter-spacing: .03em; text-transform: uppercase; }
+.tq-hm__label span { flex: none; width: calc(var(--d) * 64); height: calc(var(--d) * 26); margin-inline-start: calc(var(--d) * 4); transform: skewX(-24deg);
+    background: repeating-linear-gradient(90deg, #e7131b 0 calc(var(--d) * 14), transparent calc(var(--d) * 14) calc(var(--d) * 25)); }
+[dir="rtl"] .tq-hm__label span { transform: skewX(24deg); }
+.tq-hm__h1 { margin: calc(var(--d) * 61.3) 0 0; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; line-height: 1; letter-spacing: 0; text-transform: uppercase; color: #0b0b0c; }
+.tq-hm__la { display: block; font-size: calc(var(--d) * 62.3 * var(--h1k, 1)); }
+.tq-hm__lb { display: block; margin-top: calc(var(--d) * 15.6); font-size: calc(var(--d) * 79 * var(--h1k, 1)); }
+.tq-hm .tq-hs__big { position: relative; display: inline-block; overflow: hidden; width: calc(var(--d) * 358); height: calc(var(--d) * 148); margin: 0 calc(var(--d) * -20) calc(var(--d) * -36) calc(var(--d) * -6);
+    font-size: 0; line-height: 0; color: transparent; vertical-align: baseline; letter-spacing: 0; background: url(../assets/hero6m/87.webp?v=c551e8475a) 0 0 / 100% 100% no-repeat; }
+.tq-hm .tq-hs__big::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+:lang(tr) .tq-hm .tq-hs__big { width: calc(var(--d) * 391); background-image: url(../assets/hero6m/87-tr.webp?v=d44a36e155); }
+.tq-hm__steps { list-style: none; margin: calc(var(--d) * 93.9) 0 0; padding: 0; }
+.tq-hm__step { position: relative; display: grid; grid-template-columns: calc(var(--d) * 121) minmax(0, 1fr); align-items: start; padding: 0 0 calc(var(--d) * 36.7); }
+.tq-hm__step + .tq-hm__step { padding-top: calc(var(--d) * 27.8); }
+.tq-hm__step:last-child { padding-top: calc(var(--d) * 42.8); padding-bottom: 0; }
+.tq-hm__step:not(:last-child) { border-bottom: 1px solid #cbcacf; }
+.tq-hm__step:not(:last-child)::before, .tq-hm__step:not(:last-child)::after { content: ''; position: absolute; left: 0; bottom: -1.5px; height: 2px; pointer-events: none; }
+.tq-hm__step:not(:last-child)::before { width: calc(var(--d) * 58); background: #e7131b; }
+[dir="rtl"] .tq-hm__step:not(:last-child)::before, [dir="rtl"] .tq-hm__step:not(:last-child)::after { left: auto; right: 0; }
+.tq-hm__n { margin-top: calc(var(--d) * 10.3); color: #e7131b; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--d) * 38); line-height: 1; }
+.tq-hm__t { margin: 0; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; text-transform: uppercase; }
+.tq-hm__tt { display: inline-block; vertical-align: top; font-size: calc(var(--d) * 50 * var(--tk, 1)); line-height: 1.12; color: #0b0b0c; }
+.tq-hm__ts { display: block; margin-top: calc(var(--d) * 6.4); font-size: calc(var(--d) * 41 * var(--tk, 1)); line-height: 1.15; color: #2d2e31; }
+:lang(pl) #signup, :lang(it) #signup { --hk: 1.03; }
+:lang(ar) .tq-hm__label, :lang(th) .tq-hm__label, :lang(ja) .tq-hm__label, :lang(ko) .tq-hm__label, :lang(zh) .tq-hm__label { letter-spacing: .04em; text-transform: none; }
+.tq-hm__step:not(:last-child)::after { right: 0; width: auto; transform-origin: 0 50%; transform: scaleX(.0664); opacity: 0;
+    background: linear-gradient(90deg, #e7131b 0%, #e7131b 90%, #ff6b70 100%); box-shadow: 0 0 6px rgba(231, 19, 27, .5); animation: 9s cubic-bezier(.45, 0, .25, 1) infinite; }
+[dir="rtl"] .tq-hm__step:not(:last-child)::after { left: 0; transform-origin: 100% 50%; background: linear-gradient(270deg, #e7131b 0%, #e7131b 90%, #ff6b70 100%); }
+.tq-hm__step:nth-child(1)::after { animation-name: tqHmRun1; }
+.tq-hm__step:nth-child(2)::after { animation-name: tqHmRun2; }
+.tq-hm__tt { background: linear-gradient(90deg, #0b0b0c 0 38%, #e7131b 46% 54%, #0b0b0c 62% 100%) 100% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: 9s ease-in-out infinite; }
+[dir="rtl"] .tq-hm__tt { background-image: linear-gradient(270deg, #0b0b0c 0 38%, #e7131b 46% 54%, #0b0b0c 62% 100%); }
+.tq-hm__tt span[style*="color"] { -webkit-text-fill-color: #e7131b; }
+.tq-hm__step:nth-child(1) .tq-hm__tt { animation-name: tqHmSweep1; }
+.tq-hm__step:nth-child(2) .tq-hm__tt { animation-name: tqHmSweep2; }
+.tq-hm__step:nth-child(3) .tq-hm__tt { animation-name: tqHmSweep3; }
+[dir="rtl"] .tq-hm__step:nth-child(1) .tq-hm__tt { animation-name: tqHmSweep1r; }
+[dir="rtl"] .tq-hm__step:nth-child(2) .tq-hm__tt { animation-name: tqHmSweep2r; }
+[dir="rtl"] .tq-hm__step:nth-child(3) .tq-hm__tt { animation-name: tqHmSweep3r; }
+.tq-hm__n { animation: 9s ease-in-out infinite; }
+.tq-hm__step:nth-child(1) .tq-hm__n { animation-name: tqHmNum1; }
+.tq-hm__step:nth-child(2) .tq-hm__n { animation-name: tqHmNum2; }
+.tq-hm__step:nth-child(3) .tq-hm__n { animation-name: tqHmNum3; }
+.tq-hm .tq-hs__big::after { -webkit-mask: url(../assets/hero6m/87.webp?v=c551e8475a) 0 0 / 100% 100% no-repeat; mask: url(../assets/hero6m/87.webp?v=c551e8475a) 0 0 / 100% 100% no-repeat;
+    background: linear-gradient(105deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, .8) 50%, rgba(255, 255, 255, 0) 58%) 100% 0 / 300% 100% no-repeat; animation: tqHmGlint 9s ease-in-out infinite; }
+:lang(tr) .tq-hm .tq-hs__big::after { -webkit-mask-image: url(../assets/hero6m/87-tr.webp?v=d44a36e155); mask-image: url(../assets/hero6m/87-tr.webp?v=d44a36e155); }
+#signup .tq-hs__cta { display: flex; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; width: 100%; max-width: 560px; height: calc(var(--d) * 152); margin: auto auto 0; padding: 0 22px;
     border: 0 solid transparent; border-image: url(../assets/ghl/apply-545.webp?v=0bc7fd6be2) 0 48 0 48 fill / 0 19px 0 19px / 9.5px 0 13.4px 0 stretch;
-    color: #fff; font: 700 clamp(12px, calc(var(--u) * 25), 19px)/1.15 'TQ H2 Syncopate', 'TQ H1 Syncopate', var(--h2f), 'Inter', sans-serif; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; text-align: center; text-decoration: none; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); -webkit-tap-highlight-color: transparent; }
+    color: #fff; font: 700 calc(var(--d) * 38)/1.15 'TQ H2 Syncopate', 'TQ H1 Syncopate', var(--h2f), 'Inter', sans-serif; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; text-align: center; text-decoration: none; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); -webkit-tap-highlight-color: transparent; }
 #signup .tq-hs__cta::after { content: ''; flex: none; width: 18px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") no-repeat center / contain; }
 [dir="rtl"] #signup .tq-hs__cta::after { transform: scaleX(-1); }
 #signup .tq-hs__cta:active { transform: translateY(1px); }
-:lang(ar) #signup .tq-hs__cta, :lang(th) #signup .tq-hs__cta, :lang(ja) #signup .tq-hs__cta, :lang(ko) #signup .tq-hs__cta, :lang(zh) #signup .tq-hs__cta { letter-spacing: .02em; text-transform: none; font-size: clamp(14px, calc(var(--u) * 28), 21px); }
+:lang(ar) #signup .tq-hs__cta, :lang(th) #signup .tq-hs__cta, :lang(ja) #signup .tq-hs__cta, :lang(ko) #signup .tq-hs__cta, :lang(zh) #signup .tq-hs__cta { letter-spacing: .02em; text-transform: none; font-size: calc(var(--d) * 44); }
+#signup .tq-hm__cta { position: relative; max-width: none; height: calc(var(--d) * 152); margin: calc(var(--d) * 64.8) 0 0; font-size: calc(var(--d) * 38); gap: calc(var(--d) * 34); }
+#signup .tq-hm__cta::after { width: calc(var(--d) * 46); height: calc(var(--d) * 32); }
+#signup .tq-hm__cta::before { content: ''; position: absolute; inset: 0; border-radius: calc(var(--d) * 30); pointer-events: none;
+    background: linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, .32) 50%, rgba(255, 255, 255, 0) 60%) 100% 0 / 300% 100% no-repeat; animation: tqHmShine 9s ease-in-out infinite; }
 #signup [data-hero-stage] { max-width: var(--cw); margin: 28px auto 0; scroll-margin-top: calc(var(--tq-hh, 60px) + 12px); }
 #signup form[data-agreement] { min-height: 0 !important; }
 }
+@keyframes tqHmRun1 { 0%, 13% { transform: scaleX(.0664); opacity: 0; } 14% { opacity: 1; } 25% { transform: scaleX(1); opacity: 1; } 31%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes tqHmRun2 { 0%, 28% { transform: scaleX(.0664); opacity: 0; } 29% { opacity: 1; } 40% { transform: scaleX(1); opacity: 1; } 46%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes tqHmSweep1 { 0%, 13% { background-position: 100% 0; } 25%, 100% { background-position: 0 0; } }
+@keyframes tqHmSweep2 { 0%, 28% { background-position: 100% 0; } 40%, 100% { background-position: 0 0; } }
+@keyframes tqHmSweep3 { 0%, 43% { background-position: 100% 0; } 55%, 100% { background-position: 0 0; } }
+@keyframes tqHmSweep1r { 0%, 13% { background-position: 0 0; } 25%, 100% { background-position: 100% 0; } }
+@keyframes tqHmSweep2r { 0%, 28% { background-position: 0 0; } 40%, 100% { background-position: 100% 0; } }
+@keyframes tqHmSweep3r { 0%, 43% { background-position: 0 0; } 55%, 100% { background-position: 100% 0; } }
+@keyframes tqHmNum1 { 0%, 13%, 31%, 100% { text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 20% { text-shadow: 0 0 .45em rgba(231, 19, 27, .65); } }
+@keyframes tqHmNum2 { 0%, 28%, 46%, 100% { text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 35% { text-shadow: 0 0 .45em rgba(231, 19, 27, .65); } }
+@keyframes tqHmNum3 { 0%, 43%, 61%, 100% { text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 50% { text-shadow: 0 0 .45em rgba(231, 19, 27, .65); } }
+@keyframes tqHmGlint { 0%, 3% { background-position: 100% 0; } 12%, 100% { background-position: 0 0; } }
+@keyframes tqHmShine { 0%, 57% { background-position: 100% 0; } 68%, 100% { background-position: 0 0; } }
+@media (min-width: 641px) and (max-width: 1099.98px) {
+#signup .tq-hm__cta { margin-bottom: auto; }
+}
 @media (max-width: 640px) {
-#signup { --tq-hh: 56px; }
-#signup .tq-hs[data-glass] { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+#signup { --tq-hh: 56px; --tq-fab: calc(86px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+.tq-hm__tt, .tq-hm__n, .tq-hm__step::after, .tq-hm__cta::before, .tq-hm .tq-hs__big::after { animation: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
 .tq-hs [data-hl] { animation: none; color: #e7131b; }
@@ -1601,6 +1656,22 @@ m.remove();}catch(e){}sc.remove();})();</script>Polecaj klientów do TradeQuo Pa
              white waves behind are cut from the design (tools/hero4/make.py). The link icon, the lit word of step 02 and
              the figure of step 03 glow red in turn ([data-hl], site.css). On phones and tablets (since 20 Dec 2026) the first
              screen, with a button to the card at its foot. -->
+        <!-- phones and tablets (under 1100px): the owner's phone first screen (20 Dec 2026, tools/hero6m/design.webp):
+             "/// CLIENT REFERRAL PROGRAM", the H1 "EARN UP TO 87% / OF THE SPREAD." (the red chrome 87% cut from the
+             design: tools/hero6m/cut87.py; its words the page's own), the three steps with lines between them and a red
+             "Become a partner" going to the glass card under the first screen (#apply). A red line runs along each step's
+             line in turn while its words light up, then a shine crosses the button and the 87% (site.css .tq-hm).
+             Desktops show the steps beside the card (.tq-hs) instead. -->
+        <div data-glass="" class="tq-hm">
+          <p class="tq-hm__label tq-hface"><span aria-hidden="true"></span>Program poleceń klientów</p>
+          <h1 class="tq-hm__h1 tq-hface"><span class="tq-hm__la">Zarabiaj do <span class="tq-hs__big" data-hl="3">87%</span></span> <span class="tq-hm__lb">spreadu<span style="color: #e7131b;">.</span></span></h1>
+          <ol class="tq-hm__steps">
+            <li class="tq-hm__step"><span class="tq-hm__n" aria-hidden="true">01</span><p class="tq-hm__t tq-hface"><span class="tq-hm__tt">Zapraszaj klientów</span> <span class="tq-hm__ts">przez swój link.</span></p></li>
+            <li class="tq-hm__step"><span class="tq-hm__n" aria-hidden="true">02</span><p class="tq-hm__t tq-hface"><span class="tq-hm__tt">Klienci działają</span> <span class="tq-hm__ts">na rynkach.</span></p></li>
+            <li class="tq-hm__step"><span class="tq-hm__n" aria-hidden="true">03</span><p class="tq-hm__t tq-hface"><span class="tq-hm__tt">Wypłaty <span style="color: #e7131b;">codziennie.</span></span></p></li>
+          </ol>
+          <a class="tq-hs__cta tq-hm__cta" href="#apply"><span>Zostań partnerem</span></a>
+        </div>
         <div data-glass="" class="tq-hs">
           <h1 class="tq-hw__label tq-hw__h1 tq-hface"><span aria-hidden="true"></span>Jak działa nasz program partnerski</h1>
           <ol class="tq-hs__steps">
@@ -1608,9 +1679,6 @@ m.remove();}catch(e){}sc.remove();})();</script>Polecaj klientów do TradeQuo Pa
             <li class="tq-hs__step"><span class="tq-hs__n" aria-hidden="true">02</span><p class="tq-hs__t tq-hface"><span class="tq-hs__hl" data-hl="2">Działają</span> na rynkach</p></li>
             <li class="tq-hs__step"><span class="tq-hs__n" aria-hidden="true">03</span><p class="tq-hs__t tq-hface"><span class="tq-hs__l">Zarabiaj do <span class="tq-hs__big" data-hl="3">87%</span> spreadu.</span> <span class="tq-hs__l">Wypłaty codziennie.</span></p></li>
           </ol>
-          <!-- phones and tablets: the steps are the first screen, and this button at their foot goes to the glass card with
-               the form under them (owner, 20 Dec 2026); desktops have the card beside the steps and no button here -->
-          <a class="tq-hs__cta" href="#apply"><span>Zostań partnerem</span></a>
         </div>
         <div data-ref="stage" data-hero-stage="" id="apply" style="position:relative; z-index:2; width:min(560px,86%); transform:translateX(4%);">
           <form data-agreement="" data-msg-sent="Wysłano" data-msg-email="Podaj prawidłowy adres e-mail." data-msg-error="Nie udało się wysłać wniosku. Odśwież stronę i spróbuj ponownie." name="partner-request" action="/api/request" method="post" data-endpoint="/api/request" novalidate style="position:relative; z-index:2; width:100%; padding:clamp(40px,5.4vw,60px) clamp(52px,7vw,78px) clamp(34px,4.4vw,48px) clamp(28px,5.6vw,58px); border-radius:2px; background:linear-gradient(180deg, #fbfbf9 0%, #f5f5f2 100%); box-shadow:0 1px 0 #e9e9e5, 0 50px 90px -34px rgba(10,10,10,.34), 0 2px 8px rgba(10,10,10,.07); display:flex; flex-direction:column; gap:14px; overflow:hidden; animation:tqRise .9s cubic-bezier(.16,1,.3,1) both;">

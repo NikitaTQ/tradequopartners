@@ -89,6 +89,22 @@ m.remove();}catch(e){}sc.remove();})();</script>{{hero.sub}}</p>
              white waves behind are cut from the design (tools/hero4/make.py). The link icon, the lit word of step 02 and
              the figure of step 03 glow red in turn ([data-hl], site.css). On phones and tablets (since 20 Dec 2026) the first
              screen, with a button to the card at its foot. -->
+        <!-- phones and tablets (under 1100px): the owner's phone first screen (20 Dec 2026, tools/hero6m/design.webp):
+             "/// CLIENT REFERRAL PROGRAM", the H1 "EARN UP TO 87% / OF THE SPREAD." (the red chrome 87% cut from the
+             design: tools/hero6m/cut87.py; its words the page's own), the three steps with lines between them and a red
+             "Become a partner" going to the glass card under the first screen (#apply). A red line runs along each step's
+             line in turn while its words light up, then a shine crosses the button and the 87% (site.css .tq-hm).
+             Desktops show the steps beside the card (.tq-hs) instead. -->
+        <div data-glass="" class="tq-hm">
+          <p class="tq-hm__label tq-hface"><span aria-hidden="true"></span>{{hm.label}}</p>
+          <h1 class="tq-hm__h1 tq-hface">{{hm.h1}}</h1>
+          <ol class="tq-hm__steps">
+            <li class="tq-hm__step"><span class="tq-hm__n" aria-hidden="true">01</span><p class="tq-hm__t tq-hface"><span class="tq-hm__tt">{{hs.s1}}</span> <span class="tq-hm__ts">{{hm.s1b}}</span></p></li>
+            <li class="tq-hm__step"><span class="tq-hm__n" aria-hidden="true">02</span><p class="tq-hm__t tq-hface"><span class="tq-hm__tt">{{hm.s2}}</span> <span class="tq-hm__ts">{{hm.s2b}}</span></p></li>
+            <li class="tq-hm__step"><span class="tq-hm__n" aria-hidden="true">03</span><p class="tq-hm__t tq-hface"><span class="tq-hm__tt">{{hm.s3}}</span></p></li>
+          </ol>
+          <a class="tq-hs__cta tq-hm__cta" href="#apply"><span>{{nav.cta}}</span></a>
+        </div>
         <div data-glass="" class="tq-hs">
           <h1 class="tq-hw__label tq-hw__h1 tq-hface"><span aria-hidden="true"></span>{{hs.h1}}</h1>
           <ol class="tq-hs__steps">
@@ -96,9 +112,6 @@ m.remove();}catch(e){}sc.remove();})();</script>{{hero.sub}}</p>
             <li class="tq-hs__step"><span class="tq-hs__n" aria-hidden="true">02</span><p class="tq-hs__t tq-hface">{{hs.s2}}</p></li>
             <li class="tq-hs__step"><span class="tq-hs__n" aria-hidden="true">03</span><p class="tq-hs__t tq-hface"><span class="tq-hs__l">{{hs.s3}}</span> <span class="tq-hs__l">{{hs.s3b}}</span></p></li>
           </ol>
-          <!-- phones and tablets: the steps are the first screen, and this button at their foot goes to the glass card with
-               the form under them (owner, 20 Dec 2026); desktops have the card beside the steps and no button here -->
-          <a class="tq-hs__cta" href="#apply"><span>{{nav.cta}}</span></a>
         </div>
         <div data-ref="stage" data-hero-stage="" id="apply" style="position:relative; z-index:2; width:min(560px,86%); transform:translateX(4%);">
           <form data-agreement="" data-msg-sent="{{@form.sent}}" data-msg-email="{{@form.errEmail}}" data-msg-error="{{@form.errSend}}" name="partner-request" action="/api/request" method="post" data-endpoint="/api/request" novalidate style="position:relative; z-index:2; width:100%; padding:clamp(40px,5.4vw,60px) clamp(52px,7vw,78px) clamp(34px,4.4vw,48px) clamp(28px,5.6vw,58px); border-radius:2px; background:linear-gradient(180deg, #fbfbf9 0%, #f5f5f2 100%); box-shadow:0 1px 0 #e9e9e5, 0 50px 90px -34px rgba(10,10,10,.34), 0 2px 8px rgba(10,10,10,.07); display:flex; flex-direction:column; gap:14px; overflow:hidden; animation:tqRise .9s cubic-bezier(.16,1,.3,1) both;">
