@@ -58,34 +58,7 @@ if(window.ResizeObserver)new ResizeObserver(f).observe(r);else addEventListener(
 {{> mnav}}
 
   <section id="signup" data-screen-label="Hero — sign up" style="position: relative; padding: clamp(10px, 1.6vw, 22px) clamp(16px, 4vw, 56px) var(--tq-half);">
-    <div data-hero-intro="" style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;">
-      <h1 class="tq-h1" data-fitw style="margin: 0; color: #0a0a0a;">{{hero.h1}}</h1>
-      <!-- the line under the H1 in two lines from the first paint: landing.js (startTwoLine) narrows every such line to two,
-           but only after the whole page, by when the first screen has been drawn, and in longer languages this one went from
-           three lines to two and pulled the request card up (technical audit, December 2026). The same steps run here, from
-           inside the line before its words are read (its words, plain, in data-t), so it is never drawn at the wrong width;
-           landing.js measures it again later, with the fonts in. -->
-      <p data-sub2="" data-t="{{@hero.sub}}" style="margin: 0; max-width: 60ch; font-size: 22px; line-height: 1.5; color: #5b5b5b; text-wrap: pretty;"><script>(function(){var sc=document.currentScript,el=sc.parentElement;
-try{var rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||16,base=parseFloat(getComputedStyle(el).fontSize),room=el.parentElement.clientWidth;
-el.dataset.mw0=el.style.maxWidth||'';el.dataset.fs0=el.style.fontSize||'';
-/* 12% to spare: measured this early, the words may still be in the system's font (Inter, or its Latin-extended or
-   Vietnamese file, is on its way), which is up to ~9% narrower, and a line cut at exactly half would break into three once
-   Inter comes; landing.js evens the two lines out later, with the fonts in (the line keeps its two lines) */
-var ink=1.12;
-var m=document.createElement('span');m.textContent=el.dataset.t;el.appendChild(m);
-var put=function(k,v){if(v)el.style.setProperty(k,v,'important');else el.style.removeProperty(k);};
-var lines=function(){var lh=parseFloat(getComputedStyle(el).lineHeight);return lh?Math.round(el.offsetHeight/lh):0;};
-var ks=[1,.95,.9,.85,.8,.75,.7,.65],ok=false;
-for(var i=0;i<ks.length&&room;i++){var k=ks[i];if(base*k<15)break;if(k<1)put('font-size',(base*k).toFixed(1)+'px');
-m.style.whiteSpace='nowrap';put('max-width','none');var one=m.offsetWidth;m.style.whiteSpace='';
-var w=Math.min(one/2*ink+8,room);put('max-width',(w/rem).toFixed(2)+'rem');for(var j=0;j<12&&lines()>2&&w<room;j++){w=Math.min(room,w+one*.03);put('max-width',(w/rem).toFixed(2)+'rem');}
-if(lines()<=2){ok=true;break;}}
-if(!ok){el.style.removeProperty('font-size');if(el.dataset.fs0)el.style.fontSize=el.dataset.fs0;el.style.removeProperty('max-width');if(el.dataset.mw0)el.style.maxWidth=el.dataset.mw0;}
-m.remove();}catch(e){}sc.remove();})();</script>{{hero.sub}}</p>
-    </div>
-
     <div data-hero-panel="" style="position: relative; max-width: 1240px; margin: clamp(16px, 2vw, 26px) auto 0; padding: clamp(24px, 3.5vw, 48px) clamp(16px, 3vw, 40px) clamp(48px, 7vw, 96px); border-radius: clamp(28px, 4vw, 48px); background: linear-gradient(160deg, #f4f4f5 0%, #ececee 100%); overflow: hidden;">
-      <div aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(118deg, transparent 58%, rgba(255,255,255,.75) 58.2%, rgba(255,255,255,.35) 70%, transparent 70.2%), linear-gradient(118deg, transparent 18%, rgba(255,255,255,.5) 18.2%, transparent 34%);"></div>
       <div data-hero-field="" style="position: relative; min-height: clamp(620px, 66vw, 900px); display:flex; align-items:center; justify-content:center;">
 
         <!-- desktops: HOW IT WORKS and the three steps in large type (owner's design, 18 December 2026,
@@ -119,64 +92,15 @@ m.remove();}catch(e){}sc.remove();})();</script>{{hero.sub}}</p>
           </ol>
         </div>
         <div data-ref="stage" data-hero-stage="" id="apply" style="position:relative; z-index:2; width:min(560px,86%); transform:translateX(4%);">
-          <form data-agreement="" data-msg-sent="{{@form.sent}}" data-msg-email="{{@form.errEmail}}" data-msg-error="{{@form.errSend}}" name="partner-request" action="/api/request" method="post" data-endpoint="/api/request" novalidate style="position:relative; z-index:2; width:100%; padding:clamp(40px,5.4vw,60px) clamp(52px,7vw,78px) clamp(34px,4.4vw,48px) clamp(28px,5.6vw,58px); border-radius:2px; background:linear-gradient(180deg, #fbfbf9 0%, #f5f5f2 100%); box-shadow:0 1px 0 #e9e9e5, 0 50px 90px -34px rgba(10,10,10,.34), 0 2px 8px rgba(10,10,10,.07); display:flex; flex-direction:column; gap:14px; overflow:hidden; animation:tqRise .9s cubic-bezier(.16,1,.3,1) both;">
-            <p hidden><label>{{form.honeypot}} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-            <div data-paper="" data-form-frame="" aria-hidden="true" style="position:absolute; inset:16px; border:1px solid #e1e1dd; pointer-events:none;"></div>
-            <div data-paper="" data-form-frame="" aria-hidden="true" style="position:absolute; inset:21px; border:1px solid #ececea; pointer-events:none;"></div>
-            <div data-paper="" data-form-band="" aria-hidden="true" style="position:absolute; top:0; right:0; width:30px; height:min(46%,460px); background:linear-gradient(90deg, #1c1c1e 0%, #0d0d0e 100%); clip-path:polygon(0 90px, 100% 60px, 100% 100%, 0 calc(100% - 30px)); box-shadow:inset 1px 0 0 rgba(255,255,255,.06);"></div>
-            <div data-paper="" data-form-corner="" aria-hidden="true" style="position:absolute; top:0; right:0; width:120px; height:120px; background:linear-gradient(225deg, #ef1820 0%, #c8141b 100%); clip-path:polygon(0 0, 100% 0, 100% 100%);"></div>
-
-            <div data-paper="" style="position:relative; display:flex; align-items:center; justify-content:space-between; gap:12px;">
-              <h2 class="tq-h2" style="margin: 0; color: #090909;" data-fitw>{{form.title}}</h2>
-              <svg data-seal="" aria-hidden="true" width="118" height="118" viewBox="0 0 120 120" style="flex-shrink:0; opacity:.8; mix-blend-mode:multiply; margin-right:-6px;">
-                <defs>
-                  <path id="sealArc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path>
-                  <!-- freshly inked rubber stamp: organic edge, uneven ink load, a hair of bleed into the paper,
-                       darker pooled rims and a wet sheen that catches the light -->
-                  <filter id="sealWet" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="grain"></feTurbulence>
-                    <feDisplacementMap in="SourceGraphic" in2="grain" scale="0.6" xChannelSelector="R" yChannelSelector="G" result="rough"></feDisplacementMap>
-                    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="blot"></feTurbulence>
-                    <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 0.35" result="blotA"></feColorMatrix>
-                    <feComposite in="rough" in2="blotA" operator="in" result="ink"></feComposite>
-                    <feGaussianBlur in="rough" stdDeviation="0.8" result="bleedB"></feGaussianBlur>
-                    <feComponentTransfer in="bleedB" result="bleed"><feFuncA type="linear" slope="0.45"></feFuncA></feComponentTransfer>
-                    <feMorphology in="rough" operator="erode" radius="0.35" result="core"></feMorphology>
-                    <feComposite in="rough" in2="core" operator="out" result="rim"></feComposite>
-                    <feComponentTransfer in="rim" result="rimD"><feFuncR type="linear" slope="0.6"></feFuncR><feFuncG type="linear" slope="0.6"></feFuncG><feFuncB type="linear" slope="0.6"></feFuncB><feFuncA type="linear" slope="0.6"></feFuncA></feComponentTransfer>
-                    <feGaussianBlur in="rough" stdDeviation="0.5" result="h"></feGaussianBlur>
-                    <feSpecularLighting in="h" surfaceScale="2.2" specularConstant="1.7" specularExponent="30" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="235" elevation="50"></feDistantLight></feSpecularLighting>
-                    <feComposite in="spec" in2="core" operator="in" result="gloss0"></feComposite>
-                    <feComponentTransfer in="gloss0" result="gloss"><feFuncA type="linear" slope="1"></feFuncA></feComponentTransfer>
-                    <feMerge><feMergeNode in="bleed"></feMergeNode><feMergeNode in="ink"></feMergeNode><feMergeNode in="rimD"></feMergeNode><feMergeNode in="gloss"></feMergeNode></feMerge>
-                  </filter>
-                </defs>
-                <g filter="url(#sealWet)" transform="rotate(-8 60 60)">
-                  <circle cx="60" cy="60" r="56.5" fill="none" stroke="#9a9aa0" stroke-width="1.6"></circle>
-                  <circle cx="60" cy="60" r="33" fill="none" stroke="#9a9aa0" stroke-width="1.2"></circle>
-                  <text font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="#9a9aa0" direction="ltr" unicode-bidi="embed"><textPath href="#sealArc">TRADEQUO PARTNERS · TRADEQUO PARTNERS ·</textPath></text>
-                  <g fill="#9a9aa0" transform="translate(60 60) scale(.27) translate(-100.75 -99.75)"><path d="M48 58.5H68.5A20.5 20.5 0 0 1 48 79Z"></path><path d="M104.5 58.5H153.5L133 79H110V120L89.5 140.5V77Q93 61 104.5 58.5Z"></path><circle cx="141" cy="130.5" r="10.5"></circle></g>
-                </g>
-              </svg>
-            </div>
-
-            <div data-paper="" aria-hidden="true" style="position:relative; display:flex; align-items:center; gap:12px; margin:8px 0 6px;"><span style="flex:1; height:1px; background:#d9d9d5;"></span><span style="width:7px; height:7px; transform:rotate(45deg); border:1px solid #c8141b;"></span><span style="flex:1; height:1px; background:#d9d9d5;"></span></div>
-            <!-- desktops (1100px and wider): the glass card instead of the paper (owner's form design, 17-18 December 2026;
-                 site.css .tq-gcard, its glass tools/glasscard/card.py): its heading here, the TradeQuo Partners logo under
-                 the CRM's form; the paper's parts above ([data-paper]) are hidden there. Since 20 Dec 2026 phones and
-                 tablets have the glass card too, under the steps. -->
+          <form data-agreement="" style="position:relative; z-index:2; width:100%; padding:clamp(40px,5.4vw,60px) clamp(52px,7vw,78px) clamp(34px,4.4vw,48px) clamp(28px,5.6vw,58px); border-radius:2px; background:linear-gradient(180deg, #fbfbf9 0%, #f5f5f2 100%); box-shadow:0 1px 0 #e9e9e5, 0 50px 90px -34px rgba(10,10,10,.34), 0 2px 8px rgba(10,10,10,.07); display:flex; flex-direction:column; gap:14px; overflow:hidden; animation:tqRise .9s cubic-bezier(.16,1,.3,1) both;">
+            <!-- the glass request card (owner's form design, December 2026; site.css .tq-gcard): its heading, the CRM's
+                 form (GoHighLevel "TQP-IB" in its iframe, see-through: tools/ghl/tqp-ib.css) and a short promise under it -->
             <h2 data-glass="" class="tq-h2 tq-gcard__title" data-fitw>{{card.title}}</h2>
-            <!-- The CRM's own form (GoHighLevel form "TQP-IB" in its iframe) is kept here, unused, for as long as the site
-                 cannot reach the CRM itself: landing.js (startForm) asks /api/request whether it is set up (Netlify environment
-                 variables, netlify/edge-functions/request.js) and, if not, puts this in the native fields' place. -->
-            <template data-ghl-tpl>
-
             <!-- the request form is the CRM's own (GoHighLevel / LeadConnector form "TQP-IB", November 2026, owner's embed):
                  its fields, button and thank-you screen are made in the CRM, in its iframe, inside this card. The tags of
                  the link the visitor came by in the last 30 days (cookie tq_utm, partials/head.html) and in this page's
                  address go into the form's address, so the CRM records where the request came from. form_embed.js
-                 (the CRM's) sets the iframe's height to its form. The iframe is laid on the card with multiply (owner's wish):
-                 the form's white body takes the card's paper colour under it, its words, envelope and seal stay as drawn. -->
+                 (the CRM's) sets the iframe's height to its form. -->
             <div data-ghl-box="" style="position:relative; height:393px; overflow:hidden; transition:height .35s cubic-bezier(.2,.8,.2,1);">
               <div class="tq-ghl-skel" aria-hidden="true"><i data-t="Full Name"></i><b data-i="name" data-t="Enter your full name"></b><i data-t="Email"></i><b data-i="mail" data-t="your@email.com"></b><i data-t="Phone Number"></i><b data-i="tel" data-t="050 123 4567"></b><u data-t="Apply Now"></u></div>
               <iframe data-src="https://api.leadconnectorhq.com/widget/form/oATPdPZdtyA4pG1R67Oi" style="display:block; width:100%; height:1059px; border:none; border-radius:8px; mix-blend-mode:multiply; opacity:0; transition:opacity .18s ease;" id="inline-oATPdPZdtyA4pG1R67Oi" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="TQP-IB " data-height="1059" data-layout-iframe-id="inline-oATPdPZdtyA4pG1R67Oi" data-form-id="oATPdPZdtyA4pG1R67Oi" data-cookie-consent="true" data-cookie-consent-provider="auto" title="TQP-IB "></iframe>
@@ -224,52 +148,8 @@ setTimeout(show,4000);
 var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
               <script src="https://link.msgsndr.com/js/form_embed.js" async></script>
             </div>
-            </template>
-
-            <label data-native="" style="position:relative; display:flex; flex-direction:column; gap:9px; font-family:'Inter',sans-serif; font-size:9.5px; font-weight:600; letter-spacing:.2em; color:#2a2a2e;"><span>{{form.name}}</span>
-              <span style="display:flex; align-items:center; height:50px; border:1px solid #dcdcd8; border-radius:2px; background:#fff; overflow:hidden;"><span style="display:flex; align-items:center; justify-content:center; width:58px; flex-shrink:0; align-self:stretch; border-right:1px solid #e4e4e1;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3a3a3e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20c0-3.8 3.1-6.2 7-6.2s7 2.4 7 6.2"></path></svg></span><input type="text" name="name" autocomplete="name" placeholder="{{@form.namePh}}" style="font-family:'Inter',sans-serif; flex:1; min-width:0; height:100%; padding:0 18px; border:none; background:transparent; color:#0a0a0a; font-size:16px; outline:none;"></span>
-            </label>
-            <label data-native="" style="position:relative; display:flex; flex-direction:column; gap:9px; font-family:'Inter',sans-serif; font-size:9.5px; font-weight:600; letter-spacing:.2em; color:#2a2a2e;"><span>{{form.email}}</span>
-              <span style="display:flex; align-items:center; height:50px; border:1px solid #dcdcd8; border-radius:2px; background:#fff; overflow:hidden;"><span style="display:flex; align-items:center; justify-content:center; width:58px; flex-shrink:0; align-self:stretch; border-right:1px solid #e4e4e1;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3a3a3e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1.2"></rect><path d="m3.8 7 8.2 6 8.2-6"></path></svg></span><input type="email" name="email" autocomplete="email" placeholder="you@company.com" style="font-family:'Inter',sans-serif; flex:1; min-width:0; height:100%; padding:0 18px; border:none; background:transparent; color:#0a0a0a; font-size:16px; outline:none;"></span>
-            </label>
-            <label data-native="" style="position:relative; display:flex; flex-direction:column; gap:9px; font-family:'Inter',sans-serif; font-size:9.5px; font-weight:600; letter-spacing:.2em; color:#2a2a2e;"><span>{{form.phone}}</span>
-              <span style="display:flex; align-items:center; height:50px; border:1px solid #dcdcd8; border-radius:2px; background:#fff; overflow:hidden;">
-                <span data-dial="" style="position:relative; display:flex; align-items:center; gap:10px; padding:0 14px; align-self:stretch; border-right:1px solid #e4e4e1; flex-shrink:0;"><img data-dial-flag="" src="{{root}}assets/flags/ae.svg" alt="" width="24" height="18" style="display:block; width:24px; height:18px; object-fit:cover; box-shadow:0 0 0 1px rgba(0,0,0,.08);"><span data-dial-code="" style="font-size:15px; font-weight:500; letter-spacing:0; color:#0a0a0a; direction:ltr; unicode-bidi:isolate;">+971</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3a3a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg><select name="phone_code" data-dial-select="" autocomplete="tel-country-code" aria-label="{{@form.code}}"><option value="AE +971" selected>United Arab Emirates (+971)</option></select></span>
-                <input type="tel" id="tq-phone" name="phone" autocomplete="tel-national" aria-label="{{@form.phone}}" placeholder="50 123 4567" style="font-family:'Inter',sans-serif; flex:1; min-width:0; height:100%; padding:0 18px; border:none; background:transparent; color:#0a0a0a; font-size:16px; outline:none;">
-              </span>
-            </label>
-
-            <div data-commit="" data-paper="" style="position:relative; display:flex; flex-direction:column; gap:8px; margin-top:8px;">
-              <div style="display:flex; align-items:center; gap:12px;"><span style="display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:2px; background:#fff; border:1px solid #e4e4e1; flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8141b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span><span style="font-size:10px; font-weight:700; letter-spacing:.16em; color:#0a0a0a;">{{form.commit1}}</span></div>
-              <div style="display:flex; align-items:center; gap:12px;"><span style="display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:2px; background:#fff; border:1px solid #e4e4e1; flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8141b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></span><span style="font-size:10px; font-weight:700; letter-spacing:.16em; color:#0a0a0a;">{{form.commit2}}</span></div>
-              <div style="display:flex; align-items:center; gap:12px;"><span style="display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:2px; background:#fff; border:1px solid #e4e4e1; flex-shrink:0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c8141b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"></path><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"></path><path d="m21 3 1 11h-2"></path><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"></path><path d="M3 4h8"></path></svg></span><span style="font-size:10px; font-weight:700; letter-spacing:.16em; color:#0a0a0a;">{{form.commit3}}</span></div>
-            </div>
             <p data-glass="" class="tq-gcard__note"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.4V12l3.1 2.1" fill="none" stroke="#e7131b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{card.note}}</span></p>
-
-          
-            <div data-native="" style="position:relative; display:flex; flex-direction:column; gap:10px; margin-top:10px;">
-              <div data-form-auth="" style="align-items:stretch; padding:8px 16px 6px; border:1px solid #dededa; border-radius:2px; background:rgba(255,255,255,.5);">
-                <div data-ref="dateBox" style="position:relative; display:flex; flex-direction:column; gap:2px;">
-                  <span style="font-family:'Inter',sans-serif; font-size:9.5px; font-weight:600; letter-spacing:.2em; color:#2a2a2e; font-size:9px;">{{form.date}}</span>
-                  <div style="position:relative; display:flex; align-items:flex-end; height:24px; padding-bottom:3px; box-sizing:border-box;">
-                    <span data-ref="date" style="direction:ltr; unicode-bidi:isolate; line-height:1.2; font-size:14px; font-weight:500; letter-spacing:.06em; color:#8e8e92; white-space:nowrap; font-variant-numeric:tabular-nums;">{{form.datePh}}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div data-native="" style="position:relative; display:grid; grid-template-columns:minmax(0,1fr); gap:16px; align-items:center; margin-top:14px;">
-              <button type="submit" class="tq-env tq-env--fill" aria-label="{{@form.submit}}"><span class="tq-env__txt">{{form.submit}}</span><span class="tq-env__mail" aria-hidden="true"><span class="tq-env__back"></span><span class="tq-env__flap-open"></span><span class="tq-env__bill">$</span><span class="tq-env__front"></span><span class="tq-env__flap"></span><span class="tq-env__seal"></span></span></button>
-            </div>
           </form>
-          <script>/* the CRM's form (GoHighLevel "TQP-IB") in place at once, as the page is read: its iframe starts loading here, not
-   after the whole page and landing.js (owner's wish, 11 December 2026: the CRM's own form, coming as soon as it can).
-   ?form=native keeps the page's own form (a test). */
-(function(){if(/[?&]form=native(&|$)/.test(location.search))return;var f=document.querySelector('form[data-agreement]'),t=f&&f.querySelector('template[data-ghl-tpl]');if(!t)return;
-f.querySelectorAll('[data-native]').forEach(function(n){n.hidden=true;n.style.display='none';});
-var fr=t.content.cloneNode(true),ss=[].slice.call(fr.querySelectorAll('script'));f.insertBefore(fr,f.querySelector('[data-commit]'));t.remove();
-ss.forEach(function(o){var s=document.createElement('script');[].slice.call(o.attributes).forEach(function(a){s.setAttribute(a.name,a.value);});s.textContent=o.textContent;o.replaceWith(s);});})();</script>
-{{> form-done}}
 
         </div>
       </div>
