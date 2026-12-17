@@ -1624,13 +1624,15 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-hs__pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 20); height: calc(var(--u) * 77); padding: 0 calc(var(--u) * 27) 0 calc(var(--u) * 32); font-size: calc(var(--u) * 40); line-height: 1;
     border: 0 solid transparent; border-image: url(../hero4/pill.webp) 0 120 0 118 fill / 0 calc(var(--u) * 60) 0 calc(var(--u) * 59) / calc(var(--u) * 11) calc(var(--u) * 15) calc(var(--u) * 24) calc(var(--u) * 14) stretch; }
   .tq-hs__link { flex: none; width: calc(var(--u) * 44); height: calc(var(--u) * 44); }
-  /* red, in turn: the link icon, the lit word of step 02, the figure of step 03 (2 s each, 6 s round) */
-  .tq-hs [data-hl] { animation: tqHsGlow 6s ease-in-out infinite; }
-  .tq-hs svg[data-hl] { animation-name: tqHsGlowIcon; }
-  .tq-hs [data-hl="2"] { animation-delay: 2s; }
-  .tq-hs [data-hl="3"] { animation-delay: 4s; }
-  @keyframes tqHsGlow { 0%, 6% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 12%, 27% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 36%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
-  @keyframes tqHsGlowIcon { 0%, 6% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } 12%, 27% { color: #e7131b; filter: drop-shadow(0 0 6px rgba(231, 19, 27, .55)); } 36%, 100% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } }
+  /* red, one after another, and they stay: the link icon (0.4 s), the lit word of step 02 (1.6 s), the figure of step 03
+     (2.8 s); all three held about 10 s, then they go out together and it starts again (a 13 s round; owner, 18 Dec 2026) */
+  .tq-hs [data-hl] { animation: 13s ease-in-out infinite; }
+  .tq-hs svg[data-hl="1"] { animation-name: tqHsGlow1; }
+  .tq-hs [data-hl="2"] { animation-name: tqHsGlow2; }
+  .tq-hs [data-hl="3"] { animation-name: tqHsGlow3; }
+  @keyframes tqHsGlow1 { 0%, 3% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } 6.2%, 93.8% { color: #e7131b; filter: drop-shadow(0 0 6px rgba(231, 19, 27, .55)); } 98.5%, 100% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } }
+  @keyframes tqHsGlow2 { 0%, 12.3% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 15.4%, 93.8% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 98.5%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
+  @keyframes tqHsGlow3 { 0%, 21.5% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 24.6%, 93.8% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 98.5%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
 
   /* the glass card */
   #signup form[data-agreement] { padding: 0 var(--gp) 40px !important; gap: 0 !important; border-radius: 53px !important; background: none !important;
@@ -1643,7 +1645,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   /* the room's placeholders while the CRM's form loads: the glass card's fields and red button */
   #signup .tq-ghl-skel { gap: 0; padding: 0; }
   #signup .tq-ghl-skel i { width: 32%; height: 12px; margin: 4px 0 14px; border-radius: 3px; background-color: #dcdcdf; }
-  #signup .tq-ghl-skel b { height: 54px; margin-bottom: 18px; box-sizing: border-box; border: 1px solid #ababae; border-radius: 12px; background-color: #f9f9fa; box-shadow: inset 0 1px 0 #fff; }
+  #signup .tq-ghl-skel b { height: 54px; margin-bottom: 22px; box-sizing: border-box; border: 1px solid #ababae; border-radius: 12px; background-color: #f9f9fa; box-shadow: inset 0 1px 0 #fff; }
   #signup .tq-ghl-skel u { height: 65px; margin-top: 10px; border-radius: 20px; background: linear-gradient(180deg, #e13a3a, #a8100f 55%, #c81c18); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 8px 18px -8px rgba(160,10,10,.6); }
 }
-@media (min-width: 1100px) and (prefers-reduced-motion: reduce) { .tq-hs [data-hl] { animation: none; } .tq-hs [data-hl="3"] { color: #e7131b; } }
+@media (min-width: 1100px) and (prefers-reduced-motion: reduce) { .tq-hs [data-hl] { animation: none; color: #e7131b; } }   /* no motion: all three lit, as the round ends */
