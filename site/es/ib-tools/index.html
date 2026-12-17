@@ -39,10 +39,13 @@
 <meta name="twitter:title" content="Herramientas IB · para socios — Cada lote. Cada nivel. Un solo panel. | TradeQuo Partners">
 <meta name="twitter:description" content="Sigue tus comisiones por lote, detecta a los clientes que ya no están activos, desglosa el volumen por instrumento y atribuye cada nivel de Sub-IB.">
 <meta name="twitter:image" content="https://tradequopartners.com/og.png">
-<script>/* Google Analytics 4 (G-1511781LJF, owner, 18 December 2026; README "GA4").
+<script>/* Google Analytics 4 (stream G-1511781LJF, owner, 18 December 2026; README "GA4"), installed as Google's
+   instructions for that stream give it: the Google tag of container GTM-TGRVX9N8 (gtm.js; it sends to G-1511781LJF), one
+   Google tag a page, no config of our own (that would count page views twice).
    Consent Mode v2: visitors in the EU/EEA, the UK and Switzerland are counted without cookies (Google models them)
    until a consent banner grants it (none yet); everyone else in full. gtag.js comes once the page has loaded (or after
-   2.5 s), so it never takes the line from the request form; what happens before waits in dataLayer.
+   2.5 s), so it never takes the line from the request form; what happens before waits in dataLayer (the container
+   reads the consent and the events from there, as gtag commands).
    Events: cta_click (a button or link to the request form: its words, where on the page, where it goes),
    language_switch, generate_lead (the CRM's form sent: a message from its frame that says so; every message from it is
    kept in window.tqGhlMessages, to find the right one by a test). Scrolls, outbound links and the like: GA4's own
@@ -50,8 +53,8 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
 gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
-gtag('js',new Date());gtag('config','G-1511781LJF');
-(function(){var done=0,go=function(){if(done)return;done=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1511781LJF';document.head.appendChild(s);};
+gtag('js',new Date());
+(function(){var done=0,go=function(){if(done)return;done=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-TGRVX9N8';document.head.appendChild(s);};
 if(document.readyState==='complete')go();else{addEventListener('load',go);setTimeout(go,2500);}
 var where=function(el){var s=el.closest('header,footer,section[id],[id]');return s?(s.tagName==='HEADER'?'header':s.tagName==='FOOTER'?'footer':s.id):'page';};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
