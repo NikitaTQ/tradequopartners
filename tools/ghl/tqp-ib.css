@@ -157,6 +157,10 @@ body *:not(input):not(select):not(textarea):not(button):not(ul):not(li):not(img)
   background-color: transparent !important; box-shadow: none !important; }
 body .thank-you-message, body [class*="thank-you"], body [class*="thankyou"], body [class*="success-message"], body .ghl-thank-you {
   background: transparent !important; border: 0 !important; box-shadow: none !important; }
+/* its lines broken evenly, never one word left alone ("We will contact you within 2 / minutes" on a phone: owner, 21 Dec
+   2026), its own room round it trimmed: the card round it is made as tall as it */
+body .thank-you-message, body [class*="thank-you"], body [class*="thankyou"], body [class*="success-message"], body .ghl-thank-you { padding: 8px 4px 0 !important; }
+body .thank-you-message p, body [class*="thank-you"] p, body [class*="thankyou"] p, body [class*="success-message"] p { margin: 0 0 6px !important; line-height: 1.4 !important; text-wrap: balance; }
 .form-builder--wrap h1, .form-builder--wrap h2, .form-builder--wrap h3, h1, h2, h3 {
   font-family: 'TQ Syncopate', 'Syncopate', 'Inter', sans-serif !important; font-weight: 700 !important; text-transform: uppercase; color: #0b0b0c !important;
 }
@@ -171,6 +175,7 @@ body .thank-you-message, body [class*="thank-you"], body [class*="thankyou"], bo
   #_builder-form#_builder-form input[type="number"] { height: 47px !important; margin: 0 0 19px !important; padding: 0 14px 0 43px !important;
     font-size: 16px !important; line-height: 45px !important; border-radius: 10.5px !important; background-position: 15px 50% !important; background-size: 17.5px 17.5px !important; }
   #_builder-form#_builder-form input::placeholder { font-size: 16px !important; }
+  body .thank-you-message p, body [class*="thank-you"] p, body [class*="thankyou"] p, body [class*="success-message"] p { font-size: 15px !important; }
   #_builder-form#_builder-form input[type="email"][style*="padding-left"] { text-indent: 8px !important; }
   #_builder-form#_builder-form .iti { margin: 0 0 19px !important; }
   #_builder-form#_builder-form .iti input[type="tel"] { margin: 0 !important; padding-left: 113px !important; }
