@@ -1326,35 +1326,19 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tq-ghl-skel i, .tq-ghl-skel b { animation: none; }
 }
 #signup [data-glass] { display: none; }
-@media (min-width: 1100px) {
-#signup { --ub: calc(var(--hw, 100vw) / 1828); --u: calc(min(var(--hw, 100vw), 1440px) / 1774); --cw: max(400px, calc(var(--u) * 640)); --gp: calc(var(--cw) * .095); padding-left: 0 !important; padding-right: 0 !important; }
 #signup [data-paper] { display: none !important; }
 #signup [data-hero-intro] p[data-sub2] { display: none !important; }
 #signup { padding-top: 0 !important; }
 #signup [data-hero-intro] { display: none !important; }
-#signup [data-hero-panel] { max-width: 1440px !important; margin-left: auto !important; margin-right: auto !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: max(calc(var(--u) * 997), calc(100vh - 88px + var(--u) * 110));
-    padding: calc(var(--u) * 44) calc(var(--u) * 45) calc(var(--u) * 40) calc(var(--u) * 70) !important;
-    background: none !important; }
 #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
-#signup [data-hero-panel]::before { content: ''; position: absolute; top: calc(var(--ub) * -32); bottom: 0; left: 50%; width: var(--hw, 100vw); transform: translateX(-50%); pointer-events: none;
-    background: url(../assets/hero4/bg-l.webp?v=658a2af09f) left bottom / auto calc(var(--u) * 1029) no-repeat, url(../assets/hero5/bg-r.webp?v=c3d6510c55) right 0 / auto calc(var(--ub) * 1002) no-repeat; }
 #signup [data-hero-field] { z-index: 1; }
-#signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: calc(var(--u) * 30); align-items: start; min-height: 0 !important; }
 #signup [data-hero-stage] { width: 100% !important; transform: none !important; }
-#signup .tq-hs[data-glass] { display: block; align-self: start; margin-top: calc(var(--u) * 157); }
-[dir="rtl"] #signup [data-hero-field] { direction: ltr; }
-[dir="rtl"] #signup [data-hero-field] > * { direction: rtl; }
 .tq-hw__label { display: flex; align-items: center; gap: calc(var(--u) * 20); margin: 0 0 calc(var(--u) * 89); color: #0b0b0c;
-    font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--u) * 21); line-height: 1.2; letter-spacing: .24em; text-transform: uppercase; }
+  font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--u) * 21); line-height: 1.2; letter-spacing: .24em; text-transform: uppercase; }
 .tq-hw__label span { flex: none; width: calc(var(--u) * 61); height: max(2px, calc(var(--u) * 3)); background: #e7131b; }
 :lang(ar) .tq-hw__label, :lang(th) .tq-hw__label, :lang(ja) .tq-hw__label, :lang(ko) .tq-hw__label, :lang(zh) .tq-hw__label { letter-spacing: .08em; text-transform: none; }
 .tq-hw__h1 { font-size: calc(var(--u) * 24 * var(--h1hk, 1)); letter-spacing: .2em; }
 .tq-hw__h1 span { align-self: center; }
-:lang(pt) #signup { --h1hk: .94; }
-:lang(de) #signup { --h1hk: .93; }
-:lang(ro) #signup { --h1hk: .9; }
-:lang(fr) #signup { --h1hk: .82; }
-:lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --h1hk: 1.3; }
 .tq-hs__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 82); }
 .tq-hs__step { display: grid; grid-template-columns: calc(var(--u) * 68) minmax(0, 1fr); align-items: start; }
 .tq-hs__n { margin-top: calc(var(--u) * -8); color: #e7131b; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--u) * 23); line-height: 1; letter-spacing: .02em; }
@@ -1362,23 +1346,12 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 :lang(ar) .tq-hs__t, :lang(th) .tq-hs__t, :lang(ja) .tq-hs__t, :lang(ko) .tq-hs__t, :lang(zh) .tq-hs__t { font-weight: 700; }
 .tq-hs__t--1 { display: flex; flex-wrap: wrap; align-items: center; column-gap: calc(var(--u) * 19); row-gap: calc(var(--u) * 14); margin-top: calc(var(--u) * -21); }
 .tq-hs__l { display: block; }
-.tq-hs__step:nth-child(3) { margin-top: calc(var(--u) * -31); }
-.tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * 44); }
 .tq-hs__l + .tq-hs__l { margin-top: calc(var(--u) * 2); }
 .tq-hs__big { display: inline-block; margin: 0 .06em 0 .02em; font-size: 2.04em; line-height: .9; letter-spacing: -.02em; vertical-align: -.02em; }
 .tq-hs__t { font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; letter-spacing: 0; font-size: calc(var(--u) * 48 * var(--hsk, .74)); }
 .tq-hs__t .tq-hs__pill { font-size: calc(var(--u) * 40 * var(--hsk, .74)); }
-#signup { --hsk: .74; }
-#signup .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * (30 * var(--hsk) - 7.8)); }
-:lang(uk) #signup .tq-hs__step:first-child .tq-hs__n { margin-top: calc(var(--u) * -30); }
-:lang(es) #signup, :lang(pt) #signup, :lang(ro) #signup { --hsk: .72; }
-:lang(fr) #signup { --hsk: .68; }
-:lang(tr) #signup, :lang(vi) #signup { --hsk: .67; }
-:lang(de) #signup, :lang(id) #signup, :lang(it) #signup, :lang(uk) #signup { --hsk: .66; }
-:lang(pl) #signup { --hsk: .64; }
-:lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --hsk: .8; }
 .tq-hs__pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 20); height: calc(var(--u) * 77); padding: 0 calc(var(--u) * 27) 0 calc(var(--u) * 32); font-size: calc(var(--u) * 40); line-height: 1;
-    border: 0 solid transparent; border-image: url(../assets/hero5/pill.webp?v=c63e6063b1) 0 120 0 120 fill / 0 calc(var(--u) * 55.7) 0 calc(var(--u) * 55.7) / calc(var(--u) * 11.1) calc(var(--u) * 11.1) calc(var(--u) * 41.7) calc(var(--u) * 11.1) stretch; }
+  border: 0 solid transparent; border-image: url(../assets/hero5/pill.webp?v=c63e6063b1) 0 120 0 120 fill / 0 calc(var(--u) * 55.7) 0 calc(var(--u) * 55.7) / calc(var(--u) * 11.1) calc(var(--u) * 11.1) calc(var(--u) * 41.7) calc(var(--u) * 11.1) stretch; }
 .tq-hs__link { flex: none; width: calc(var(--u) * 44); height: calc(var(--u) * 44); }
 .tq-hs [data-hl] { animation: 14s ease-in-out infinite; }
 .tq-hs svg[data-hl="1"] { animation-name: tqHsGlow1; }
@@ -1388,11 +1361,11 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 @keyframes tqHsGlow2 { 0%, 11.43% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 14.29%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
 @keyframes tqHsGlow3 { 0%, 18.57% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 21.43%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
 #signup form[data-agreement] { min-height: calc(var(--u) * 785); padding: 0 var(--gp) 40px !important; gap: 0 !important; border-radius: 51px !important; background: none !important;
-    border: 0 solid transparent; border-image: url(../assets/hero5/card.webp?v=120872b261) 140 136 240 136 fill / 60px 58px 103px 58px stretch !important;   
-    box-shadow: 0 3px 4px -1px rgba(20, 20, 24, .22), 0 16px 26px -12px rgba(20, 20, 24, .32), 0 34px 60px -28px rgba(20, 20, 24, .3), 0 0 40px rgba(20, 20, 24, .05) !important; }
+  border: 0 solid transparent; border-image: url(../assets/hero5/card.webp?v=120872b261) 140 136 240 136 fill / 60px 58px 103px 58px stretch !important;   
+  box-shadow: 0 3px 4px -1px rgba(20, 20, 24, .22), 0 16px 26px -12px rgba(20, 20, 24, .32), 0 34px 60px -28px rgba(20, 20, 24, .3), 0 0 40px rgba(20, 20, 24, .05) !important; }
 #signup .tq-gcard__title[data-glass] { display: block; margin: 31px 0 21px; color: #0b0b0c; font-size: calc(var(--cw) * .0723); line-height: 1.143; letter-spacing: .035em; padding-inline-start: 0; text-wrap: balance; }
 #signup .tq-gcard__note[data-glass] { display: flex; align-items: center; justify-content: center; gap: 8px; order: 4; margin: auto 0 0; padding-top: 10px;
-    color: #2a2a2e; font: 500 15px/1.35 'Inter', system-ui, sans-serif; letter-spacing: -.005em; text-align: center; text-wrap: balance; }
+  color: #2a2a2e; font: 500 15px/1.35 'Inter', system-ui, sans-serif; letter-spacing: -.005em; text-align: center; text-wrap: balance; }
 #signup .tq-gcard__note svg { flex: 0 0 auto; color: #2a2a2e; }
 #signup .tq-gcard__note span > span { font-weight: 600; }
 #signup [data-ghl-box] iframe { mix-blend-mode: normal !important; border-radius: 0 !important; }
@@ -1400,22 +1373,92 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 #signup .tq-ghl-skel { z-index: 0; gap: 0; padding: 0; }
 #signup .tq-ghl-skel i, #signup .tq-ghl-skel b { animation: none; }
 #signup .tq-ghl-skel i { visibility: visible; width: auto; height: 20px; margin: 0 0 10px; border-radius: 0; background: none; color: #0b0b0c;
-    font: normal 700 16px/20px 'Inter', system-ui, sans-serif; letter-spacing: -.01em; }
+  font: normal 700 16px/20px 'Inter', system-ui, sans-serif; letter-spacing: -.01em; }
 #signup .tq-ghl-skel i::before { content: attr(data-t); }
 #signup .tq-ghl-skel b { position: relative; height: 54px; margin-bottom: 22px; box-sizing: border-box; border: 1px solid #c3c3c6; border-bottom-color: #a6a6aa; border-radius: 12px;
-    background: #f5f5f7 no-repeat 17px 50% / 20px 20px; box-shadow: inset 0 1px 0 #fff, inset 1px 0 0 rgba(255, 255, 255, .8), 0 1px 1px rgba(18, 22, 30, .06), 0 6px 12px -8px rgba(18, 22, 30, .22); }
+  background: #f5f5f7 no-repeat 17px 50% / 20px 20px; box-shadow: inset 0 1px 0 #fff, inset 1px 0 0 rgba(255, 255, 255, .8), 0 1px 1px rgba(18, 22, 30, .06), 0 6px 12px -8px rgba(18, 22, 30, .22); }
 #signup .tq-ghl-skel b::after { content: attr(data-t); position: absolute; left: 49px; top: 50%; transform: translateY(-50%); color: #2a2b2f; font: 400 16.5px/1 'Inter', system-ui, sans-serif; white-space: nowrap; }
 #signup .tq-ghl-skel b[data-i="name"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5'/%3E%3C/svg%3E"); }
 #signup .tq-ghl-skel b[data-i="mail"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Cpath d='m3.8 6.5 8.2 6.2 8.2-6.2'/%3E%3C/svg%3E"); }
 #signup .tq-ghl-skel b[data-i="tel"] { background-image: linear-gradient(#b9b9bc, #b9b9bc); background-position: 116px 50%; background-size: 1px 24px; }
 #signup .tq-ghl-skel b[data-i="tel"]::before, #signup .tq-ghl-skel b[data-i="tel"]::after { content: none; }
 #signup .tq-ghl-skel u { display: flex; align-items: center; justify-content: center; gap: 16px; height: 65px; margin-top: 10px; border-radius: 0; box-shadow: none; text-decoration: none;
-    background: none; border: 0 solid transparent; border-image: url(../assets/ghl/apply-545.webp?v=0bc7fd6be2) 0 48 0 48 fill / 0 19.5px 0 19.5px / 9.75px 0 13.8px 0 stretch;
-    color: #fff; font: 700 17px/1 'TQ H2 Syncopate', 'TQ H1 Syncopate', 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); }
+  background: none; border: 0 solid transparent; border-image: url(../assets/ghl/apply-545.webp?v=0bc7fd6be2) 0 48 0 48 fill / 0 19.5px 0 19.5px / 9.75px 0 13.8px 0 stretch;
+  color: #fff; font: 700 17px/1 'TQ H2 Syncopate', 'TQ H1 Syncopate', 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); }
 #signup .tq-ghl-skel u::before { content: attr(data-t); }
 #signup .tq-ghl-skel u::after { content: ''; flex: none; width: 20px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (min-width: 1100px) {
+#signup { --ub: calc(var(--hw, 100vw) / 1828); --u: calc(min(var(--hw, 100vw), 1440px) / 1774); --cw: max(400px, calc(var(--u) * 640)); --gp: calc(var(--cw) * .095); padding-left: 0 !important; padding-right: 0 !important; }
+#signup [data-hero-panel] { max-width: 1440px !important; margin-left: auto !important; margin-right: auto !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: max(calc(var(--u) * 997), calc(100vh - 88px + var(--u) * 110));
+    padding: calc(var(--u) * 44) calc(var(--u) * 45) calc(var(--u) * 40) calc(var(--u) * 70) !important;
+    background: none !important; }
+#signup [data-hero-panel]::before { content: ''; position: absolute; top: calc(var(--ub) * -32); bottom: 0; left: 50%; width: var(--hw, 100vw); transform: translateX(-50%); pointer-events: none;
+    background: url(../assets/hero4/bg-l.webp?v=658a2af09f) left bottom / auto calc(var(--u) * 1029) no-repeat, url(../assets/hero5/bg-r.webp?v=c3d6510c55) right 0 / auto calc(var(--ub) * 1002) no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, #000 28%, transparent 42%), linear-gradient(180deg, #000 calc(100% - 190px), transparent);
+    mask-image: linear-gradient(90deg, #000 28%, transparent 42%), linear-gradient(180deg, #000 calc(100% - 190px), transparent); }
+#signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: calc(var(--u) * 30); align-items: start; min-height: 0 !important; }
+#signup .tq-hs[data-glass] { display: block; align-self: start; margin-top: calc(var(--u) * 157); }
+[dir="rtl"] #signup [data-hero-field] { direction: ltr; }
+[dir="rtl"] #signup [data-hero-field] > * { direction: rtl; }
+:lang(pt) #signup { --h1hk: .94; }
+:lang(de) #signup { --h1hk: .93; }
+:lang(ro) #signup { --h1hk: .9; }
+:lang(fr) #signup { --h1hk: .82; }
+:lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --h1hk: 1.3; }
+.tq-hs__step:nth-child(3) { margin-top: calc(var(--u) * -31); }
+.tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * 44); }
+#signup { --hsk: .74; }
+#signup .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * (30 * var(--hsk) - 7.8)); }
+:lang(uk) #signup .tq-hs__step:first-child .tq-hs__n { margin-top: calc(var(--u) * -30); }
+:lang(es) #signup, :lang(pt) #signup, :lang(ro) #signup { --hsk: .72; }
+:lang(fr) #signup { --hsk: .68; }
+:lang(tr) #signup, :lang(vi) #signup { --hsk: .67; }
+:lang(de) #signup, :lang(id) #signup, :lang(it) #signup, :lang(uk) #signup { --hsk: .66; }
+:lang(pl) #signup { --hsk: .64; }
+:lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --hsk: .8; }
 }
-@media (min-width: 1100px) and (prefers-reduced-motion: reduce) {
+.tq-hs__cta { display: none; }
+@media (max-width: 1099.98px) {
+#signup { --u: min(calc(var(--hw, 100vw) / 650), calc((100svh - var(--tq-hh, 60px)) / 1000), 1.15px); --cw: min(560px, calc(var(--hw, 100vw) - 32px)); --gp: clamp(18px, calc(var(--cw) * .06), 34px);
+    --tq-hh: 64px; margin-top: -24px; padding-left: 16px !important; padding-right: 16px !important; }
+#signup [data-hero-panel] { max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; overflow: visible !important; }
+#signup [data-hero-field] { display: block !important; min-height: 0 !important; }
+#signup .tq-hs[data-glass] { position: relative; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; max-width: calc(var(--u) * 900); margin: 0 auto;
+    min-height: calc(100svh - var(--tq-hh, 60px)); padding: calc(var(--u) * 46) 0 calc(var(--u) * 40); }
+#signup .tq-hs[data-glass]::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: var(--hw, 100vw); transform: translateX(-50%); pointer-events: none;
+    background: url(../assets/hero4/bg-l.webp?v=658a2af09f) left bottom / auto 58% no-repeat, url(../assets/hero5/bg-r.webp?v=c3d6510c55) right top / auto 92% no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
+.tq-hw__label { display: flex; align-items: center; gap: calc(var(--u) * 22); margin: auto 0 calc(var(--u) * 64); color: #0b0b0c;
+    font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; line-height: 1.5; text-transform: uppercase; }
+.tq-hw__h1 { font-size: calc(var(--u) * 23 * var(--h1mk, 1)); letter-spacing: .2em; }
+.tq-hw__label span { flex: none; width: calc(var(--u) * 52); height: max(2px, calc(var(--u) * 3.4)); background: #e7131b; }
+:lang(ar) .tq-hw__label, :lang(th) .tq-hw__label, :lang(ja) .tq-hw__label, :lang(ko) .tq-hw__label, :lang(zh) .tq-hw__label { letter-spacing: .08em; text-transform: none; }
+:lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --h1mk: 1.3; }
+.tq-hs__steps { gap: calc(var(--u) * 66); }
+.tq-hs__step { grid-template-columns: calc(var(--u) * 58) minmax(0, 1fr); }
+.tq-hs__n { margin-top: calc(var(--u) * 6); font-size: calc(var(--u) * 23); }
+.tq-hs__t { font-size: calc(var(--u) * 48 * var(--hsm, .76)); line-height: 1.22; overflow-wrap: anywhere; }
+.tq-hs__t .tq-hs__pill { font-size: calc(var(--u) * 40 * var(--hsm, .76) * var(--pm, 1)); white-space: nowrap; max-width: 100%; }
+.tq-hs__t--1 { margin-top: 0; row-gap: calc(var(--u) * 18); }
+#signup .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * (6 + 24 * var(--hsm, .76))); }
+:lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --hsm: .82; }
+:lang(uk) #signup { --pm: .84; }
+:lang(vi) #signup, :lang(id) #signup { --pm: .92; }
+#signup .tq-hs__cta { display: flex; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; width: 100%; max-width: 560px; height: clamp(56px, calc(var(--u) * 102), 76px); margin: auto auto 0; padding: 0 22px;
+    border: 0 solid transparent; border-image: url(../assets/ghl/apply-545.webp?v=0bc7fd6be2) 0 48 0 48 fill / 0 19px 0 19px / 9.5px 0 13.4px 0 stretch;
+    color: #fff; font: 700 clamp(12px, calc(var(--u) * 25), 19px)/1.15 'TQ H2 Syncopate', 'TQ H1 Syncopate', var(--h2f), 'Inter', sans-serif; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; text-align: center; text-decoration: none; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); -webkit-tap-highlight-color: transparent; }
+#signup .tq-hs__cta::after { content: ''; flex: none; width: 18px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") no-repeat center / contain; }
+[dir="rtl"] #signup .tq-hs__cta::after { transform: scaleX(-1); }
+#signup .tq-hs__cta:active { transform: translateY(1px); }
+:lang(ar) #signup .tq-hs__cta, :lang(th) #signup .tq-hs__cta, :lang(ja) #signup .tq-hs__cta, :lang(ko) #signup .tq-hs__cta, :lang(zh) #signup .tq-hs__cta { letter-spacing: .02em; text-transform: none; font-size: clamp(14px, calc(var(--u) * 28), 21px); }
+#signup [data-hero-stage] { max-width: var(--cw); margin: 28px auto 0; scroll-margin-top: calc(var(--tq-hh, 60px) + 12px); }
+#signup form[data-agreement] { min-height: 0 !important; }
+}
+@media (max-width: 640px) {
+#signup { --tq-hh: 56px; }
+#signup .tq-hs[data-glass] { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
 .tq-hs [data-hl] { animation: none; color: #e7131b; }
 }
 </style>
@@ -1551,7 +1594,8 @@ m.remove();}catch(e){}sc.remove();})();</script>Залучайте клієнт�
         <!-- desktops: HOW IT WORKS and the three steps in large type (owner's design, 18 December 2026,
              tools/hero4/design.webp), the page's words in every language; the glass pill under "via your link" and the
              white waves behind are cut from the design (tools/hero4/make.py). The link icon, the lit word of step 02 and
-             the figure of step 03 glow red in turn ([data-hl], site.css). Hidden on phones and tablets. -->
+             the figure of step 03 glow red in turn ([data-hl], site.css). On phones and tablets (since 20 Dec 2026) the first
+             screen, with a button to the card at its foot. -->
         <div data-glass="" class="tq-hs">
           <h1 class="tq-hw__label tq-hw__h1 tq-hface"><span aria-hidden="true"></span>Як працює наша партнерська програма</h1>
           <ol class="tq-hs__steps">
@@ -1559,8 +1603,11 @@ m.remove();}catch(e){}sc.remove();})();</script>Залучайте клієнт�
             <li class="tq-hs__step"><span class="tq-hs__n" aria-hidden="true">02</span><p class="tq-hs__t tq-hface">Вони <span class="tq-hs__hl" data-hl="2">діють</span> на ринках</p></li>
             <li class="tq-hs__step"><span class="tq-hs__n" aria-hidden="true">03</span><p class="tq-hs__t tq-hface"><span class="tq-hs__l">Заробляйте до <span class="tq-hs__big" data-hl="3">87%</span> спреду.</span> <span class="tq-hs__l">Виплати щодня.</span></p></li>
           </ol>
+          <!-- phones and tablets: the steps are the first screen, and this button at their foot goes to the glass card with
+               the form under them (owner, 20 Dec 2026); desktops have the card beside the steps and no button here -->
+          <a class="tq-hs__cta" href="#apply"><span>Стати партнером</span></a>
         </div>
-        <div data-ref="stage" data-hero-stage="" style="position:relative; z-index:2; width:min(560px,86%); transform:translateX(4%);">
+        <div data-ref="stage" data-hero-stage="" id="apply" style="position:relative; z-index:2; width:min(560px,86%); transform:translateX(4%);">
           <form data-agreement="" data-msg-sent="Надіслано" data-msg-email="Введіть дійсну адресу електронної пошти." data-msg-error="Не вдалося надіслати заявку. Оновіть сторінку й спробуйте ще раз." name="partner-request" action="/api/request" method="post" data-endpoint="/api/request" novalidate style="position:relative; z-index:2; width:100%; padding:clamp(40px,5.4vw,60px) clamp(52px,7vw,78px) clamp(34px,4.4vw,48px) clamp(28px,5.6vw,58px); border-radius:2px; background:linear-gradient(180deg, #fbfbf9 0%, #f5f5f2 100%); box-shadow:0 1px 0 #e9e9e5, 0 50px 90px -34px rgba(10,10,10,.34), 0 2px 8px rgba(10,10,10,.07); display:flex; flex-direction:column; gap:14px; overflow:hidden; animation:tqRise .9s cubic-bezier(.16,1,.3,1) both;">
             <p hidden><label>Залиште це поле порожнім <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
             <div data-paper="" data-form-frame="" aria-hidden="true" style="position:absolute; inset:16px; border:1px solid #e1e1dd; pointer-events:none;"></div>
@@ -1605,8 +1652,8 @@ m.remove();}catch(e){}sc.remove();})();</script>Залучайте клієнт�
             <div data-paper="" aria-hidden="true" style="position:relative; display:flex; align-items:center; gap:12px; margin:8px 0 6px;"><span style="flex:1; height:1px; background:#d9d9d5;"></span><span style="width:7px; height:7px; transform:rotate(45deg); border:1px solid #c8141b;"></span><span style="flex:1; height:1px; background:#d9d9d5;"></span></div>
             <!-- desktops (1100px and wider): the glass card instead of the paper (owner's form design, 17-18 December 2026;
                  site.css .tq-gcard, its glass tools/glasscard/card.py): its heading here, the TradeQuo Partners logo under
-                 the CRM's form; the paper's parts above ([data-paper]) are hidden there. Phones and tablets keep the
-                 paper card as it was. -->
+                 the CRM's form; the paper's parts above ([data-paper]) are hidden there. Since 20 Dec 2026 phones and
+                 tablets have the glass card too, under the steps. -->
             <h2 data-glass="" class="tq-h2 tq-gcard__title" data-fitw>СТАНЬТЕ ПАРТНЕРОМ<span style="color: #e7131b;">.</span></h2>
             <!-- The CRM's own form (GoHighLevel form "TQP-IB" in its iframe) is kept here, unused, for as long as the site
                  cannot reach the CRM itself: landing.js (startForm) asks /api/request whether it is set up (Netlify environment
@@ -1630,7 +1677,7 @@ m.remove();}catch(e){}sc.remove();})();</script>Залучайте клієнт�
 (function(){var f=document.getElementById('inline-oATPdPZdtyA4pG1R67Oi'),box=f.parentNode,q=new URLSearchParams(),K='tq_ghl_h4';
 try{var c=/(?:^|; )tq_utm=([^;]*)/.exec(document.cookie),u=c?JSON.parse(decodeURIComponent(c[1])):{};for(var k in u)if(/^utm_[a-z]+$/.test(k)&&u[k])q.set(k,String(u[k]));}catch(e){}
 new URLSearchParams(location.search).forEach(function(v,k){if(/^utm_[a-z]+$/.test(k)&&v)q.set(k,v);});
-var CUT_T=26,CUT_B=matchMedia('(min-width: 1100px)').matches?16:36;
+var CUT_T=26,CUT_B=16;
 var last=0;try{last=+localStorage.getItem(K)||0;}catch(e){}box.style.height=((last>200&&last<2000?last:455)-CUT_T-CUT_B)+'px';
 var ready=false,loaded=false,moved=false,h0=0,t=0,sk=box.querySelector('.tq-ghl-skel');
 /* the form is shown once its page has loaded whole (its styles, its fonts, its button's picture: all come with its first
@@ -1760,6 +1807,12 @@ ss.forEach(function(o){var s=document.createElement('script');[].slice.call(o.at
         </ul>
         <div class="tq-num__go"><a class="tq-ncta" href="#calculator"><span class="tq-ncta__l">Розрахуйте свій дохід</span></a></div>
     </div>
+    <script>/* phones and tablets: the first screen is the three steps and the request card is under them; a link to the form
+   (#signup: the header's button, the dock, the calculator's...) goes to the card (#apply), not to the steps above it */
+(function(){var mq=matchMedia('(max-width: 1099.98px)'),card=function(){return document.getElementById('apply');};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#signup"]');if(!a||!mq.matches||!card())return;
+var u=new URL(a.href,location.href);if(u.pathname!==location.pathname)return;e.preventDefault();card().scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(card())card().scrollIntoView({block:'start'});},{once:true});})();</script>
   </section>
 
   <!-- Partner events (Partner_Event_Toasts): a short line of events in the bottom-left corner while the first

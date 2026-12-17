@@ -1592,22 +1592,102 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
    (site/assets/hero5/card.webp, tools/hero5/card.py, from the fourth design of 19 Dec 2026: a clear crystal rim, frosted
    face, red light in its lower corners, words wiped; its corners 60 of the design's px, drawn at 520 / 608 of them) as a
    9-slice border-image, its shadow drawn here; on it the heading, the CRM's form (GoHighLevel "TQP-IB", see-through:
-   tools/ghl/tqp-ib.css) and the TradeQuo Partners logo (black and red, transparent). The paper card's parts ([data-paper]) are hidden here; phones and
-   tablets keep the paper card exactly as before, and never see [data-glass]. */
+   tools/ghl/tqp-ib.css) and a short promise under it. The paper card's parts ([data-paper]) are hidden; since 20 Dec 2026
+   phones and tablets have the glass card too, under the steps (their own layout, after the desktops' below). */
 #signup [data-glass] { display: none; }
+/* ---- the parts of the first screen at every width (the steps, the glass pill, the glass card, the form's placeholders);
+   where they stand and their sizes: desktops below (1100px and wider), phones and tablets after them ---- */
+#signup [data-paper] { display: none !important; }
+#signup [data-hero-intro] p[data-sub2] { display: none !important; }   /* no line under the H1 here (owner, 18 December 2026): the ribbons and the form come up */
+#signup { padding-top: 0 !important; }
+/* on desktops the page's H1 is "How our partner program works", in the place and look of the design's "HOW IT WORKS"
+   label (owner, 19 Dec 2026: one heading; the line about 87% was the third step over again); the phones' H1 (the
+   paper card's "UP TO 87% OF SPREAD. PAID DAILY.") is not shown here, and this one is not shown on phones */
+#signup [data-hero-intro] { display: none !important; }
+#signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
+#signup [data-hero-field] { z-index: 1; }
+#signup [data-hero-stage] { width: 100% !important; transform: none !important; }
+.tq-hw__label { display: flex; align-items: center; gap: calc(var(--u) * 20); margin: 0 0 calc(var(--u) * 89); color: #0b0b0c;
+  font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--u) * 21); line-height: 1.2; letter-spacing: .24em; text-transform: uppercase; }
+.tq-hw__label span { flex: none; width: calc(var(--u) * 61); height: max(2px, calc(var(--u) * 3)); background: #e7131b; }
+:lang(ar) .tq-hw__label, :lang(th) .tq-hw__label, :lang(ja) .tq-hw__label, :lang(ko) .tq-hw__label, :lang(zh) .tq-hw__label { letter-spacing: .08em; text-transform: none; }
+.tq-hw__h1 { font-size: calc(var(--u) * 24 * var(--h1hk, 1)); letter-spacing: .2em; }   /* the label, a size up: the page's H1 */
+.tq-hw__h1 span { align-self: center; }
+/* the three steps: Inter 800 capitals 48u (u = the design's px), their numbers in the heading face, red */
+.tq-hs__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 82); }
+.tq-hs__step { display: grid; grid-template-columns: calc(var(--u) * 68) minmax(0, 1fr); align-items: start; }
+.tq-hs__n { margin-top: calc(var(--u) * -8); color: #e7131b; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--u) * 23); line-height: 1; letter-spacing: .02em; }
+.tq-hs__t { margin: 0; color: #0b0b0c; font-family: 'TQ Inter 800', 'Inter', sans-serif; font-weight: 800; font-size: calc(var(--u) * 48); line-height: 1.2; letter-spacing: -.015em; text-transform: uppercase; }
+:lang(ar) .tq-hs__t, :lang(th) .tq-hs__t, :lang(ja) .tq-hs__t, :lang(ko) .tq-hs__t, :lang(zh) .tq-hs__t { font-weight: 700; }
+.tq-hs__t--1 { display: flex; flex-wrap: wrap; align-items: center; column-gap: calc(var(--u) * 19); row-gap: calc(var(--u) * 14); margin-top: calc(var(--u) * -21); }
+.tq-hs__l { display: block; }
+.tq-hs__l + .tq-hs__l { margin-top: calc(var(--u) * 2); }
+.tq-hs__big { display: inline-block; margin: 0 .06em 0 .02em; font-size: 2.04em; line-height: .9; letter-spacing: -.02em; vertical-align: -.02em; }
+/* the three steps in the headings' face (owner, 19 Dec 2026: Syncopate here too, the lines broken as before): Syncopate
+   in the Latin languages, each language's own display face otherwise (site.css --h2f, its H2 file holds these words) */
+.tq-hs__t { font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; letter-spacing: 0; font-size: calc(var(--u) * 48 * var(--hsk, .74)); }
+.tq-hs__t .tq-hs__pill { font-size: calc(var(--u) * 40 * var(--hsk, .74)); }
+/* the size: English keeps its lines as before (INVITE CLIENTS + the pill / THEY ENGAGE WITH THE MARKETS / EARN UP TO 87%
+   OF THE SPREAD. / GET PAID DAILY.), measured at 1440 px with ~2% to spare; longer languages a little smaller, so that
+   they keep theirs too (Italian and Ukrainian wrap one line, rather than go smaller still) */
+/* the glass pill: the design's (tools/hero4/make.py, 2x), its rounded ends kept, its middle as wide as the words */
+.tq-hs__pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 20); height: calc(var(--u) * 77); padding: 0 calc(var(--u) * 27) 0 calc(var(--u) * 32); font-size: calc(var(--u) * 40); line-height: 1;
+  border: 0 solid transparent; border-image: url(../hero5/pill.webp) 0 120 0 120 fill / 0 calc(var(--u) * 55.7) 0 calc(var(--u) * 55.7) / calc(var(--u) * 11.1) calc(var(--u) * 11.1) calc(var(--u) * 41.7) calc(var(--u) * 11.1) stretch; }
+/* the pill: the owner's fourth design's crystal one (tools/hero5/pill.py, 19 Dec 2026), see-through, its shadow under it:
+   its face (83 of the design's px) is the pill's 77u, so 1 px of it = .928u; 12 px of room round it, 45 under it */
+.tq-hs__link { flex: none; width: calc(var(--u) * 44); height: calc(var(--u) * 44); }
+/* red, one after another, and they stay: the link icon at 1 s, the lit word of step 02 at 2 s, the figure of step 03 at
+   3 s; all three held 10 s (to 13 s), then they go out together and it starts again (a 14 s round; owner, 18 Dec 2026) */
+.tq-hs [data-hl] { animation: 14s ease-in-out infinite; }
+.tq-hs svg[data-hl="1"] { animation-name: tqHsGlow1; }
+.tq-hs [data-hl="2"] { animation-name: tqHsGlow2; }
+.tq-hs [data-hl="3"] { animation-name: tqHsGlow3; }
+@keyframes tqHsGlow1 { 0%, 4.29% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } 7.14%, 92.86% { color: #e7131b; filter: drop-shadow(0 0 6px rgba(231, 19, 27, .55)); } 97.14%, 100% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } }
+@keyframes tqHsGlow2 { 0%, 11.43% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 14.29%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
+@keyframes tqHsGlow3 { 0%, 18.57% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 21.43%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
+
+/* the glass card */
+#signup form[data-agreement] { min-height: calc(var(--u) * 785); padding: 0 var(--gp) 40px !important; gap: 0 !important; border-radius: 51px !important; background: none !important;
+  border: 0 solid transparent; border-image: url(../hero5/card.webp) 140 136 240 136 fill / 60px 58px 103px 58px stretch !important;   /* not the border shorthand with !important: it would reset border-image */
+  box-shadow: 0 3px 4px -1px rgba(20, 20, 24, .22), 0 16px 26px -12px rgba(20, 20, 24, .32), 0 34px 60px -28px rgba(20, 20, 24, .3), 0 0 40px rgba(20, 20, 24, .05) !important; }
+#signup .tq-gcard__title[data-glass] { display: block; margin: 31px 0 21px; color: #0b0b0c; font-size: calc(var(--cw) * .0723); line-height: 1.143; letter-spacing: .035em; padding-inline-start: 0; text-wrap: balance; }
+/* at the card's foot (the card is the design's card's size): a short promise instead of the logo (owner, 19 Dec 2026),
+   a clock with a red hand and the time in red */
+#signup .tq-gcard__note[data-glass] { display: flex; align-items: center; justify-content: center; gap: 8px; order: 4; margin: auto 0 0; padding-top: 10px;
+  color: #2a2a2e; font: 500 15px/1.35 'Inter', system-ui, sans-serif; letter-spacing: -.005em; text-align: center; text-wrap: balance; }
+#signup .tq-gcard__note svg { flex: 0 0 auto; color: #2a2a2e; }
+#signup .tq-gcard__note span > span { font-weight: 600; }
+#signup [data-ghl-box] iframe { mix-blend-mode: normal !important; border-radius: 0 !important; }   /* the form is see-through on the glass */
+/* the room's placeholders while the CRM's form loads: the glass card's fields and red button */
+#signup [data-ghl-box] iframe { position: relative; z-index: 1; }   /* the form over its placeholders (see the loader in landing.html) */
+/* the placeholders while the CRM's form loads: a copy of the form as tools/ghl/tqp-ib.css draws it (its labels, the words
+   in its fields, their icons, the flag and code, the red glass button), at its places (label 20 px, 10 px, field 54 px,
+   22 px, ...; the button 65 px, 10 px under the last field), so the form's fade-in over it hardly shows */
+#signup .tq-ghl-skel { z-index: 0; gap: 0; padding: 0; }
+#signup .tq-ghl-skel i, #signup .tq-ghl-skel b { animation: none; }
+#signup .tq-ghl-skel i { visibility: visible; width: auto; height: 20px; margin: 0 0 10px; border-radius: 0; background: none; color: #0b0b0c;
+  font: normal 700 16px/20px 'Inter', system-ui, sans-serif; letter-spacing: -.01em; }
+#signup .tq-ghl-skel i::before { content: attr(data-t); }
+#signup .tq-ghl-skel b { position: relative; height: 54px; margin-bottom: 22px; box-sizing: border-box; border: 1px solid #c3c3c6; border-bottom-color: #a6a6aa; border-radius: 12px;
+  background: #f5f5f7 no-repeat 17px 50% / 20px 20px; box-shadow: inset 0 1px 0 #fff, inset 1px 0 0 rgba(255, 255, 255, .8), 0 1px 1px rgba(18, 22, 30, .06), 0 6px 12px -8px rgba(18, 22, 30, .22); }
+#signup .tq-ghl-skel b::after { content: attr(data-t); position: absolute; left: 49px; top: 50%; transform: translateY(-50%); color: #2a2b2f; font: 400 16.5px/1 'Inter', system-ui, sans-serif; white-space: nowrap; }
+#signup .tq-ghl-skel b[data-i="name"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5'/%3E%3C/svg%3E"); }
+#signup .tq-ghl-skel b[data-i="mail"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Cpath d='m3.8 6.5 8.2 6.2 8.2-6.2'/%3E%3C/svg%3E"); }
+/* the phone row without a country: the form shows its country only once it knows the visitor's own (tools/ghl/tqp-ib.css) */
+#signup .tq-ghl-skel b[data-i="tel"] { background-image: linear-gradient(#b9b9bc, #b9b9bc); background-position: 116px 50%; background-size: 1px 24px; }
+#signup .tq-ghl-skel b[data-i="tel"]::before, #signup .tq-ghl-skel b[data-i="tel"]::after { content: none; }
+#signup .tq-ghl-skel u { display: flex; align-items: center; justify-content: center; gap: 16px; height: 65px; margin-top: 10px; border-radius: 0; box-shadow: none; text-decoration: none;
+  background: none; border: 0 solid transparent; border-image: url(../ghl/apply-545.webp) 0 48 0 48 fill / 0 19.5px 0 19.5px / 9.75px 0 13.8px 0 stretch;
+  color: #fff; font: 700 17px/1 'TQ H2 Syncopate', 'TQ H1 Syncopate', 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); }
+#signup .tq-ghl-skel u::before { content: attr(data-t); }
+#signup .tq-ghl-skel u::after { content: ''; flex: none; width: 20px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* ---- desktops: where the parts stand (the design's layout), their sizes ---- */
 @media (min-width: 1100px) {
   #signup { --ub: calc(var(--hw, 100vw) / 1828); --u: calc(min(var(--hw, 100vw), 1440px) / 1774); --cw: max(400px, calc(var(--u) * 640)); --gp: calc(var(--cw) * .095); padding-left: 0 !important; padding-right: 0 !important; }   /* u = the design's px at the page's width, at most 1440 px: wider screens keep the blocks at their 1440 px size (owner, 19 Dec 2026) */
-  #signup [data-paper] { display: none !important; }
-  #signup [data-hero-intro] p[data-sub2] { display: none !important; }   /* no line under the H1 here (owner, 18 December 2026): the ribbons and the form come up */
-  #signup { padding-top: 0 !important; }
-  /* on desktops the page's H1 is "How our partner program works", in the place and look of the design's "HOW IT WORKS"
-     label (owner, 19 Dec 2026: one heading; the line about 87% was the third step over again); the phones' H1 (the
-     paper card's "UP TO 87% OF SPREAD. PAID DAILY.") is not shown here, and this one is not shown on phones */
-  #signup [data-hero-intro] { display: none !important; }
   #signup [data-hero-panel] { max-width: 1440px !important; margin-left: auto !important; margin-right: auto !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: max(calc(var(--u) * 997), calc(100vh - 88px + var(--u) * 110));
     padding: calc(var(--u) * 44) calc(var(--u) * 45) calc(var(--u) * 40) calc(var(--u) * 70) !important;
     background: none !important; }   /* the design's box up to 1440 px; wider screens keep it at 1440 px in the middle, the steps and the card centred (owner, 19 Dec 2026) */
-  #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
   /* the design's white waves in two layers (tools/hero4/make.py), cut along its whitest path between the steps and the
      card: the left one (the folds) against the screen's left edge, the right one (the swirl and the card's shadow)
      against its right edge, white between; up to 1440 px they meet into the design exactly, wider screens only get more
@@ -1617,46 +1697,23 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
      shadow (the design's top rows reflected), so there is no line where the picture starts; 110 below, where the waves
      run on and fade. The layer box is the page's width (without the scrollbar), centred on the panel. */
   #signup [data-hero-panel]::before { content: ''; position: absolute; top: calc(var(--ub) * -32); bottom: 0; left: 50%; width: var(--hw, 100vw); transform: translateX(-50%); pointer-events: none;
-    background: url(../hero4/bg-l.webp) left bottom / auto calc(var(--u) * 1029) no-repeat, url(../hero5/bg-r.webp) right 0 / auto calc(var(--ub) * 1002) no-repeat; }   /* the ripples: the fourth design's (tools/hero5/bg.py, 1828 px wide; 32 rows above it, 110 below), at the screen's width / 1828 */
+    background: url(../hero4/bg-l.webp) left bottom / auto calc(var(--u) * 1029) no-repeat, url(../hero5/bg-r.webp) right 0 / auto calc(var(--ub) * 1002) no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, #000 28%, transparent 42%), linear-gradient(180deg, #000 calc(100% - 190px), transparent);
+    mask-image: linear-gradient(90deg, #000 28%, transparent 42%), linear-gradient(180deg, #000 calc(100% - 190px), transparent); }   /* the swirl's grey ground fades into the page over the panel's last 190 px, the folds on the left kept whole (owner, 20 Dec 2026: a hard seam at the foot) */   /* the ripples: the fourth design's (tools/hero5/bg.py, 1828 px wide; 32 rows above it, 110 below), at the screen's width / 1828 */
   /* the first screen fills the window (the header's 88 px aside) and 110 of the design's px more, where the folds fade:
      the left layer lies on the panel's foot, so the folds run into the window's bottom-left corner as in the design,
      on any window height; the right layer (the swirl) stays at the top */
-  #signup [data-hero-field] { z-index: 1; }
   #signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: calc(var(--u) * 30); align-items: start; min-height: 0 !important; }
-  #signup [data-hero-stage] { width: 100% !important; transform: none !important; }
   #signup .tq-hs[data-glass] { display: block; align-self: start; margin-top: calc(var(--u) * 157); }   /* where the design has it, against its card */
   [dir="rtl"] #signup [data-hero-field] { direction: ltr; }   /* the card stays on the right, over its place in the background */
   [dir="rtl"] #signup [data-hero-field] > * { direction: rtl; }
-  .tq-hw__label { display: flex; align-items: center; gap: calc(var(--u) * 20); margin: 0 0 calc(var(--u) * 89); color: #0b0b0c;
-    font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--u) * 21); line-height: 1.2; letter-spacing: .24em; text-transform: uppercase; }
-  .tq-hw__label span { flex: none; width: calc(var(--u) * 61); height: max(2px, calc(var(--u) * 3)); background: #e7131b; }
-  :lang(ar) .tq-hw__label, :lang(th) .tq-hw__label, :lang(ja) .tq-hw__label, :lang(ko) .tq-hw__label, :lang(zh) .tq-hw__label { letter-spacing: .08em; text-transform: none; }
-  .tq-hw__h1 { font-size: calc(var(--u) * 24 * var(--h1hk, 1)); letter-spacing: .2em; }   /* the label, a size up: the page's H1 */
-  .tq-hw__h1 span { align-self: center; }
   :lang(pt) #signup { --h1hk: .94; }   /* each H1 on one line beside its red rule (measured at 1440 px, ~3% to spare) */
   :lang(de) #signup { --h1hk: .93; }
   :lang(ro) #signup { --h1hk: .9; }
   :lang(fr) #signup { --h1hk: .82; }
   :lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --h1hk: 1.3; }   /* their scripts read small at the label's size */
-  /* the three steps: Inter 800 capitals 48u (u = the design's px), their numbers in the heading face, red */
-  .tq-hs__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 82); }
-  .tq-hs__step { display: grid; grid-template-columns: calc(var(--u) * 68) minmax(0, 1fr); align-items: start; }
-  .tq-hs__n { margin-top: calc(var(--u) * -8); color: #e7131b; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--u) * 23); line-height: 1; letter-spacing: .02em; }
-  .tq-hs__t { margin: 0; color: #0b0b0c; font-family: 'TQ Inter 800', 'Inter', sans-serif; font-weight: 800; font-size: calc(var(--u) * 48); line-height: 1.2; letter-spacing: -.015em; text-transform: uppercase; }
-  :lang(ar) .tq-hs__t, :lang(th) .tq-hs__t, :lang(ja) .tq-hs__t, :lang(ko) .tq-hs__t, :lang(zh) .tq-hs__t { font-weight: 700; }
-  .tq-hs__t--1 { display: flex; flex-wrap: wrap; align-items: center; column-gap: calc(var(--u) * 19); row-gap: calc(var(--u) * 14); margin-top: calc(var(--u) * -21); }
-  .tq-hs__l { display: block; }
   .tq-hs__step:nth-child(3) { margin-top: calc(var(--u) * -31); }
   .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * 44); }   /* by the words' first line, not the big figure's top */   /* the big figure's taller line takes this much more room than the design leaves */
-  .tq-hs__l + .tq-hs__l { margin-top: calc(var(--u) * 2); }
-  .tq-hs__big { display: inline-block; margin: 0 .06em 0 .02em; font-size: 2.04em; line-height: .9; letter-spacing: -.02em; vertical-align: -.02em; }
-  /* the three steps in the headings' face (owner, 19 Dec 2026: Syncopate here too, the lines broken as before): Syncopate
-     in the Latin languages, each language's own display face otherwise (site.css --h2f, its H2 file holds these words) */
-  .tq-hs__t { font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; letter-spacing: 0; font-size: calc(var(--u) * 48 * var(--hsk, .74)); }
-  .tq-hs__t .tq-hs__pill { font-size: calc(var(--u) * 40 * var(--hsk, .74)); }
-  /* the size: English keeps its lines as before (INVITE CLIENTS + the pill / THEY ENGAGE WITH THE MARKETS / EARN UP TO 87%
-     OF THE SPREAD. / GET PAID DAILY.), measured at 1440 px with ~2% to spare; longer languages a little smaller, so that
-     they keep theirs too (Italian and Ukrainian wrap one line, rather than go smaller still) */
   #signup { --hsk: .74; }
   /* "03" by its words' first line, as "01" and "02" sit by theirs (the big figure's taller line, in this face and size) */
   #signup .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * (30 * var(--hsk) - 7.8)); }
@@ -1667,56 +1724,56 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   :lang(de) #signup, :lang(id) #signup, :lang(it) #signup, :lang(uk) #signup { --hsk: .66; }
   :lang(pl) #signup { --hsk: .64; }
   :lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --hsk: .8; }
-  /* the glass pill: the design's (tools/hero4/make.py, 2x), its rounded ends kept, its middle as wide as the words */
-  .tq-hs__pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 20); height: calc(var(--u) * 77); padding: 0 calc(var(--u) * 27) 0 calc(var(--u) * 32); font-size: calc(var(--u) * 40); line-height: 1;
-    border: 0 solid transparent; border-image: url(../hero5/pill.webp) 0 120 0 120 fill / 0 calc(var(--u) * 55.7) 0 calc(var(--u) * 55.7) / calc(var(--u) * 11.1) calc(var(--u) * 11.1) calc(var(--u) * 41.7) calc(var(--u) * 11.1) stretch; }
-  /* the pill: the owner's fourth design's crystal one (tools/hero5/pill.py, 19 Dec 2026), see-through, its shadow under it:
-     its face (83 of the design's px) is the pill's 77u, so 1 px of it = .928u; 12 px of room round it, 45 under it */
-  .tq-hs__link { flex: none; width: calc(var(--u) * 44); height: calc(var(--u) * 44); }
-  /* red, one after another, and they stay: the link icon at 1 s, the lit word of step 02 at 2 s, the figure of step 03 at
-     3 s; all three held 10 s (to 13 s), then they go out together and it starts again (a 14 s round; owner, 18 Dec 2026) */
-  .tq-hs [data-hl] { animation: 14s ease-in-out infinite; }
-  .tq-hs svg[data-hl="1"] { animation-name: tqHsGlow1; }
-  .tq-hs [data-hl="2"] { animation-name: tqHsGlow2; }
-  .tq-hs [data-hl="3"] { animation-name: tqHsGlow3; }
-  @keyframes tqHsGlow1 { 0%, 4.29% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } 7.14%, 92.86% { color: #e7131b; filter: drop-shadow(0 0 6px rgba(231, 19, 27, .55)); } 97.14%, 100% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } }
-  @keyframes tqHsGlow2 { 0%, 11.43% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 14.29%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
-  @keyframes tqHsGlow3 { 0%, 18.57% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 21.43%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
-
-  /* the glass card */
-  #signup form[data-agreement] { min-height: calc(var(--u) * 785); padding: 0 var(--gp) 40px !important; gap: 0 !important; border-radius: 51px !important; background: none !important;
-    border: 0 solid transparent; border-image: url(../hero5/card.webp) 140 136 240 136 fill / 60px 58px 103px 58px stretch !important;   /* not the border shorthand with !important: it would reset border-image */
-    box-shadow: 0 3px 4px -1px rgba(20, 20, 24, .22), 0 16px 26px -12px rgba(20, 20, 24, .32), 0 34px 60px -28px rgba(20, 20, 24, .3), 0 0 40px rgba(20, 20, 24, .05) !important; }
-  #signup .tq-gcard__title[data-glass] { display: block; margin: 31px 0 21px; color: #0b0b0c; font-size: calc(var(--cw) * .0723); line-height: 1.143; letter-spacing: .035em; padding-inline-start: 0; text-wrap: balance; }
-  /* at the card's foot (the card is the design's card's size): a short promise instead of the logo (owner, 19 Dec 2026),
-     a clock with a red hand and the time in red */
-  #signup .tq-gcard__note[data-glass] { display: flex; align-items: center; justify-content: center; gap: 8px; order: 4; margin: auto 0 0; padding-top: 10px;
-    color: #2a2a2e; font: 500 15px/1.35 'Inter', system-ui, sans-serif; letter-spacing: -.005em; text-align: center; text-wrap: balance; }
-  #signup .tq-gcard__note svg { flex: 0 0 auto; color: #2a2a2e; }
-  #signup .tq-gcard__note span > span { font-weight: 600; }
-  #signup [data-ghl-box] iframe { mix-blend-mode: normal !important; border-radius: 0 !important; }   /* the form is see-through on the glass */
-  /* the room's placeholders while the CRM's form loads: the glass card's fields and red button */
-  #signup [data-ghl-box] iframe { position: relative; z-index: 1; }   /* the form over its placeholders (see the loader in landing.html) */
-  /* the placeholders while the CRM's form loads: a copy of the form as tools/ghl/tqp-ib.css draws it (its labels, the words
-     in its fields, their icons, the flag and code, the red glass button), at its places (label 20 px, 10 px, field 54 px,
-     22 px, ...; the button 65 px, 10 px under the last field), so the form's fade-in over it hardly shows */
-  #signup .tq-ghl-skel { z-index: 0; gap: 0; padding: 0; }
-  #signup .tq-ghl-skel i, #signup .tq-ghl-skel b { animation: none; }
-  #signup .tq-ghl-skel i { visibility: visible; width: auto; height: 20px; margin: 0 0 10px; border-radius: 0; background: none; color: #0b0b0c;
-    font: normal 700 16px/20px 'Inter', system-ui, sans-serif; letter-spacing: -.01em; }
-  #signup .tq-ghl-skel i::before { content: attr(data-t); }
-  #signup .tq-ghl-skel b { position: relative; height: 54px; margin-bottom: 22px; box-sizing: border-box; border: 1px solid #c3c3c6; border-bottom-color: #a6a6aa; border-radius: 12px;
-    background: #f5f5f7 no-repeat 17px 50% / 20px 20px; box-shadow: inset 0 1px 0 #fff, inset 1px 0 0 rgba(255, 255, 255, .8), 0 1px 1px rgba(18, 22, 30, .06), 0 6px 12px -8px rgba(18, 22, 30, .22); }
-  #signup .tq-ghl-skel b::after { content: attr(data-t); position: absolute; left: 49px; top: 50%; transform: translateY(-50%); color: #2a2b2f; font: 400 16.5px/1 'Inter', system-ui, sans-serif; white-space: nowrap; }
-  #signup .tq-ghl-skel b[data-i="name"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5'/%3E%3C/svg%3E"); }
-  #signup .tq-ghl-skel b[data-i="mail"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Cpath d='m3.8 6.5 8.2 6.2 8.2-6.2'/%3E%3C/svg%3E"); }
-  /* the phone row without a country: the form shows its country only once it knows the visitor's own (tools/ghl/tqp-ib.css) */
-  #signup .tq-ghl-skel b[data-i="tel"] { background-image: linear-gradient(#b9b9bc, #b9b9bc); background-position: 116px 50%; background-size: 1px 24px; }
-  #signup .tq-ghl-skel b[data-i="tel"]::before, #signup .tq-ghl-skel b[data-i="tel"]::after { content: none; }
-  #signup .tq-ghl-skel u { display: flex; align-items: center; justify-content: center; gap: 16px; height: 65px; margin-top: 10px; border-radius: 0; box-shadow: none; text-decoration: none;
-    background: none; border: 0 solid transparent; border-image: url(../ghl/apply-545.webp) 0 48 0 48 fill / 0 19.5px 0 19.5px / 9.75px 0 13.8px 0 stretch;
-    color: #fff; font: 700 17px/1 'TQ H2 Syncopate', 'TQ H1 Syncopate', 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); }
-  #signup .tq-ghl-skel u::before { content: attr(data-t); }
-  #signup .tq-ghl-skel u::after { content: ''; flex: none; width: 20px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") center / contain no-repeat; }
 }
-@media (min-width: 1100px) and (prefers-reduced-motion: reduce) { .tq-hs [data-hl] { animation: none; color: #e7131b; } }   /* no motion: all three lit, as the round ends */
+/* ---- phones and tablets (under 1100px; owner, 20 Dec 2026: "вот это сделаем первым экраном ... все анимации и
+   материалы в том числе бекграунд волны оставь", a "Become a partner" button under it): the steps are the first screen,
+   as tall as the window under the header, on the design's waves (the swirl's layer at the top right, the folds' at the
+   bottom left, fading into the page under them); at their foot the red glass button (the form's own, apply-545.webp)
+   goes to the glass card with the form, under them. u here: the design's px at 0.6 px on a 390 px phone, smaller on
+   short windows, at most 1.15 px (tablets). The paper card is gone here too. ---- */
+.tq-hs__cta { display: none; }
+@media (max-width: 1099.98px) {
+  #signup { --u: min(calc(var(--hw, 100vw) / 650), calc((100svh - var(--tq-hh, 60px)) / 1000), 1.15px); --cw: min(560px, calc(var(--hw, 100vw) - 32px)); --gp: clamp(18px, calc(var(--cw) * .06), 34px);
+    --tq-hh: 64px; margin-top: -24px; padding-left: 16px !important; padding-right: 16px !important; }   /* right under the header (its 24 px under it in the flow: the bar is 80 px in the flow either way) */
+  #signup [data-hero-panel] { max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; overflow: visible !important; }
+  #signup [data-hero-field] { display: block !important; min-height: 0 !important; }
+  /* the first screen */
+  #signup .tq-hs[data-glass] { position: relative; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; max-width: calc(var(--u) * 900); margin: 0 auto;
+    min-height: calc(100svh - var(--tq-hh, 60px)); padding: calc(var(--u) * 46) 0 calc(var(--u) * 40); }
+  #signup .tq-hs[data-glass]::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: var(--hw, 100vw); transform: translateX(-50%); pointer-events: none;
+    background: url(../hero4/bg-l.webp) left bottom / auto 58% no-repeat, url(../hero5/bg-r.webp) right top / auto 92% no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
+  .tq-hw__label { display: flex; align-items: center; gap: calc(var(--u) * 22); margin: auto 0 calc(var(--u) * 64); color: #0b0b0c;
+    font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; line-height: 1.5; text-transform: uppercase; }
+  .tq-hw__h1 { font-size: calc(var(--u) * 23 * var(--h1mk, 1)); letter-spacing: .2em; }
+  .tq-hw__label span { flex: none; width: calc(var(--u) * 52); height: max(2px, calc(var(--u) * 3.4)); background: #e7131b; }
+  :lang(ar) .tq-hw__label, :lang(th) .tq-hw__label, :lang(ja) .tq-hw__label, :lang(ko) .tq-hw__label, :lang(zh) .tq-hw__label { letter-spacing: .08em; text-transform: none; }
+  :lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --h1mk: 1.3; }
+  .tq-hs__steps { gap: calc(var(--u) * 66); }
+  .tq-hs__step { grid-template-columns: calc(var(--u) * 58) minmax(0, 1fr); }
+  .tq-hs__n { margin-top: calc(var(--u) * 6); font-size: calc(var(--u) * 23); }
+  .tq-hs__t { font-size: calc(var(--u) * 48 * var(--hsm, .76)); line-height: 1.22; overflow-wrap: anywhere; }
+  .tq-hs__t .tq-hs__pill { font-size: calc(var(--u) * 40 * var(--hsm, .76) * var(--pm, 1)); white-space: nowrap; max-width: 100%; }
+  .tq-hs__t--1 { margin-top: 0; row-gap: calc(var(--u) * 18); }
+  #signup .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * (6 + 24 * var(--hsm, .76))); }   /* by its words' first line, under the big figure's taller line (half the words' size lower) */
+  :lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --hsm: .82; }
+  :lang(uk) #signup { --pm: .84; }   /* the pill's words on one line, in the window's width (measured at 320 and 360 px) */
+  :lang(vi) #signup, :lang(id) #signup { --pm: .92; }
+  /* the button: as the form's (its red glass, Syncopate, the arrow), the window's width */
+  #signup .tq-hs__cta { display: flex; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; width: 100%; max-width: 560px; height: clamp(56px, calc(var(--u) * 102), 76px); margin: auto auto 0; padding: 0 22px;
+    border: 0 solid transparent; border-image: url(../ghl/apply-545.webp) 0 48 0 48 fill / 0 19px 0 19px / 9.5px 0 13.4px 0 stretch;
+    color: #fff; font: 700 clamp(12px, calc(var(--u) * 25), 19px)/1.15 'TQ H2 Syncopate', 'TQ H1 Syncopate', var(--h2f), 'Inter', sans-serif; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; text-align: center; text-decoration: none; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); -webkit-tap-highlight-color: transparent; }
+  #signup .tq-hs__cta::after { content: ''; flex: none; width: 18px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") no-repeat center / contain; }
+  [dir="rtl"] #signup .tq-hs__cta::after { transform: scaleX(-1); }
+  #signup .tq-hs__cta:active { transform: translateY(1px); }
+  :lang(ar) #signup .tq-hs__cta, :lang(th) #signup .tq-hs__cta, :lang(ja) #signup .tq-hs__cta, :lang(ko) #signup .tq-hs__cta, :lang(zh) #signup .tq-hs__cta { letter-spacing: .02em; text-transform: none; font-size: clamp(14px, calc(var(--u) * 28), 21px); }
+  /* the glass card under the first screen */
+  #signup [data-hero-stage] { max-width: var(--cw); margin: 28px auto 0; scroll-margin-top: calc(var(--tq-hh, 60px) + 12px); }
+  #signup form[data-agreement] { min-height: 0 !important; }
+}
+@media (max-width: 640px) {
+  #signup { --tq-hh: 56px; }
+  /* the round language button (fixed, bottom right, 58 px, 16 px from the edge) would lie on the button: it stands above it */
+  #signup .tq-hs[data-glass] { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .tq-hs [data-hl] { animation: none; color: #e7131b; } }   /* no motion: all three lit, as the round ends */
