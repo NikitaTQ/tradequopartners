@@ -8,7 +8,8 @@ where the CSS sets capitals). Two files per face, both in site/assets/fonts/h1/:
   <face>.woff2      the H1s (class tq-h1) — small, preloaded on every page;
   <face>-h2.woff2   the section headings (class tq-h2) — loaded when one is drawn.
 The headings are found in the templates (tools/i18n/*.html, partials, site/404.html) by their class (on a heading, or
-on any element that is drawn in a heading face, like the IB Tools hero's caption list); their text is
+on any element that is drawn in a heading face, like the IB Tools hero's caption list; class tq-hface puts an element's
+text in the H2 file too, like the home page's three steps); their text is
 the strings of each language (English where a translation is missing) plus any literal text in the markup.
 Run this again whenever a heading changes in any language: it fetches the subsets anew and stops if a face lacks
 a letter.
@@ -94,6 +95,8 @@ def main():
     for stem, (family, weight, langs, caps) in FACES.items():
         for cls, name in (('tq-h1', stem + '.woff2'), ('tq-h2', stem + '-h2.woff2')):
             text = ''.join(text_of(cls, l) for l in langs)
+            if cls == 'tq-h2':   # the H2 file also draws anything set in the heading face by class tq-hface (the home steps)
+                text += ''.join(text_of('tq-hface', l) for l in langs)
             if caps:
                 text = text.upper() + ('İ' if 'tr' in langs else '')   # CSS capitalises a Turkish i as İ
             # always the digits and a few signs as well: CSS sizes some headings in `ch` (the width of "0"), which falls
