@@ -92,15 +92,13 @@ fill = laplace_fill(small, msmall)
 fill = np.asarray(Image.fromarray(np.clip(fill, 0, 255).astype(np.uint8)).resize((WW, HH), Image.BICUBIC)).astype(np.float64)
 feather = np.asarray(Image.fromarray(cmask.astype(np.uint8) * 255).filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(6))).astype(np.float64)[..., None] / 255
 wide = wide * (1 - feather) + fill * feather
-# 4. its outer edges and bottom faded to the page's white, its near-white (246-253) made pure white (no faint box)
+# 4. its outer edges and bottom faded to the page's white (the silk's own soft greys kept, as the design)
 yy, xx = np.mgrid[0:HH, 0:WW]
 fx = np.clip(np.minimum(xx, WW - 1 - xx) / 140.0, 0, 1)
 fy = np.clip((HH - 1 - yy) / 70.0, 0, 1)
 t = (fx * fy)[..., None]
 t = t * t * (3 - 2 * t)
 wide = wide * t + 255.0 * (1 - t)
-w_ = np.clip((wide.min(2) - 246.0) / 7.0, 0, 1)[..., None]
-wide = wide * (1 - w_) + 255.0 * w_
 os.makedirs(OUT, exist_ok=True)
 Image.fromarray(np.clip(wide + 0.5, 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'bg.webp'), 'WEBP', quality=86, method=6)
 

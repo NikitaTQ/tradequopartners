@@ -1593,18 +1593,20 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup { --u: calc(min(100vw, 1440px) / 1774); --cw: max(400px, calc(var(--u) * 640)); --gp: calc(var(--cw) * .095); padding-left: 0 !important; padding-right: 0 !important; }
   #signup [data-paper] { display: none !important; }
   #signup [data-hero-intro] p[data-sub2] { display: none !important; }   /* no line under the H1 here (owner, 18 December 2026): the ribbons and the form come up */
-  #signup { padding-top: 4px !important; }
-  #signup [data-hero-panel] { max-width: 1440px !important; margin-top: 4px !important; border-radius: 0 !important; overflow: visible !important;
-    padding: 4px calc(var(--u) * 45) calc(var(--u) * 58) calc(var(--u) * 70) !important;
+  #signup { padding-top: 0 !important; }
+  /* the page's H1 stays for search and screen readers, not shown: the first screen is the design's picture, as given (owner, 18 Dec 2026) */
+  #signup [data-hero-intro] { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; margin: 0 !important; padding: 0 !important; }
+  #signup [data-hero-panel] { max-width: 1440px !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: calc(var(--u) * 887);
+    padding: calc(var(--u) * 44) calc(var(--u) * 45) calc(var(--u) * 40) calc(var(--u) * 70) !important;
     background: none !important; }   /* the design's white waves (tools/hero4/make.py), laid in its own units: the page's card lies where its card was */
   #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
   /* the design's white waves (tools/hero4/make.py: 2974 px, the design's 1774 in the middle and 600 more either side), as
-     wide as the screen: the middle laid in the panel's own units, so the page's card lies right over the design's card's
-     place, and moved up with the card (right under the H1, the form above the fold); it fades in from the white at the top */
+     wide as the screen; the panel is the design's box (1774 x 887 of its px), so its picture, words and card lie where the
+     design has them and the page's card lies right over the design's card's place */
   #signup [data-hero-panel]::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
-    background: linear-gradient(#fff, rgba(255, 255, 255, 0)) top / 100% 56px no-repeat, url(../hero4/bg.webp) center calc(4px - var(--u) * 44) / calc(var(--u) * 2974) auto no-repeat; }
+    background: url(../hero4/bg.webp) center 0 / calc(var(--u) * 2974) auto no-repeat; }
   #signup [data-hero-field] { z-index: 1; }
-  #signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: calc(var(--u) * 30); align-items: center; min-height: 0 !important; }
+  #signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: calc(var(--u) * 30); align-items: start; min-height: 0 !important; }
   #signup [data-hero-stage] { width: 100% !important; transform: none !important; }
   #signup .tq-hs[data-glass] { display: block; align-self: start; margin-top: calc(var(--u) * 157); }   /* where the design has it, against its card */
   [dir="rtl"] #signup [data-hero-field] { direction: ltr; }   /* the card stays on the right, over its place in the background */
@@ -1640,11 +1642,11 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   @keyframes tqHsGlow3 { 0%, 18.57% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 21.43%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
 
   /* the glass card */
-  #signup form[data-agreement] { padding: 0 var(--gp) 40px !important; gap: 0 !important; border-radius: 53px !important; background: none !important;
+  #signup form[data-agreement] { min-height: calc(var(--u) * 785); padding: 0 var(--gp) 40px !important; gap: 0 !important; border-radius: 53px !important; background: none !important;
     border: 0 solid transparent; border-image: url(../glasscard/card.webp) 120 112 224 112 fill / 60px 56px 112px 56px stretch !important;   /* not the border shorthand with !important: it would reset border-image */
     box-shadow: 0 3px 4px -1px rgba(20, 20, 24, .22), 0 16px 26px -12px rgba(20, 20, 24, .32), 0 34px 60px -28px rgba(20, 20, 24, .3), 0 0 40px rgba(20, 20, 24, .05) !important; }
   #signup .tq-gcard__title[data-glass] { display: block; margin: 31px 0 21px; color: #0b0b0c; font-size: calc(var(--cw) * .0723); line-height: 1.143; letter-spacing: .035em; padding-inline-start: 0; text-wrap: balance; }
-  #signup .tq-gcard__brand[data-glass] { display: flex; justify-content: center; order: 4; margin: 10px 0 0; }
+  #signup .tq-gcard__brand[data-glass] { display: flex; justify-content: center; order: 4; margin: auto 0 0; padding-top: 10px; }   /* at the card's foot: the card is the design's card's size */
   .tq-gcard__brand img { display: block; width: auto; height: 22px; }
   #signup [data-ghl-box] iframe { mix-blend-mode: normal !important; border-radius: 0 !important; }   /* the form is see-through on the glass */
   /* the room's placeholders while the CRM's form loads: the glass card's fields and red button */
