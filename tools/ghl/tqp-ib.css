@@ -20,60 +20,87 @@ body, input, textarea, select, button, label, p, span, div { font-family: 'TQ In
 #_builder-form, .form-builder--wrap { padding: 26px 0 36px !important; margin: 0 !important; max-width: none !important; width: 100% !important; }
 
 /* rows: GHL's own spacing off; 22px under every field (put on the fields, so hidden UTM fields add none) */
-.form-builder--item, .form-field-wrapper, .field-container { margin: 0 !important; padding: 0 !important; }
+#_builder-form#_builder-form .form-builder--item, #_builder-form#_builder-form .form-field-wrapper, #_builder-form#_builder-form .field-container { margin: 0 !important; padding: 0 !important; }
 
-/* labels: "Full name", "Email address", "Phone number" */
-label, .label-alignment, .field-label {
-  display: block !important; margin: 0 0 10px !important; padding: 0 !important;
-  color: #0b0b0c !important; font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: -.01em !important;
+/* labels: "Full name", "Email address", "Phone number" ("#_builder-form#_builder-form" outranks GHL's own rules) */
+#_builder-form#_builder-form label, #_builder-form#_builder-form .label-alignment {
+  display: block !important; margin: 0 0 10px !important; padding: 0 !important; float: none !important; width: auto !important;
+  color: #0b0b0c !important; font-size: 16px !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -.01em !important;
 }
-label .required, .field-label .required { display: none !important; }   /* no asterisks, as the design (the fields stay required) */
+#_builder-form#_builder-form label > span, #_builder-form label .required, #_builder-form label sup { display: none !important; }   /* the "*" after a name: hidden as in the design (the fields stay required) */
+#_builder-form label::before, #_builder-form label::after { content: none !important; }
 
-/* fields: white glass, a thin grey rim, 12px corners, 54px tall */
-input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input:not([type]), textarea, select,
-.vue-tel-input {
+/* fields: light glass, a grey rim, a white inner edge, 12px corners, 54px tall; words start 50px in, after the icon */
+#_builder-form .email-input, #_builder-form .email-input-wrapper, #_builder-form .phone-input, #_builder-form .flex-col { position: relative; width: 100% !important; }
+#_builder-form#_builder-form input.form-control, #_builder-form#_builder-form input[type="email"], #_builder-form#_builder-form input[type="tel"],
+#_builder-form#_builder-form input[type="number"], #_builder-form#_builder-form textarea {
   box-sizing: border-box !important; width: 100% !important; max-width: none !important; height: 54px !important; margin: 0 0 22px !important;
-  padding: 0 18px !important;
-  color: #0b0b0c !important; font-size: 16.5px !important; font-weight: 400 !important;
-  border: 1px solid #c8cbd1 !important; border-radius: 12px !important;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(248, 249, 251, .82) 100%) !important;
-  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(18, 22, 30, .04) !important;
+  padding: 0 16px 0 49px !important; text-indent: 0 !important;
+  color: #0b0b0c !important; font-size: 16.5px !important; font-weight: 400 !important; line-height: 52px !important;
+  border: 1px solid #ababae !important; border-bottom-color: #9c9ca0 !important; border-radius: 12px !important;
+  background-color: #f9f9fa !important; background-repeat: no-repeat !important; background-position: 17px 50% !important; background-size: 20px 20px !important;
+  box-shadow: inset 0 1px 0 #fff, inset 1px 0 0 #fff, inset 0 -1px 0 #ececee, 0 1px 1px rgba(18, 22, 30, .05) !important;
   caret-color: #e7131b; transition: border-color .2s, box-shadow .2s;
 }
-textarea { height: auto !important; min-height: 112px; padding: 14px 18px !important; }
-input::placeholder, textarea::placeholder { color: #33363c !important; opacity: 1 !important; }
-input:focus, textarea:focus, select:focus, .vue-tel-input:focus-within {
+#_builder-form#_builder-form textarea { height: auto !important; min-height: 112px; padding: 14px 16px !important; line-height: 1.4 !important; }
+#_builder-form#_builder-form input::placeholder, #_builder-form#_builder-form textarea::placeholder { color: #2a2b2f !important; opacity: 1 !important; font-size: 16.5px !important; }
+#_builder-form#_builder-form input:hover, #_builder-form#_builder-form textarea:hover { border-color: #8f8f94 !important; }
+#_builder-form#_builder-form input:focus, #_builder-form#_builder-form textarea:focus {
   outline: 0 !important; border-color: #e7131b !important;
-  box-shadow: 0 0 0 3px rgba(231, 19, 27, .16), inset 0 1px 0 #fff !important;
+  box-shadow: 0 0 0 3px rgba(231, 19, 27, .14), inset 0 1px 0 #fff !important;
 }
-input:-webkit-autofill { -webkit-text-fill-color: #0b0b0c !important; -webkit-box-shadow: 0 0 0 1000px #fff inset !important; }
+#_builder-form input:-webkit-autofill { -webkit-text-fill-color: #0b0b0c !important; -webkit-box-shadow: 0 0 0 1000px #f9f9fa inset !important; }
 
-/* the icons: a person in the name field, an envelope in the email field (drawn here, 18px, before the words) */
-input[name*="name"], input[type="email"], input[name*="email"] {
-  padding-left: 50px !important; background-repeat: no-repeat !important; background-position: 17px 50%, 0 0 !important; background-size: 20px 20px, 100% 100% !important;
+/* the icons: a person in the name field, an envelope in the email field (GHL's own icon is hidden) */
+#_builder-form#_builder-form input[name="full_name"], #_builder-form#_builder-form input[name="first_name"], #_builder-form#_builder-form input[name="name"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5'/%3E%3C/svg%3E") !important;
 }
-input[name*="name"] {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(248, 249, 251, .82) 100%) !important;
+#_builder-form#_builder-form input[type="email"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Cpath d='m3.8 6.5 8.2 6.2 8.2-6.2'/%3E%3C/svg%3E") !important;
 }
-input[type="email"], input[name*="email"] {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3.5 6.5 12 13l8.5-6.5'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(248, 249, 251, .82) 100%) !important;
-}
+/* GHL puts "padding-left: 35px !important" on the email field itself while its icon is on; nothing outranks that,
+   so the words get the rest of the room from text-indent (35 + 14 + the rim = 50, as the other fields) */
+#_builder-form#_builder-form input[type="email"][style*="padding-left"] { text-indent: 14px !important; }
+#_builder-form .input-icon, #_builder-form .email-input-wrapper > svg, #_builder-form .form-builder--item i[class*="fa-"] { display: none !important; }
 
-/* the phone: the country's flag and code, a small arrow, a thin line, then the number (GHL draws it with one of two
-   libraries; both are covered) */
-.vue-tel-input { display: flex !important; align-items: center !important; padding: 0 !important; overflow: visible !important; }
-.vue-tel-input input, .vue-tel-input .vti__input { flex: 1 !important; width: auto !important; height: 100% !important; margin: 0 !important; border: 0 !important; border-radius: 0 12px 12px 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 16px !important; }
-.vti__dropdown { display: flex !important; align-items: center !important; height: 100% !important; padding: 0 12px 0 16px !important; border-right: 1px solid #d3d6dc !important; border-radius: 12px 0 0 12px !important; background: transparent !important; }
-.vti__dropdown:hover, .vti__dropdown.open { background: rgba(0, 0, 0, .03) !important; }
-.vti__selection { display: flex !important; align-items: center !important; gap: 6px; font-size: 16px !important; color: #0b0b0c !important; }
-.iti { width: 100% !important; }
-.iti__selected-flag { padding: 0 12px 0 16px !important; border-right: 1px solid #d3d6dc !important; border-radius: 12px 0 0 12px !important; background: transparent !important; }
-.iti__selected-dial-code { margin-left: 8px !important; color: #0b0b0c !important; font-size: 16px !important; }
-.iti--separate-dial-code input[type="tel"], .iti input[type="tel"] { padding-left: 124px !important; }
-.vti__dropdown-list, .iti__country-list, ul[role="listbox"] {
-  background: #fff !important; border: 1px solid #d3d6dc !important; border-radius: 12px !important;
+/* the phone: the flag, "+971" and a small arrow, a thin line, then the number. The code is the one GHL marks as chosen
+   in its (hidden) country list, shown in place; while the list is open it is in the list. */
+#_builder-form#_builder-form .iti { position: relative !important; display: block !important; width: 100% !important; margin: 0 0 22px !important; }
+#_builder-form#_builder-form .iti input[type="tel"] { margin: 0 !important; padding-left: 129px !important; }
+#_builder-form#_builder-form .iti__flag-container {
+  position: absolute !important; top: 0 !important; bottom: 0 !important; left: 0 !important; right: auto !important;
+  height: auto !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; z-index: 2;
+}
+#_builder-form#_builder-form .iti__selected-flag {
+  position: relative !important; display: flex !important; align-items: center !important; box-sizing: border-box !important;
+  width: 117px !important; height: 100% !important; margin: 0 !important; padding: 0 0 0 18px !important;
+  border: 0 !important; border-radius: 12px 0 0 12px !important; background: transparent !important; box-shadow: none !important; outline: 0 !important; cursor: pointer;
+}
+#_builder-form#_builder-form .iti__selected-flag:hover, #_builder-form#_builder-form .iti__selected-flag:focus-visible { background: rgba(0, 0, 0, .035) !important; }
+#_builder-form .iti__selected-flag::after { content: ''; position: absolute; right: 0; top: 15px; bottom: 15px; width: 1px; background: #b9b9bc; }
+#_builder-form .iti__selected-flag .iti__flag { transform: scale(1.1); transform-origin: 0 50%; border-radius: 2px; }
+#_builder-form#_builder-form .iti__arrow { display: none !important; }
+#_builder-form#_builder-form .iti__country-list.iti__hide {
+  display: block !important; position: absolute !important; top: 0 !important; left: 0 !important; z-index: 1;
+  width: 117px !important; height: 100% !important; max-height: none !important; margin: 0 !important; padding: 0 !important;
+  overflow: hidden !important; visibility: hidden !important; pointer-events: none !important;
+  background: none !important; border: 0 !important; box-shadow: none !important;
+}
+#_builder-form#_builder-form .iti__country-list.iti__hide > :not(.iti__active) { display: none !important; }
+#_builder-form#_builder-form .iti__country-list.iti__hide > .iti__active { display: block !important; margin: 0 !important; padding: 0 !important; background: none !important; }
+#_builder-form#_builder-form .iti__country-list.iti__hide > .iti__active > :not(.iti__dial-code) { display: none !important; }
+#_builder-form#_builder-form .iti__country-list.iti__hide .iti__active .iti__dial-code {
+  visibility: visible !important; position: absolute !important; left: 48px; top: 50%; transform: translateY(-50%);
+  display: flex !important; align-items: center; gap: 7px; margin: 0 !important;
+  color: #0b0b0c !important; font-size: 16.5px !important; font-weight: 400 !important; line-height: 1 !important; white-space: nowrap;
+}
+#_builder-form .iti__country-list.iti__hide .iti__active .iti__dial-code::after {
+  content: ''; flex: none; width: 12px; height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230b0b0c' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.8 4.5 4.4 4.5-4.4'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+/* the list while open */
+#_builder-form#_builder-form .iti__country-list:not(.iti__hide) {
+  z-index: 5 !important; margin: 4px 0 0 !important; max-height: 260px !important; width: min(330px, calc(100vw - 4px)) !important; overflow-x: hidden !important; background: #fff !important; border: 1px solid #d3d6dc !important; border-radius: 12px !important;
   box-shadow: 0 16px 32px -12px rgba(18, 22, 30, .25) !important; color: #0b0b0c !important;
 }
 
@@ -96,7 +123,7 @@ button[type="submit"], form button:not([type="button"]), #_builder-form .btn, .b
   margin: 10px 0 0 !important; padding: 0 30px !important;
   background: none !important; box-shadow: none !important; border-radius: 0 !important; outline: 0;
   border: 0 solid transparent !important;
-  border-image: url(https://tradequopartners.com/assets/ghl/apply-828.webp) 0 60 0 58 fill / 0 30px 0 29px / 10px 10px 15px 9px stretch !important;
+  border-image: url(https://tradequopartners.com/assets/ghl/apply-828.webp?v=2) 0 60 0 58 fill / 0 30px 0 29px / 10px 10px 15px 9px stretch !important;
   color: #fff !important; font-family: 'TQ Syncopate', 'Syncopate', 'Inter', sans-serif !important; font-size: 17px !important; font-weight: 700 !important;
   letter-spacing: .07em !important; text-transform: uppercase !important; line-height: 1 !important;
   text-shadow: 0 1px 2px rgba(80, 0, 0, .35) !important; white-space: nowrap; cursor: pointer;
@@ -105,6 +132,10 @@ button[type="submit"], form button:not([type="button"]), #_builder-form .btn, .b
 button[type="submit"] *, form button:not([type="button"]) *, #_builder-form .btn *, .btn-dark *, .btn-primary *, .button-element * {
   font-family: 'TQ Syncopate', 'Syncopate', 'Inter', sans-serif !important; font-weight: 700 !important; font-size: 17px !important; color: #fff !important; line-height: 1 !important;
 }
+#_builder-form .form-builder--btn-submit > div { display: block !important; width: 100% !important; }
+#_builder-form .button-element p { margin: 0 !important; }
+#_builder-form#_builder-form .button-element .button-content, #_builder-form#_builder-form .button-element .button-text {
+  display: block !important; flex: 0 0 auto !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }   /* the words only as wide as they are, so the arrow sits right after them */
 button[type="submit"]::after, form button:not([type="button"])::after, #_builder-form .btn::after, .btn-dark::after, .btn-primary::after, .button-element::after {
   content: ''; flex: none; width: 20px; height: 14px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") center / contain no-repeat;
