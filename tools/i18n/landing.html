@@ -156,7 +156,7 @@ m.remove();}catch(e){}sc.remove();})();</script>{{hero.sub}}</p>
                  (the CRM's) sets the iframe's height to its form. The iframe is laid on the card with multiply (owner's wish):
                  the form's white body takes the card's paper colour under it, its words, envelope and seal stay as drawn. -->
             <div data-ghl-box="" style="position:relative; height:393px; overflow:hidden; transition:height .35s cubic-bezier(.2,.8,.2,1);">
-              <div class="tq-ghl-skel" aria-hidden="true"><i></i><b></b><i></i><b></b><i></i><b></b><u></u></div>
+              <div class="tq-ghl-skel" aria-hidden="true"><i data-t="Full Name"></i><b data-i="name" data-t="Enter your full name"></b><i data-t="Email"></i><b data-i="mail" data-t="your@email.com"></b><i data-t="Phone Number"></i><b data-i="tel" data-t="050 123 4567"></b><u data-t="Apply Now"></u></div>
               <iframe data-src="https://api.leadconnectorhq.com/widget/form/oATPdPZdtyA4pG1R67Oi" style="display:block; width:100%; height:1059px; border:none; border-radius:8px; mix-blend-mode:multiply; opacity:0; transition:opacity .18s ease;" id="inline-oATPdPZdtyA4pG1R67Oi" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="TQP-IB " data-height="1059" data-layout-iframe-id="inline-oATPdPZdtyA4pG1R67Oi" data-form-id="oATPdPZdtyA4pG1R67Oi" data-cookie-consent="true" data-cookie-consent-provider="auto" title="TQP-IB "></iframe>
               <script>/* the form's address carries the visit's UTM tags (30-day cookie tq_utm, then this page's address). The CRM's
    script sizes the iframe in steps while the form loads (its default, a collapse, the form's height): the card holds
@@ -169,14 +169,16 @@ new URLSearchParams(location.search).forEach(function(v,k){if(/^utm_[a-z]+$/.tes
 var CUT_T=26,CUT_B=matchMedia('(min-width: 1100px)').matches?16:36;
 var last=0;try{last=+localStorage.getItem(K)||0;}catch(e){}box.style.height=((last>200&&last<2000?last:455)-CUT_T-CUT_B)+'px';
 var ready=false,loaded=false,moved=false,h0=0,t=0,sk=box.querySelector('.tq-ghl-skel');
-/* desktops' glass card: the form is shown from the start, over its placeholders (site.css puts them under it, where its fields
-   come): the CRM's page appears the moment it paints (its form comes drawn in its HTML), not once its scripts have run and
-   sent its height; the placeholders go when it has. Phones and tablets keep the fade-in as before. */
-var instant=matchMedia('(min-width: 1100px)').matches;if(instant){f.style.transition='none';f.style.opacity='1';}
+/* the form is shown once its page has loaded whole (its styles, its fonts, its button's picture: all come with its first
+   drawing), in one short fade, never while the CRM's page is still drawing it (shown from its first paint it changed two
+   or three times on screen: owner, 19 Dec 2026). Meanwhile its placeholders stand in its place; on desktops' glass card they
+   are a copy of the form itself (its labels, the words in its fields, the flag and code, the red glass button: site.css),
+   so the fade from one to the other hardly shows. If its height comes but its page's load does not, 900 ms after. */
+var instant=false,mt=0;f.style.transition='opacity .22s ease';
 f.style.marginTop=-CUT_T+'px';
 var fit=function(){var h=f.offsetHeight;if(h<200||(!moved&&h===h0))return;box.style.height=(h-CUT_T-CUT_B)+'px';};   /* not to the iframe's starting height (the embed's default, 1059): only to one the CRM has given */   /* the form's own empty room above its first field and under its button (with its card's shadowed edge) is cut off (on desktops' glass card 20px is kept under the button, for its glow): the fields and the perks under them sit closer */
-var show=function(){if(ready)return;ready=true;f.style.opacity='1';if(sk){if(instant)sk.remove();else sk.style.opacity='0';}fit();try{localStorage.setItem(K,f.offsetHeight);}catch(e){}if(!instant)setTimeout(function(){if(sk)sk.remove();},300);};
-var settle=function(){clearTimeout(t);t=setTimeout(function(){if((loaded||moved)&&f.offsetHeight>=200)show();},60);};
+var show=function(){if(ready)return;ready=true;fit();f.style.opacity='1';if(sk){sk.style.transition='opacity .22s ease';sk.style.opacity='0';}try{localStorage.setItem(K,f.offsetHeight);}catch(e){}setTimeout(function(){if(sk)sk.remove();},300);};
+var settle=function(){clearTimeout(t);t=setTimeout(function(){if(f.offsetHeight<200)return;if(loaded)show();else if(moved&&!mt)mt=setTimeout(show,900);},60);};
 if(window.ResizeObserver)new ResizeObserver(function(){var h=f.offsetHeight;if(!h0)h0=h;else if(h!==h0)moved=true;if(ready)fit();else settle();}).observe(f);
 f.addEventListener('load',function(){loaded=true;settle();try{document.documentElement.setAttribute('data-ghl-loaded','');window.dispatchEvent(new Event('tq:ghl'));}catch(e){}});
 setTimeout(show,4000);
