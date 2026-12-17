@@ -1596,9 +1596,14 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup { padding-top: 4px !important; }
   #signup [data-hero-panel] { max-width: 1440px !important; margin-top: 4px !important; border-radius: 0 !important; overflow: visible !important;
     padding: 4px calc(var(--u) * 45) calc(var(--u) * 58) calc(var(--u) * 70) !important;
-    background: #fff url(../hero4/bg.webp) center calc(4px - var(--u) * 44) / 100% auto no-repeat !important; }   /* the card right under the H1 (the form above the fold), the picture moved up with it */   /* the design's white waves (tools/hero4/make.py), laid in its own units: the page's card lies where its card was */
+    background: none !important; }   /* the design's white waves (tools/hero4/make.py), laid in its own units: the page's card lies where its card was */
   #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
-  #signup [data-hero-panel]::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 56px; background: linear-gradient(#fff, rgba(255, 255, 255, 0)); pointer-events: none; }   /* the picture, moved up, fades in from the white over the H1 */
+  /* the design's white waves (tools/hero4/make.py: 2974 px, the design's 1774 in the middle and 600 more either side), as
+     wide as the screen: the middle laid in the panel's own units, so the page's card lies right over the design's card's
+     place, and moved up with the card (right under the H1, the form above the fold); it fades in from the white at the top */
+  #signup [data-hero-panel]::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
+    background: linear-gradient(#fff, rgba(255, 255, 255, 0)) top / 100% 56px no-repeat, url(../hero4/bg.webp) center calc(4px - var(--u) * 44) / calc(var(--u) * 2974) auto no-repeat; }
+  #signup [data-hero-field] { z-index: 1; }
   #signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: calc(var(--u) * 30); align-items: center; min-height: 0 !important; }
   #signup [data-hero-stage] { width: 100% !important; transform: none !important; }
   #signup .tq-hs[data-glass] { display: block; align-self: start; margin-top: calc(var(--u) * 157); }   /* where the design has it, against its card */
@@ -1624,15 +1629,15 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-hs__pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 20); height: calc(var(--u) * 77); padding: 0 calc(var(--u) * 27) 0 calc(var(--u) * 32); font-size: calc(var(--u) * 40); line-height: 1;
     border: 0 solid transparent; border-image: url(../hero4/pill.webp) 0 120 0 118 fill / 0 calc(var(--u) * 60) 0 calc(var(--u) * 59) / calc(var(--u) * 11) calc(var(--u) * 15) calc(var(--u) * 24) calc(var(--u) * 14) stretch; }
   .tq-hs__link { flex: none; width: calc(var(--u) * 44); height: calc(var(--u) * 44); }
-  /* red, one after another, and they stay: the link icon (0.4 s), the lit word of step 02 (1.6 s), the figure of step 03
-     (2.8 s); all three held about 10 s, then they go out together and it starts again (a 13 s round; owner, 18 Dec 2026) */
-  .tq-hs [data-hl] { animation: 13s ease-in-out infinite; }
+  /* red, one after another, and they stay: the link icon at 1 s, the lit word of step 02 at 2 s, the figure of step 03 at
+     3 s; all three held 10 s (to 13 s), then they go out together and it starts again (a 14 s round; owner, 18 Dec 2026) */
+  .tq-hs [data-hl] { animation: 14s ease-in-out infinite; }
   .tq-hs svg[data-hl="1"] { animation-name: tqHsGlow1; }
   .tq-hs [data-hl="2"] { animation-name: tqHsGlow2; }
   .tq-hs [data-hl="3"] { animation-name: tqHsGlow3; }
-  @keyframes tqHsGlow1 { 0%, 3% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } 6.2%, 93.8% { color: #e7131b; filter: drop-shadow(0 0 6px rgba(231, 19, 27, .55)); } 98.5%, 100% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } }
-  @keyframes tqHsGlow2 { 0%, 12.3% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 15.4%, 93.8% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 98.5%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
-  @keyframes tqHsGlow3 { 0%, 21.5% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 24.6%, 93.8% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 98.5%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
+  @keyframes tqHsGlow1 { 0%, 4.29% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } 7.14%, 92.86% { color: #e7131b; filter: drop-shadow(0 0 6px rgba(231, 19, 27, .55)); } 97.14%, 100% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } }
+  @keyframes tqHsGlow2 { 0%, 11.43% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 14.29%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
+  @keyframes tqHsGlow3 { 0%, 18.57% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 21.43%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
 
   /* the glass card */
   #signup form[data-agreement] { padding: 0 var(--gp) 40px !important; gap: 0 !important; border-radius: 53px !important; background: none !important;
@@ -1643,7 +1648,9 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-gcard__brand img { display: block; width: auto; height: 22px; }
   #signup [data-ghl-box] iframe { mix-blend-mode: normal !important; border-radius: 0 !important; }   /* the form is see-through on the glass */
   /* the room's placeholders while the CRM's form loads: the glass card's fields and red button */
-  #signup .tq-ghl-skel { gap: 0; padding: 0; }
+  #signup [data-ghl-box] iframe { position: relative; z-index: 1; }   /* the form over its placeholders (see the loader in landing.html) */
+  #signup .tq-ghl-skel { z-index: 0; gap: 0; padding: 0; }
+  #signup .tq-ghl-skel i { visibility: hidden; }
   #signup .tq-ghl-skel i { width: 32%; height: 12px; margin: 4px 0 14px; border-radius: 3px; background-color: #dcdcdf; }
   #signup .tq-ghl-skel b { height: 54px; margin-bottom: 22px; box-sizing: border-box; border: 1px solid #ababae; border-radius: 12px; background-color: #f9f9fa; box-shadow: inset 0 1px 0 #fff; }
   #signup .tq-ghl-skel u { height: 65px; margin-top: 10px; border-radius: 20px; background: linear-gradient(180deg, #e13a3a, #a8100f 55%, #c81c18); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 8px 18px -8px rgba(160,10,10,.6); }

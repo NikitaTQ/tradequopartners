@@ -1325,9 +1325,11 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 #signup { padding-top: 4px !important; }
 #signup [data-hero-panel] { max-width: 1440px !important; margin-top: 4px !important; border-radius: 0 !important; overflow: visible !important;
     padding: 4px calc(var(--u) * 45) calc(var(--u) * 58) calc(var(--u) * 70) !important;
-    background: #fff url(../assets/hero4/bg.webp?v=58ef09608d) center calc(4px - var(--u) * 44) / 100% auto no-repeat !important; }
+    background: none !important; }
 #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
-#signup [data-hero-panel]::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 56px; background: linear-gradient(#fff, rgba(255, 255, 255, 0)); pointer-events: none; }
+#signup [data-hero-panel]::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
+    background: linear-gradient(#fff, rgba(255, 255, 255, 0)) top / 100% 56px no-repeat, url(../assets/hero4/bg.webp?v=81373efc2e) center calc(4px - var(--u) * 44) / calc(var(--u) * 2974) auto no-repeat; }
+#signup [data-hero-field] { z-index: 1; }
 #signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: calc(var(--u) * 30); align-items: center; min-height: 0 !important; }
 #signup [data-hero-stage] { width: 100% !important; transform: none !important; }
 #signup .tq-hs[data-glass] { display: block; align-self: start; margin-top: calc(var(--u) * 157); }
@@ -1351,13 +1353,13 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tq-hs__pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 20); height: calc(var(--u) * 77); padding: 0 calc(var(--u) * 27) 0 calc(var(--u) * 32); font-size: calc(var(--u) * 40); line-height: 1;
     border: 0 solid transparent; border-image: url(../assets/hero4/pill.webp?v=07d3d2a3d4) 0 120 0 118 fill / 0 calc(var(--u) * 60) 0 calc(var(--u) * 59) / calc(var(--u) * 11) calc(var(--u) * 15) calc(var(--u) * 24) calc(var(--u) * 14) stretch; }
 .tq-hs__link { flex: none; width: calc(var(--u) * 44); height: calc(var(--u) * 44); }
-.tq-hs [data-hl] { animation: 13s ease-in-out infinite; }
+.tq-hs [data-hl] { animation: 14s ease-in-out infinite; }
 .tq-hs svg[data-hl="1"] { animation-name: tqHsGlow1; }
 .tq-hs [data-hl="2"] { animation-name: tqHsGlow2; }
 .tq-hs [data-hl="3"] { animation-name: tqHsGlow3; }
-@keyframes tqHsGlow1 { 0%, 3% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } 6.2%, 93.8% { color: #e7131b; filter: drop-shadow(0 0 6px rgba(231, 19, 27, .55)); } 98.5%, 100% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } }
-@keyframes tqHsGlow2 { 0%, 12.3% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 15.4%, 93.8% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 98.5%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
-@keyframes tqHsGlow3 { 0%, 21.5% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 24.6%, 93.8% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 98.5%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
+@keyframes tqHsGlow1 { 0%, 4.29% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } 7.14%, 92.86% { color: #e7131b; filter: drop-shadow(0 0 6px rgba(231, 19, 27, .55)); } 97.14%, 100% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } }
+@keyframes tqHsGlow2 { 0%, 11.43% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 14.29%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
+@keyframes tqHsGlow3 { 0%, 18.57% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 21.43%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
 #signup form[data-agreement] { padding: 0 var(--gp) 40px !important; gap: 0 !important; border-radius: 53px !important; background: none !important;
     border: 0 solid transparent; border-image: url(../assets/glasscard/card.webp?v=30d2a4ab9f) 120 112 224 112 fill / 60px 56px 112px 56px stretch !important;   
     box-shadow: 0 3px 4px -1px rgba(20, 20, 24, .22), 0 16px 26px -12px rgba(20, 20, 24, .32), 0 34px 60px -28px rgba(20, 20, 24, .3), 0 0 40px rgba(20, 20, 24, .05) !important; }
@@ -1365,7 +1367,9 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 #signup .tq-gcard__brand[data-glass] { display: flex; justify-content: center; order: 4; margin: 10px 0 0; }
 .tq-gcard__brand img { display: block; width: auto; height: 22px; }
 #signup [data-ghl-box] iframe { mix-blend-mode: normal !important; border-radius: 0 !important; }
-#signup .tq-ghl-skel { gap: 0; padding: 0; }
+#signup [data-ghl-box] iframe { position: relative; z-index: 1; }
+#signup .tq-ghl-skel { z-index: 0; gap: 0; padding: 0; }
+#signup .tq-ghl-skel i { visibility: hidden; }
 #signup .tq-ghl-skel i { width: 32%; height: 12px; margin: 4px 0 14px; border-radius: 3px; background-color: #dcdcdf; }
 #signup .tq-ghl-skel b { height: 54px; margin-bottom: 22px; box-sizing: border-box; border: 1px solid #ababae; border-radius: 12px; background-color: #f9f9fa; box-shadow: inset 0 1px 0 #fff; }
 #signup .tq-ghl-skel u { height: 65px; margin-top: 10px; border-radius: 20px; background: linear-gradient(180deg, #e13a3a, #a8100f 55%, #c81c18); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 8px 18px -8px rgba(160,10,10,.6); }
@@ -1595,9 +1599,13 @@ new URLSearchParams(location.search).forEach(function(v,k){if(/^utm_[a-z]+$/.tes
 var CUT_T=26,CUT_B=matchMedia('(min-width: 1100px)').matches?16:36;
 var last=0;try{last=+localStorage.getItem(K)||0;}catch(e){}box.style.height=((last>200&&last<2000?last:455)-CUT_T-CUT_B)+'px';
 var ready=false,loaded=false,moved=false,h0=0,t=0,sk=box.querySelector('.tq-ghl-skel');
+/* desktops' glass card: the form is shown from the start, over its placeholders (site.css puts them under it, where its fields
+   come): the CRM's page appears the moment it paints (its form comes drawn in its HTML), not once its scripts have run and
+   sent its height; the placeholders go when it has. Phones and tablets keep the fade-in as before. */
+var instant=matchMedia('(min-width: 1100px)').matches;if(instant){f.style.transition='none';f.style.opacity='1';}
 f.style.marginTop=-CUT_T+'px';
-var fit=function(){var h=f.offsetHeight;if(h<200)return;box.style.height=(h-CUT_T-CUT_B)+'px';};   /* the form's own empty room above its first field and under its button (with its card's shadowed edge) is cut off (on desktops' glass card 20px is kept under the button, for its glow): the fields and the perks under them sit closer */
-var show=function(){if(ready)return;ready=true;f.style.opacity='1';if(sk)sk.style.opacity='0';fit();try{localStorage.setItem(K,f.offsetHeight);}catch(e){}setTimeout(function(){if(sk)sk.remove();},300);};
+var fit=function(){var h=f.offsetHeight;if(h<200||(!moved&&h===h0))return;box.style.height=(h-CUT_T-CUT_B)+'px';};   /* not to the iframe's starting height (the embed's default, 1059): only to one the CRM has given */   /* the form's own empty room above its first field and under its button (with its card's shadowed edge) is cut off (on desktops' glass card 20px is kept under the button, for its glow): the fields and the perks under them sit closer */
+var show=function(){if(ready)return;ready=true;f.style.opacity='1';if(sk){if(instant)sk.remove();else sk.style.opacity='0';}fit();try{localStorage.setItem(K,f.offsetHeight);}catch(e){}if(!instant)setTimeout(function(){if(sk)sk.remove();},300);};
 var settle=function(){clearTimeout(t);t=setTimeout(function(){if((loaded||moved)&&f.offsetHeight>=200)show();},60);};
 if(window.ResizeObserver)new ResizeObserver(function(){var h=f.offsetHeight;if(!h0)h0=h;else if(h!==h0)moved=true;if(ready)fit();else settle();}).observe(f);
 f.addEventListener('load',function(){loaded=true;settle();});

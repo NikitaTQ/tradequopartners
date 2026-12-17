@@ -4,9 +4,10 @@ white silk waves, "HOW IT WORKS" and three steps in large type on the left (01 I
 LINK"; 02 THEY ENGAGE WITH THE MARKETS; 03 EARN UP TO 87% OF THE SPREAD. GET PAID DAILY.), the request card on the
 right (the page's glass card, site.css .tq-gcard). The words are the page's (18 languages); this cuts the pictures:
 
-  site/assets/hero4/bg.webp     the background: the design with the label, the steps, the pill and the card (with its
-                                rim) wiped (a harmonic fill, solved at a quarter size: the white there is even; the
-                                card's place is under the page's card), its edges faded to the page's white
+  site/assets/hero4/bg.webp     the background (2974 x 887): the design with the label, the steps, the pill and the card
+                                (with its rim) wiped (a harmonic fill, solved at a quarter size: the white there is even;
+                                the card's place is under the page's card), 600 px more either side (mirrored, below) so
+                                the waves reach the screen's corners, its outer edges and bottom faded to the page's white
   site/assets/hero4/pill.webp   the glass pill (2x), its icon and words wiped (each row blended from the glass either
                                 side), transparent round it: its shading and shadow taken as a grey veil over the
                                 design's white (254), so it sits on any light ground; the page lays it as a 9-slice
@@ -63,14 +64,30 @@ fill = laplace_fill(small, msmall)
 fill = np.asarray(Image.fromarray(np.clip(fill, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float64)
 feather = np.asarray(Image.fromarray(mask.astype(np.uint8) * 255).filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(3))).astype(np.float64)[..., None] / 255
 bg = D * (1 - feather) + fill * feather
-yy, xx = np.mgrid[0:H, 0:W]
-fx = np.clip(np.minimum(xx, W - 1 - xx) / 110.0, 0, 1)
-fy = np.clip(np.minimum(yy / 40.0, (H - 1 - yy) / 70.0), 0, 1)
+# wider than the design, so the waves reach the screen's corners on screens wider than the panel (owner, 18 December 2026):
+# MARGIN px either side. On the left the folds run on (below). On the right the ripples
+# spread from behind the card, about evenly either side of it: what lies right of the design's edge is taken from the
+# same distance left of the card's middle (x 1410), mirrored, so the ripples there match the ones left of the card.
+MARGIN = 600
+# left: the folds at the design's left edge run down to the right at about 1 px in 2 (measured between its columns 10 and
+# 60); further left they rise as much: each column out is the design's column 10 lifted along that slope
+ys = np.arange(H)
+left = np.stack([bg[np.clip(ys + int(round(0.5 * (m + 10))), 0, H - 1), 10] for m in range(MARGIN)][::-1], axis=1)
+cx = (1086 + 1734) // 2
+right = np.stack([bg[:, 2 * cx - (W + m)] for m in range(MARGIN)], axis=1)
+wide = np.concatenate([left, bg, right], axis=1)
+HH, WW = wide.shape[:2]
+yy, xx = np.mgrid[0:HH, 0:WW]
+fx = np.clip(np.minimum(xx, WW - 1 - xx) / 140.0, 0, 1)
+fy = np.clip((HH - 1 - yy) / 70.0, 0, 1)
 t = (fx * fy)[..., None]
 t = t * t * (3 - 2 * t)
-bg = bg * t + 255.0 * (1 - t)
+wide = wide * t + 255.0 * (1 - t)
+# the design's near-white (246-253) taken to the page's pure white: no faint box round the picture on wide screens
+w_ = np.clip((wide.min(2) - 246.0) / 7.0, 0, 1)[..., None]
+wide = wide * (1 - w_) + 255.0 * w_
 os.makedirs(OUT, exist_ok=True)
-Image.fromarray(np.clip(bg + 0.5, 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'bg.webp'), 'WEBP', quality=86, method=6)
+Image.fromarray(np.clip(wide + 0.5, 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'bg.webp'), 'WEBP', quality=86, method=6)
 
 # ---- the pill ------------------------------------------------------------------------------------------------------
 PX0, PY0, PX1, PY1 = 560, 288, 1028, 400                           # the pill (face 574..1013 x 299..376) and its shadow
