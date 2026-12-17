@@ -72,13 +72,18 @@ bg = laplace_fill(D, ink)
 #    reaches, is the rings' own mean. The ground below the design is white, so the rings fade into it. Then only the
 #    swirl's outer arcs and the arcs at the card's right edge keep their relief (below).
 from scipy.ndimage import map_coordinates
-CX, CY = 1554.0, 587.0
+# The band above the card (the design's top 70 rows from x 860, where its arcs fold into chevrons) and the strip above
+# the design (TOP rows, under the header) go the same way: the arcs that rise up to the right left of the card carry on
+# round the same rings over the top (owner, 19 Dec 2026: "the wave on, in that fine direction, not that mess").
+TOP = 32
+CX, CY = 1554.0, 587.0 + TOP                         # in the padded picture (TOP rows above the design)
 PADB = 200
-img = np.concatenate([bg, np.full((PADB, W, 3), 254.0)], axis=0)
+img = np.concatenate([bg[TOP:0:-1], bg, np.full((PADB, W, 3), 254.0)], axis=0)
 HP = img.shape[0]
 yy, xx = np.mgrid[0:HP, 0:W]
-hole = (xx >= 1060) & (xx <= 1756) & (yy >= 30) & (yy <= H + 110)
-R = int(np.hypot(max(CX - 1060, 1756 - CX), max(CY - 30, H + 110 - CY))) + 40
+yd = yy - TOP                                        # the design's own rows
+hole = ((xx >= 1060) & (xx <= 1756) & (yd >= 30) & (yd <= H + 110)) | ((xx >= 860) & (yd < 70))
+R = int(np.hypot(max(CX - 860, W - CX), max(CY, H + TOP + 110 - CY))) + 40
 NT = int(2 * np.pi * R)
 rr_ = np.arange(R)[:, None]
 th_ = np.linspace(-np.pi, np.pi, NT, endpoint=False)[None, :]
@@ -123,7 +128,7 @@ wv = wv * wv * (3 - 2 * wv)                         # above, left and right of i
 # pixels blurred 20 px), with no shading of the rings
 kn3 = kn[..., None]
 mu3 = np.stack([_gf(img[..., c] * kn, 20) for c in range(3)], -1) / np.maximum(_gf(kn, 20), 1e-3)[..., None]
-mu3 = np.where(kn3 > 0, mu3, 254.0)
+mu3 = np.where(kn3 > 0, mu3, np.where(yd[..., None] < 70, 240.0, 254.0))   # the top edge of the band: the arcs' own mean
 h2, w2 = HP // 2, W // 2
 from scipy.ndimage import zoom as _zoom
 muh = mu3[:h2 * 2, :w2 * 2].reshape(h2, 2, w2, 2, 3).mean((1, 3))      # half size, kept in fractions (no banding)
@@ -133,15 +138,16 @@ sheet = np.stack([_zoom(sheet[..., c], 2, order=3) for c in range(3)], -1)
 sheet = np.pad(sheet, ((0, HP - sheet.shape[0]), (0, W - sheet.shape[1]), (0, 0)), mode='edge')
 # the rings' fill itself meets what is round the place exactly (each ring starts from its own pixels there), so it is
 # kept whole along the place's edge where arcs come in (fading over ~40 px); elsewhere the smooth sheet
-em = np.clip((560.0 - yy) / 160.0, 0, 1)            # the arcs come in at the top half only (lower down, all round
+em = np.clip((560.0 - yd) / 160.0, 0, 1)            # the arcs come in at the top half only (lower down, all round
 em = em * em * (3 - 2 * em)                          # the place is smooth and the sheet meets it by itself)
 # the fan's arcs go on as relief only (the fill less its 30 px blur) on the sheet, so their band has no edge of its own
 ring_d = filled - np.stack([_gf(filled[..., c], 30) for c in range(3)], -1)
 eg = (np.exp(-dist / 40.0) * em)[..., None]
 fan = (wr * wv)[..., None]
 filled = np.where(hole[..., None], sheet + eg * (filled - sheet) + (1 - eg) * fan * ring_d, filled)
-bg = filled[:H]
-ring_below = filled[H:H + 110]          # the rings' run on below the design (x 1060..1756), fading into the white ground
+above_f = filled[:TOP]                  # the arcs run on up under the header
+bg = filled[TOP:TOP + H]
+ring_below = filled[TOP + H:TOP + H + 110]          # the rings' run on below the design (x 1060..1756), fading into the white ground
 
 # 3. the page keeps the blocks at their 1440 px size and lays the design's two halves against the screen's two edges
 #    (owner, 19 Dec 2026: the waves at the very edges, one fold bottom left and one swirl top right, and no block bigger):
@@ -153,7 +159,7 @@ ring_below = filled[H:H + 110]          # the rings' run on below the design (x 
 #    Below: BELOW rows where the folds run on down to the right (about 1 in 3 at the foot) and fade to white.
 #    Above: TOP rows, the design's top rows reflected: they lie under the header's shadow, so the ripples run on up
 #    under it with no line where the picture starts.
-BELOW, TOP, FADE = 110, 32, 36
+BELOW, FADE = 110, 36
 foot = bg[H - 1]
 xsd = np.arange(W)
 below = np.stack([foot[np.clip(np.round(xsd - k * 3.0).astype(int), 0, W - 1)] for k in range(1, BELOW + 1)], axis=0)
@@ -167,7 +173,7 @@ below = 255.0 - (255.0 - below) * (1 - tb) * hx
 # under the card's place: the rings' own run on (step 2), faded the same way
 rb = (xsd >= 1060) & (xsd <= 1756)
 below[:, rb] = 255.0 - (255.0 - ring_below[:, rb]) * (1 - tb)
-full = np.concatenate([bg[TOP:0:-1], bg, below], axis=0)
+full = np.concatenate([above_f, bg, below], axis=0)
 HH = full.shape[0]
 # the whitest path from top to bottom between x 700 and 1000 (at most 1 px across per row), then smoothed
 from scipy.ndimage import gaussian_filter, gaussian_filter1d, minimum_filter1d
