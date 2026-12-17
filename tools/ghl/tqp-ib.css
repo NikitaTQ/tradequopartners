@@ -23,15 +23,15 @@ body, input, textarea, select, button, label, p, span, div { font-family: 'TQ In
 .form-builder--item, .form-field-wrapper, .field-container { margin: 0 !important; padding: 0 !important; }
 
 /* labels: "Full name", "Email address", "Phone number" */
-label, .label-alignment, .field-label {
+label, #_builder-form label, .label-alignment, #_builder-form .label-alignment, .field-label, #_builder-form .field-label {
   display: block !important; margin: 0 0 10px !important; padding: 0 !important;
   color: #0b0b0c !important; font-size: 16px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: -.01em !important;
 }
-label .required, .field-label .required { display: none !important; }   /* no asterisks, as the design (the fields stay required) */
+label .required, #_builder-form label .required, .field-label .required, #_builder-form .field-label .required,
+label .text-danger, #_builder-form label .text-danger, label sup, #_builder-form label sup { display: none !important; }   /* no asterisks, as the design (the fields stay required) */
 
 /* fields: white glass, a thin grey rim, 12px corners, 54px tall */
-input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input:not([type]), textarea, select,
-.vue-tel-input {
+input[type="text"], #_builder-form input[type="text"], input[type="email"], #_builder-form input[type="email"], input[type="tel"], #_builder-form input[type="tel"], input[type="number"], #_builder-form input[type="number"], input:not([type]), #_builder-form input:not([type]), textarea, #_builder-form textarea, select, #_builder-form select, .vue-tel-input, #_builder-form .vue-tel-input {
   box-sizing: border-box !important; width: 100% !important; max-width: none !important; height: 54px !important; margin: 0 0 22px !important;
   padding: 0 18px !important;
   color: #0b0b0c !important; font-size: 16.5px !important; font-weight: 400 !important;
@@ -41,37 +41,37 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="number"]
   caret-color: #e7131b; transition: border-color .2s, box-shadow .2s;
 }
 textarea { height: auto !important; min-height: 112px; padding: 14px 18px !important; }
-input::placeholder, textarea::placeholder { color: #33363c !important; opacity: 1 !important; }
-input:focus, textarea:focus, select:focus, .vue-tel-input:focus-within {
+input::placeholder, #_builder-form input::placeholder, textarea::placeholder, #_builder-form textarea::placeholder { color: #33363c !important; opacity: 1 !important; }
+input:focus, #_builder-form input:focus, textarea:focus, #_builder-form textarea:focus, select:focus, #_builder-form select:focus, .vue-tel-input:focus-within, #_builder-form .vue-tel-input:focus-within {
   outline: 0 !important; border-color: #e7131b !important;
   box-shadow: 0 0 0 3px rgba(231, 19, 27, .16), inset 0 1px 0 #fff !important;
 }
 input:-webkit-autofill { -webkit-text-fill-color: #0b0b0c !important; -webkit-box-shadow: 0 0 0 1000px #fff inset !important; }
 
 /* the icons: a person in the name field, an envelope in the email field (drawn here, 18px, before the words) */
-input[name*="name"], input[type="email"], input[name*="email"] {
+input[name*="name"], #_builder-form input[name*="name"], input[type="email"], #_builder-form input[type="email"], input[name*="email"], #_builder-form input[name*="email"] {
   padding-left: 50px !important; background-repeat: no-repeat !important; background-position: 17px 50%, 0 0 !important; background-size: 20px 20px, 100% 100% !important;
 }
-input[name*="name"] {
+input[name*="name"], #_builder-form input[name*="name"] {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E"),
     linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(248, 249, 251, .82) 100%) !important;
 }
-input[type="email"], input[name*="email"] {
+input[type="email"], #_builder-form input[type="email"], input[name*="email"], #_builder-form input[name*="email"] {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='M3.5 6.5 12 13l8.5-6.5'/%3E%3C/svg%3E"),
     linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(248, 249, 251, .82) 100%) !important;
 }
 
 /* the phone: the country's flag and code, a small arrow, a thin line, then the number (GHL draws it with one of two
    libraries; both are covered) */
-.vue-tel-input { display: flex !important; align-items: center !important; padding: 0 !important; overflow: visible !important; }
-.vue-tel-input input, .vue-tel-input .vti__input { flex: 1 !important; width: auto !important; height: 100% !important; margin: 0 !important; border: 0 !important; border-radius: 0 12px 12px 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 16px !important; }
-.vti__dropdown { display: flex !important; align-items: center !important; height: 100% !important; padding: 0 12px 0 16px !important; border-right: 1px solid #d3d6dc !important; border-radius: 12px 0 0 12px !important; background: transparent !important; }
+.vue-tel-input, #_builder-form .vue-tel-input { display: flex !important; align-items: center !important; padding: 0 !important; overflow: visible !important; }
+.vue-tel-input input, #_builder-form .vue-tel-input input, .vue-tel-input .vti__input, #_builder-form .vue-tel-input .vti__input { flex: 1 !important; width: auto !important; height: 100% !important; margin: 0 !important; border: 0 !important; border-radius: 0 12px 12px 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 16px !important; }
+.vti__dropdown, #_builder-form .vti__dropdown { display: flex !important; align-items: center !important; height: 100% !important; padding: 0 12px 0 16px !important; border-right: 1px solid #d3d6dc !important; border-radius: 12px 0 0 12px !important; background: transparent !important; }
 .vti__dropdown:hover, .vti__dropdown.open { background: rgba(0, 0, 0, .03) !important; }
-.vti__selection { display: flex !important; align-items: center !important; gap: 6px; font-size: 16px !important; color: #0b0b0c !important; }
+.vti__selection, #_builder-form .vti__selection { display: flex !important; align-items: center !important; gap: 6px; font-size: 16px !important; color: #0b0b0c !important; }
 .iti { width: 100% !important; }
-.iti__selected-flag { padding: 0 12px 0 16px !important; border-right: 1px solid #d3d6dc !important; border-radius: 12px 0 0 12px !important; background: transparent !important; }
+.iti__selected-flag, #_builder-form .iti__selected-flag { padding: 0 12px 0 16px !important; border-right: 1px solid #d3d6dc !important; border-radius: 12px 0 0 12px !important; background: transparent !important; }
 .iti__selected-dial-code { margin-left: 8px !important; color: #0b0b0c !important; font-size: 16px !important; }
-.iti--separate-dial-code input[type="tel"], .iti input[type="tel"] { padding-left: 124px !important; }
+.iti--separate-dial-code input[type="tel"], #_builder-form .iti--separate-dial-code input[type="tel"], .iti input[type="tel"], #_builder-form .iti input[type="tel"] { padding-left: 124px !important; }
 .vti__dropdown-list, .iti__country-list, ul[role="listbox"] {
   background: #fff !important; border: 1px solid #d3d6dc !important; border-radius: 12px !important;
   box-shadow: 0 16px 32px -12px rgba(18, 22, 30, .25) !important; color: #0b0b0c !important;
