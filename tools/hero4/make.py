@@ -4,11 +4,12 @@ white silk waves, "HOW IT WORKS" and three steps in large type on the left (01 I
 LINK"; 02 THEY ENGAGE WITH THE MARKETS; 03 EARN UP TO 87% OF THE SPREAD. GET PAID DAILY.), the request card on the
 right (the page's glass card, site.css .tq-gcard). The words are the page's (18 languages); this cuts the pictures:
 
-  site/assets/hero4/bg-l.webp   the background in two layers: the design with its words, numbers, pill and its card's
-  site/assets/hero4/bg-r.webp   glass wiped (only those: the ripples, the card's shadow and the folds stay exactly as
-                                drawn), 32 rows above (its top reflected, under the header's shadow) and 110 below (the
-                                folds run on and fade), cut along its whitest path between the steps and the card; the
-                                page lays the left layer at the screen's left edge and the right one at its right edge
+  site/assets/hero4/bg-l.webp   the background in two layers: the design with its words, numbers and pill wiped, its
+  site/assets/hero4/bg-r.webp   card and the card's shadow wiped and the ripple rings carried on through their place
+                                (the ripples and the folds round it stay exactly as drawn), 32 rows above (its top
+                                reflected, under the header's shadow) and 110 below (the waves run on and fade), cut
+                                along its whitest path between the steps and the card; the page lays the left layer at
+                                the screen's left edge and the right one at its right edge, its blocks centred between
   site/assets/hero4/pill.webp   the glass pill (2x), its icon and words wiped (each row blended from the glass either
                                 side), transparent round it: its shading and shadow taken as a grey veil over the
                                 design's white (254), so it sits on any light ground; the page lays it as a 9-slice
@@ -63,15 +64,51 @@ RED = (D[..., 0] - D[..., 1] > 60) & (D[..., 0] > 120)
 ink = box(55, 188, 1050, 722) & ((L < 200) | RED)
 ink = binary_dilation(ink, iterations=5) | box(558, 284, 1032, 404)
 bg = laplace_fill(D, ink)
-# 2. the card itself (its glass rim, 1090..1729 x 44..829, 4 px more) wiped: the page's card lies exactly there; its
-#    shadow and the ripples above and beside it stay as drawn (wiping them took the ripples off: owner, 18 Dec 2026)
-cmask = box(1086, 40, 1734, 834)
-q = 4
-small = np.asarray(Image.fromarray(np.clip(bg, 0, 255).astype(np.uint8)).resize((W // q, H // q), Image.BOX)).astype(np.float64)
-msmall = np.asarray(Image.fromarray(cmask.astype(np.uint8) * 255).resize((W // q, H // q), Image.BOX)) > 0
-fill = laplace_fill(small, msmall)
-fill = np.asarray(Image.fromarray(np.clip(fill, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float64)
-bg = np.where(cmask[..., None], fill, bg)
+# 2. the design's card with its shadow under it (1060..1756 x 30..887) wiped and the ripple rings carried on through
+#    its place, so the page's card can sit anywhere over the right layer (owner, 19 Dec 2026: the two blocks centred,
+#    the waves in the corners untouched). The rings around the card run round a centre under it (CX, CY: where the
+#    visible arcs above, left and right of the card point to); the place is unrolled round that centre and each ring is
+#    carried through it from where it shows either side (linear along the ring); the middle, which no ring outside
+#    reaches, is the rings' own mean (a calm centre). The ground below the design is white, so the rings fade into it.
+from scipy.ndimage import map_coordinates
+CX, CY = 1554.0, 587.0
+PADB = 200
+img = np.concatenate([bg, np.full((PADB, W, 3), 254.0)], axis=0)
+HP = img.shape[0]
+yy, xx = np.mgrid[0:HP, 0:W]
+hole = (xx >= 1060) & (xx <= 1756) & (yy >= 30) & (yy <= H + 110)
+R = int(np.hypot(max(CX - 1060, 1756 - CX), max(CY - 30, H + 110 - CY))) + 40
+NT = int(2 * np.pi * R)
+rr_ = np.arange(R)[:, None]
+th_ = np.linspace(-np.pi, np.pi, NT, endpoint=False)[None, :]
+py = CY + rr_ * np.sin(th_)
+px = CX + rr_ * np.cos(th_)
+inside = (px >= 0) & (px <= W - 1) & (py >= 0) & (py <= HP - 1)
+known = inside & (map_coordinates(hole.astype(float), [py, px], order=0, mode='nearest') < 0.5)
+P = np.stack([map_coordinates(img[..., c], [py, px], order=1, mode='nearest') for c in range(3)], -1)
+F = P.copy()
+has = np.zeros(R, bool)
+idx = np.arange(NT)
+for i_ in range(R):
+    k = np.nonzero(known[i_])[0]
+    if len(k) < 3:
+        continue
+    has[i_] = True
+    kk = np.concatenate([k - NT, k, k + NT])
+    for c in range(3):
+        F[i_, :, c] = np.interp(idx, kk, np.concatenate([P[i_, k, c]] * 3))
+first = int(np.argmax(has))
+F[:first] = F[first].mean(0)
+hy, hx = np.nonzero(hole)
+rh = np.hypot(hx - CX, hy - CY)
+ti = (np.arctan2(hy - CY, hx - CX) + np.pi) / (2 * np.pi) * NT
+filled = img.copy()
+for c in range(3):
+    Fc = np.concatenate([F[..., c], F[:, :1, c]], 1)
+    filled[hy, hx, c] = map_coordinates(Fc, [rh, ti], order=1, mode='nearest')
+bg = filled[:H]
+ring_below = filled[H:H + 110]          # the rings' run on below the design (x 1060..1756), fading into the white ground
+
 # 3. the page keeps the blocks at their 1440 px size and lays the design's two halves against the screen's two edges
 #    (owner, 19 Dec 2026: the waves at the very edges, one fold bottom left and one swirl top right, and no block bigger):
 #    the design is cut along its whitest path between the steps and the card into a left and a right layer, each fading
@@ -92,6 +129,9 @@ tb = (tb * tb * (3 - 2 * tb))[:, None, None]
 hx = np.clip((990.0 - xsd) / 90.0, 0, 1)
 hx = (hx * hx * (3 - 2 * hx))[None, :, None]
 below = 255.0 - (255.0 - below) * (1 - tb) * hx
+# under the card's place: the rings' own run on (step 2), faded the same way
+rb = (xsd >= 1060) & (xsd <= 1756)
+below[:, rb] = 255.0 - (255.0 - ring_below[:, rb]) * (1 - tb)
 full = np.concatenate([bg[TOP:0:-1], bg, below], axis=0)
 HH = full.shape[0]
 # the whitest path from top to bottom between x 700 and 1000 (at most 1 px across per row), then smoothed
