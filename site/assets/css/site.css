@@ -1596,17 +1596,19 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup { padding-top: 0 !important; }
   /* the page's H1 stays for search and screen readers, not shown: the first screen is the design's picture, as given (owner, 18 Dec 2026) */
   #signup [data-hero-intro] { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; margin: 0 !important; padding: 0 !important; }
-  #signup [data-hero-panel] { max-width: none !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: calc(var(--u) * 997);
+  #signup [data-hero-panel] { max-width: 1440px !important; margin-left: auto !important; margin-right: auto !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: calc(var(--u) * 997);
     padding: calc(var(--u) * 44) calc(var(--u) * 45) calc(var(--u) * 40) calc(var(--u) * 70) !important;
-    background: none !important; }   /* as wide as the page: the steps at the design's place from its left edge, the card at the design's place from its right edge */
+    background: none !important; }   /* the design's box up to 1440 px; wider screens keep it at 1440 px in the middle, the steps and the card centred (owner, 19 Dec 2026) */
   #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
   /* the design's white waves in two layers (tools/hero4/make.py), cut along its whitest path between the steps and the
      card: the left one (the folds) against the screen's left edge, the right one (the swirl and the card's shadow)
      against its right edge, white between; up to 1440 px they meet into the design exactly, wider screens only get more
-     white in the middle (owner, 19 Dec 2026: the waves at the very edges, the blocks at their size). Both start 32 of
-     the design's px above the panel, under the header's shadow (the design's top rows reflected), so there is no line
-     where the picture starts; 110 below, where the folds run on and fade */
-  #signup [data-hero-panel]::before { content: ''; position: absolute; top: calc(var(--u) * -32); bottom: 0; left: 0; right: 0; pointer-events: none;
+     white in the middle (owner, 19 Dec 2026: the waves at the very edges, the blocks at their size, centred). The
+     design's card and its shadow are wiped from the right layer and its ripple rings run on through that place, so the
+     centred card can stand anywhere over it. Both start 32 of the design's px above the panel, under the header's
+     shadow (the design's top rows reflected), so there is no line where the picture starts; 110 below, where the waves
+     run on and fade. The layer box is the page's width (without the scrollbar), centred on the panel. */
+  #signup [data-hero-panel]::before { content: ''; position: absolute; top: calc(var(--u) * -32); bottom: 0; left: 50%; width: var(--hw, 100vw); transform: translateX(-50%); pointer-events: none;
     background: url(../hero4/bg-l.webp) left 0 / auto calc(var(--u) * 1029) no-repeat, url(../hero4/bg-r.webp) right 0 / auto calc(var(--u) * 1029) no-repeat; }
   #signup [data-hero-field] { z-index: 1; }
   #signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: calc(var(--u) * 30); align-items: start; min-height: 0 !important; }

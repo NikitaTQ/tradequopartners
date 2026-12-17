@@ -1179,12 +1179,12 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 #signup [data-hero-intro] p[data-sub2] { display: none !important; }
 #signup { padding-top: 0 !important; }
 #signup [data-hero-intro] { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; margin: 0 !important; padding: 0 !important; }
-#signup [data-hero-panel] { max-width: none !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: calc(var(--u) * 997);
+#signup [data-hero-panel] { max-width: 1440px !important; margin-left: auto !important; margin-right: auto !important; margin-top: 0 !important; border-radius: 0 !important; overflow: visible !important; box-sizing: border-box; min-height: calc(var(--u) * 997);
     padding: calc(var(--u) * 44) calc(var(--u) * 45) calc(var(--u) * 40) calc(var(--u) * 70) !important;
     background: none !important; }
 #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
-#signup [data-hero-panel]::before { content: ''; position: absolute; top: calc(var(--u) * -32); bottom: 0; left: 0; right: 0; pointer-events: none;
-    background: url(../assets/hero4/bg-l.webp?v=fbc4baa624) left 0 / auto calc(var(--u) * 1029) no-repeat, url(../assets/hero4/bg-r.webp?v=d0b7128d0c) right 0 / auto calc(var(--u) * 1029) no-repeat; }
+#signup [data-hero-panel]::before { content: ''; position: absolute; top: calc(var(--u) * -32); bottom: 0; left: 50%; width: var(--hw, 100vw); transform: translateX(-50%); pointer-events: none;
+    background: url(../assets/hero4/bg-l.webp?v=fbc4baa624) left 0 / auto calc(var(--u) * 1029) no-repeat, url(../assets/hero4/bg-r.webp?v=62e4cda00b) right 0 / auto calc(var(--u) * 1029) no-repeat; }
 #signup [data-hero-field] { z-index: 1; }
 #signup [data-hero-field] { display: grid !important; grid-template-columns: minmax(0, 1fr) var(--cw); gap: calc(var(--u) * 30); align-items: start; min-height: 0 !important; }
 #signup [data-hero-stage] { width: 100% !important; transform: none !important; }
