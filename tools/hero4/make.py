@@ -54,36 +54,51 @@ def box(x0, y0, x1, y1, h=H, w=W):
 
 
 # ---- the background ------------------------------------------------------------------------------------------------
-# the label and steps (with the pill); the card itself (its rim 1090..1729 x 44..829 and 4 px more), not its shadow: the
-# page's card lies exactly there (the panel is laid out in the design's units), so what is filled is under it
-mask = box(55, 188, 1050, 722) | box(1086, 40, 1734, 834)
-q = 4
-small = np.asarray(Image.fromarray(D.astype(np.uint8)).resize((W // q, H // q), Image.BOX)).astype(np.float64)
-msmall = np.asarray(Image.fromarray(mask.astype(np.uint8) * 255).resize((W // q, H // q), Image.BOX)) > 0
-fill = laplace_fill(small, msmall)
-fill = np.asarray(Image.fromarray(np.clip(fill, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float64)
-feather = np.asarray(Image.fromarray(mask.astype(np.uint8) * 255).filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(3))).astype(np.float64)[..., None] / 255
-bg = D * (1 - feather) + fill * feather
-# wider than the design, so the waves reach the screen's corners on screens wider than the panel (owner, 18 December 2026):
-# MARGIN px either side. On the left the folds run on (below). On the right the ripples
-# spread from behind the card, about evenly either side of it: what lies right of the design's edge is taken from the
-# same distance left of the card's middle (x 1410), mirrored, so the ripples there match the ones left of the card.
+# 1. the words, numbers and the pill wiped: only their own pixels (dark or red, 5 px more) and the pill with its shadow,
+#    so the folds that run under the steps stay whole (a box wiped with them cut the folds off: owner, 18 Dec 2026)
+from scipy.ndimage import binary_dilation
+L = D.mean(2)
+RED = (D[..., 0] - D[..., 1] > 60) & (D[..., 0] > 120)
+ink = box(55, 188, 1050, 722) & ((L < 200) | RED)
+ink = binary_dilation(ink, iterations=5) | box(558, 284, 1032, 404)
+bg = laplace_fill(D, ink)
+# 2. wider than the design (MARGIN px either side), so the waves reach the screen's corners on screens wider than the
+#    panel. Left: the folds at the design's left edge run down to the right at about 1 px in 2 (measured between its
+#    columns 10 and 60); further left they rise as much: each column out is column 10 lifted along that slope. Right:
+#    the ripples spread from behind the card, about evenly either side of it: what lies right of the design's edge is
+#    what lies as far left of the card's middle (x 1410), mirrored.
 MARGIN = 600
-# left: the folds at the design's left edge run down to the right at about 1 px in 2 (measured between its columns 10 and
-# 60); further left they rise as much: each column out is the design's column 10 lifted along that slope
 ys = np.arange(H)
 left = np.stack([bg[np.clip(ys + int(round(0.5 * (m + 10))), 0, H - 1), 10] for m in range(MARGIN)][::-1], axis=1)
 cx = (1086 + 1734) // 2
 right = np.stack([bg[:, 2 * cx - (W + m)] for m in range(MARGIN)], axis=1)
-wide = np.concatenate([left, bg, right], axis=1)
+# the design's first 40 columns eased into that straight run, so the seam has no step
+bg2 = bg.copy()
+for x in range(40):
+    ext = bg[np.clip(ys + int(round(0.5 * (10 - x))), 0, H - 1), 10]
+    w = x / 40.0
+    bg2[:, x] = ext * (1 - w) + bg[:, x] * w
+right = np.stack([bg2[:, 2 * cx - (W + m)] for m in range(MARGIN)], axis=1)
+wide = np.concatenate([left, bg2, right], axis=1)
 HH, WW = wide.shape[:2]
+# 3. the card with its shadow (and the seam at the design's right edge) filled on the wide picture, from the ripples all
+#    round it: the page's card lies there (it draws its own shadow); the fill is solved at a quarter size (it is smooth)
+cmask = np.zeros((HH, WW), bool)
+cmask[14:866, MARGIN + 1052:MARGIN + W + 60] = True
+q = 4
+small = np.asarray(Image.fromarray(np.clip(wide, 0, 255).astype(np.uint8)).resize((WW // q, HH // q), Image.BOX)).astype(np.float64)
+msmall = np.asarray(Image.fromarray(cmask.astype(np.uint8) * 255).resize((WW // q, HH // q), Image.BOX)) > 0
+fill = laplace_fill(small, msmall)
+fill = np.asarray(Image.fromarray(np.clip(fill, 0, 255).astype(np.uint8)).resize((WW, HH), Image.BICUBIC)).astype(np.float64)
+feather = np.asarray(Image.fromarray(cmask.astype(np.uint8) * 255).filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(6))).astype(np.float64)[..., None] / 255
+wide = wide * (1 - feather) + fill * feather
+# 4. its outer edges and bottom faded to the page's white, its near-white (246-253) made pure white (no faint box)
 yy, xx = np.mgrid[0:HH, 0:WW]
 fx = np.clip(np.minimum(xx, WW - 1 - xx) / 140.0, 0, 1)
 fy = np.clip((HH - 1 - yy) / 70.0, 0, 1)
 t = (fx * fy)[..., None]
 t = t * t * (3 - 2 * t)
 wide = wide * t + 255.0 * (1 - t)
-# the design's near-white (246-253) taken to the page's pure white: no faint box round the picture on wide screens
 w_ = np.clip((wide.min(2) - 246.0) / 7.0, 0, 1)[..., None]
 wide = wide * (1 - w_) + 255.0 * w_
 os.makedirs(OUT, exist_ok=True)
