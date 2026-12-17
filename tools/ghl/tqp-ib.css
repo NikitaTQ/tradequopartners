@@ -37,9 +37,9 @@ body, input, textarea, select, button, label, p, span, div { font-family: 'TQ In
   box-sizing: border-box !important; width: 100% !important; max-width: none !important; height: 54px !important; margin: 0 0 22px !important;
   padding: 0 16px 0 49px !important; text-indent: 0 !important;
   color: #0b0b0c !important; font-size: 16.5px !important; font-weight: 400 !important; line-height: 52px !important;
-  border: 1px solid #ababae !important; border-bottom-color: #9c9ca0 !important; border-radius: 12px !important;
-  background-color: #f9f9fa !important; background-repeat: no-repeat !important; background-position: 17px 50% !important; background-size: 20px 20px !important;
-  box-shadow: inset 0 1px 0 #fff, inset 1px 0 0 #fff, inset 0 -1px 0 #ececee, 0 1px 1px rgba(18, 22, 30, .05) !important;
+  border: 1px solid #c3c3c6 !important; border-bottom-color: #a6a6aa !important; border-radius: 12px !important;
+  background-color: #f5f5f7 !important; background-repeat: no-repeat !important; background-position: 17px 50% !important; background-size: 20px 20px !important;
+  box-shadow: inset 0 1px 0 #fff, inset 1px 0 0 rgba(255, 255, 255, .8), 0 1px 1px rgba(18, 22, 30, .06), 0 6px 12px -8px rgba(18, 22, 30, .22) !important;   /* as the fourth design: a lighter rim, a soft shadow under */
   caret-color: #e7131b; transition: border-color .2s, box-shadow .2s;
 }
 #_builder-form#_builder-form textarea { height: auto !important; min-height: 112px; padding: 14px 16px !important; line-height: 1.4 !important; }
@@ -49,7 +49,7 @@ body, input, textarea, select, button, label, p, span, div { font-family: 'TQ In
   outline: 0 !important; border-color: #e7131b !important;
   box-shadow: 0 0 0 3px rgba(231, 19, 27, .14), inset 0 1px 0 #fff !important;
 }
-#_builder-form input:-webkit-autofill { -webkit-text-fill-color: #0b0b0c !important; -webkit-box-shadow: 0 0 0 1000px #f9f9fa inset !important; }
+#_builder-form input:-webkit-autofill { -webkit-text-fill-color: #0b0b0c !important; -webkit-box-shadow: 0 0 0 1000px #f5f5f7 inset !important; }
 
 /* the icons: a person in the name field, an envelope in the email field (GHL's own icon is hidden) */
 #_builder-form#_builder-form input[name="full_name"], #_builder-form#_builder-form input[name="first_name"], #_builder-form#_builder-form input[name="name"] {
@@ -106,16 +106,16 @@ input[type="checkbox"]:checked { background: #e7131b !important; border-color: #
 input[type="checkbox"]:checked::before { content: ''; width: 10px; height: 5px; border: solid #fff; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
 a { color: #0b0b0c !important; font-weight: 600 !important; text-decoration: underline !important; text-underline-offset: 3px; }
 
-/* the button: the design's red glass (tradequopartners.com/assets/ghl/apply-792.webp: its rounded ends kept, its middle
-   stretched to the form's width, its glow above and under it, none beside it: the iframe would cut that off), white words in the site's heading face, an arrow after them;
-   its words stay what is set in GHL ("Apply now") */
+/* the button: the owner's fourth design's red glass (tradequopartners.com/assets/ghl/apply-545.webp, tools/hero5/
+   apply_button.py: its rounded ends kept, its middle stretched; its face 80 of the design's px = the button's 65 px, so
+   12 px of the picture over it = 9.75 px, 17 under it = 13.8 px; the glow under it fades out before the iframe ends) */
 button[type="submit"], form button:not([type="button"]), #_builder-form .btn, .btn-dark, .btn-primary, .button-element {
   display: flex !important; align-items: center !important; justify-content: center !important; gap: 16px !important;
   width: 100% !important; height: 65px !important; box-sizing: border-box !important;
   margin: 10px 0 0 !important; padding: 0 30px !important;
   background: none !important; box-shadow: none !important; border-radius: 0 !important; outline: 0;
   border: 0 solid transparent !important;
-  border-image: url(https://tradequopartners.com/assets/ghl/apply-792.webp?v=1) 0 40 0 40 fill / 0 20px 0 20px / 10px 0 15px 0 stretch !important;
+  border-image: url(https://tradequopartners.com/assets/ghl/apply-545.webp?v=1) 0 48 0 48 fill / 0 19.5px 0 19.5px / 9.75px 0 13.8px 0 stretch !important;
   color: #fff !important; font-family: 'TQ Syncopate', 'Syncopate', 'Inter', sans-serif !important; font-size: 17px !important; font-weight: 700 !important;
   letter-spacing: .07em !important; text-transform: uppercase !important; line-height: 1 !important;
   text-shadow: 0 1px 2px rgba(80, 0, 0, .35) !important; white-space: nowrap; cursor: pointer;

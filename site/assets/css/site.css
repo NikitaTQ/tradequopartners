@@ -1589,7 +1589,8 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
    Left: "HOW IT WORKS" (the page's text) over the owner's three glass ribbons (site/assets/hero3/ribbons-*.webp,
    tools/hero3/ribbons.py: their words are the picture's, its alt says them in every language), on white as the design.
    Right: the glass request card (owner's form design, 17 December 2026): the design's own glass
-   (site/assets/glasscard/card.webp, tools/glasscard/card.py: chrome rim, frosted face, red-lit bottom, words wiped) as a
+   (site/assets/hero5/card.webp, tools/hero5/card.py, from the fourth design of 19 Dec 2026: a clear crystal rim, frosted
+   face, red light in its lower corners, words wiped; its corners 60 of the design's px, drawn at 520 / 608 of them) as a
    9-slice border-image, its shadow drawn here; on it the heading, the CRM's form (GoHighLevel "TQP-IB", see-through:
    tools/ghl/tqp-ib.css) and the TradeQuo Partners logo (black and red, transparent). The paper card's parts ([data-paper]) are hidden here; phones and
    tablets keep the paper card exactly as before, and never see [data-glass]. */
@@ -1668,7 +1669,9 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   :lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --hsk: .8; }
   /* the glass pill: the design's (tools/hero4/make.py, 2x), its rounded ends kept, its middle as wide as the words */
   .tq-hs__pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 20); height: calc(var(--u) * 77); padding: 0 calc(var(--u) * 27) 0 calc(var(--u) * 32); font-size: calc(var(--u) * 40); line-height: 1;
-    border: 0 solid transparent; border-image: url(../hero4/pill.webp) 0 120 0 118 fill / 0 calc(var(--u) * 60) 0 calc(var(--u) * 59) / calc(var(--u) * 11) calc(var(--u) * 15) calc(var(--u) * 24) calc(var(--u) * 14) stretch; }
+    border: 0 solid transparent; border-image: url(../hero5/pill.webp) 0 120 0 120 fill / 0 calc(var(--u) * 55.7) 0 calc(var(--u) * 55.7) / calc(var(--u) * 11.1) calc(var(--u) * 11.1) calc(var(--u) * 41.7) calc(var(--u) * 11.1) stretch; }
+  /* the pill: the owner's fourth design's crystal one (tools/hero5/pill.py, 19 Dec 2026), see-through, its shadow under it:
+     its face (83 of the design's px) is the pill's 77u, so 1 px of it = .928u; 12 px of room round it, 45 under it */
   .tq-hs__link { flex: none; width: calc(var(--u) * 44); height: calc(var(--u) * 44); }
   /* red, one after another, and they stay: the link icon at 1 s, the lit word of step 02 at 2 s, the figure of step 03 at
      3 s; all three held 10 s (to 13 s), then they go out together and it starts again (a 14 s round; owner, 18 Dec 2026) */
@@ -1681,8 +1684,8 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   @keyframes tqHsGlow3 { 0%, 18.57% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 21.43%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
 
   /* the glass card */
-  #signup form[data-agreement] { min-height: calc(var(--u) * 785); padding: 0 var(--gp) 40px !important; gap: 0 !important; border-radius: 53px !important; background: none !important;
-    border: 0 solid transparent; border-image: url(../glasscard/card.webp) 120 112 224 112 fill / 60px 56px 112px 56px stretch !important;   /* not the border shorthand with !important: it would reset border-image */
+  #signup form[data-agreement] { min-height: calc(var(--u) * 785); padding: 0 var(--gp) 40px !important; gap: 0 !important; border-radius: 51px !important; background: none !important;
+    border: 0 solid transparent; border-image: url(../hero5/card.webp) 140 136 240 136 fill / 60px 58px 103px 58px stretch !important;   /* not the border shorthand with !important: it would reset border-image */
     box-shadow: 0 3px 4px -1px rgba(20, 20, 24, .22), 0 16px 26px -12px rgba(20, 20, 24, .32), 0 34px 60px -28px rgba(20, 20, 24, .3), 0 0 40px rgba(20, 20, 24, .05) !important; }
   #signup .tq-gcard__title[data-glass] { display: block; margin: 31px 0 21px; color: #0b0b0c; font-size: calc(var(--cw) * .0723); line-height: 1.143; letter-spacing: .035em; padding-inline-start: 0; text-wrap: balance; }
   /* at the card's foot (the card is the design's card's size): a short promise instead of the logo (owner, 19 Dec 2026),
