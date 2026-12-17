@@ -1373,6 +1373,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 #signup .tq-gcard__note span > span { font-weight: 600; }
 #signup [data-ghl-box] iframe { mix-blend-mode: normal !important; border-radius: 0 !important; }
 #signup [data-ghl-box] iframe { position: relative; z-index: 1; }
+#signup [data-ghl-box]:not(.is-ready) iframe { opacity: 0 !important; }
 #signup .tq-ghl-skel { z-index: 0; gap: 0; padding: 0; }
 #signup .tq-ghl-skel i, #signup .tq-ghl-skel b { animation: none; }
 #signup .tq-ghl-skel i { visibility: visible; width: auto; height: 20px; margin: 0 0 10px; border-radius: 0; background: none; color: #0b0b0c;
@@ -1794,9 +1795,11 @@ m.remove();}catch(e){}sc.remove();})();</script>Ajak klien bergabung dengan Trad
    script sizes the iframe in steps while the form loads (its default, a collapse, the form's height): the card holds
    the room (the form's height last time, kept in this browser, else 455px: the form as tools/ghl/tqp-ib.css lays it), shows field-like placeholders in it, and
    the form takes their place once its page has loaded, the CRM's script has given it its height, that height is the
-   form's in its own look (455 px, or as it was here last time, give or take 30: GHL draws its form after its page's load,
-   at first without the look our CSS in the CRM gives it) and has held for 250 ms (2.5 s after its first height or 4 s
-   in all at most; the room is already the form's height, so nothing moves); after that the card follows it smoothly (the thank-you screen), never through a passing collapse. */
+   form's in its own look (455 px, 406 on phones, or as it was here last time, give or take 45: GHL draws its form after
+   its page's load, at first without the look our CSS in the CRM gives it) and has held for 250 ms (1.5 s after its first
+   height or 4 s in all at most; the room is already the form's height, so nothing moves); its page's load is not waited
+   for beyond 0.45 s after that (it waits for the Cloudflare check's frame: the form came late, owner 21 Dec 2026). The
+   frame stays hidden by site.css until then (#signup [data-ghl-box]:not(.is-ready)), whatever GHL's own script does; after that the card follows it smoothly (the thank-you screen), never through a passing collapse. */
 (function(){var f=document.getElementById('inline-oATPdPZdtyA4pG1R67Oi'),box=f.parentNode,q=new URLSearchParams(),K='tq_ghl_h4';
 try{var c=/(?:^|; )tq_utm=([^;]*)/.exec(document.cookie),u=c?JSON.parse(decodeURIComponent(c[1])):{};for(var k in u)if(/^utm_[a-z]+$/.test(k)&&u[k])q.set(k,String(u[k]));}catch(e){}
 new URLSearchParams(location.search).forEach(function(v,k){if(/^utm_[a-z]+$/.test(k)&&v)q.set(k,v);});
@@ -1817,13 +1820,14 @@ var ready=false,loaded=false,moved=false,h0=0,t=0,sk=box.querySelector('.tq-ghl-
    form whose CSS in the CRM is the older one.) */
 var instant=false,mt=0,TALL=2000;f.style.transition='none';
 f.style.marginTop=-CUT_T+'px';
-var fit=function(){var h=f.offsetHeight;if(h<200||h>=TALL||(!moved&&h===h0))return;box.style.height=(h-CUT_T-CUT_B)+'px';};   /* not to the iframe's starting height (the embed's default, 1059): only to one the CRM has given */   /* the form's own empty room above its first field and under its button (with its card's shadowed edge) is cut off (on desktops' glass card 20px is kept under the button, for its glow): the fields and the perks under them sit closer */
-var show=function(){if(ready)return;ready=true;fit();f.style.opacity='1';if(sk)sk.remove();try{if(f.offsetHeight<TALL)localStorage.setItem(K,f.offsetHeight);}catch(e){}};
+var keep=0,fit=function(){var h=f.offsetHeight;if(h<200||h>=TALL||(!moved&&h===h0))return;box.style.height=(h-CUT_T-CUT_B)+'px';
+if(ready){clearTimeout(keep);keep=setTimeout(function(){var k=f.offsetHeight;if(Math.abs(k-H0)<=90)try{localStorage.setItem(K,k);}catch(e){}},1200);}};   /* the form's own height, once it has held 1.2 s after it is shown, kept for the next visit (not a thank-you screen far from it) */   /* not to the iframe's starting height (the embed's default, 1059): only to one the CRM has given */   /* the form's own empty room above its first field and under its button (with its card's shadowed edge) is cut off (on desktops' glass card 20px is kept under the button, for its glow): the fields and the perks under them sit closer */
+var show=function(){if(ready)return;ready=true;fit();box.classList.add('is-ready');f.style.opacity='1';if(sk)sk.remove();};
 var EXP=[H0,last],tm1=0,mt2=0;   /* the form's height in its own look (tools/ghl/tqp-ib.css: 455 px, 405 on phones; or as it was here last time) */
-var looks=function(h){return EXP.some(function(e){return e>200&&Math.abs(h-e)<=30;});};
+var looks=function(h){return EXP.some(function(e){return e>200&&Math.abs(h-e)<=45;});};
 var settle=function(){clearTimeout(t);t=setTimeout(function(){var h=f.offsetHeight;if(h<200||h>=TALL||!moved)return;
-if(!looks(h)&&Date.now()-tm1<2500){clearTimeout(mt2);mt2=setTimeout(settle,2600-(Date.now()-tm1));return;}   /* a height not the form's own: its look (our CSS in the CRM) not in yet - wait, 2.5 s at most */
-if(loaded)show();else if(!mt)mt=setTimeout(show,900);},250);};
+if(!looks(h)&&Date.now()-tm1<1500){clearTimeout(mt2);mt2=setTimeout(settle,1600-(Date.now()-tm1));return;}   /* a height not the form's own: its look (our CSS in the CRM) not in yet - wait, 1.5 s at most */
+if(loaded)show();else if(!mt)mt=setTimeout(show,450);},250);};   /* its page's load waits for the Cloudflare check's frame too: 0.45 s more for the form's fonts and button picture, not for that */
 if(window.ResizeObserver)new ResizeObserver(function(){var h=f.offsetHeight;if(!h0)h0=h;else if(h!==h0){if(!moved)tm1=Date.now();moved=true;}if(ready)fit();else settle();}).observe(f);
 f.addEventListener('load',function(){loaded=true;settle();try{document.documentElement.setAttribute('data-ghl-loaded','');window.dispatchEvent(new Event('tq:ghl'));}catch(e){}});
 setTimeout(show,4000);
