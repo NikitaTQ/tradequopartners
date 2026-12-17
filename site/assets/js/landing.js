@@ -167,7 +167,18 @@
        film (network only), and three.js is on its way from the page's head; the 3D start-up itself waits in the frame for
        the visitor's first move (embeds/infinite-flow.html, window.__tqGo) and goes in small steps; until the scene is
        ready the film of it plays in its place, and the scene picks up from the film's moment */
-    if (!saveData) requestAnimationFrame(() => setTimeout(warm, 0));   /* right after the first paint */
+    /* ...but not while the request form (the CRM's frame in the first screen) is still loading: on a cold visit the
+       scene's three.js (~730 KB), its still and its film took the line from the form, which then took over a second
+       (owner, 19 December 2026). The warm-up waits for the form's frame to have loaded (landing.html's loader marks
+       it: html[data-ghl-loaded], event tq:ghl), at most 4 s; a scroll or touch before that still starts it (first()). */
+    const afterForm = (cb) => {
+      let done = false;
+      const go = () => { if (!done) { done = true; cb(); } };
+      if (!document.querySelector('#signup iframe') || document.documentElement.hasAttribute('data-ghl-loaded')) return go();
+      window.addEventListener('tq:ghl', go, { once: true });
+      setTimeout(go, 4000);
+    };
+    if (!saveData) afterForm(() => requestAnimationFrame(() => setTimeout(warm, 0)));   /* right after the form */
     /* frames marked data-eager sit in the first screen and show a matching poster meanwhile (none at
        the moment: the program cards' art is a still image now): they also start on the first mouse movement */
     const eager = frames.filter((f) => f.hasAttribute('data-eager'));

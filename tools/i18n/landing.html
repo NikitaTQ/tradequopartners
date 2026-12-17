@@ -32,10 +32,9 @@ if(window.ResizeObserver)new ResizeObserver(f).observe(r);else addEventListener(
 <meta name="twitter:description" content="{{@meta.ogDescription}}">
 <meta name="twitter:image" content="https://tradequopartners.com/og.png">
 {{> head}}
-<!-- three.js for Infinite Flow (further down, in its own frame), fetched while this page loads, at low priority: the frame
-     then finds it in the cache and is live by the time anyone scrolls to it -->
-<link rel="preload" href="{{root}}vendor/three@0.184.0/three.core.min.js" as="fetch" crossorigin fetchpriority="low">
-<link rel="preload" href="{{root}}vendor/three@0.184.0/three.module.min.js" as="fetch" crossorigin fetchpriority="low">
+<!-- (three.js for Infinite Flow is no longer fetched from here while the page loads: on a cold visit its ~730 KB took
+     the line from the request form in the first screen; the scene's frame fetches it once the form has loaded,
+     landing.js startEmbeds) -->
 </head>
 <body>
 <div style="font-family: 'Inter', sans-serif; background: #fff; color: #0a0a0a; overflow: clip; width: 100%; -webkit-font-smoothing: antialiased;">
@@ -179,7 +178,7 @@ var fit=function(){var h=f.offsetHeight;if(h<200||(!moved&&h===h0))return;box.st
 var show=function(){if(ready)return;ready=true;f.style.opacity='1';if(sk){if(instant)sk.remove();else sk.style.opacity='0';}fit();try{localStorage.setItem(K,f.offsetHeight);}catch(e){}if(!instant)setTimeout(function(){if(sk)sk.remove();},300);};
 var settle=function(){clearTimeout(t);t=setTimeout(function(){if((loaded||moved)&&f.offsetHeight>=200)show();},60);};
 if(window.ResizeObserver)new ResizeObserver(function(){var h=f.offsetHeight;if(!h0)h0=h;else if(h!==h0)moved=true;if(ready)fit();else settle();}).observe(f);
-f.addEventListener('load',function(){loaded=true;settle();});
+f.addEventListener('load',function(){loaded=true;settle();try{document.documentElement.setAttribute('data-ghl-loaded','');window.dispatchEvent(new Event('tq:ghl'));}catch(e){}});
 setTimeout(show,4000);
 var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
               <script src="https://link.msgsndr.com/js/form_embed.js" async></script>
