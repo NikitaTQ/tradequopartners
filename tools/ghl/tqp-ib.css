@@ -146,7 +146,14 @@ button[type="submit"]:active, form button:not([type="button"]):active, #_builder
 /* messages under a field (a missing or wrong entry): red, small */
 .error, .text-danger, .invalid-feedback, [role="alert"] { color: #d0121a !important; font-size: 13px !important; margin-top: 6px !important; }
 
-/* the thank-you screen after sending: dark words on the card's light glass, its heading in the site's face */
+/* the thank-you screen after sending: no box of its own (GHL draws it white, rounded, with a shadow): its words and
+   picture lie on the card's glass, as the form does. Everything that is not a control or the country list loses its own
+   background and shadow; the picture (the envelope) should be a PNG with a transparent background, else its own white
+   shows. Its heading, if any, in the site's face. */
+body *:not(input):not(select):not(textarea):not(button):not(ul):not(li):not(img):not(.iti__flag):not(.iti__selected-flag):not([role="listbox"]):not([role="option"]) {
+  background-color: transparent !important; box-shadow: none !important; }
+body .thank-you-message, body [class*="thank-you"], body [class*="thankyou"], body [class*="success-message"], body .ghl-thank-you {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; }
 .form-builder--wrap h1, .form-builder--wrap h2, .form-builder--wrap h3, h1, h2, h3 {
   font-family: 'TQ Syncopate', 'Syncopate', 'Inter', sans-serif !important; font-weight: 700 !important; text-transform: uppercase; color: #0b0b0c !important;
 }
