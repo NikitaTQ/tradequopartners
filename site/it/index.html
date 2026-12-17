@@ -1374,6 +1374,8 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 #signup [data-ghl-box] iframe { mix-blend-mode: normal !important; border-radius: 0 !important; }
 #signup [data-ghl-box] iframe { position: relative; z-index: 1; }
 #signup [data-ghl-box]:not(.is-ready) iframe { opacity: 0 !important; }
+#signup form[data-agreement].is-sent { min-height: 0 !important; }
+#signup form[data-agreement].is-sent .tq-gcard__note { display: none !important; }
 #signup .tq-ghl-skel { z-index: 0; gap: 0; padding: 0; }
 #signup .tq-ghl-skel i, #signup .tq-ghl-skel b { animation: none; }
 #signup .tq-ghl-skel i { visibility: visible; width: auto; height: 20px; margin: 0 0 10px; border-radius: 0; background: none; color: #0b0b0c;
@@ -1820,7 +1822,8 @@ var ready=false,loaded=false,moved=false,h0=0,t=0,sk=box.querySelector('.tq-ghl-
    form whose CSS in the CRM is the older one.) */
 var instant=false,mt=0,TALL=2000;f.style.transition='none';
 f.style.marginTop=-CUT_T+'px';
-var keep=0,fit=function(){var h=f.offsetHeight;if(h<200||h>=TALL||(!moved&&h===h0))return;box.style.height=(h-CUT_T-CUT_B)+'px';
+var keep=0,card=f.closest('form'),fit=function(){var h=f.offsetHeight;if(h<(ready?60:200)||h>=TALL||(!moved&&h===h0))return;box.style.height=(h-CUT_T-CUT_B)+'px';
+if(ready&&card)card.classList.toggle('is-sent',h<H0*.7);   /* the thank-you message after sending: far shorter than the form (site.css .is-sent) */
 if(ready){clearTimeout(keep);keep=setTimeout(function(){var k=f.offsetHeight;if(Math.abs(k-H0)<=90)try{localStorage.setItem(K,k);}catch(e){}},1200);}};   /* the form's own height, once it has held 1.2 s after it is shown, kept for the next visit (not a thank-you screen far from it) */   /* not to the iframe's starting height (the embed's default, 1059): only to one the CRM has given */   /* the form's own empty room above its first field and under its button (with its card's shadowed edge) is cut off (on desktops' glass card 20px is kept under the button, for its glow): the fields and the perks under them sit closer */
 var show=function(){if(ready)return;ready=true;fit();box.classList.add('is-ready');f.style.opacity='1';if(sk)sk.remove();};
 var EXP=[H0,last],tm1=0,mt2=0;   /* the form's height in its own look (tools/ghl/tqp-ib.css: 455 px, 405 on phones; or as it was here last time) */

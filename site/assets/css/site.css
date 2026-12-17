@@ -1661,6 +1661,11 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 /* the room's placeholders while the CRM's form loads: the glass card's fields and red button */
 #signup [data-ghl-box] iframe { position: relative; z-index: 1; }   /* the form over its placeholders (see the loader in landing.html) */
 #signup [data-ghl-box]:not(.is-ready) iframe { opacity: 0 !important; }   /* hidden until the page shows it: GHL's own script (form_embed.js) made the frame visible early, over the placeholders, both sets of labels showing (owner, 21 Dec 2026) */
+/* after sending, GHL's thank-you message is short: the card is made as tall as it (not the form's room, nor the desktops'
+   design height) and its own "we'll get in touch" line is not shown twice (owner, 21 Dec 2026: the thank-you screen
+   looked crooked on the phone: a few lines at the top of a tall empty card); the loader marks the card .is-sent */
+#signup form[data-agreement].is-sent { min-height: 0 !important; }
+#signup form[data-agreement].is-sent .tq-gcard__note { display: none !important; }
 /* the placeholders while the CRM's form loads: a copy of the form as tools/ghl/tqp-ib.css draws it (its labels, the words
    in its fields, their icons, the flag and code, the red glass button), at its places (label 20 px, 10 px, field 54 px,
    22 px, ...; the button 65 px, 10 px under the last field), so the form's fade-in over it hardly shows */
