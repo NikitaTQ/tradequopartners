@@ -4,16 +4,9 @@ white silk waves, "HOW IT WORKS" and three steps in large type on the left (01 I
 LINK"; 02 THEY ENGAGE WITH THE MARKETS; 03 EARN UP TO 87% OF THE SPREAD. GET PAID DAILY.), the request card on the
 right (the page's glass card, site.css .tq-gcard). The words are the page's (18 languages); this cuts the pictures:
 
-  site/assets/hero4/bg-l.webp   the background in two layers: the design with its words, numbers and pill wiped, its
-  site/assets/hero4/bg-r.webp   card and the card's shadow wiped and the ripple rings carried on through their place
-                                (the ripples and the folds round it stay exactly as drawn), 32 rows above (its top
-                                reflected, under the header's shadow) and 110 below (the waves run on and fade), cut
-                                along its whitest path between the steps and the card; the page lays the left layer at
-                                the screen's left edge and the right one at its right edge, its blocks centred between
-  site/assets/hero4/pill.webp   the glass pill (2x), its icon and words wiped (each row blended from the glass either
-                                side), transparent round it: its shading and shadow taken as a grey veil over the
-                                design's white (254), so it sits on any light ground; the page lays it as a 9-slice
-                                border-image under its own icon and words
+  site/assets/hero4/bg-l.webp   the left layer of the background (the silk folds; the page lays it at the screen's
+                                left edge, site.css): the design with its words, numbers and pill wiped. The right
+                                layer and the glass pill are made by tools/hero5 (bg.py, pill.py) from the later design.
 
 Run: python3 tools/hero4/make.py
 """
@@ -211,27 +204,7 @@ aL = np.clip((1 - t) * 255 + 0.5, 0, 255).astype(np.uint8)
 aR = np.clip(tR * 255 + 0.5, 0, 255).astype(np.uint8)
 os.makedirs(OUT, exist_ok=True)
 Image.fromarray(np.dstack([rgb[:, :xl], aL[:, :xl]]), 'RGBA').save(os.path.join(OUT, 'bg-l.webp'), 'WEBP', quality=88, alpha_quality=100, method=6)
-Image.fromarray(np.dstack([rgb[:, xr:], aR[:, xr:]]), 'RGBA').save(os.path.join(OUT, 'bg-r.webp'), 'WEBP', quality=88, alpha_quality=100, method=6)
 print('layers: left 0..%d, right %d..%d, %d rows (%d above the design, %d below)' % (xl, xr, W, HH, TOP, BELOW))
 
-# ---- the pill ------------------------------------------------------------------------------------------------------
-PX0, PY0, PX1, PY1 = 560, 288, 1028, 400                           # the pill (face 574..1013 x 299..376) and its shadow
-p = D[PY0:PY1, PX0:PX1].copy()
-ph, pw = p.shape[:2]
-x0, x1, y0, y1 = 598 - PX0, 996 - PX0, 311 - PY0, 366 - PY0       # the icon and the words
-xs = np.arange(x0, x1)
-tt = ((xs - x0) / max(1, x1 - 1 - x0))[:, None]
-for y in range(y0, y1):
-    lft = np.median(p[y, x0 - 10:x0], 0); rgt = np.median(p[y, x1:x1 + 10], 0)
-    p[y, x0:x1] = lft * (1 - tt) + rgt * tt
-WH = 254.0
-a = np.clip((WH - p.min(2)) / 134.0, 0, 1)                         # a grey veil over the design's white
-c = (p - (1 - a[..., None]) * WH) / np.maximum(a[..., None], 1e-3)
-c = np.where(a[..., None] > 0.01, c, 255.0)
-ex = np.clip(np.minimum.reduce([np.mgrid[0:ph, 0:pw][1], pw - 1 - np.mgrid[0:ph, 0:pw][1], np.mgrid[0:ph, 0:pw][0], ph - 1 - np.mgrid[0:ph, 0:pw][0]]) / 5.0, 0, 1)
-a = a * ex
-im = Image.fromarray(np.clip(np.dstack([np.clip(c, 0, 255), a * 255]) + 0.5, 0, 255).astype(np.uint8), 'RGBA')
-im = im.resize((pw * 2, ph * 2), Image.LANCZOS)
-im.save(os.path.join(OUT, 'pill.webp'), 'WEBP', quality=92, alpha_quality=100, method=6)
-for f in ('bg-l.webp', 'bg-r.webp', 'pill.webp'):
-    print(f, Image.open(os.path.join(OUT, f)).size, os.path.getsize(os.path.join(OUT, f)) // 1024, 'KB')
+f = 'bg-l.webp'
+print(f, Image.open(os.path.join(OUT, f)).size, os.path.getsize(os.path.join(OUT, f)) // 1024, 'KB')

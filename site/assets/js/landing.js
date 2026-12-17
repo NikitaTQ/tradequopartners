@@ -16,7 +16,7 @@
     let cur = null;
     const reset = (el) => { el.style.setProperty('--tqx', '0px'); el.style.setProperty('--tqy', '0px'); el.style.removeProperty('--tqmx'); };
     document.addEventListener('pointermove', (e) => {
-      const el = e.target.closest && e.target.closest('.tq-dock, .tq-env, .tq-launch, .tq-logo, .tq-crys, .tq-rglass');
+      const el = e.target.closest && e.target.closest('.tq-dock, .tq-launch, .tq-logo, .tq-crys, .tq-rglass');
       if (cur && cur !== el) { reset(cur); cur = null; }
       if (!el) return;
       cur = el;
@@ -847,132 +847,6 @@
     render();
   }
 
-  /* ---- sign-up form: the envelope flies off the button, then the success screen ---
-   * Since 8 December 2026 (owner's wish: the CRM's iframe was slow to send and showed a Cloudflare check) the form is the
-   * page's own again and goes to /api/request (netlify/edge-functions/request.js), which puts the request straight into
-   * GoHighLevel. Until the CRM's key is set in Netlify that answers {ready:false}, and the CRM's own form (kept in the
-   * card as <template data-ghl-tpl>, its iframe and scripts) takes the native fields' place, as before.
-   * ?form=native skips that question (to look at the page's form where /api/request does not run, e.g. locally). */
-  function startForm() {
-    const form = $('form[data-agreement]');
-    const stage = ref('stage'), date = ref('date');
-    if (!form || !stage) return;
-    let crm = false;
-    const useCrmForm = () => {
-      const tpl = $('template[data-ghl-tpl]', form);
-      if (crm || !tpl) return;
-      crm = true;
-      $$('[data-native]', form).forEach((n) => { n.hidden = true; n.style.display = 'none'; });
-      const frag = tpl.content.cloneNode(true), commit = $('[data-commit]', form);
-      const scripts = [...frag.querySelectorAll('script')];
-      form.insertBefore(frag, commit);
-      /* scripts from a template do not run: each is made again, in order (the CRM's sizing script, then its embed) */
-      scripts.forEach((old) => { const s = document.createElement('script'); [...old.attributes].forEach((a) => s.setAttribute(a.name, a.value)); s.textContent = old.textContent; old.replaceWith(s); });
-    };
-    /* the CRM's own form (GoHighLevel "TQP-IB") always, at once (owner's wish, 11 December 2026: its submissions stay
-       the CRM's form submissions, with the automations on them), without first asking /api/request; the page's own
-       form only with ?form=native (a test) */
-    if (!/[?&]form=native(&|$)/.test(location.search)) useCrmForm();
-    const done = $('[data-form-done]', stage);
-    const envBtn = $('.tq-env', form);
-    /* copy comes from the page so every language build carries its own */
-    const msg = {
-      email: form.dataset.msgEmail || 'Please enter a valid email address.',
-      error: form.dataset.msgError || 'We couldn’t send your request. Please reload the page and try again.',
-    };
-    let submitted = false;
-
-    /* The date is filled in for the visitor: today's, kept current if the tab stays open past midnight. */
-    const writeDate = () => {
-      if (!date) return;
-      const d = new Date();
-      date.textContent = pad(d.getDate()) + ' / ' + pad(d.getMonth() + 1) + ' / ' + d.getFullYear();
-      date.style.color = '#0a0a0a';
-    };
-    writeDate();
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && !submitted) writeDate(); });
-
-    /* Success screen (Partner_Form_Success design): personalised, unhidden, then .is-done on the
-     * stage fades the form back and builds the screen up in its place (CSS does the timing). */
-    const showSuccess = () => {
-      if (!done) return;
-      const typed = form.elements.name ? form.elements.name.value.trim() : '';
-      const first = typed.split(/\s+/)[0] || done.dataset.fallback || '';
-      const thanks = $('[data-done-thanks]', done);
-      if (thanks) thanks.textContent = thanks.textContent.replace('{name}', first);
-      const d = new Date();
-      $$('[data-done-date]', done).forEach((n) => { n.textContent = pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); });
-      done.hidden = false;
-      void done.offsetWidth;   // start the transitions from the hidden state
-      stage.classList.add('is-done');
-      const title = $('.tq-done__title', done);
-      setTimeout(() => { if (title) title.focus({ preventScroll: true }); }, 700);
-      /* on a short screen the screen may start above the fold: bring its top into view */
-      const top = stage.getBoundingClientRect().top;
-      if (top < 0) window.scrollBy({ top: top - 24, behavior: reducedMotion() ? 'auto' : 'smooth' });
-    };
-
-    const showError = (text) => {
-      let p = $('.tq-form-error', form);
-      if (!p) { p = document.createElement('p'); p.className = 'tq-form-error'; p.setAttribute('role', 'alert'); form.appendChild(p); }
-      p.textContent = text;
-    };
-    /* the request didn't go through: say so and give the button back, so the visitor can retry */
-    const fail = () => {
-      showError(msg.error);
-      if (envBtn) { envBtn.classList.remove('is-sealed', 'is-sent', 'is-done'); envBtn.removeAttribute('aria-busy'); }
-      submitted = false;
-    };
-
-    /* Delivery: the fields are POSTed to data-endpoint (/api/request, straight into the CRM) while the envelope flies;
-     * the success screen waits for both the envelope (1 s) and the server's answer (well under a second).
-     * ?preview=sent skips the POST, to look at the success screen without sending anything. */
-    const endpoint = form.dataset.endpoint;
-    /* what is sent: the fields as typed (the phone and its country code apart, "LT +370"; /api/request makes the full
-       international number of them) */
-    const formBody = (f) => {
-      const body = new URLSearchParams(new FormData(f));
-      /* the tags of the link the visitor came by in the last 30 days (cookie tq_utm, partials/head.html), then this
-         page's address; and the page and its language, so the CRM shows where the request came from */
-      try {
-        const c = /(?:^|; )tq_utm=([^;]*)/.exec(document.cookie);
-        const u = c ? JSON.parse(decodeURIComponent(c[1])) : {};
-        for (const k in u) if (/^utm_[a-z]+$/.test(k) && u[k]) body.set(k, String(u[k]));
-      } catch (e) {}
-      new URLSearchParams(location.search).forEach((v, k) => { if (/^utm_[a-z]+$/.test(k) && v) body.set(k, v); });
-      body.set('page', location.pathname); body.set('lang', document.documentElement.lang || '');
-      return body;
-    };
-    const preview = /[?&]preview=sent(&|$)/.test(location.search);
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (submitted) return;
-      const email = form.elements.email;
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.focus(); showError(msg.email); return; }
-      const prev = $('.tq-form-error', form); if (prev) prev.remove();
-      submitted = true;
-      writeDate();
-
-      let flown = false, ok = null;
-      const settle = () => { if (flown && ok !== null) (ok ? showSuccess : fail)(); };
-      const request = (!endpoint || preview) ? Promise.resolve()
-        : fetch(endpoint, { method: 'POST', body: formBody(form), headers: { Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' } })
-          .then((r) => { if (r.status === 503) { useCrmForm(); throw new Error('the CRM is not set up yet'); } if (!r.ok) throw new Error(r.status); });
-      /* a failed send names its cause in the console */
-      request.then(() => { ok = true; settle(); }, (err) => { ok = false; console.warn('[TradeQuo] form not sent:', (err && err.message) || err); settle(); });
-
-      if (envBtn) { envBtn.classList.add('is-sealed'); envBtn.setAttribute('aria-busy', 'true'); }
-      const still = !envBtn || reducedMotion();
-      if (!still) envBtn.classList.add('is-sent');   // the letter flies off the button (1 s)
-      setTimeout(() => {
-        flown = true;
-        if (envBtn) { envBtn.classList.remove('is-sent'); envBtn.classList.add('is-done'); }
-        settle();
-      }, still ? 0 : 1000);
-    });
-  }
-
-  /* ---- FAQ accordion (one open at a time) ------------------------------------- */
   /* ---- language switcher ------------------------------------------------------ */
   function startLang() {
     const box = $('[data-lang]');
@@ -1354,86 +1228,6 @@
     }));
   }
 
-  /* ---- phone: country code -------------------------------------------------------------
-   * A native <select> lies invisibly over the flag and the code, so every phone gets its own picker.
-   * The list: every country with its calling code (from libphonenumber-js), named in the page
-   * language (Intl.DisplayNames) and sorted by that name; the flag of the chosen one is loaded from
-   * assets/flags (flag-icons), and the number field's placeholder becomes that country's example
-   * mobile number as it reads after the code (libphonenumber-js examples: "50 123 4567" for +971,
-   * "201 555 0123" for +1). The form sends the choice as phone_code, e.g. "DE +49".
-   * DIAL: ISO|calling code|example;… — regenerate both lists from libphonenumber-js if they change. */
-  const DIAL = 'AD|376|312 345;AE|971|50 123 4567;AF|93|70 123 4567;AG|1|268 464 1234;AI|1|264 235 1234;AL|355|67 212 3456;AM|374|77 123456;AO|244|923 123 456;AR|54|9 11 2345 6789;AS|1|684 733 1234;AT|43|664 123456;AU|61|412 345 678;AW|297|560 1234;AX|358|41 2345678;AZ|994|40 123 45 67;BA|387|61 123 456;BB|1|246 250 1234;BD|880|1812 345678;BE|32|450 00 12 34;BF|226|70 12 34 56;BG|359|43 012 345;BH|973|3600 1234;BI|257|79 56 12 34;BJ|229|01 95 12 34 56;BL|590|690 00 12 34;BM|1|441 370 1234;BN|673|712 3456;BO|591|71234567;BQ|599|318 1234;BR|55|11 96123 4567;BS|1|242 359 1234;BT|975|17 12 34 56;BW|267|71 123 456;BY|375|29 491 19 11;BZ|501|622 1234;CA|1|506 234 5678;CC|61|412 345 678;CD|243|991 234 567;CF|236|70 01 23 45;CG|242|06 123 4567;CH|41|78 123 45 67;CI|225|01 23 45 6789;CK|682|71 234;CL|56|2 2123 4567;CM|237|6 71 23 45 67;CN|86|131 2345 6789;CO|57|321 1234567;CR|506|8312 3456;CU|53|5 1234567;CV|238|991 12 34;CW|599|9 518 1234;CX|61|412 345 678;CY|357|96 123456;CZ|420|601 123 456;DE|49|1512 3456789;DJ|253|77 83 10 01;DK|45|34 41 23 45;DM|1|767 225 1234;DO|1|809 234 5678;DZ|213|551 23 45 67;EC|593|99 123 4567;EE|372|5123 4567;EG|20|10 01234567;EH|212|6 50 12 34 56;ER|291|7 123 456;ES|34|612 34 56 78;ET|251|91 123 4567;FI|358|41 2345678;FJ|679|701 2345;FK|500|51234;FM|691|350 1234;FO|298|21 12 34;FR|33|6 12 34 56 78;GA|241|06 03 12 34;GB|44|7400 123456;GD|1|473 403 1234;GE|995|555 12 34 56;GF|594|694 20 12 34;GG|44|7781 123456;GH|233|23 123 4567;GI|350|57123456;GL|299|22 12 34;GM|220|301 2345;GN|224|601 12 34 56;GP|590|690 00 12 34;GQ|240|222 123 456;GR|30|691 234 5678;GT|502|5123 4567;GU|1|671 300 1234;GW|245|955 012 345;GY|592|609 1234;HK|852|5123 4567;HN|504|9123 4567;HR|385|92 123 4567;HT|509|34 10 1234;HU|36|20 123 4567;ID|62|812 345 678;IE|353|85 012 3456;IL|972|50 234 5678;IM|44|7924 123456;IN|91|81234 56789;IO|246|380 1234;IQ|964|791 234 5678;IR|98|912 345 6789;IS|354|611 1234;IT|39|312 345 6789;JE|44|7797 712345;JM|1|876 210 1234;JO|962|7 9012 3456;JP|81|90 1234 5678;KE|254|712 123456;KG|996|700 123 456;KH|855|91 234 567;KI|686|72001234;KM|269|321 23 45;KN|1|869 765 2917;KP|850|192 123 4567;KR|82|10 2000 0000;KW|965|500 12345;KY|1|345 323 1234;KZ|7|771 000 9998;LA|856|20 23 123 456;LB|961|71 123 456;LC|1|758 284 5678;LI|423|660 234 567;LK|94|71 234 5678;LR|231|77 012 3456;LS|266|5012 3456;LT|370|612 34567;LU|352|628 123 456;LV|371|21 234 567;LY|218|91 2345678;MA|212|6 50 12 34 56;MC|377|6 12 34 56 78;MD|373|621 12 345;ME|382|60 123 456;MF|590|690 00 12 34;MG|261|32 12 345 67;MH|692|235 1234;MK|389|72 345 678;ML|223|65 01 23 45;MM|95|9 212 3456;MN|976|8812 3456;MO|853|6612 3456;MP|1|670 234 5678;MQ|596|696 20 12 34;MR|222|22 12 34 56;MS|1|664 492 3456;MT|356|9696 1234;MU|230|5251 2345;MV|960|771 2345;MW|265|991 23 45 67;MX|52|222 123 4567;MY|60|12 345 6789;MZ|258|82 123 4567;NA|264|81 123 4567;NC|687|75 12 34;NE|227|93 12 34 56;NF|672|3 81234;NG|234|802 123 4567;NI|505|8123 4567;NL|31|6 12345678;NO|47|40 61 23 45;NP|977|984 1234567;NR|674|555 1234;NU|683|888 4012;NZ|64|21 123 4567;OM|968|9212 3456;PA|507|6123 4567;PE|51|912 345 678;PF|689|87 12 34 56;PG|675|7012 3456;PH|63|905 123 4567;PK|92|301 2345678;PL|48|512 345 678;PM|508|55 12 34;PR|1|787 234 5678;PS|970|599 123 456;PT|351|912 345 678;PW|680|620 1234;PY|595|961 456789;QA|974|3312 3456;RE|262|692 12 34 56;RO|40|712 034 567;RS|381|60 1234567;RU|7|912 345 67 89;RW|250|720 123 456;SA|966|51 234 5678;SB|677|74 21234;SC|248|2 510 123;SD|249|91 123 1234;SE|46|70 123 45 67;SG|65|8123 4567;SH|290|51234;SI|386|31 234 567;SJ|47|41 23 45 67;SK|421|912 123 456;SL|232|25 123456;SM|378|66 66 12 12;SN|221|70 123 45 67;SO|252|7 1123456;SR|597|741 2345;SS|211|977 123 456;ST|239|981 2345;SV|503|7012 3456;SX|1|721 520 5678;SY|963|944 567 890;SZ|268|7612 3456;TC|1|649 231 1234;TD|235|63 01 23 45;TG|228|90 11 23 45;TH|66|81 234 5678;TJ|992|91 712 3456;TK|690|7290;TL|670|7721 2345;TM|993|66 123456;TN|216|20 123 456;TO|676|771 5123;TR|90|501 234 56 78;TT|1|868 291 1234;TV|688|90 1234;TW|886|912 345 678;TZ|255|621 234 567;UA|380|50 123 4567;UG|256|712 345678;US|1|201 555 0123;UY|598|94 231 234;UZ|998|91 234 56 78;VA|39|312 345 6789;VC|1|784 430 1234;VE|58|412 1234567;VG|1|284 300 1234;VI|1|340 642 1234;VN|84|912 345 678;VU|678|591 2345;WF|681|82 12 34;WS|685|72 12345;XK|383|43 201 234;YE|967|712 345 678;YT|262|639 01 23 45;ZA|27|71 123 4567;ZM|260|95 5123456;ZW|263|71 234 5678';
-  function startDial() {
-    const box = $('[data-dial]');
-    if (!box) return;
-    if (document.querySelector('#signup iframe')) return;   /* the CRM's form is in place: the page's own phone box is not shown, so no lookup of the visitor's country (/api/geo) either */
-    const sel = $('select', box), flag = $('[data-dial-flag]', box), code = $('[data-dial-code]', box);
-    const num = $('input[name="phone"]', box.closest('form') || document);
-    const lang = document.documentElement.lang || 'en';
-    let names = null;
-    try { names = new Intl.DisplayNames([lang, 'en'], { type: 'region' }); } catch (e) {}
-    let cmp = (a, b) => a.localeCompare(b);
-    try { cmp = new Intl.Collator(lang).compare; } catch (e) {}
-    const example = {};
-    const list = DIAL.split(';').map((x) => {
-      const [iso, dial, ex] = x.split('|');
-      example[iso] = ex;
-      let name = iso;
-      try { name = (names && names.of(iso)) || iso; } catch (e) {}
-      return { iso, dial, name };
-    }).sort((a, b) => cmp(a.name, b.name));
-    const cur = (sel.value || 'AE +971').split(' ')[0];
-    const frag = document.createDocumentFragment();
-    for (const c of list) {
-      const o = document.createElement('option');
-      o.value = c.iso + ' +' + c.dial;
-      o.textContent = c.name + ' (\u200e+' + c.dial + ')';
-      if (c.iso === cur) o.selected = true;
-      frag.appendChild(o);
-    }
-    sel.textContent = '';
-    sel.appendChild(frag);
-    const base = flag.getAttribute('src').replace(/[a-z]{2}\.svg(\?.*)?$/, '');
-    const show = () => {
-      const [iso, dial] = sel.value.split(' ');
-      const src = base + iso.toLowerCase() + '.svg';
-      if (!flag.getAttribute('src').startsWith(src)) flag.src = src;   /* the page's own flag (with ?v=) is not fetched twice */
-      code.textContent = dial;
-      if (num && example[iso]) num.placeholder = example[iso];
-    };
-    let touched = false;
-    sel.addEventListener('change', () => { touched = true; show(); });
-    show();
-
-    /* The starting country (November 2026): the visitor's own. First a guess (the page's language, or for English the
-       region of the browser's language), then the country of the visitor's IP from Netlify (netlify/edge-functions/geo.js,
-       /api/geo; kept for the visit in sessionStorage). Never over a code the visitor picked. */
-    const pick = (iso) => {
-      if (touched || !iso) return;
-      iso = String(iso).toUpperCase();
-      const o = $$('option', sel).find((x) => x.value.split(' ')[0] === iso);
-      if (o) { sel.value = o.value; show(); }
-    };
-    const LANG_CC = { ar: 'AE', de: 'DE', es: 'ES', fr: 'FR', id: 'ID', it: 'IT', ja: 'JP', ko: 'KR', pl: 'PL', pt: 'BR', ro: 'RO',
-      th: 'TH', tr: 'TR', uk: 'UA', vi: 'VN', 'zh-hans': 'CN', 'zh-hant': 'TW' };
-    const browserCC = () => {
-      for (const l of navigator.languages || [navigator.language]) { const m = /^[a-z]{2,3}-([a-z]{2})$/i.exec(l || ''); if (m) return m[1]; }
-      return null;
-    };
-    pick(LANG_CC[lang.toLowerCase()] || browserCC());
-    let known = null;
-    try { known = sessionStorage.getItem('tqCC'); } catch (e) {}
-    if (known) { pick(known); return; }
-    fetch('/api/geo', { headers: { Accept: 'application/json' } })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (!d || !d.country) return;
-        try { sessionStorage.setItem('tqCC', d.country); } catch (e) {}
-        pick(d.country);
-      })
-      .catch(() => {});
-  }
-
   /* ---- reviews: a row that stands still -----------------------------------------------------------
    * Wide screens show all five cards (CSS grid) and this does nothing. Narrower, the row scrolls sideways:
    * touch swipes and trackpads scroll it natively (CSS snaps card by card); a mouse drags it here, and on
@@ -1625,8 +1419,6 @@
   startHowLine();
   startStars();
   startCalculator();
-  startDial();
-  startForm();
   startFaq();
   startCta3d();
   startWhoFlow();
