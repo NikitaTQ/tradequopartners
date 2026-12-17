@@ -1741,8 +1741,16 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup .tq-hs[data-glass] { position: relative; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; max-width: calc(var(--u) * 900); margin: 0 auto;
     min-height: calc(100svh - var(--tq-hh, 60px)); padding: calc(var(--u) * 46) 0 calc(var(--u) * 40); }
   #signup .tq-hs[data-glass]::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: var(--hw, 100vw); transform: translateX(-50%); pointer-events: none;
-    background: url(../hero4/bg-l.webp) left bottom / auto 58% no-repeat, url(../hero5/bg-r.webp) right top / auto 92% no-repeat;
+    background: url(../hero4/bg-l.webp) left bottom / auto 58% no-repeat;
     -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
+  /* the wave at the top: only in the top right corner, in the triangle from the middle of the header's edge to the right edge
+     about 120 px down (owner, 20 Dec 2026, drawn on the phone): the swirl layer's arcs, mirrored so they run along that
+     edge, its transparent left strip left out (so they reach the screen's edge), faded out across the triangle's long side; on tablets as on a 640 px screen */
+  #signup .tq-hs[data-glass]::after { content: ''; position: absolute; z-index: -1; top: 0; left: 50%; width: var(--hw, 100vw); height: calc(var(--tw) * .62); transform: translateX(-50%) scaleX(-1); pointer-events: none;
+    --tw: min(var(--hw, 100vw), 640px); --rs: calc(var(--tw) / var(--rk, 820));
+    background: url(../hero5/bg-r.webp) calc(var(--rs) * var(--rx, -150)) calc(var(--rs) * var(--ry, 0)) / auto calc(var(--rs) * 1002) no-repeat;
+    -webkit-mask: linear-gradient(to bottom right, #000 var(--m0, 18%), transparent var(--m1, 48%)) left top / calc(var(--tw) * var(--mw, .77)) calc(var(--tw) * var(--mh, .47)) no-repeat;
+    mask: linear-gradient(to bottom right, #000 var(--m0, 18%), transparent var(--m1, 48%)) left top / calc(var(--tw) * var(--mw, .77)) calc(var(--tw) * var(--mh, .47)) no-repeat; }
   .tq-hw__label { display: flex; align-items: center; gap: calc(var(--u) * 22); margin: auto 0 calc(var(--u) * 64); color: #0b0b0c;
     font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; line-height: 1.5; text-transform: uppercase; }
   .tq-hw__h1 { font-size: calc(var(--u) * 23 * var(--h1mk, 1)); letter-spacing: .2em; }
