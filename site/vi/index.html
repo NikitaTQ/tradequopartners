@@ -1745,8 +1745,10 @@ m.remove();}catch(e){}sc.remove();})();</script>Giới thiệu khách hàng đ�
               <script>/* the form's address carries the visit's UTM tags (30-day cookie tq_utm, then this page's address). The CRM's
    script sizes the iframe in steps while the form loads (its default, a collapse, the form's height): the card holds
    the room (the form's height last time, kept in this browser, else 455px: the form as tools/ghl/tqp-ib.css lays it), shows field-like placeholders in it, and
-   the form takes their place once the CRM's script has given it its height (or it has loaded) and that height has
-   held for 60 ms (4 s at most; the room is already the form's height, so nothing moves); after that the card follows it smoothly (the thank-you screen), never through a passing collapse. */
+   the form takes their place once its page has loaded, the CRM's script has given it its height, that height is the
+   form's in its own look (455 px, or as it was here last time, give or take 30: GHL draws its form after its page's load,
+   at first without the look our CSS in the CRM gives it) and has held for 250 ms (2.5 s after its first height or 4 s
+   in all at most; the room is already the form's height, so nothing moves); after that the card follows it smoothly (the thank-you screen), never through a passing collapse. */
 (function(){var f=document.getElementById('inline-oATPdPZdtyA4pG1R67Oi'),box=f.parentNode,q=new URLSearchParams(),K='tq_ghl_h4';
 try{var c=/(?:^|; )tq_utm=([^;]*)/.exec(document.cookie),u=c?JSON.parse(decodeURIComponent(c[1])):{};for(var k in u)if(/^utm_[a-z]+$/.test(k)&&u[k])q.set(k,String(u[k]));}catch(e){}
 new URLSearchParams(location.search).forEach(function(v,k){if(/^utm_[a-z]+$/.test(k)&&v)q.set(k,v);});
@@ -1754,19 +1756,26 @@ var CUT_T=26,CUT_B=16;
 var last=0;try{last=+localStorage.getItem(K)||0;}catch(e){}box.style.height=((last>200&&last<2000?last:455)-CUT_T-CUT_B)+'px';
 var ready=false,loaded=false,moved=false,h0=0,t=0,sk=box.querySelector('.tq-ghl-skel');
 /* the form is shown once its page has loaded whole (its styles, its fonts, its button's picture: all come with its first
-   drawing), in one short fade, never while the CRM's page is still drawing it (shown from its first paint it changed two
-   or three times on screen: owner, 19 Dec 2026). Meanwhile its placeholders stand in its place; on desktops' glass card they
-   are a copy of the form itself (its labels, the words in its fields, the flag and code, the red glass button: site.css),
-   so the fade from one to the other hardly shows. If its height comes but its page's load does not, 900 ms after.
+   drawing) and the CRM has sized it to its form (its page is drawn after its load: shown at the load, the card went
+   empty, then the form came: owner, 21 Dec 2026), never while the CRM's page is still drawing it (shown from its first
+   paint it changed two or three times on screen: owner, 19 Dec 2026). Meanwhile its placeholders stand in its place, a
+   copy of the form itself (its labels, the words in its fields, the red glass button: site.css); the one gives way to the
+   other at once, in one frame (a fade showed both sets of labels over each other for a moment: owner, 21 Dec 2026).
+   If its height comes but its page's load does not, 900 ms after.
    The CRM's form first puts the USA in its phone box and about a second later the visitor's own country (owner, 20 Dec
-   2026: "+1" showed for a second): while it is on that first guess, the form's CSS in the CRM (tools/ghl/tqp-ib.css) makes
-   it 2600 px taller; a height of TALL or more is "not ready yet": the placeholders stay, the card keeps its room. */
-var instant=false,mt=0,TALL=2000;f.style.transition='opacity .22s ease';
+   2026: "+1" showed for a second): the form's CSS in the CRM (tools/ghl/tqp-ib.css) hides that first guess. (Until 21 Dec
+   2026 it also made the form 2600 px taller meanwhile; a height of TALL or more still counts as "not ready yet", for a
+   form whose CSS in the CRM is the older one.) */
+var instant=false,mt=0,TALL=2000;f.style.transition='none';
 f.style.marginTop=-CUT_T+'px';
 var fit=function(){var h=f.offsetHeight;if(h<200||h>=TALL||(!moved&&h===h0))return;box.style.height=(h-CUT_T-CUT_B)+'px';};   /* not to the iframe's starting height (the embed's default, 1059): only to one the CRM has given */   /* the form's own empty room above its first field and under its button (with its card's shadowed edge) is cut off (on desktops' glass card 20px is kept under the button, for its glow): the fields and the perks under them sit closer */
-var show=function(){if(ready)return;ready=true;fit();f.style.opacity='1';if(sk){sk.style.transition='opacity .22s ease';sk.style.opacity='0';}try{if(f.offsetHeight<TALL)localStorage.setItem(K,f.offsetHeight);}catch(e){}setTimeout(function(){if(sk)sk.remove();},300);};
-var settle=function(){clearTimeout(t);t=setTimeout(function(){if(f.offsetHeight<200||f.offsetHeight>=TALL)return;if(loaded)show();else if(moved&&!mt)mt=setTimeout(show,900);},60);};
-if(window.ResizeObserver)new ResizeObserver(function(){var h=f.offsetHeight;if(!h0)h0=h;else if(h!==h0)moved=true;if(ready)fit();else settle();}).observe(f);
+var show=function(){if(ready)return;ready=true;fit();f.style.opacity='1';if(sk)sk.remove();try{if(f.offsetHeight<TALL)localStorage.setItem(K,f.offsetHeight);}catch(e){}};
+var EXP=[455,last],tm1=0,mt2=0;   /* the form's height in its own look (tools/ghl/tqp-ib.css lays it 455 px tall; or as it was here last time) */
+var looks=function(h){return EXP.some(function(e){return e>200&&Math.abs(h-e)<=30;});};
+var settle=function(){clearTimeout(t);t=setTimeout(function(){var h=f.offsetHeight;if(h<200||h>=TALL||!moved)return;
+if(!looks(h)&&Date.now()-tm1<2500){clearTimeout(mt2);mt2=setTimeout(settle,2600-(Date.now()-tm1));return;}   /* a height not the form's own: its look (our CSS in the CRM) not in yet - wait, 2.5 s at most */
+if(loaded)show();else if(!mt)mt=setTimeout(show,900);},250);};
+if(window.ResizeObserver)new ResizeObserver(function(){var h=f.offsetHeight;if(!h0)h0=h;else if(h!==h0){if(!moved)tm1=Date.now();moved=true;}if(ready)fit();else settle();}).observe(f);
 f.addEventListener('load',function(){loaded=true;settle();try{document.documentElement.setAttribute('data-ghl-loaded','');window.dispatchEvent(new Event('tq:ghl'));}catch(e){}});
 setTimeout(show,4000);
 var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>

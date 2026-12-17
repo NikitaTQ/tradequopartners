@@ -92,16 +92,15 @@ body, input, textarea, select, button, label, p, span, div { font-family: 'TQ In
 }
 /* the country: GHL first puts the first country of its list (the USA, "+1") and only about a second later, once it knows
    where the visitor is, their own (owner, 20 Dec 2026: "+1" showed for a second first). While the USA is that first guess,
-   its flag, its code and the example number are not shown, and the form is made 2600 px taller: the site reads that height
-   as "not ready yet" and keeps its placeholders on a little longer, so the form comes with the visitor's own country at once.
-   After 3 s the USA is taken as the visitor's own (one from the USA); picked later from the list, it shows at once. */
+   its flag, its code and the example number are not shown (only their look: nothing in the form moves), and they come in
+   with the visitor's own country. After 3 s the USA is taken as the visitor's own (one from the USA); picked later from the
+   list, it shows at once. (21 Dec 2026: the form is no longer made taller meanwhile - in GHL's own page that made the form
+   jump out of sight and its labels run into each other.) */
 html { --tq-cc: 1; animation: tq-cc 0s 3s both; }
 @keyframes tq-cc { from { --tq-cc: 0; } to { --tq-cc: 1; } }
 #_builder-form .iti__selected-flag .iti__flag { transition: opacity .2s ease; }
 #_builder-form .iti__selected-flag .iti__flag.iti__us { opacity: var(--tq-cc); }
 #_builder-form#_builder-form .iti:has(.iti__selected-flag .iti__us) input::placeholder { opacity: var(--tq-cc) !important; }
-#_builder-form:has(.iti__selected-flag .iti__us)::after { content: ""; display: block; height: 0; animation: tq-cc-wait 0s 3s both; }
-@keyframes tq-cc-wait { from { height: 2600px; } to { height: 0; } }
 /* the list while open */
 #_builder-form#_builder-form .iti__country-list:not(.iti__hide) {
   z-index: 5 !important; margin: 4px 0 0 !important; max-height: 260px !important; width: min(330px, calc(100vw - 4px)) !important; overflow-x: hidden !important; background: #fff !important; border: 1px solid #d3d6dc !important; border-radius: 12px !important;
