@@ -1881,5 +1881,22 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 @media (max-width: 640px) {
   #signup { --tq-hh: 56px; --tq-fab: calc(86px + env(safe-area-inset-bottom)); }   /* the round language button (fixed, bottom right, 58 px, 16 px from the edge) stands under the button, not on it */
 }
+@media (max-width: 520px) {
+  /* the glass card with the form, 12.5 % smaller on phones (owner, 21 Dec 2026), its heading centred; the form inside is
+     made smaller by its CSS in GHL (tools/ghl/tqp-ib.css: at most 380 px wide, so on phones up to 520 px), and its
+     placeholders here the same way */
+  #signup { --cw: calc((var(--hw, 100vw) - 32px) * .875); --gp: clamp(16px, calc(var(--cw) * .06), 30px); }
+  #signup form[data-agreement] { padding-bottom: 35px !important; border-radius: 45px !important;
+    border-image: url(../hero5/card.webp) 140 136 240 136 fill / 52.5px 50.75px 90px 50.75px stretch !important; }
+  #signup .tq-gcard__title[data-glass] { margin: 27px 0 18px; text-align: center; }
+  #signup .tq-gcard__note[data-glass] { gap: 7px; padding-top: 9px; font-size: 13px; }
+  #signup .tq-gcard__note svg { width: 16px; height: 16px; }
+  #signup .tq-ghl-skel i { height: 17.5px; margin: 0 0 9px; font-size: 14px; line-height: 17.5px; }
+  #signup .tq-ghl-skel b { height: 47px; margin-bottom: 19px; border-radius: 10.5px; background-position: 15px 50%; background-size: 17.5px 17.5px; }
+  #signup .tq-ghl-skel b::after { left: 43px; font-size: 16px; }
+  #signup .tq-ghl-skel b[data-i="tel"] { background-position: 102px 50%; background-size: 1px 21px; }
+  #signup .tq-ghl-skel u { gap: 14px; height: 57px; margin-top: 9px; font-size: 15px; border-image-width: 0 17px 0 17px; border-image-outset: 8.5px 0 12px 0; }
+  #signup .tq-ghl-skel u::after { width: 17.5px; height: 12.25px; }
+}
 @media (prefers-reduced-motion: reduce) { .tq-hm__tt, .tq-hm__n, .tq-hm__step::after, .tq-hm__cta::before, .tq-hm .tq-hs__big::after, .tq-hm__pill .tq-hs__link { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { .tq-hs [data-hl] { animation: none; color: #e7131b; } }   /* no motion: all three lit, as the round ends */

@@ -1108,6 +1108,11 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 @media (max-width: 640px) {
 #signup { --tq-hh: 56px; --tq-fab: calc(86px + env(safe-area-inset-bottom)); }
 }
+@media (max-width: 520px) {
+#signup { --cw: calc((var(--hw, 100vw) - 32px) * .875); --gp: clamp(16px, calc(var(--cw) * .06), 30px); }
+#signup form[data-agreement] { padding-bottom: 35px !important; border-radius: 45px !important;
+    border-image: url(../../assets/hero5/card.webp?v=120872b261) 140 136 240 136 fill / 52.5px 50.75px 90px 50.75px stretch !important; }
+}
 </style>
 <style id="partner-css" data-prefix="../../">
 .tp { font-family: 'Inter', sans-serif; background: #fff; color: #0a0a0a; overflow: clip; width: 100%; -webkit-font-smoothing: antialiased; }

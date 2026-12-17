@@ -160,3 +160,25 @@ body .thank-you-message, body [class*="thank-you"], body [class*="thankyou"], bo
 .form-builder--wrap h1, .form-builder--wrap h2, .form-builder--wrap h3, h1, h2, h3 {
   font-family: 'TQ Syncopate', 'Syncopate', 'Inter', sans-serif !important; font-weight: 700 !important; text-transform: uppercase; color: #0b0b0c !important;
 }
+
+/* phones (the form at most 380 px wide: the glass card on a phone up to 520 px; desktops' form is 421 px, tablets' ~490;
+   owner, 21 Dec 2026: the form 12.5 % smaller there): every
+   size above x .875 - labels, fields, icons, the phone's flag and code, the button - but the words typed in the fields
+   stay 16 px (an iPhone zooms into a field whose words are smaller, and the page jumps). Its height: 405 px. */
+@media (max-width: 380px) {
+  #_builder-form#_builder-form label, #_builder-form#_builder-form .label-alignment { margin: 0 0 9px !important; font-size: 14px !important; }
+  #_builder-form#_builder-form input.form-control, #_builder-form#_builder-form input[type="email"], #_builder-form#_builder-form input[type="tel"],
+  #_builder-form#_builder-form input[type="number"] { height: 47px !important; margin: 0 0 19px !important; padding: 0 14px 0 43px !important;
+    font-size: 16px !important; line-height: 45px !important; border-radius: 10.5px !important; background-position: 15px 50% !important; background-size: 17.5px 17.5px !important; }
+  #_builder-form#_builder-form input::placeholder { font-size: 16px !important; }
+  #_builder-form#_builder-form input[type="email"][style*="padding-left"] { text-indent: 8px !important; }
+  #_builder-form#_builder-form .iti { margin: 0 0 19px !important; }
+  #_builder-form#_builder-form .iti input[type="tel"] { margin: 0 !important; padding-left: 113px !important; }
+  #_builder-form#_builder-form .iti__selected-flag { width: 102px !important; padding: 0 0 0 16px !important; border-radius: 10.5px 0 0 10.5px !important; }
+  #_builder-form .iti__selected-flag::after { top: 13px; bottom: 13px; }
+  #_builder-form .iti__selected-flag .iti__flag::after { left: 24px; padding-right: 15px; font-size: 13.1px; background-size: 9.5px 6.4px; }
+  button[type="submit"], form button:not([type="button"]), #_builder-form .btn, .btn-dark, .btn-primary, .button-element { gap: 14px !important; height: 57px !important; margin: 9px 0 0 !important; padding: 0 26px !important; font-size: 15px !important;
+    border-image: url(https://tradequopartners.com/assets/ghl/apply-545.webp?v=1) 0 48 0 48 fill / 0 17px 0 17px / 8.5px 0 12px 0 stretch !important; }
+  button[type="submit"] *, form button:not([type="button"]) *, #_builder-form .btn *, .btn-dark *, .btn-primary *, .button-element * { font-size: 15px !important; }
+  button[type="submit"]::after, form button:not([type="button"])::after, #_builder-form .btn::after, .btn-dark::after, .btn-primary::after, .button-element::after { width: 17.5px; height: 12.25px; }
+}
