@@ -492,20 +492,13 @@ html { scroll-snap-type: y proximity; }
   #signup [data-hero-panel] > div[aria-hidden] { display: none !important; }
   #signup [data-hero-field] { min-height: 0 !important; }
   #signup [data-hero-stage] { width: min(380px, 92%) !important; transform: none !important; }
-  #signup form[data-agreement] { padding: 30px 20px 22px !important; gap: 10px !important; }
-  #signup form[data-agreement] [data-seal] { display: none !important; }
   #signup form[data-agreement] label { gap: 6px !important; }
   #signup form[data-agreement] label > span:first-child { padding-left: 0 !important; }
   #signup form[data-agreement] label > span + span { height: 46px !important; }
-  #signup [data-commit] { display: none !important; }
   #signup form[data-agreement] > div:last-child { grid-template-columns: 1fr !important; gap: 14px !important; }
   #signup form[data-agreement] button[type=submit] { height: 54px; }   /* side padding stays even so the label sits in the centre */
   #signup [data-hero-panel] { padding: 8px 4px 28px !important; }
   #signup [data-hero-stage] { width: 100% !important; }
-  #signup form[data-agreement] { padding: 30px 20px 22px !important; border-radius: 20px !important; border: 1px solid #ebebe7; box-shadow: 0 18px 36px -24px rgba(10,10,10,.32), 0 1px 3px rgba(10,10,10,.05) !important; }
-  #signup [data-form-frame], #signup [data-form-band] { display: none !important; }
-  #signup [data-form-corner] { width: 54px !important; height: 54px !important; }
-  #signup form[data-agreement] > div:first-of-type { padding-right: 40px !important; }
   #signup form[data-agreement] label { font-size: 11px !important; letter-spacing: .14em !important; }
   #signup form[data-agreement] label > span + span { border-radius: 12px !important; }
   #signup [data-form-auth] { border-radius: 12px !important; padding: 12px 14px 8px !important; background: #fff !important; }
@@ -1245,7 +1238,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
    points (UP TO 87% …). The form is a flex column; only the order changes (phones keep the markup's). */
 @media (min-width: 900px) {
   #signup form > div:has(> [data-form-auth]) { order: 2; margin-top: 6px !important; }
-  #signup form > [data-commit] { order: 3; margin-top: 4px !important; }
+  #signup form > [data-commit] { order: 3; }
   #signup form > div:has(> button[type="submit"]) { margin-top: 6px !important; }
 }
 
@@ -1528,12 +1521,34 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 .tq-mini__skel em { display: block; height: 58px; margin-top: 8px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,62,69,.75), rgba(231,19,27,.6) 48%, rgba(143,10,16,.6)); }
 @media (max-width: 560px) { .tq-mini { padding: 4px; border-radius: 24px; } .tq-mini__skel { padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { .tq-mini::after { animation: none; opacity: 0; } }
-.tq-ghl-skel { position: absolute; left: 0; right: 0; top: 0; z-index: 1; display: flex; flex-direction: column; gap: 10px; padding: 8px 2px; transition: opacity .45s ease; pointer-events: none; }
-.tq-ghl-skel i { display: block; width: 34%; height: 9px; margin-top: 8px; border-radius: 2px; background: #e2e2de; }
-.tq-ghl-skel b { display: block; height: 48px; border: 1px solid #dcdcd8; border-radius: 6px; background: #fff; }
-.tq-ghl-skel u { display: block; height: 52px; margin-top: 14px; border-radius: 999px; background: linear-gradient(180deg, #2a2a2e, #0d0d0f); }
-.tq-ghl-skel i, .tq-ghl-skel b { background-image: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.7) 50%, rgba(255,255,255,0) 70%); background-size: 220% 100%; animation: tqGhlSweep 1.4s ease-in-out infinite; }
-.tq-ghl-skel i { background-color: #e2e2de; }
-.tq-ghl-skel b { background-color: #fff; background-image: linear-gradient(100deg, rgba(240,240,236,0) 30%, rgba(236,236,232,.9) 50%, rgba(240,240,236,0) 70%); }
+.tq-ghl-skel { position: absolute; left: 0; right: 0; top: 0; z-index: 1; display: flex; flex-direction: column; padding: 0; transition: opacity .45s ease; pointer-events: none; }
+.tq-ghl-skel i { display: block; width: 32%; height: 12px; margin: 4px 0 14px; border-radius: 3px; background: #dcdcdf; }
+.tq-ghl-skel b { display: block; height: 54px; margin-bottom: 18px; box-sizing: border-box; border: 1px solid #ababae; border-radius: 12px; background: #f9f9fa; box-shadow: inset 0 1px 0 #fff; }
+.tq-ghl-skel u { display: block; height: 65px; margin-top: 10px; border-radius: 20px; background: linear-gradient(180deg, #e13a3a, #a8100f 55%, #c81c18); box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 8px 18px -8px rgba(160,10,10,.6); }
+.tq-ghl-skel i, .tq-ghl-skel b { background-image: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.75) 50%, rgba(255,255,255,0) 70%); background-size: 220% 100%; animation: tqGhlSweep 1.4s ease-in-out infinite; }
 @keyframes tqGhlSweep { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 @media (prefers-reduced-motion: reduce) { .tq-ghl-skel i, .tq-ghl-skel b { animation: none; } }
+
+/* ---- Home: the glass request card (owner's form design, 16-17 December 2026) ---------------------------------------
+   The card is the design's own glass (site/assets/glasscard/card.webp, tools/glasscard/card.py: its chrome rim, frosted
+   face and red-lit bottom, words wiped), laid as a 9-slice border-image so it takes any height; its shadow is drawn
+   here. On it: the heading (the site's heading face, a red full stop), the 24-hour line, the CRM's form (GoHighLevel
+   "TQP-IB" in its iframe: its fields and button come from tools/ghl/tqp-ib.css, see-through on this glass), and the
+   consent. Sizes are the design's px (the card 484 wide). */
+.tq-gcard { position: relative; z-index: 2; box-sizing: border-box; width: 100%; display: flex; flex-direction: column;
+  padding: 0 46px 40px; border: 0 solid transparent; border-radius: 53px; background: none;
+  border-image: url(../glasscard/card.webp) 120 112 224 112 fill / 60px 56px 112px 56px stretch;
+  box-shadow: 0 3px 4px -1px rgba(20, 20, 24, .22), 0 16px 26px -12px rgba(20, 20, 24, .32), 0 34px 60px -28px rgba(20, 20, 24, .3), 0 0 40px rgba(20, 20, 24, .05);
+  animation: tqRise .9s cubic-bezier(.16, 1, .3, 1) both; }
+.tq-gcard__title { margin: 47px 0 0; color: #0b0b0c; font-size: 35px; line-height: 40px; letter-spacing: .035em; padding-inline-start: 0; text-wrap: balance; }
+.tq-gcard__fast { display: flex; align-items: center; gap: 9px; margin: 19px 0 29px; color: #1d1d1f; font-size: 16px; font-weight: 500; line-height: 1.35; }
+.tq-gcard__fast svg { flex: none; margin-inline-start: -1px; }
+.tq-gcard__agree { margin: -6px 0 0; color: #1d1d1f; font-size: 14px; line-height: 1.6; text-align: center; text-wrap: balance; }
+.tq-gcard__agree a { color: #0b0b0c; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.tq-gcard__agree a:hover { color: #e7131b; }
+.tq-gcard [data-ghl-box] { margin: 0; }
+@media (max-width: 520px) {
+  .tq-gcard { padding: 0 22px 30px; }
+  .tq-gcard__title { margin-top: 38px; font-size: 30px; line-height: 35px; }
+  .tq-gcard__fast { margin: 16px 0 26px; font-size: 14px; }
+}
