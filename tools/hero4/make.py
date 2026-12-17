@@ -4,9 +4,11 @@ white silk waves, "HOW IT WORKS" and three steps in large type on the left (01 I
 LINK"; 02 THEY ENGAGE WITH THE MARKETS; 03 EARN UP TO 87% OF THE SPREAD. GET PAID DAILY.), the request card on the
 right (the page's glass card, site.css .tq-gcard). The words are the page's (18 languages); this cuts the pictures:
 
-  site/assets/hero4/bg.webp     the background (2974 x 997): the design with its words, numbers, pill and its card's glass
-                                wiped (only those: the ripples, the card's shadow and the folds stay exactly as drawn), 600
-                                px more either side and 110 below (the waves run on, below), the far edges to white
+  site/assets/hero4/bg-l.webp   the background in two layers: the design with its words, numbers, pill and its card's
+  site/assets/hero4/bg-r.webp   glass wiped (only those: the ripples, the card's shadow and the folds stay exactly as
+                                drawn), 32 rows above (its top reflected, under the header's shadow) and 110 below (the
+                                folds run on and fade), cut along its whitest path between the steps and the card; the
+                                page lays the left layer at the screen's left edge and the right one at its right edge
   site/assets/hero4/pill.webp   the glass pill (2x), its icon and words wiped (each row blended from the glass either
                                 side), transparent round it: its shading and shadow taken as a grey veil over the
                                 design's white (254), so it sits on any light ground; the page lays it as a 9-slice
@@ -70,42 +72,59 @@ msmall = np.asarray(Image.fromarray(cmask.astype(np.uint8) * 255).resize((W // q
 fill = laplace_fill(small, msmall)
 fill = np.asarray(Image.fromarray(np.clip(fill, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float64)
 bg = np.where(cmask[..., None], fill, bg)
-# 3. wider than the design (MARGIN px either side) and taller (BELOW px), so the waves reach the screen's corners on
-#    screens wider than the panel and the folds run on under its foot; the design's own box is left exactly as drawn.
-#    Left: the folds at the design's left edge run down to the right at about 1 px in 2 (measured between its columns 10
-#    and 60); further left each column is column 10 lifted along that slope (its first 40 columns eased into that run).
-#    Right: the design's own last 80 columns reflected, then white (the page lays the design across the whole screen, so
-#    the sides only show past 2560 px).
-#    Below: the folds go on down to the right along their slope (about 1 in 3 at the foot); then fade to white.
-MARGIN, BELOW = 600, 110
-ys = np.arange(H)
-left = np.stack([bg[np.clip(ys + int(round(0.5 * (m + 10))), 0, H - 1), 10] for m in range(MARGIN)][::-1], axis=1)
-bg2 = bg.copy()
-for x in range(40):
-    ext = bg[np.clip(ys + int(round(0.5 * (10 - x))), 0, H - 1), 10]
-    w = x / 40.0
-    bg2[:, x] = ext * (1 - w) + bg[:, x] * w
-reflect = np.stack([bg2[:, W - 1 - min(m, 79)] for m in range(MARGIN)], axis=1)   # the design's last 80 columns, reflected
-wr = np.clip((np.arange(MARGIN) - 40) / 60.0, 0, 1)
-wr = (wr * wr * (3 - 2 * wr))[None, :, None]
-right = reflect * (1 - wr) + 255.0 * wr
-wide = np.concatenate([left, bg2, right], axis=1)
-HH0, WW = wide.shape[:2]
-foot = wide[HH0 - 1]
-xsw = np.arange(WW)
-below = np.stack([foot[np.clip(np.round(xsw - k * 3.0).astype(int), 0, WW - 1)] for k in range(1, BELOW + 1)], axis=0)
+# 3. the page keeps the blocks at their 1440 px size and lays the design's two halves against the screen's two edges
+#    (owner, 19 Dec 2026: the waves at the very edges, one fold bottom left and one swirl top right, and no block bigger):
+#    the design is cut along its whitest path between the steps and the card into a left and a right layer, each fading
+#    out over FADE px either side of that path, where the design is white anyway; the page lays the left one at the
+#    screen's left edge and the right one at its right edge, white between them, so up to 1440 px the two meet into the
+#    design exactly and on wider screens the white in the middle just grows.
+#    Below: BELOW rows where the folds run on down to the right (about 1 in 3 at the foot) and fade to white.
+#    Above: TOP rows, the design's top rows reflected: they lie under the header's shadow, so the ripples run on up
+#    under it with no line where the picture starts.
+BELOW, TOP, FADE = 110, 32, 36
+foot = bg[H - 1]
+xsd = np.arange(W)
+below = np.stack([foot[np.clip(np.round(xsd - k * 3.0).astype(int), 0, W - 1)] for k in range(1, BELOW + 1)], axis=0)
 tb = np.clip(np.arange(1, BELOW + 1) / float(BELOW), 0, 1)
 tb = (tb * tb * (3 - 2 * tb))[:, None, None]
-below = below * (1 - tb) + 255.0 * tb
-wide = np.concatenate([wide, below], axis=0)
-HH = wide.shape[0]
-# 4. only the far outer edges (beyond the design, on the widest screens) faded to the page's white
-yy, xx = np.mgrid[0:HH, 0:WW]
-fx = np.clip(np.minimum(xx, WW - 1 - xx) / 140.0, 0, 1)[..., None]
-fx = fx * fx * (3 - 2 * fx)
-wide = wide * fx + 255.0 * (1 - fx)
+# the folds end at about x 900 at the foot; going on down to the right they melt away before x 990, so they never
+# reach the cut between the two layers (the design's foot is white from 920 to past the card)
+hx = np.clip((990.0 - xsd) / 90.0, 0, 1)
+hx = (hx * hx * (3 - 2 * hx))[None, :, None]
+below = 255.0 - (255.0 - below) * (1 - tb) * hx
+full = np.concatenate([bg[TOP:0:-1], bg, below], axis=0)
+HH = full.shape[0]
+# the whitest path from top to bottom between x 700 and 1000 (at most 1 px across per row), then smoothed
+from scipy.ndimage import gaussian_filter, gaussian_filter1d, minimum_filter1d
+dark = gaussian_filter(255.0 - full.min(2), 3)
+X0, X1 = 700, 1000
+cost = dark[:, X0:X1] + 0.02                       # a little for the length, so the path goes straight where all is white
+acc = cost.copy()
+for y in range(1, HH):
+    acc[y] += minimum_filter1d(acc[y - 1], 3, mode='nearest')
+path = np.zeros(HH, int)
+path[-1] = int(np.argmin(acc[-1]))
+for y in range(HH - 2, -1, -1):
+    c = path[y + 1]
+    lo, hi = max(0, c - 1), min(X1 - X0, c + 2)
+    path[y] = lo + int(np.argmin(acc[y, lo:hi]))
+seam = gaussian_filter1d(path.astype(np.float64) + X0, 25, mode='nearest')
+yy, xx = np.mgrid[0:HH, 0:W]
+t = np.clip((xx - seam[:, None] + FADE) / (2.0 * FADE), 0, 1)
+t = t * t * (3 - 2 * t)                            # 0 left of the path, 1 right of it
+zone = np.abs(xx - seam[:, None]) <= FADE
+dz = np.where(zone, 255 - full.min(2), 0)
+yz, xz = np.unravel_index(np.argmax(dz), dz.shape)
+print('seam x %d..%d; darkest in the fade zone %.1f (of 255) at x %d, row %d of the design; mean %.2f' % (seam.min(), seam.max(), dz.max(), xz, yz - TOP, (255 - full.min(2))[zone].mean()))
+xl = int(np.ceil(seam.max() + FADE)) + 2
+xr = int(np.floor(seam.min() - FADE)) - 2
+rgb = np.clip(full + 0.5, 0, 255).astype(np.uint8)
+aL = np.clip((1 - t) * 255 + 0.5, 0, 255).astype(np.uint8)
+aR = np.clip(t * 255 + 0.5, 0, 255).astype(np.uint8)
 os.makedirs(OUT, exist_ok=True)
-Image.fromarray(np.clip(wide + 0.5, 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'bg.webp'), 'WEBP', quality=86, method=6)
+Image.fromarray(np.dstack([rgb[:, :xl], aL[:, :xl]]), 'RGBA').save(os.path.join(OUT, 'bg-l.webp'), 'WEBP', quality=88, alpha_quality=100, method=6)
+Image.fromarray(np.dstack([rgb[:, xr:], aR[:, xr:]]), 'RGBA').save(os.path.join(OUT, 'bg-r.webp'), 'WEBP', quality=88, alpha_quality=100, method=6)
+print('layers: left 0..%d, right %d..%d, %d rows (%d above the design, %d below)' % (xl, xr, W, HH, TOP, BELOW))
 
 # ---- the pill ------------------------------------------------------------------------------------------------------
 PX0, PY0, PX1, PY1 = 560, 288, 1028, 400                           # the pill (face 574..1013 x 299..376) and its shadow
@@ -126,5 +145,5 @@ a = a * ex
 im = Image.fromarray(np.clip(np.dstack([np.clip(c, 0, 255), a * 255]) + 0.5, 0, 255).astype(np.uint8), 'RGBA')
 im = im.resize((pw * 2, ph * 2), Image.LANCZOS)
 im.save(os.path.join(OUT, 'pill.webp'), 'WEBP', quality=92, alpha_quality=100, method=6)
-for f in ('bg.webp', 'pill.webp'):
+for f in ('bg-l.webp', 'bg-r.webp', 'pill.webp'):
     print(f, Image.open(os.path.join(OUT, f)).size, os.path.getsize(os.path.join(OUT, f)) // 1024, 'KB')

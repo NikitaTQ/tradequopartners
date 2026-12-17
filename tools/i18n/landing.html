@@ -9,10 +9,9 @@
 <link rel="preconnect" href="https://link.msgsndr.com">
 <link rel="preload" href="https://link.msgsndr.com/js/form_embed.js" as="script">
 <link rel="dns-prefetch" href="https://stcdn.leadconnectorhq.com">
-<script>/* the desktop first screen is the owner's picture laid across the whole page (site.css: --u = the page's width / 1774,
-   up to 2560 px): its width without the scrollbar, and above 1440 px the request card's zoom (its form, a fixed-size
-   frame, grows with it), kept current as the page's width changes */
-(function(){var r=document.documentElement,f=function(){var w=Math.min(r.clientWidth,2560);r.style.setProperty('--hw',w+'px');r.style.setProperty('--hz',Math.max(1,w/1440).toFixed(4));};f();
+<script>/* the page's width without the scrollbar, for the desktop first screen (site.css: --u = that width / 1774, at most
+   1440 / 1774; the two layers of its waves lie against the two edges), kept current as the width changes */
+(function(){var r=document.documentElement,f=function(){r.style.setProperty('--hw',r.clientWidth+'px');};f();
 if(window.ResizeObserver)new ResizeObserver(f).observe(r);else addEventListener('resize',f);})();</script>
 <title>{{meta.title}}</title>
 <meta name="description" content="{{@meta.description}}">
