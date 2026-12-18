@@ -3,7 +3,7 @@
  * pulse running up the red branch), the camera pulls out and the trees multiply until they are the whole TradeQuo
  * mark (each a tiny network, black, its dot red), the mark turns glossy, a shine sweeps it, and back in, round and
  * round. The design's component (tools/network/logo-zoom-design.js) with: the mark from the site's file; the design's
- * Syncopate the site's heading face (--h2f), its DM Sans Inter; on narrow screens (under 820px) the scene's room the
+ * Exo 2 the site's heading face (--h2f), its DM Sans Inter; on narrow screens (under 820px) the scene's room the
  * largest free band between the block's words (phones: between the heading and the button) and the canvas cleared
  * above and below it; under reduced motion one still frame (the whole glossy mark). Draws only while on screen and
  * the tab is shown; touch screens a lower resolution (as the design does) and a lighter drawing (LITE, below). */
@@ -33,7 +33,7 @@
      touch screens made the fast middle of the zoom-out step) */
   const LITE = COARSE, MR = 2.4;
   let hf = '';   /* the headings' face, read once (not a style lookup a frame) */
-  const HF = () => hf || (hf = (getComputedStyle(document.documentElement).getPropertyValue('--h2f').trim() || 'Syncopate') + ', Inter, sans-serif');
+  const HF = () => hf || (hf = (getComputedStyle(document.documentElement).getPropertyValue('--h2f').trim() || 'TQ H2 Exo') + ', Inter, sans-serif');
   const mix = (a, b, t) => 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')';
 
   const HERO = [

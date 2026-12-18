@@ -142,13 +142,13 @@ def face(family, f, root, weight=None):
             % (family, weight or f['weight'], root, f['file'], f['range']))
 
 
-# the H1 face of each language (site.css .tq-h1, tools/h1-fonts.py); Syncopate for the rest
-H1_FACE = {'uk': 'unbounded', 'vi': 'unbounded', 'ro': 'unbounded', 'ar': 'reem-kufi', 'th': 'prompt', 'ja': 'dela-gothic-one',
+# the H1 face of each language (site.css .tq-h1, tools/h1-fonts.py); Exo 2 (its Latin file) for the rest
+H1_FACE = {'uk': 'exo2-u', 'vi': 'exo2-u', 'ro': 'exo2-u', 'ar': 'reem-kufi', 'th': 'prompt', 'ja': 'dela-gothic-one',
            'ko': 'black-han-sans', 'zh-hans': 'zcool-qingke-sc', 'zh-hant': 'noto-sans-tc'}
 
 
 def h1_preload(code, root, suffix=''):
-    return '\n<link rel="preload" href="%sassets/fonts/h1/%s%s.woff2" as="font" type="font/woff2" crossorigin>' % (root, H1_FACE.get(code, 'syncopate'), suffix)
+    return '\n<link rel="preload" href="%sassets/fonts/h1/%s%s.woff2" as="font" type="font/woff2" crossorigin>' % (root, H1_FACE.get(code, 'exo2'), suffix)
 
 
 def font_css(script, root):

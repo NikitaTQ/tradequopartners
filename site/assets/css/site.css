@@ -89,33 +89,34 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ---- the H1 on every page and the section headings (H2): Syncopate 700, in capitals with wide tracking (the site's
-   display scheme; all other text is Inter). Syncopate has Latin letters only (and no Romanian Ș), so other languages get a look-alike wide
-   display face: Unbounded (Ukrainian, Vietnamese, Romanian), Reem Kufi (Arabic), Prompt (Thai), Dela Gothic One
+/* ---- the H1 on every page and the section headings (H2): Exo 2 (owner, 22 Dec 2026, in place of Syncopate and
+   Unbounded), the H1s 800, the rest 700, in capitals with tracking (the site's display scheme; all other text is Inter).
+   Exo 2 has Latin, Cyrillic and Vietnamese letters (one file for the Latin languages, another for Ukrainian, Vietnamese
+   and Romanian); other scripts get a display face of their own: Reem Kufi (Arabic), Prompt (Thai), Dela Gothic One
    (Japanese), Black Han Sans (Korean), ZCOOL QingKe HuangYou (Simplified Chinese), Noto Sans TC Black (Traditional:
    ZCOOL lacks some of its characters). Each file holds only the characters of the
    headings, a few KB (the H1s' in one file, preloaded; the H2s' in another, -h2): tools/h1-fonts.py fetches them
    again when a heading changes. A word too wide for the screen steps the
    size down (data-fitw, landing.js). font-display: block (owner's wish, November 2026): a heading waits the moment
    its small subset takes rather than showing in a fallback face and jumping to its own. Scripts without capitals keep their spacing, a size up. */
-@font-face { font-family: 'TQ H1 Syncopate'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/syncopate.woff2) format('woff2'); }
-@font-face { font-family: 'TQ H1 Unbounded'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/unbounded.woff2) format('woff2'); }
+@font-face { font-family: 'TQ H1 Exo'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/exo2.woff2) format('woff2'); }   /* the file is Exo 2 800 */
+@font-face { font-family: 'TQ H1 Exo U'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/exo2-u.woff2) format('woff2'); }
 @font-face { font-family: 'TQ H1 Reem Kufi'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/reem-kufi.woff2) format('woff2'); }
 @font-face { font-family: 'TQ H1 Prompt'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/prompt.woff2) format('woff2'); }
 @font-face { font-family: 'TQ H1 Dela Gothic One'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/dela-gothic-one.woff2) format('woff2'); }
 @font-face { font-family: 'TQ H1 Black Han Sans'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/black-han-sans.woff2) format('woff2'); }
 @font-face { font-family: 'TQ H1 ZCOOL SC'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/zcool-qingke-sc.woff2) format('woff2'); }
 @font-face { font-family: 'TQ H1 Noto TC'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/noto-sans-tc.woff2) format('woff2'); }
-@font-face { font-family: 'TQ H2 Syncopate'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/syncopate-h2.woff2) format('woff2'); }
-@font-face { font-family: 'TQ H2 Unbounded'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/unbounded-h2.woff2) format('woff2'); }
+@font-face { font-family: 'TQ H2 Exo'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/exo2-h2.woff2) format('woff2'); }
+@font-face { font-family: 'TQ H2 Exo U'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/exo2-u-h2.woff2) format('woff2'); }
 @font-face { font-family: 'TQ H2 Reem Kufi'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/reem-kufi-h2.woff2) format('woff2'); }
 @font-face { font-family: 'TQ H2 Prompt'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/prompt-h2.woff2) format('woff2'); }
 @font-face { font-family: 'TQ H2 Dela Gothic One'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/dela-gothic-one-h2.woff2) format('woff2'); }
 @font-face { font-family: 'TQ H2 Black Han Sans'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/black-han-sans-h2.woff2) format('woff2'); }
 @font-face { font-family: 'TQ H2 ZCOOL SC'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/zcool-qingke-sc-h2.woff2) format('woff2'); }
 @font-face { font-family: 'TQ H2 Noto TC'; font-style: normal; font-weight: 700; font-display: block; src: url(../fonts/h1/noto-sans-tc-h2.woff2) format('woff2'); }
-html { --h1f: 'TQ H1 Syncopate'; --h2f: 'TQ H2 Syncopate'; }
-html:lang(uk), html:lang(vi), html:lang(ro) { --h1f: 'TQ H1 Unbounded'; --h2f: 'TQ H2 Unbounded'; }
+html { --h1f: 'TQ H1 Exo'; --h2f: 'TQ H2 Exo'; }
+html:lang(uk), html:lang(vi), html:lang(ro) { --h1f: 'TQ H1 Exo U'; --h2f: 'TQ H2 Exo U'; }
 html:lang(ar) { --h1f: 'TQ H1 Reem Kufi'; --h2f: 'TQ H2 Reem Kufi'; }
 html:lang(th) { --h1f: 'TQ H1 Prompt'; --h2f: 'TQ H2 Prompt'; }
 html:lang(ja) { --h1f: 'TQ H1 Dela Gothic One'; --h2f: 'TQ H2 Dela Gothic One'; }
@@ -127,12 +128,12 @@ html:lang(zh-Hant) { --h1f: 'TQ H1 Noto TC'; --h2f: 'TQ H2 Noto TC'; }
    about a quarter narrower: a heading that ends up on two lines first stood on one and, when its face came, pushed
    everything under it down (home page, a layout shift of up to 0.1 in English, German, Turkish, Ukrainian, Vietnamese).
    The stand-in is the system's Arial in bold (or a metric twin: Liberation Sans, Arimo; Helvetica on older Macs), scaled
-   to its face's width, measured on each language's home H1: Syncopate 1.32 x Arial; Unbounded 1.25 x in Latin and
-   Vietnamese, 1.31 x in Cyrillic. So the heading wraps as it will in its face. It never shows: the faces are
+   to its face's width, measured on the headings of each language: Exo 2 0.92 x Arial in Latin and Vietnamese, 0.945 x
+   in Cyrillic. So the heading wraps as it will in its face. It never shows: the faces are
    font-display: block, and without such a system font the list goes on to Inter as before. Other scripts keep Inter. */
-@font-face { font-family: 'TQ Head Stand-in'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 131.8%; }
-@font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 124.7%; unicode-range: U+0000-03FF, U+1E00-1FFF, U+2000-2BFF; }
-@font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 130.5%; unicode-range: U+0400-052F; }
+@font-face { font-family: 'TQ Head Stand-in'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 92%; }
+@font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 92%; unicode-range: U+0000-03FF, U+1E00-1FFF, U+2000-2BFF; }
+@font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 94.5%; unicode-range: U+0400-052F; }
 html { --hfb: 'TQ Head Stand-in'; }
 html:lang(uk), html:lang(vi), html:lang(ro) { --hfb: 'TQ Head Stand-in U'; }
 html:lang(ar), html:lang(th), html:lang(ja), html:lang(ko), html:lang(zh) { --hfb: 'Inter'; }
@@ -1194,11 +1195,11 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   border: 0 solid transparent; border-image: url(../compare/card.webp) 110 100 110 100 fill / calc(110px * var(--k)) calc(100px * var(--k)) stretch;
   filter: drop-shadow(0 26px 30px rgba(40,30,60,.14)) drop-shadow(0 3px 6px rgba(40,30,60,.06)); }   /* the design's own card (tools/compare/make.py): chrome rim, chamfers, red glints */
 .tq-cmp__oh { grid-column: 3; grid-row: 1; display: flex; flex-direction: column; gap: 6px; align-self: end; padding-bottom: 18px; }
-.tq-cmp__oh b { font: 700 clamp(14px, 1.2vw, 18px)/1.1 'Syncopate', 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.tq-cmp__oh b { font: 700 clamp(14px, 1.2vw, 18px)/1.1 var(--h2f), var(--hfb), 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .tq-cmp__oh span { font-size: clamp(13px, 1.05vw, 16px); color: #3a3a3e; }
 .tq-cmp__th { grid-column: 4; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; align-self: end; padding: 0 40px 18px 56px; }
 .tq-cmp__th img { display: block; width: auto; height: clamp(18px, 1.6vw, 24px); }
-.tq-cmp__th span { font: 700 clamp(9px, .75vw, 11px)/1 'Syncopate', 'Inter', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #0a0a0a; padding-left: 2px; }
+.tq-cmp__th span { font: 700 clamp(9px, .75vw, 11px)/1 var(--h2f), var(--hfb), 'Inter', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #0a0a0a; padding-left: 2px; }
 .tq-cmp__n { grid-column: 1; font: 700 var(--fs)/1 'Inter', sans-serif; color: #e7131b; font-variant-numeric: tabular-nums; }
 .tq-cmp__l { grid-column: 2; padding-right: 20px; font: 700 var(--fs)/1.2 'Inter', sans-serif; letter-spacing: -.01em; }
 .tq-cmp__o { grid-column: 3; padding-right: 24px; font: 400 var(--fs)/1.3 'Inter', sans-serif; color: #1c1c1f; }
@@ -1363,7 +1364,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 .tq-hs__l { display: block; }
 .tq-hs__l + .tq-hs__l { margin-top: calc(var(--u) * 2); }
 .tq-hs__big { display: inline-block; margin: 0 .06em 0 .02em; font-size: 2.04em; line-height: .9; letter-spacing: -.02em; vertical-align: -.02em; }
-/* the three steps in the headings' face (owner, 19 Dec 2026: Syncopate here too, the lines broken as before): Syncopate
+/* the three steps in the headings' face (owner, 19 Dec 2026; Exo 2 since 22 Dec), the lines broken as before:
    in the Latin languages, each language's own display face otherwise (site.css --h2f, its H2 file holds these words) */
 .tq-hs__t { font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; letter-spacing: 0; font-size: calc(var(--u) * 48 * var(--hsk, .74)); }
 .tq-hs__t .tq-hs__pill { font-size: calc(var(--u) * 40 * var(--hsk, .74)); }
@@ -1424,7 +1425,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 #signup .tq-ghl-skel b[data-i="tel"]::before, #signup .tq-ghl-skel b[data-i="tel"]::after { content: none; }
 #signup .tq-ghl-skel u { display: flex; align-items: center; justify-content: center; gap: 16px; height: 65px; margin-top: 10px; border-radius: 0; box-shadow: none; text-decoration: none;
   background: none; border: 0 solid transparent; border-image: url(../ghl/apply-545.webp) 0 48 0 48 fill / 0 19.5px 0 19.5px / 9.75px 0 13.8px 0 stretch;
-  color: #fff; font: 700 17px/1 'TQ H2 Syncopate', 'TQ H1 Syncopate', 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); }
+  color: #fff; font: 700 17px/1 'TQ H2 Exo', 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); }
 #signup .tq-ghl-skel u::before { content: attr(data-t); }
 #signup .tq-ghl-skel u::after { content: ''; flex: none; width: 20px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") center / contain no-repeat; }
 
@@ -1453,33 +1454,24 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup .tq-hs[data-glass] { display: block; align-self: start; margin-top: calc(var(--u) * 157); }   /* where the design has it, against its card */
   [dir="rtl"] #signup [data-hero-field] { direction: ltr; }   /* the card stays on the right, over its place in the background */
   [dir="rtl"] #signup [data-hero-field] > * { direction: rtl; }
-  :lang(pt) #signup { --h1hk: .94; }   /* each H1 on one line beside its red rule (measured at 1440 px, ~3% to spare) */
-  :lang(de) #signup { --h1hk: .93; }
-  :lang(ro) #signup { --h1hk: .9; }
-  :lang(fr) #signup { --h1hk: .82; }
   :lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --h1hk: 1.3; }   /* their scripts read small at the label's size */
   .tq-hs__step:nth-child(3) { margin-top: calc(var(--u) * -31); }
   .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * 44); }   /* by the words' first line, not the big figure's top */   /* the big figure's taller line takes this much more room than the design leaves */
   #signup { --hsk: .74; }
   /* "03" by its words' first line, as "01" and "02" sit by theirs (the big figure's taller line, in this face and size) */
   #signup .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * (30 * var(--hsk) - 7.8)); }
-  :lang(uk) #signup .tq-hs__step:first-child .tq-hs__n { margin-top: calc(var(--u) * -30); }   /* its pill goes to a second line: "01" by the words */
-  :lang(es) #signup, :lang(pt) #signup, :lang(ro) #signup { --hsk: .72; }
-  :lang(fr) #signup { --hsk: .68; }
-  :lang(tr) #signup, :lang(vi) #signup { --hsk: .67; }
-  :lang(de) #signup, :lang(id) #signup, :lang(it) #signup, :lang(uk) #signup { --hsk: .66; }
-  :lang(pl) #signup { --hsk: .64; }
+  /* (in Exo 2 every Latin, Cyrillic and Vietnamese language's steps and H1 fit at the English size, measured at 1440 px) */
   :lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --hsk: .8; }
 }
 /* ---- phones and tablets (under 1100px): the owner's phone first screen (20 Dec 2026, tools/hero6m/design.webp, 950 px
    wide; owner: "делаем конкретно этот дизайн хиро блока", a running line over the steps). d = one of the design's px: the
    window's width / 950, less on short windows (all of it from the label to the button stays in the window, above the
-   round language button), at most .62 px (tablets). The sizes and gaps are the design's, measured (Syncopate's cap
+   round language button), at most .62 px (tablets). The sizes and gaps are the design's, measured (the heading face's cap
    height .671 of its size, its baseline .776 down a line-height-1 box). The paper card is gone here; the glass card with
    the form is under the first screen. ---- */
 .tq-hs__cta { display: none; }
 @media (max-width: 1099.98px) {
-  #signup { --tq-hh: 64px; --tq-fab: 0px; --d: min(calc((var(--hw, 100vw) - 32px) / 874), calc((var(--tq-vh, 100svh) - var(--tq-hh) - var(--tq-fab) - 19px) / (1284 * var(--hk, 1))), .62px);   /* the design's 874 px of words across the window less its 16 px sides */
+  #signup { --tq-hh: 64px; --tq-fab: 0px; --d: min(calc((var(--hw, 100vw) - 32px) / 874), calc((var(--tq-vh, 100svh) - var(--tq-hh) - var(--tq-fab) - 19px) / (1269 * var(--hk, 1))), .62px);   /* the design's 874 px of words across the window less its 16 px sides */
     --cw: min(560px, calc(var(--hw, 100vw) - 32px)); --gp: clamp(18px, calc(var(--cw) * .06), 34px);
     margin-top: -24px; padding-left: 16px !important; padding-right: 16px !important; }   /* right under the header (its 24 px under it in the flow: the bar is 80 px in the flow either way) */
   #signup [data-hero-panel] { max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; overflow: visible !important; }
@@ -1509,7 +1501,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   /* the H1: "EARN UP TO" and the red chrome 87% (the design's own, tools/hero6m/cut87.py: 112 of the design's px above
      the words' baseline, its shadow 36 under it; its box is the part above, so a line it is on is that tall and a
      longer language's line that breaks before it never runs into it), then "OF THE SPREAD." larger, its stop red */
-  .tq-hm__h1 { margin: calc(var(--d) * 61.3) 0 0; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; line-height: 1; letter-spacing: 0; text-transform: uppercase; color: #0b0b0c; }
+  .tq-hm__h1 { margin: calc(var(--d) * 61.3) 0 0; font-family: var(--h1f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; line-height: 1; letter-spacing: 0; text-transform: uppercase; color: #0b0b0c; }
   .tq-hm__la { display: block; font-size: calc(var(--d) * 62.3 * var(--h1k, 1)); }
   .tq-hm__lb { display: block; margin-top: calc(var(--d) * 15.6); font-size: calc(var(--d) * 79 * var(--h1k, 1)); }
   .tq-hm .tq-hs__big { position: relative; display: inline-block; overflow: hidden; width: calc(var(--d) * 358); height: calc(var(--d) * 148); margin: 0 calc(var(--d) * -20) calc(var(--d) * -36) calc(var(--d) * -6);
@@ -1537,26 +1529,15 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
     border: 0 solid transparent; border-image: url(../hero5/pill.webp) 0 120 0 120 fill / 0 calc(var(--d) * 72) 0 calc(var(--d) * 72) / calc(var(--d) * 14.4) calc(var(--d) * 14.4) calc(var(--d) * 54) calc(var(--d) * 14.4) stretch; }
   .tq-hm__pill .tq-hs__link { flex: none; width: calc(var(--d) * 50); height: calc(var(--d) * 50); color: #e7131b; animation: tqHmLink 9s ease-in-out infinite; }
   .tq-hm__step:first-child { padding-bottom: calc(var(--d) * 60); }   /* room for the pill's shadow over the line */
-  :lang(uk) #signup { --pm: .84; }
-  :lang(vi) #signup, :lang(id) #signup { --pm: .92; }
-  /* each language's first screen as tall as it is (measured, in the design's px: English 1184 from the label to the button, the
-     longest Polish 1359): on a short window it is made that much smaller, so the button stays clear of the language button */
-  :lang(es) #signup { --hk: 1.093; }
-  :lang(pt) #signup { --hk: 1.028; }
-  :lang(de) #signup { --hk: 1.115; }
-  :lang(fr) #signup { --hk: 1.120; }
-  :lang(it) #signup { --hk: 1.120; }
-  :lang(tr) #signup { --hk: 1.115; }
-  :lang(pl) #signup { --hk: 1.137; }
-  :lang(ro) #signup { --hk: 1.070; }
-  :lang(uk) #signup { --hk: 1.114; }
-  :lang(vi) #signup { --hk: 1.065; }
+  /* each language's first screen as tall as it is (measured, in the design's px: in Exo 2 English 1169 from the label to the button,
+     Italian and Indonesian 1231): on a short window it is made that much smaller, so the button stays clear of the language button */
+  :lang(it) #signup { --hk: 1.049; }
   :lang(id) #signup { --hk: 1.049; }
-  :lang(th) #signup { --hk: 1.020; }
-  :lang(ar) #signup { --hk: 1.019; }
-  :lang(ja) #signup { --hk: 1.014; }
-  :lang(ko) #signup { --hk: 1.016; }
-  :lang(zh) #signup { --hk: 1.014; }
+  :lang(th) #signup { --hk: 1.026; }
+  :lang(ar) #signup { --hk: 1.024; }
+  :lang(ja) #signup { --hk: 1.020; }
+  :lang(ko) #signup { --hk: 1.022; }
+  :lang(zh) #signup { --hk: 1.019; }
   :lang(ar) .tq-hm__label, :lang(th) .tq-hm__label, :lang(ja) .tq-hm__label, :lang(ko) .tq-hm__label, :lang(zh) .tq-hm__label { letter-spacing: .04em; text-transform: none; }
   /* the running line (owner: "бежит строка" along the steps): a 9 s round - a glint crosses the 87%; along step 01's line a
      red line runs from its dash to the end while a red light runs through its words and its number glows; then step 02;
@@ -1583,10 +1564,10 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-hm .tq-hs__big::after { -webkit-mask: url(../hero6m/87.webp) 0 0 / 100% 100% no-repeat; mask: url(../hero6m/87.webp) 0 0 / 100% 100% no-repeat;
     background: linear-gradient(105deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, .8) 50%, rgba(255, 255, 255, 0) 58%) 100% 0 / 300% 100% no-repeat; animation: tqHmGlint 9s ease-in-out infinite; }
   :lang(tr) .tq-hm .tq-hs__big::after { -webkit-mask-image: url(../hero6m/87-tr.webp); mask-image: url(../hero6m/87-tr.webp); }
-  /* the button: the form's red glass (apply-545.webp), Syncopate, the arrow; the design's size (152 x 874 of its px) */
+  /* the button: the form's red glass (apply-545.webp), Exo 2, the arrow; the design's size (152 x 874 of its px) */
   #signup .tq-hs__cta { display: flex; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; width: 100%; max-width: 560px; height: calc(var(--d) * 152); margin: auto auto 0; padding: 0 22px;
     border: 0 solid transparent; border-image: url(../ghl/apply-545.webp) 0 48 0 48 fill / 0 19px 0 19px / 9.5px 0 13.4px 0 stretch;
-    color: #fff; font: 700 calc(var(--d) * 38)/1.15 'TQ H2 Syncopate', 'TQ H1 Syncopate', var(--h2f), 'Inter', sans-serif; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; text-align: center; text-decoration: none; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); -webkit-tap-highlight-color: transparent; }
+    color: #fff; font: 700 calc(var(--d) * 38)/1.15 var(--h2f), var(--hfb), 'Inter', sans-serif; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; text-align: center; text-decoration: none; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); -webkit-tap-highlight-color: transparent; }
   #signup .tq-hs__cta::after { content: ''; flex: none; width: 18px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") no-repeat center / contain; }
   [dir="rtl"] #signup .tq-hs__cta::after { transform: scaleX(-1); }
   #signup .tq-hs__cta:active { transform: translateY(1px); }

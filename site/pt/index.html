@@ -96,6 +96,7 @@ try{if(localStorage.getItem('tqNoTranslate')){var d=document.documentElement,m=d
 <script>/* UTM tags from the link the visitor came by, kept 30 days (cookie tq_utm, set here and again by the server: netlify/edge-functions/utm.js) and sent with the form (README: UTM); the server is called only when the link has tags, and a cookie that would pass ~3.5 KB (long non-Latin tags) keeps 60 characters a tag */
 try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(n){var v=q.get(n);if(v){u[n]=v.slice(0,200);h=1}});if(h){var c=encodeURIComponent(JSON.stringify(u));if(c.length>3500){for(var k in u)u[k]=u[k].slice(0,60);c=encodeURIComponent(JSON.stringify(u))}document.cookie='tq_utm='+c+';max-age=2592000;path=/;SameSite=Lax'+(location.protocol=='https:'?';Secure':'');if(window.fetch)fetch('/api/utm?'+new URLSearchParams(u),{keepalive:true}).catch(function(){})}}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2?v=f11d729bb0" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/h1/exo2.woff2?v=b895d2d32c" as="font" type="font/woff2" crossorigin>
 <style id="site-css" data-prefix="../">
 @font-face {
   font-family: 'Inter';
@@ -177,33 +178,33 @@ try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_mediu
   src: url(../assets/fonts/inter-latin.woff2?v=f11d729bb0) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@font-face { font-family: 'TQ H1 Syncopate'; font-style: normal; font-weight: 700; font-display: block; src: url(data:font/woff2;base64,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) format('woff2'); }
-@font-face { font-family: 'TQ H1 Unbounded'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/unbounded.woff2?v=6cb69b9b01) format('woff2'); }
-@font-face { font-family: 'TQ H1 Reem Kufi'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/reem-kufi.woff2?v=cd25a4b638) format('woff2'); }
+@font-face { font-family: 'TQ H1 Exo'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/exo2.woff2?v=b895d2d32c) format('woff2'); }
+@font-face { font-family: 'TQ H1 Exo U'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/exo2-u.woff2?v=0e8306c9f0) format('woff2'); }
+@font-face { font-family: 'TQ H1 Reem Kufi'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/reem-kufi.woff2?v=56b5ba8512) format('woff2'); }
 @font-face { font-family: 'TQ H1 Prompt'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/prompt.woff2?v=3c00267b0b) format('woff2'); }
-@font-face { font-family: 'TQ H1 Dela Gothic One'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/dela-gothic-one.woff2?v=1cd9178c3e) format('woff2'); }
+@font-face { font-family: 'TQ H1 Dela Gothic One'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/dela-gothic-one.woff2?v=face1a143f) format('woff2'); }
 @font-face { font-family: 'TQ H1 Black Han Sans'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/black-han-sans.woff2?v=c8bfa612c6) format('woff2'); }
-@font-face { font-family: 'TQ H1 ZCOOL SC'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/zcool-qingke-sc.woff2?v=23cffa3ce4) format('woff2'); }
-@font-face { font-family: 'TQ H1 Noto TC'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/noto-sans-tc.woff2?v=45d5998cbd) format('woff2'); }
-@font-face { font-family: 'TQ H2 Syncopate'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/syncopate-h2.woff2?v=f8c8a6cef9) format('woff2'); }
-@font-face { font-family: 'TQ H2 Unbounded'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/unbounded-h2.woff2?v=f08aee0627) format('woff2'); }
+@font-face { font-family: 'TQ H1 ZCOOL SC'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/zcool-qingke-sc.woff2?v=b972943fa0) format('woff2'); }
+@font-face { font-family: 'TQ H1 Noto TC'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/noto-sans-tc.woff2?v=56cbca471a) format('woff2'); }
+@font-face { font-family: 'TQ H2 Exo'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/exo2-h2.woff2?v=11f219e8ff) format('woff2'); }
+@font-face { font-family: 'TQ H2 Exo U'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/exo2-u-h2.woff2?v=551aee5fa9) format('woff2'); }
 @font-face { font-family: 'TQ H2 Reem Kufi'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/reem-kufi-h2.woff2?v=f3c4cd7634) format('woff2'); }
 @font-face { font-family: 'TQ H2 Prompt'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/prompt-h2.woff2?v=9050d80382) format('woff2'); }
-@font-face { font-family: 'TQ H2 Dela Gothic One'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/dela-gothic-one-h2.woff2?v=439e3201bf) format('woff2'); }
-@font-face { font-family: 'TQ H2 Black Han Sans'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/black-han-sans-h2.woff2?v=e1fcf94fa6) format('woff2'); }
-@font-face { font-family: 'TQ H2 ZCOOL SC'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/zcool-qingke-sc-h2.woff2?v=27e07b5086) format('woff2'); }
-@font-face { font-family: 'TQ H2 Noto TC'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/noto-sans-tc-h2.woff2?v=718183d9e9) format('woff2'); }
-html { --h1f: 'TQ H1 Syncopate'; --h2f: 'TQ H2 Syncopate'; }
-html:lang(uk), html:lang(vi), html:lang(ro) { --h1f: 'TQ H1 Unbounded'; --h2f: 'TQ H2 Unbounded'; }
+@font-face { font-family: 'TQ H2 Dela Gothic One'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/dela-gothic-one-h2.woff2?v=dcb0b4e953) format('woff2'); }
+@font-face { font-family: 'TQ H2 Black Han Sans'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/black-han-sans-h2.woff2?v=27b4e0393d) format('woff2'); }
+@font-face { font-family: 'TQ H2 ZCOOL SC'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/zcool-qingke-sc-h2.woff2?v=7c0e0ae483) format('woff2'); }
+@font-face { font-family: 'TQ H2 Noto TC'; font-style: normal; font-weight: 700; font-display: block; src: url(../assets/fonts/h1/noto-sans-tc-h2.woff2?v=d0d1b59372) format('woff2'); }
+html { --h1f: 'TQ H1 Exo'; --h2f: 'TQ H2 Exo'; }
+html:lang(uk), html:lang(vi), html:lang(ro) { --h1f: 'TQ H1 Exo U'; --h2f: 'TQ H2 Exo U'; }
 html:lang(ar) { --h1f: 'TQ H1 Reem Kufi'; --h2f: 'TQ H2 Reem Kufi'; }
 html:lang(th) { --h1f: 'TQ H1 Prompt'; --h2f: 'TQ H2 Prompt'; }
 html:lang(ja) { --h1f: 'TQ H1 Dela Gothic One'; --h2f: 'TQ H2 Dela Gothic One'; }
 html:lang(ko) { --h1f: 'TQ H1 Black Han Sans'; --h2f: 'TQ H2 Black Han Sans'; }
 html:lang(zh-Hans) { --h1f: 'TQ H1 ZCOOL SC'; --h2f: 'TQ H2 ZCOOL SC'; }
 html:lang(zh-Hant) { --h1f: 'TQ H1 Noto TC'; --h2f: 'TQ H2 Noto TC'; }
-@font-face { font-family: 'TQ Head Stand-in'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 131.8%; }
-@font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 124.7%; unicode-range: U+0000-03FF, U+1E00-1FFF, U+2000-2BFF; }
-@font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 130.5%; unicode-range: U+0400-052F; }
+@font-face { font-family: 'TQ Head Stand-in'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 92%; }
+@font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 92%; unicode-range: U+0000-03FF, U+1E00-1FFF, U+2000-2BFF; }
+@font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 94.5%; unicode-range: U+0400-052F; }
 html { --hfb: 'TQ Head Stand-in'; }
 html:lang(uk), html:lang(vi), html:lang(ro) { --hfb: 'TQ Head Stand-in U'; }
 html:lang(ar), html:lang(th), html:lang(ja), html:lang(ko), html:lang(zh) { --hfb: 'Inter'; }
@@ -1150,7 +1151,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 #signup .tq-ghl-skel b[data-i="tel"]::before, #signup .tq-ghl-skel b[data-i="tel"]::after { content: none; }
 #signup .tq-ghl-skel u { display: flex; align-items: center; justify-content: center; gap: 16px; height: 65px; margin-top: 10px; border-radius: 0; box-shadow: none; text-decoration: none;
   background: none; border: 0 solid transparent; border-image: url(../assets/ghl/apply-545.webp?v=0bc7fd6be2) 0 48 0 48 fill / 0 19.5px 0 19.5px / 9.75px 0 13.8px 0 stretch;
-  color: #fff; font: 700 17px/1 'TQ H2 Syncopate', 'TQ H1 Syncopate', 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); }
+  color: #fff; font: 700 17px/1 'TQ H2 Exo', 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); }
 #signup .tq-ghl-skel u::before { content: attr(data-t); }
 #signup .tq-ghl-skel u::after { content: ''; flex: none; width: 20px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") center / contain no-repeat; }
 @media (min-width: 1100px) {
@@ -1166,26 +1167,16 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 #signup .tq-hs[data-glass] { display: block; align-self: start; margin-top: calc(var(--u) * 157); }
 [dir="rtl"] #signup [data-hero-field] { direction: ltr; }
 [dir="rtl"] #signup [data-hero-field] > * { direction: rtl; }
-:lang(pt) #signup { --h1hk: .94; }
-:lang(de) #signup { --h1hk: .93; }
-:lang(ro) #signup { --h1hk: .9; }
-:lang(fr) #signup { --h1hk: .82; }
 :lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --h1hk: 1.3; }
 .tq-hs__step:nth-child(3) { margin-top: calc(var(--u) * -31); }
 .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * 44); }
 #signup { --hsk: .74; }
 #signup .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * (30 * var(--hsk) - 7.8)); }
-:lang(uk) #signup .tq-hs__step:first-child .tq-hs__n { margin-top: calc(var(--u) * -30); }
-:lang(es) #signup, :lang(pt) #signup, :lang(ro) #signup { --hsk: .72; }
-:lang(fr) #signup { --hsk: .68; }
-:lang(tr) #signup, :lang(vi) #signup { --hsk: .67; }
-:lang(de) #signup, :lang(id) #signup, :lang(it) #signup, :lang(uk) #signup { --hsk: .66; }
-:lang(pl) #signup { --hsk: .64; }
 :lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --hsk: .8; }
 }
 .tq-hs__cta { display: none; }
 @media (max-width: 1099.98px) {
-#signup { --tq-hh: 64px; --tq-fab: 0px; --d: min(calc((var(--hw, 100vw) - 32px) / 874), calc((var(--tq-vh, 100svh) - var(--tq-hh) - var(--tq-fab) - 19px) / (1284 * var(--hk, 1))), .62px);   
+#signup { --tq-hh: 64px; --tq-fab: 0px; --d: min(calc((var(--hw, 100vw) - 32px) / 874), calc((var(--tq-vh, 100svh) - var(--tq-hh) - var(--tq-fab) - 19px) / (1269 * var(--hk, 1))), .62px);   
     --cw: min(560px, calc(var(--hw, 100vw) - 32px)); --gp: clamp(18px, calc(var(--cw) * .06), 34px);
     margin-top: -24px; padding-left: 16px !important; padding-right: 16px !important; }
 #signup [data-hero-panel] { max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; overflow: visible !important; }
@@ -1206,7 +1197,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tq-hm__label span { flex: none; width: calc(var(--d) * 64); height: calc(var(--d) * 26); margin-inline-start: calc(var(--d) * 4); transform: skewX(-24deg);
     background: repeating-linear-gradient(90deg, #e7131b 0 calc(var(--d) * 14), transparent calc(var(--d) * 14) calc(var(--d) * 25)); }
 [dir="rtl"] .tq-hm__label span { transform: skewX(24deg); }
-.tq-hm__h1 { margin: calc(var(--d) * 61.3) 0 0; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; line-height: 1; letter-spacing: 0; text-transform: uppercase; color: #0b0b0c; }
+.tq-hm__h1 { margin: calc(var(--d) * 61.3) 0 0; font-family: var(--h1f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; line-height: 1; letter-spacing: 0; text-transform: uppercase; color: #0b0b0c; }
 .tq-hm__la { display: block; font-size: calc(var(--d) * 62.3 * var(--h1k, 1)); }
 .tq-hm__lb { display: block; margin-top: calc(var(--d) * 15.6); font-size: calc(var(--d) * 79 * var(--h1k, 1)); }
 .tq-hm .tq-hs__big { position: relative; display: inline-block; overflow: hidden; width: calc(var(--d) * 358); height: calc(var(--d) * 148); margin: 0 calc(var(--d) * -20) calc(var(--d) * -36) calc(var(--d) * -6);
@@ -1230,24 +1221,13 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
     border: 0 solid transparent; border-image: url(../assets/hero5/pill.webp?v=c63e6063b1) 0 120 0 120 fill / 0 calc(var(--d) * 72) 0 calc(var(--d) * 72) / calc(var(--d) * 14.4) calc(var(--d) * 14.4) calc(var(--d) * 54) calc(var(--d) * 14.4) stretch; }
 .tq-hm__pill .tq-hs__link { flex: none; width: calc(var(--d) * 50); height: calc(var(--d) * 50); color: #e7131b; animation: tqHmLink 9s ease-in-out infinite; }
 .tq-hm__step:first-child { padding-bottom: calc(var(--d) * 60); }
-:lang(uk) #signup { --pm: .84; }
-:lang(vi) #signup, :lang(id) #signup { --pm: .92; }
-:lang(es) #signup { --hk: 1.093; }
-:lang(pt) #signup { --hk: 1.028; }
-:lang(de) #signup { --hk: 1.115; }
-:lang(fr) #signup { --hk: 1.120; }
-:lang(it) #signup { --hk: 1.120; }
-:lang(tr) #signup { --hk: 1.115; }
-:lang(pl) #signup { --hk: 1.137; }
-:lang(ro) #signup { --hk: 1.070; }
-:lang(uk) #signup { --hk: 1.114; }
-:lang(vi) #signup { --hk: 1.065; }
+:lang(it) #signup { --hk: 1.049; }
 :lang(id) #signup { --hk: 1.049; }
-:lang(th) #signup { --hk: 1.020; }
-:lang(ar) #signup { --hk: 1.019; }
-:lang(ja) #signup { --hk: 1.014; }
-:lang(ko) #signup { --hk: 1.016; }
-:lang(zh) #signup { --hk: 1.014; }
+:lang(th) #signup { --hk: 1.026; }
+:lang(ar) #signup { --hk: 1.024; }
+:lang(ja) #signup { --hk: 1.020; }
+:lang(ko) #signup { --hk: 1.022; }
+:lang(zh) #signup { --hk: 1.019; }
 :lang(ar) .tq-hm__label, :lang(th) .tq-hm__label, :lang(ja) .tq-hm__label, :lang(ko) .tq-hm__label, :lang(zh) .tq-hm__label { letter-spacing: .04em; text-transform: none; }
 .tq-hm__step::after { right: 0; width: auto; transform-origin: 0 50%; transform: scaleX(.0664); opacity: 0;
     background: linear-gradient(90deg, #e7131b 0%, #e7131b 90%, #ff6b70 100%); box-shadow: 0 0 6px rgba(231, 19, 27, .5); animation: 9s cubic-bezier(.45, 0, .25, 1) infinite; }
@@ -1273,7 +1253,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 :lang(tr) .tq-hm .tq-hs__big::after { -webkit-mask-image: url(../assets/hero6m/87-tr.webp?v=d44a36e155); mask-image: url(../assets/hero6m/87-tr.webp?v=d44a36e155); }
 #signup .tq-hs__cta { display: flex; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; width: 100%; max-width: 560px; height: calc(var(--d) * 152); margin: auto auto 0; padding: 0 22px;
     border: 0 solid transparent; border-image: url(../assets/ghl/apply-545.webp?v=0bc7fd6be2) 0 48 0 48 fill / 0 19px 0 19px / 9.5px 0 13.4px 0 stretch;
-    color: #fff; font: 700 calc(var(--d) * 38)/1.15 'TQ H2 Syncopate', 'TQ H1 Syncopate', var(--h2f), 'Inter', sans-serif; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; text-align: center; text-decoration: none; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); -webkit-tap-highlight-color: transparent; }
+    color: #fff; font: 700 calc(var(--d) * 38)/1.15 var(--h2f), var(--hfb), 'Inter', sans-serif; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; text-align: center; text-decoration: none; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); -webkit-tap-highlight-color: transparent; }
 #signup .tq-hs__cta::after { content: ''; flex: none; width: 18px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") no-repeat center / contain; }
 [dir="rtl"] #signup .tq-hs__cta::after { transform: scaleX(-1); }
 #signup .tq-hs__cta:active { transform: translateY(1px); }
@@ -1334,11 +1314,6 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tq-hs [data-hl] { animation: none; color: #e7131b; }
 }
 </style>
-<!-- TEST (owner, 22 Dec 2026): the English home page with Exo 2 in place of Syncopate, at /?font=exo2 only; the faces
-     named Syncopate are declared again with Exo 2's file, so every heading takes it and nothing else changes. Remove
-     this and site/assets/fonts/test/ once the font is chosen. -->
-<script>if(document.documentElement.lang==='en'&&/[?&]font=exo2(&|$)/.test(location.search)){var s=document.createElement('style'),f="font-style:normal;font-weight:700;font-display:block;src:url(/assets/fonts/test/exo2-700-latin.woff2?v=c7b233e791) format('woff2')";
-s.textContent=["TQ H1 Syncopate","TQ H2 Syncopate","Syncopate"].map(function(n){return "@font-face{font-family:'"+n+"';"+f+"}";}).join('');document.head.appendChild(s);}</script>
 <!-- (three.js for Infinite Flow is no longer fetched from here while the page loads: on a cold visit its ~730 KB took
      the line from the request form in the first screen; the scene's frame fetches it once the form has loaded,
      landing.js startEmbeds) -->
@@ -1757,7 +1732,7 @@ if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(c
     <span id="dashboard" data-flip-anchor="" aria-hidden="true" style="position: absolute; left: 0; top: calc(100% - 100vh); width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start;"></span>
     <div data-flip-sticky="" style="position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; justify-content: center; perspective: 1800px; padding: 0 clamp(16px, 4vw, 56px); box-sizing: border-box; background: #fff;">
       <div data-flip-front="" style="position: relative; width: 100%; max-width: 1240px; transform-origin: 50% 64%; will-change: transform; border-radius: clamp(20px, 3vw, 36px); overflow: hidden; background: #fff;">
-        <iframe data-embed data-warm="1" data-src="../embeds/infinite-flow.html?lang=pt&v=363db05712" title="Infinite Flow — comissões liquidadas todos os dias" scrolling="no" style="display: block; width: 100%; aspect-ratio: 1.2 / 1; border: 0; background: #fff;"></iframe>
+        <iframe data-embed data-warm="1" data-src="../embeds/infinite-flow.html?lang=pt&v=f9f4cc2a7c" title="Infinite Flow — comissões liquidadas todos os dias" scrolling="no" style="display: block; width: 100%; aspect-ratio: 1.2 / 1; border: 0; background: #fff;"></iframe>
         <div data-flip-shade="" style="position: absolute; inset: 0; background: #0a0a0a; opacity: 0; pointer-events: none;"></div>
       </div>
       <div data-flip-back="" style="position: absolute; inset: clamp(8px, 1.4vw, 20px) 0 0; opacity: 0; transform: scale(.9); transform-origin: 50% 50%; visibility: hidden; will-change: transform, opacity;">

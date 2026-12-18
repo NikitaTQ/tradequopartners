@@ -6,7 +6,7 @@
    TradeQuo; the card's clock (TRANSFER TIME, [data-nm-clock] / [data-nm-sub]) counts 0:00 to 1:58 and turns red,
    "DONE · LIVE ON TRADEQUO". Changes from the design: three.js is the site's own copy (vendor/three@0.184.0, no CDN);
    the logos are files (assets/network/move/); the design's DM Sans and Fragment Mono are Inter (the site's faces are
-   Inter and Syncopate only); the animation starts from its beginning each time (the design kept its place in the
+   Inter and Exo 2 only); the animation starts from its beginning each time (the design kept its place in the
    browser); with "reduce motion" one still frame (the network landed); touch screens draw at no more than 1.5x pixels
    and with lighter shadows. It draws only while on screen (and frees its WebGL context 1.2 s after leaving). */
 (() => {
@@ -182,7 +182,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
         if (TREE) {
           TTOP = nets[0].top + .3; TZF = 1.8 * nets[0].zs * .55 + .5;
           const lw = document.createElement('div'); lw.className = 'ab'; lw.style.cssText = 'left:0;top:0;width:0;height:0'; stage.prepend(lw);
-          YOU = document.createElement('span'); YOU.className = 'ab'; YOU.style.cssText = "left:0;top:0;font-family:'Syncopate',sans-serif;font-weight:700;color:#fff;line-height:1;white-space:nowrap"; YOU.textContent = 'YOU'; lw.appendChild(YOU);
+          YOU = document.createElement('span'); YOU.className = 'ab'; YOU.style.cssText = "left:0;top:0;font-family:var(--h2f),var(--hfb),Inter,sans-serif;font-weight:700;color:#fff;line-height:1;white-space:nowrap"; YOU.textContent = 'YOU'; lw.appendChild(YOU);
           TLB = nets[0].N.map((n, k) => { if (!k) return null; const el = document.createElement('div'); el.className = 'ab'; el._d = n.d; el.style.cssText = "left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;line-height:1.15;font-family:Inter,sans-serif"; el.innerHTML = '<span style="font-weight:700;color:#111114">' + n.name + '</span><span style="font-weight:500;color:' + (k === 1 ? RED : '#8A8D94') + '">Sub-IB · L' + n.d + '</span>'; lw.appendChild(el); return el; });
         }
         const treeDraw = t => {
