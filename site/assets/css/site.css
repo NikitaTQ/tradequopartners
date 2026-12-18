@@ -1479,7 +1479,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
    the form is under the first screen. ---- */
 .tq-hs__cta { display: none; }
 @media (max-width: 1099.98px) {
-  #signup { --tq-hh: 64px; --tq-fab: 0px; --d: min(calc((var(--hw, 100vw) - 32px) / 874), calc((var(--tq-vh, 100svh) - var(--tq-hh) - var(--tq-fab) - 11px) / (1228 * var(--hk, 1))), .62px);   /* the design's 874 px of words across the window less its 16 px sides */
+  #signup { --tq-hh: 64px; --tq-fab: 0px; --d: min(calc((var(--hw, 100vw) - 32px) / 874), calc((var(--tq-vh, 100svh) - var(--tq-hh) - var(--tq-fab) - 19px) / (1284 * var(--hk, 1))), .62px);   /* the design's 874 px of words across the window less its 16 px sides */
     --cw: min(560px, calc(var(--hw, 100vw) - 32px)); --gp: clamp(18px, calc(var(--cw) * .06), 34px);
     margin-top: -24px; padding-left: 16px !important; padding-right: 16px !important; }   /* right under the header (its 24 px under it in the flow: the bar is 80 px in the flow either way) */
   #signup [data-hero-panel] { max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; overflow: visible !important; }
@@ -1519,13 +1519,13 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   /* the three steps: the number red, the words in two lines (the second lighter), a line under steps 01 and 02 with a short
      red dash at its start */
   .tq-hm__steps { list-style: none; margin: calc(var(--d) * 93.9) 0 0; padding: 0; }
-  .tq-hm__step { position: relative; display: grid; grid-template-columns: calc(var(--d) * 121) minmax(0, 1fr); align-items: start; padding: 0 0 calc(var(--d) * 36.7); }
-  .tq-hm__step + .tq-hm__step { padding-top: calc(var(--d) * 27.8); }
-  .tq-hm__step:last-child { padding-top: calc(var(--d) * 42.8); padding-bottom: 0; }
-  .tq-hm__step:not(:last-child) { border-bottom: 1px solid #cbcacf; }
-  .tq-hm__step:not(:last-child)::before, .tq-hm__step:not(:last-child)::after { content: ''; position: absolute; left: 0; bottom: -1.5px; height: 2px; pointer-events: none; }
-  .tq-hm__step:not(:last-child)::before { width: calc(var(--d) * 58); background: #e7131b; }
-  [dir="rtl"] .tq-hm__step:not(:last-child)::before, [dir="rtl"] .tq-hm__step:not(:last-child)::after { left: auto; right: 0; }
+  .tq-hm__step { position: relative; display: grid; grid-template-columns: calc(var(--d) * 121) minmax(0, 1fr); align-items: start; padding: 0 0 calc(var(--d) * 50.7); }
+  .tq-hm__step + .tq-hm__step { padding-top: calc(var(--d) * 41.8); }
+  .tq-hm__step:last-child { padding-top: calc(var(--d) * 56.8); }
+  .tq-hm__step { border-bottom: 1px solid #cbcacf; }
+  .tq-hm__step::before, .tq-hm__step::after { content: ''; position: absolute; left: 0; bottom: -1.5px; height: 2px; pointer-events: none; }
+  .tq-hm__step::before { width: calc(var(--d) * 58); background: #e7131b; }
+  [dir="rtl"] .tq-hm__step::before, [dir="rtl"] .tq-hm__step::after { left: auto; right: 0; }
   .tq-hm__n { margin-top: calc(var(--d) * 10.3); color: #e7131b; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--d) * 38); line-height: 1; }
   .tq-hm__t { margin: 0; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; text-transform: uppercase; }
   .tq-hm__tt { display: inline-block; vertical-align: top; font-size: calc(var(--d) * 50 * var(--tk, 1)); line-height: 1.12; color: #0b0b0c; }   /* as wide as its words: the light runs through them, not through empty room */
@@ -1536,36 +1536,37 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
     padding: 0 calc(var(--d) * 36) 0 calc(var(--d) * 40); font-size: calc(var(--d) * 36 * var(--pm, 1)); line-height: 1; color: #0b0b0c; white-space: nowrap;
     border: 0 solid transparent; border-image: url(../hero5/pill.webp) 0 120 0 120 fill / 0 calc(var(--d) * 72) 0 calc(var(--d) * 72) / calc(var(--d) * 14.4) calc(var(--d) * 14.4) calc(var(--d) * 54) calc(var(--d) * 14.4) stretch; }
   .tq-hm__pill .tq-hs__link { flex: none; width: calc(var(--d) * 50); height: calc(var(--d) * 50); color: #e7131b; animation: tqHmLink 9s ease-in-out infinite; }
-  .tq-hm__step:first-child { padding-bottom: calc(var(--d) * 46); }   /* room for the pill's shadow over the line */
+  .tq-hm__step:first-child { padding-bottom: calc(var(--d) * 60); }   /* room for the pill's shadow over the line */
   :lang(uk) #signup { --pm: .84; }
   :lang(vi) #signup, :lang(id) #signup { --pm: .92; }
-  /* each language's first screen as tall as it is (measured, in the design's px: English 1128 from the label to the button, the
-     longest Polish 1303): on a short window it is made that much smaller, so the button stays clear of the language button */
-  :lang(es) #signup { --hk: 1.097; }
-  :lang(pt) #signup { --hk: 1.029; }
-  :lang(de) #signup { --hk: 1.120; }
-  :lang(fr) #signup { --hk: 1.125; }
-  :lang(it) #signup { --hk: 1.125; }
-  :lang(tr) #signup { --hk: 1.120; }
-  :lang(pl) #signup { --hk: 1.143; }
-  :lang(ro) #signup { --hk: 1.073; }
-  :lang(uk) #signup { --hk: 1.119; }
-  :lang(vi) #signup { --hk: 1.068; }
-  :lang(id) #signup { --hk: 1.051; }
-  :lang(th) #signup { --hk: 1.021; }
-  :lang(ar) #signup { --hk: 1.020; }
-  :lang(ja) #signup { --hk: 1.015; }
-  :lang(ko) #signup { --hk: 1.017; }
-  :lang(zh) #signup { --hk: 1.015; }
+  /* each language's first screen as tall as it is (measured, in the design's px: English 1184 from the label to the button, the
+     longest Polish 1359): on a short window it is made that much smaller, so the button stays clear of the language button */
+  :lang(es) #signup { --hk: 1.093; }
+  :lang(pt) #signup { --hk: 1.028; }
+  :lang(de) #signup { --hk: 1.115; }
+  :lang(fr) #signup { --hk: 1.120; }
+  :lang(it) #signup { --hk: 1.120; }
+  :lang(tr) #signup { --hk: 1.115; }
+  :lang(pl) #signup { --hk: 1.137; }
+  :lang(ro) #signup { --hk: 1.070; }
+  :lang(uk) #signup { --hk: 1.114; }
+  :lang(vi) #signup { --hk: 1.065; }
+  :lang(id) #signup { --hk: 1.049; }
+  :lang(th) #signup { --hk: 1.020; }
+  :lang(ar) #signup { --hk: 1.019; }
+  :lang(ja) #signup { --hk: 1.014; }
+  :lang(ko) #signup { --hk: 1.016; }
+  :lang(zh) #signup { --hk: 1.014; }
   :lang(ar) .tq-hm__label, :lang(th) .tq-hm__label, :lang(ja) .tq-hm__label, :lang(ko) .tq-hm__label, :lang(zh) .tq-hm__label { letter-spacing: .04em; text-transform: none; }
   /* the running line (owner: "бежит строка" along the steps): a 9 s round - a glint crosses the 87%; along step 01's line a
      red line runs from its dash to the end while a red light runs through its words and its number glows; then step 02;
-     then the light runs through step 03's words; then a shine crosses the button. Nothing moves with reduced motion. */
-  .tq-hm__step:not(:last-child)::after { right: 0; width: auto; transform-origin: 0 50%; transform: scaleX(.0664); opacity: 0;
+     then step 03, its line running on to the button just as a shine crosses it. Nothing moves with reduced motion. */
+  .tq-hm__step::after { right: 0; width: auto; transform-origin: 0 50%; transform: scaleX(.0664); opacity: 0;
     background: linear-gradient(90deg, #e7131b 0%, #e7131b 90%, #ff6b70 100%); box-shadow: 0 0 6px rgba(231, 19, 27, .5); animation: 9s cubic-bezier(.45, 0, .25, 1) infinite; }
-  [dir="rtl"] .tq-hm__step:not(:last-child)::after { left: 0; transform-origin: 100% 50%; background: linear-gradient(270deg, #e7131b 0%, #e7131b 90%, #ff6b70 100%); }
+  [dir="rtl"] .tq-hm__step::after { left: 0; transform-origin: 100% 50%; background: linear-gradient(270deg, #e7131b 0%, #e7131b 90%, #ff6b70 100%); }
   .tq-hm__step:nth-child(1)::after { animation-name: tqHmRun1; }
   .tq-hm__step:nth-child(2)::after { animation-name: tqHmRun2; }
+  .tq-hm__step:nth-child(3)::after { animation-name: tqHmRun3; }
   .tq-hm__tt { background: linear-gradient(90deg, #0b0b0c 0 38%, #e7131b 46% 54%, #0b0b0c 62% 100%) 100% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: 9s ease-in-out infinite; }
   [dir="rtl"] .tq-hm__tt { background-image: linear-gradient(270deg, #0b0b0c 0 38%, #e7131b 46% 54%, #0b0b0c 62% 100%); }
   .tq-hm__tt span[style*="color"] { -webkit-text-fill-color: #e7131b; }
@@ -1592,7 +1593,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   :lang(ar) #signup .tq-hs__cta, :lang(th) #signup .tq-hs__cta, :lang(ja) #signup .tq-hs__cta, :lang(ko) #signup .tq-hs__cta, :lang(zh) #signup .tq-hs__cta { letter-spacing: .02em; text-transform: none; font-size: calc(var(--d) * 44); }
   /* the button (owner, 21 Dec 2026: 10-12 px lower, a calmer colour, his picture): a black glossy pill, a thin red-orange
      rim with a soft glow, white letters, a red circle with the arrow at its end; a faint shine still crosses it */
-  #signup .tq-hm__cta { position: relative; max-width: none; height: calc(var(--d) * 144); margin: calc(var(--d) * 64.8 + 11px) 0 auto;
+  #signup .tq-hm__cta { position: relative; max-width: none; height: calc(var(--d) * 144); margin: calc(var(--d) * 14.1 + 18px) 0 auto;
     padding-inline: calc(var(--d) * 60) calc(var(--d) * 150); gap: 0; border: 0; border-image: none !important; border-radius: 999px;
     background: radial-gradient(120% 150% at 45% 0%, #29292b 0%, #131314 42%, #050506 100%);
     box-shadow: 0 0 0 1.5px #d9472f, 0 0 12px 1px rgba(217, 71, 47, .36), 0 14px 24px -12px rgba(20, 20, 24, .55), inset 0 1px 0 rgba(255, 255, 255, .08);
@@ -1612,6 +1613,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 }
 @keyframes tqHmRun1 { 0%, 13% { transform: scaleX(.0664); opacity: 0; } 14% { opacity: 1; } 25% { transform: scaleX(1); opacity: 1; } 31%, 100% { transform: scaleX(1); opacity: 0; } }
 @keyframes tqHmRun2 { 0%, 28% { transform: scaleX(.0664); opacity: 0; } 29% { opacity: 1; } 40% { transform: scaleX(1); opacity: 1; } 46%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes tqHmRun3 { 0%, 43% { transform: scaleX(.0664); opacity: 0; } 44% { opacity: 1; } 55% { transform: scaleX(1); opacity: 1; } 61%, 100% { transform: scaleX(1); opacity: 0; } }
 @keyframes tqHmSweep1 { 0%, 13% { background-position: 100% 0; } 25%, 100% { background-position: 0 0; } }
 @keyframes tqHmSweep2 { 0%, 28% { background-position: 100% 0; } 40%, 100% { background-position: 0 0; } }
 @keyframes tqHmSweep3 { 0%, 43% { background-position: 100% 0; } 55%, 100% { background-position: 0 0; } }
