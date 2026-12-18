@@ -36,11 +36,6 @@ if(window.ResizeObserver)new ResizeObserver(f).observe(r);else addEventListener(
 <meta name="twitter:description" content="{{@meta.ogDescription}}">
 <meta name="twitter:image" content="https://tradequopartners.com/og.png">
 {{> head}}
-<!-- TEST (owner, 22 Dec 2026): the English home page with Exo 2 in place of Syncopate, at /?font=exo2 only; the faces
-     named Syncopate are declared again with Exo 2's file, so every heading takes it and nothing else changes. Remove
-     this and site/assets/fonts/test/ once the font is chosen. -->
-<script>if(document.documentElement.lang==='en'&&/[?&]font=exo2(&|$)/.test(location.search)){var s=document.createElement('style'),f="font-style:normal;font-weight:700;font-display:block;src:url(/assets/fonts/test/exo2-700-latin.woff2) format('woff2')";
-s.textContent=["TQ H1 Syncopate","TQ H2 Syncopate","Syncopate"].map(function(n){return "@font-face{font-family:'"+n+"';"+f+"}";}).join('');document.head.appendChild(s);}</script>
 <!-- (three.js for Infinite Flow is no longer fetched from here while the page loads: on a cold visit its ~730 KB took
      the line from the request form in the first screen; the scene's frame fetches it once the form has loaded,
      landing.js startEmbeds) -->

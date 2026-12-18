@@ -16,7 +16,7 @@
    Changes from the design (the site's rules): the level 2 Sub-IB is "Kingdom" (as on /for-influencers/) and wears the
    site's avatar of him (the design's carried words); a client "places an order" (not the design's word); no pill of
    the order by each client (three at once would cover the tubes); the scene
-   numbers and the phone's small capitals are in Inter (the site's faces are Inter and Syncopate only).
+   numbers and the phone's small capitals are in Inter (the site's faces are Inter and Exo 2 only).
    On phones the caption may take two lines (it keeps inside the window).
    Sizes: the whole picture where the block is wide enough (from 890px); narrower, a window onto it (on phones 629 of
    its 1649px) that follows the chain, scene by scene; the caption stays in the window's middle; the element's height
