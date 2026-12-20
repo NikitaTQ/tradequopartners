@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The crystal pill under "VIA YOUR LINK" (step 01), from the owner's fourth design (tools/hero5/design.webp): its face
-runs from (511, 269) to (917, 352), ends round, a heavy soft shadow under it. Writes site/assets/hero5/pill.webp (2x):
+runs from (511, 269) to (917, 352), ends round, a heavy soft shadow under it. Writes site/assets/hero5/pill.webp (at the design's own size):
 the pill and its shadow as see-through glass, its icon and words wiped (the page draws its own), so it lies on any
 light ground: the ground under it is taken out (the design's ground there, drawn in from round it) and what is left is
 kept as a dark veil where the pill darkens that ground (its rim's lines, its shadow) and a white one where it lights it
@@ -63,7 +63,7 @@ e = np.minimum.reduce([xx, W - 1 - xx, yy, H - 1 - yy]).astype(np.float64)
 a *= np.clip(e / 6.0, 0, 1)
 rgb = np.where(dark[..., None], 0.0, 255.0) * np.ones(3)
 im = Image.fromarray(np.clip(np.dstack([rgb, a * 255]) + 0.5, 0, 255).astype(np.uint8), 'RGBA')
-im = im.resize((W * 2, H * 2), Image.LANCZOS)
+# (kept at the design's own size: drawn about 41-60 CSS px tall, it is sharp on 3x screens; twice as large weighed 72 KB)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 im.save(OUT, 'WEBP', quality=92, alpha_quality=100, method=6)
 print(os.path.relpath(OUT), im.size, os.path.getsize(OUT) // 1024, 'KB')

@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- the request form is the CRM's (GoHighLevel): its hosts are opened while the page loads, so the form comes sooner;
-     first in the head, before the page's inlined styles, so the browser sees them with the first bytes -->
-<link rel="preconnect" href="https://api.leadconnectorhq.com">
+<!-- the request form is the CRM's (GoHighLevel): its script's host is opened while the page loads, so the form comes
+     sooner; first in the head, before the page's inlined styles, so the browser sees it with the first bytes. (No
+     preconnect to api.leadconnectorhq.com: the form's frame loads from there in a connection of its own, a cross-site
+     frame's, so the page's went unused: PageSpeed, December 2026.) -->
 <link rel="preconnect" href="https://link.msgsndr.com">
 <link rel="preload" href="https://link.msgsndr.com/js/form_embed.js" as="script">
 <link rel="dns-prefetch" href="https://stcdn.leadconnectorhq.com">
+<!-- the first screen's largest picture (its LCP), asked for at once: the waves are CSS backgrounds, which the browser
+     finds only once it lays the screen out (PageSpeed: 0.4 s waiting) - the folds on phones and tablets, the swirl on desktops -->
+<link rel="preload" href="{{root}}assets/hero4/bg-l.webp" as="image" media="(max-width: 1099.98px)" fetchpriority="high">
+<link rel="preload" href="{{root}}assets/hero5/bg-r.webp" as="image" media="(min-width: 1100px)" fetchpriority="high">
 <script>/* the page's width without the scrollbar, for the desktop first screen (site.css: --u = that width / 1774, at most
    1440 / 1774; the two layers of its waves lie against the two edges), kept current as the width changes; and the
    window's height as the page opened (--tq-vh), for the phones' first screen: taken again only when the width changes
@@ -57,6 +62,7 @@ if(window.ResizeObserver)new ResizeObserver(f).observe(r);else addEventListener(
   {{> navfit}}
 {{> mnav}}
 
+  <main>
   <section id="signup" data-screen-label="Hero — sign up" style="position: relative; padding: clamp(10px, 1.6vw, 22px) clamp(16px, 4vw, 56px) var(--tq-half);">
     <div data-hero-panel="" style="position: relative; max-width: 1240px; margin: clamp(16px, 2vw, 26px) auto 0; padding: clamp(24px, 3.5vw, 48px) clamp(16px, 3vw, 40px) clamp(48px, 7vw, 96px); border-radius: clamp(28px, 4vw, 48px); background: linear-gradient(160deg, #f4f4f5 0%, #ececee 100%); overflow: hidden;">
       <div data-hero-field="" style="position: relative; min-height: clamp(620px, 66vw, 900px); display:flex; align-items:center; justify-content:center;">
@@ -223,12 +229,12 @@ if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(c
         <div class="tq-rv-by"><span class="tq-rv-av">TB</span><span class="tq-rv-who"><b>Topbrokers Team</b><span>TradeQuo review · Oct 5, 2026</span></span></div>
       </article>
       <article class="tq-rv" data-rep-card>
-        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="{{root}}assets/reviews/logo-trustpilot.webp" alt="Trustpilot" style="--lh: 39.5;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="{{@reviews.of5}}">★★★★★</span></span></div>
+        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="{{root}}assets/reviews/logo-trustpilot.webp" width="422" height="108" alt="Trustpilot" style="--lh: 39.5;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="{{@reviews.of5}}">★★★★★</span></span></div>
         <p class="tq-rv-q">“I had a lovely support. Her name was Adrianna and she was suuuper nice &amp; really helped me. It was also so fast.”</p>
         <div class="tq-rv-by"><span class="tq-rv-av">LH</span><span class="tq-rv-who"><b>Linda Hennemann</b><span>US · Aug 28, 2026</span></span></div>
       </article>
       <article class="tq-rv" data-rep-card>
-        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="{{root}}assets/reviews/logo-myfxbook.webp" alt="Myfxbook" style="--lh: 41.2;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="{{@reviews.of5}}">★★★★★</span></span></div>
+        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="{{root}}assets/reviews/logo-myfxbook.webp" width="417" height="114" alt="Myfxbook" style="--lh: 41.2;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="{{@reviews.of5}}">★★★★★</span></span></div>
         <p class="tq-rv-q">“The best customer service I have ever experienced… Deposits and withdrawals are processed on time. Nothing to add, nothing to take away.”</p>
         <div class="tq-rv-by"><span class="tq-rv-av tq-rv-av--1">F</span><span class="tq-rv-who"><b>fotooliw87</b><span>3–5 years with TradeQuo · Jul 16</span></span></div>
       </article>
@@ -238,7 +244,7 @@ if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(c
         <div class="tq-rv-by"><span class="tq-rv-av">DF</span><span class="tq-rv-who"><b>DailyForex Editorial</b><span>TradeQuo broker review</span></span></div>
       </article>
       <article class="tq-rv" data-rep-card>
-        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="{{root}}assets/reviews/logo-fastbull.webp" alt="FastBull" style="--lh: 31.5;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="{{@reviews.of5}}">★★★★★</span></span></div>
+        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="{{root}}assets/reviews/logo-fastbull.webp" width="459" height="87" alt="FastBull" style="--lh: 31.5;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="{{@reviews.of5}}">★★★★★</span></span></div>
         <p class="tq-rv-q">“Lightning fast withdrawal, easy deposit guided by friendly HUMAN support which i appreciates alot. Keep providing the low spread and i will stay FOREVER!”</p>
         <div class="tq-rv-by"><span class="tq-rv-av tq-rv-av--1">C</span><span class="tq-rv-who"><b>clarence.zero</b><span>South Korea · Raw Account · Jun 3, 2025</span></span></div>
       </article>
@@ -435,6 +441,7 @@ if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(c
     </div>
   </section>
   </div>
+  </main>
 
   <div data-fab="" style="position: fixed; right: 16px; bottom: 16px; z-index: 60; display: none; flex-direction: column; align-items: flex-end; gap: 12px;">
     <div data-fab-list="" style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">

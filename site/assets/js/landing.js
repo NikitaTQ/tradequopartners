@@ -506,7 +506,7 @@
       d.style.transform = on ? 'scale(1.18)' : 'scale(1)';
       d.style.boxShadow = on ? '0 0 0 6px rgba(231,19,27,.14)' : 'none';
       const svg = $('svg', d); if (svg) svg.style.stroke = on ? '#fff' : '#b5b5b9';
-      st.style.opacity = on ? '1' : '.38';
+      st.toggleAttribute('data-on', on);   /* a step not reached: its words grey, its icon faint (site.css), readable */
       st.style.transform = on ? 'translateY(0)' : 'translateY(6px)';
       const ic = $('[data-how-icon]', st); if (ic) ic.style.background = on ? '#fdecec' : 'transparent';
     };
