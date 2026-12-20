@@ -453,4 +453,21 @@ with open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8') as f:
 for (page_id, code), keys in missing_report.items():
     print('WARNING %s/%s: %d keys fall back to English: %s' % (page_id, code, len(keys), ', '.join(keys[:8])), file=sys.stderr)
 
+# ---- the pages' shared script, minified (PageSpeed, December 2026: ~10 KB less to send) -------------------------------
+# The source stays assets/js/landing.js (edit that); the pages load landing.min.js, written here by esbuild
+# (cd tools && npm install). Without esbuild the .min.js is a plain copy and the build says so.
+def minify_js(name):
+    import shutil, subprocess
+    src, out = (os.path.join(SITE, 'assets', 'js', name + ext) for ext in ('.js', '.min.js'))
+    code = ("const{transformSync}=require(%s);const fs=require('fs');"
+            "fs.writeFileSync(process.argv[2],transformSync(fs.readFileSync(process.argv[1],'utf8'),{minify:true,legalComments:'none'}).code)"
+            % json.dumps(os.path.join(ROOT, 'tools', 'node_modules', 'esbuild')))
+    try:
+        subprocess.run(['node', '-e', code, src, out], check=True, capture_output=True)
+    except (OSError, subprocess.CalledProcessError):
+        shutil.copyfile(src, out)
+        print('WARNING: esbuild not found (cd tools && npm install): %s.min.js is an unminified copy' % name)
+
+
+minify_js('landing')
 runpy.run_path(os.path.join(ROOT, 'tools', 'stamp-assets.py'))
