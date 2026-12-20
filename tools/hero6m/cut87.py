@@ -22,6 +22,7 @@ a = a * edge
 rgba = np.dstack([col, a * 255]).round().astype(np.uint8)
 out = os.path.join(ROOT, 'site/assets/hero6m'); os.makedirs(out, exist_ok=True)
 Image.fromarray(rgba).save(os.path.join(out, '87.webp'), quality=92, alpha_quality=100, method=6)
+Image.fromarray(rgba).save(os.path.join(out, '87.avif'), quality=70, speed=2)   # 33 KB against the WebP's 78: what the page asks for first (site.css image-set)
 # Turkish: "%87" - the "%" before "87"; the two are in italics and nearly touch, so they are parted along the gap
 # between them row by row (the faintest column between x 575 and 605 of the design, the path smoothed), not by a straight cut
 al = rgba[..., 3].astype(float)
@@ -40,4 +41,5 @@ seg = tr[:, x:x + n.shape[1]]
 m = n[..., 3] > seg[..., 3]
 seg[m] = n[m]
 Image.fromarray(tr).save(os.path.join(out, '87-tr.webp'), quality=92, alpha_quality=100, method=6)
+Image.fromarray(tr).save(os.path.join(out, '87-tr.avif'), quality=70, speed=2)
 print('87', rgba.shape, '87-tr', tr.shape)
