@@ -39,18 +39,18 @@ MARK, WORD1, WORD2 = (96, 242, 292, 398), (320, 266, 1114, 376), (1146, 266, 191
 PAD = 6
 
 
-def save(img, name, h):
-    """at 3x of h css px"""
-    img = img.resize((round(img.width * h * 3 / img.height), round(h * 3)), Image.LANCZOS)
+def save(img, name, h, k=3, q=92):
+    """at k times h css px (3 for phones' screens, 2 for computers'), WebP quality q"""
+    img = img.resize((round(img.width * h * k / img.height), round(h * k)), Image.LANCZOS)
     img = img.filter(ImageFilter.UnsharpMask(radius=1.2, percent=70, threshold=2))   # the design is soft: crisper edges
     fn = os.path.join(OUT, name)
-    img.save(fn, quality=92, alpha_quality=100, method=6)
+    img.save(fn, quality=q, alpha_quality=100, method=6)
     print(name, img.size, os.path.getsize(fn), 'bytes')
 
 
 # one line: the whole lockup, cut close
 x0, y0, x1, y1 = MARK[0] - PAD, MARK[1] - PAD, WORD2[2] + PAD, MARK[3] + PAD
-save(im.crop((x0, y0, x1, y1)), 'logo-partners.webp', 26)   # caps 13.6px: the old logo's 12px and 1.5px more (owner's wish)
+save(im.crop((x0, y0, x1, y1)), 'logo-partners.webp', 26, k=2)   # caps 13.6px: the old logo's 12px and 1.5px more (owner's wish); 2x: computers' screens (PageSpeed, December 2026: 3x weighed 22 KB)
 
 # phones: TRADEQUO over PARTNERS (a line's gap a quarter of the caps), the mark as tall as cap top to second baseline
 CAP, GAP = 88, 24
@@ -70,4 +70,4 @@ st.alpha_composite(w1, (mk.width + mgap, ty))
 st.alpha_composite(w2, (mk.width + mgap, ty + CAP + GAP))
 st = st.crop(st.getbbox())
 st = st.crop((-PAD, -PAD, st.width + PAD, st.height + PAD))
-save(st, 'logo-partners-m.webp', 30)
+save(st, 'logo-partners-m.webp', 30, q=86)   # 3x for phones, a lighter WebP (PageSpeed: 19 KB)

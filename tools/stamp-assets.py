@@ -196,6 +196,28 @@ def used_css(css, html):
     return walk(css)
 
 
+def squeeze(css):
+    """Whitespace out of a stylesheet: runs of it become one space, none round { } ; - strings are left as they are,
+    and a space before a colon stays (it is a descendant combinator in a selector like `a :hover`)."""
+    out, i, n = [], 0, len(css)
+    while i < n:
+        ch = css[i]
+        if ch in '"\'':                                                   # a string, as written
+            j = i + 1
+            while j < n and css[j] != ch:
+                j += 2 if css[j] == '\\' else 1
+            out.append(css[i:j + 1]); i = j + 1; continue
+        if ch.isspace():
+            j = i
+            while j < n and css[j].isspace(): j += 1
+            prev = out[-1][-1] if out and out[-1] else ''
+            nxt = css[j] if j < n else ''
+            if prev not in '{};' and nxt not in '{};' and prev and nxt: out.append(' ')
+            i = j; continue
+        out.append(ch); i += 1
+    return ''.join(out)
+
+
 # Translated pages inline their stylesheets (one less render-blocking request on the
 # first visit). A page opts in with <link rel="stylesheet" href="…assets/css/NAME.css" data-inline>;
 # the inlined copy is <style id="NAME-css" data-prefix="…"> and is refreshed on every run.
@@ -207,6 +229,7 @@ def inline_css(page):
         css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)                  # comments stay in the source only
         css = used_css(css, re.sub(r'<style[^>]*>.*?</style>', '', html, flags=re.S))   # only what this page can use
         css = re.sub(r'\n\s*\n+', '\n', css)
+        css = squeeze(css)                                                 # no indentation or line breaks (PageSpeed: ~3 KB)
         body = css.replace('url(../', 'url(%sassets/' % prefix).replace('</style', '<\\/style')   # fonts, images
         return '<style id="%s-css" data-prefix="%s">\n%s\n</style>' % (name, prefix, body.strip())
     out = re.sub(r'<link rel="stylesheet" href="([./]*)assets/css/([a-z-]+)\.css[^"]*" data-inline>', lambda m: block(m.group(1), m.group(2)), html)
