@@ -1,4 +1,4 @@
-"""The phone first screen's red chrome "87%" (owner's design, 20 Dec 2026, tools/hero6m/design.webp, 950 px wide):
+"""The phone first screen's red crystal "87%" (owner's design, 23 Dec 2026, tools/hero6m/design.webp, 985 px wide):
 cut from the design with its soft shadow, made see-through against the design's white ("color to alpha": the least
 opacity that gives the drawn colour over white), so on the page's white it is the design's pixels. Also "%87" for
 Turkish (the same glyphs: the "%" moved before "87"). site/assets/hero6m/87.webp and 87-tr.webp."""
@@ -6,7 +6,7 @@ import numpy as np, os
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 D = np.asarray(Image.open(os.path.join(ROOT, 'tools/hero6m/design.webp')).convert('RGB')).astype(float)
-X0, Y0, X1, Y1 = 566, 452, 924, 600            # the figure, its glints and its shadow ("OF THE SPREAD." starts at 602)
+X0, Y0, X1, Y1 = 188, 366, 808, 601            # the figure, its glints and its reflection ("EARN UP TO" ends at 348, "OF THE SPREAD." starts at 602)
 c = D[Y0:Y1, X0:X1]
 W = 254.0                                        # the design's white round it
 a = np.clip((W - c).max(2) / W, 0, 1)            # colour to alpha against white
@@ -17,15 +17,15 @@ col = np.clip(col, 0, 255)
 # the edges of the crop: nothing (the shadow fades out before them)
 h, w = a.shape
 yy, xx = np.mgrid[0:h, 0:w]
-edge = np.clip(np.minimum.reduce([xx, w - 1 - xx, yy]) / 6.0, 0, 1) * np.clip((h - 1 - yy) / 18.0, 0, 1)   # its shadow fades out at the foot
+edge = np.clip(np.minimum.reduce([xx, w - 1 - xx, yy]) / 6.0, 0, 1) * np.clip((h - 1 - yy) / 14.0, 0, 1)   # its reflection fades out at the foot
 a = a * edge
 rgba = np.dstack([col, a * 255]).round().astype(np.uint8)
 out = os.path.join(ROOT, 'site/assets/hero6m'); os.makedirs(out, exist_ok=True)
 Image.fromarray(rgba).save(os.path.join(out, '87.webp'), quality=92, alpha_quality=100, method=6)
 # Turkish: "%87" - the "%" before "87"; the two are in italics and nearly touch, so they are parted along the gap
-# between them row by row (the faintest column near x 782 of the design, the path smoothed), not by a straight cut
+# between them row by row (the faintest column between x 575 and 605 of the design, the path smoothed), not by a straight cut
 al = rgba[..., 3].astype(float)
-path = np.array([770 - X0 + int(np.argmin(al[y, 770 - X0:800 - X0])) for y in range(h)], float)
+path = np.array([575 - X0 + int(np.argmin(al[y, 575 - X0:605 - X0])) for y in range(h)], float)
 k = np.ones(9) / 9; path = np.convolve(np.pad(path, 4, mode='edge'), k, mode='valid')
 left = xx < path[:, None]
 n = np.where(left[..., None], rgba, 0).astype(np.uint8)      # "87"
