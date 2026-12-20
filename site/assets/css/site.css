@@ -1521,9 +1521,10 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-hm__la { display: block; margin-top: calc(var(--d) * -4.7); font-size: calc(var(--d) * 67 * var(--h1k, 1)); }
   .tq-hm__lb { display: block; font-size: calc(var(--d) * 67 * var(--h1k, 1)); }
   .tq-hm .tq-hs__big { position: relative; display: block; overflow: hidden; width: calc(var(--d) * 598.7); height: calc(var(--d) * 226.9); margin: calc(var(--d) * 8.8) auto calc(var(--d) * -12);
-    font-size: 0; line-height: 0; color: transparent; letter-spacing: 0; background: url(../hero6m/87.webp) 0 0 / 100% 100% no-repeat; }
+    font-size: 0; line-height: 0; color: transparent; letter-spacing: 0; background: url(../hero6m/87.webp) 0 0 / 100% 100% no-repeat;
+    background-image: image-set(url(../hero6m/87.avif) type("image/avif"), url(../hero6m/87.webp) type("image/webp")); }   /* AVIF: 33 KB against the WebP's 78 (not asked for early: that held back the fonts and the first paint by 0.2 s on a slow phone) */
   .tq-hm .tq-hs__big::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
-  :lang(tr) .tq-hm .tq-hs__big { width: calc(var(--d) * 626.7); background-image: url(../hero6m/87-tr.webp); }
+  :lang(tr) .tq-hm .tq-hs__big { width: calc(var(--d) * 626.7); background-image: url(../hero6m/87-tr.webp); background-image: image-set(url(../hero6m/87-tr.avif) type("image/avif"), url(../hero6m/87-tr.webp) type("image/webp")); }
   /* the three steps: the number red, the words in two lines (the second lighter), a line under steps 01 and 02 with a short
      red dash at its start */
   .tq-hm__steps { list-style: none; margin: 0; padding: calc(var(--d) * 58) 0 0; }   /* the design's room under the corners and a little more (owner, 23 Dec 2026) */
@@ -1575,8 +1576,10 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-hm__step:nth-child(2) .tq-hm__n { animation-name: tqHmNum2; }
   .tq-hm__step:nth-child(3) .tq-hm__n { animation-name: tqHmNum3; }
   .tq-hm .tq-hs__big::after { -webkit-mask: url(../hero6m/87.webp) 0 0 / 100% 100% no-repeat; mask: url(../hero6m/87.webp) 0 0 / 100% 100% no-repeat;
+    -webkit-mask-image: image-set(url(../hero6m/87.avif) type("image/avif"), url(../hero6m/87.webp) type("image/webp")); mask-image: image-set(url(../hero6m/87.avif) type("image/avif"), url(../hero6m/87.webp) type("image/webp"));
     background: linear-gradient(105deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, .8) 50%, rgba(255, 255, 255, 0) 58%) 100% 0 / 300% 100% no-repeat; animation: tqHmGlint 9s ease-in-out infinite; }
-  :lang(tr) .tq-hm .tq-hs__big::after { -webkit-mask-image: url(../hero6m/87-tr.webp); mask-image: url(../hero6m/87-tr.webp); }
+  :lang(tr) .tq-hm .tq-hs__big::after { -webkit-mask-image: url(../hero6m/87-tr.webp); mask-image: url(../hero6m/87-tr.webp);
+    -webkit-mask-image: image-set(url(../hero6m/87-tr.avif) type("image/avif"), url(../hero6m/87-tr.webp) type("image/webp")); mask-image: image-set(url(../hero6m/87-tr.avif) type("image/avif"), url(../hero6m/87-tr.webp) type("image/webp")); }
   /* the button: the form's red glass (apply-545.webp), Exo 2, the arrow; the design's size (152 x 874 of its px) */
   #signup .tq-hs__cta { display: flex; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; width: 100%; max-width: 560px; height: calc(var(--d) * 152); margin: auto auto 0; padding: 0 22px;
     border: 0 solid transparent; border-image: url(../ghl/apply-545.webp) 0 48 0 48 fill / 0 19px 0 19px / 9.5px 0 13.4px 0 stretch;

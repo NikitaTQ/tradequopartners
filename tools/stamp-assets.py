@@ -22,10 +22,10 @@ from urllib.parse import urlsplit, parse_qsl, urlencode
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
-ATTR = re.compile(r'''((?:href|src|data-src(?:-[a-z]+)?|data-glass|srcset|poster)=")([^"#\s,]+\.(?:css|js|html|png|webp|svg|jpg|mp4|webm|woff2)(?:\?[^"#\s,]*)?)(")''')
+ATTR = re.compile(r'''((?:href|src|data-src(?:-[a-z]+)?|data-glass|srcset|poster)=")([^"#\s,]+\.(?:css|js|html|png|webp|avif|svg|jpg|mp4|webm|woff2)(?:\?[^"#\s,]*)?)(")''')
 SRCSET = re.compile(r'''((?:srcset|imagesrcset)=")([^"]*,[^"]*)(")''')   # several candidates: each URL stamped (a srcset one
 # unstamped kept its old picture for a year in browsers that had it)
-FONT_URL = re.compile(r'''(url\()([^)'"#]+\.(?:woff2|webp|png)(?:\?[^)'"#]*)?)(\))''')   # fonts, and the images CSS draws (the header plate)
+FONT_URL = re.compile(r'''(url\()([^)'"#]+\.(?:woff2|webp|avif|png)(?:\?[^)'"#]*)?)(\))''')   # fonts, and the images CSS draws (the header plate)
 
 
 def digest(path):
