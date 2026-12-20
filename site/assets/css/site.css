@@ -503,6 +503,17 @@ html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
 .tq-ncta:active { transform: translateY(1px); transition-duration: .1s; }
 .tq-ncta:focus-visible { outline: 2px solid #E7131B; outline-offset: 2px; border-radius: 40px; }
 @media (prefers-reduced-motion: reduce) { .tq-ncta { transition: none; } }
+/* "How it works": a step not reached yet stays greyed, its words still readable (the whole step at 38% opacity was below
+   the contrast the checkers ask for: PageSpeed, December 2026); its icon faint, as before */
+[data-how-step] h3, [data-how-step] p { transition: color .5s ease; }
+[data-how-step]:not([data-on]) h3 { color: #8c8c8c !important; }
+[data-how-step]:not([data-on]) p { color: #737373 !important; }
+[data-how-step] [data-how-icon] svg { transition: opacity .5s ease; }
+[data-how-step]:not([data-on]) [data-how-icon] svg { opacity: .38; }
+/* the red button's glass and the receipt's paper are border-images, which contrast checkers cannot see: they took the
+   white page and the black terminal behind for the words' ground (PageSpeed, December 2026). A clear background-image
+   tells them a picture is there; nothing is drawn */
+.tq-ncta, .tq-pc__paper { background-image: linear-gradient(transparent, transparent); }
 @media (max-width: 640px) { .tq-ncta { --u: 0.4375px; } }   /* phones: 12.5% smaller, with the hexagons */
 
 @keyframes tq-crys-idle { from { --tqo: -1; } to { --tqo: 1; } }
@@ -1233,7 +1244,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-cmp__t { gap: 14px; padding: 0 22px 0 26px; }
   .tq-cmp__t img { width: 38px; }
   .tq-cmp__t small { font-size: 14px; }
-  .tq-cmp__k { display: block; margin-bottom: 1px; font: 600 10px/1.3 'Inter', sans-serif; font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: #8a8b92; }   /* owner's wish: on its own the card did not say what each line is */
+  .tq-cmp__k { display: block; margin-bottom: 1px; font: 600 10px/1.3 'Inter', sans-serif; font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: #6c6d74; }   /* owner's wish: on its own the card did not say what each line is */
   :lang(ar) .tq-cmp__k, :lang(th) .tq-cmp__k, :lang(ja) .tq-cmp__k, :lang(ko) .tq-cmp__k, :lang(zh) .tq-cmp__k { letter-spacing: .02em; font-size: 11px; }
   .tq-cmp__go { margin: 10px 22px 26px; height: 54px; }
   [dir="rtl"] .tq-cmp__t { padding: 0 26px 0 22px; }
@@ -1373,7 +1384,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
    they keep theirs too (Italian and Ukrainian wrap one line, rather than go smaller still) */
 /* the glass pill: the design's (tools/hero4/make.py, 2x), its rounded ends kept, its middle as wide as the words */
 .tq-hs__pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 20); height: calc(var(--u) * 77); padding: 0 calc(var(--u) * 27) 0 calc(var(--u) * 32); font-size: calc(var(--u) * 40); line-height: 1;
-  border: 0 solid transparent; border-image: url(../hero5/pill.webp) 0 120 0 120 fill / 0 calc(var(--u) * 55.7) 0 calc(var(--u) * 55.7) / calc(var(--u) * 11.1) calc(var(--u) * 11.1) calc(var(--u) * 41.7) calc(var(--u) * 11.1) stretch; }
+  border: 0 solid transparent; border-image: url(../hero5/pill.webp) 0 60 0 60 fill / 0 calc(var(--u) * 55.7) 0 calc(var(--u) * 55.7) / calc(var(--u) * 11.1) calc(var(--u) * 11.1) calc(var(--u) * 41.7) calc(var(--u) * 11.1) stretch; }
 /* the pill: the owner's fourth design's crystal one (tools/hero5/pill.py, 19 Dec 2026), see-through, its shadow under it:
    its face (83 of the design's px) is the pill's 77u, so 1 px of it = .928u; 12 px of room round it, 45 under it */
 .tq-hs__link { flex: none; width: calc(var(--u) * 44); height: calc(var(--u) * 44); }
@@ -1526,7 +1537,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
      glowing with the step; its face 100 of the design's px tall, its rounded ends and its shadow under it kept */
   .tq-hm__pill { display: flex; align-items: center; gap: calc(var(--d) * 24); box-sizing: border-box; width: fit-content; max-width: 100%; height: calc(var(--d) * 100); margin-top: calc(var(--d) * 20);
     padding: 0 calc(var(--d) * 36) 0 calc(var(--d) * 40); font-size: calc(var(--d) * 36 * var(--pm, 1)); line-height: 1; color: #0b0b0c; white-space: nowrap;
-    border: 0 solid transparent; border-image: url(../hero5/pill.webp) 0 120 0 120 fill / 0 calc(var(--d) * 72) 0 calc(var(--d) * 72) / calc(var(--d) * 14.4) calc(var(--d) * 14.4) calc(var(--d) * 54) calc(var(--d) * 14.4) stretch; }
+    border: 0 solid transparent; border-image: url(../hero5/pill.webp) 0 60 0 60 fill / 0 calc(var(--d) * 72) 0 calc(var(--d) * 72) / calc(var(--d) * 14.4) calc(var(--d) * 14.4) calc(var(--d) * 54) calc(var(--d) * 14.4) stretch; }
   .tq-hm__pill .tq-hs__link { flex: none; width: calc(var(--d) * 50); height: calc(var(--d) * 50); color: #e7131b; animation: tqHmLink 9s ease-in-out infinite; }
   .tq-hm__step:first-child { padding-bottom: calc(var(--d) * 60); }   /* room for the pill's shadow over the line */
   /* each language's first screen as tall as it is (measured, in the design's px: in Exo 2 English 1169 from the label to the button,

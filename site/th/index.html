@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- the request form is the CRM's (GoHighLevel): its hosts are opened while the page loads, so the form comes sooner;
-     first in the head, before the page's inlined styles, so the browser sees them with the first bytes -->
-<link rel="preconnect" href="https://api.leadconnectorhq.com">
+<!-- the request form is the CRM's (GoHighLevel): its script's host is opened while the page loads, so the form comes
+     sooner; first in the head, before the page's inlined styles, so the browser sees it with the first bytes. (No
+     preconnect to api.leadconnectorhq.com: the form's frame loads from there in a connection of its own, a cross-site
+     frame's, so the page's went unused: PageSpeed, December 2026.) -->
 <link rel="preconnect" href="https://link.msgsndr.com">
 <link rel="preload" href="https://link.msgsndr.com/js/form_embed.js" as="script">
 <link rel="dns-prefetch" href="https://stcdn.leadconnectorhq.com">
+<!-- the first screen's largest picture (its LCP), asked for at once: the waves are CSS backgrounds, which the browser
+     finds only once it lays the screen out (PageSpeed: 0.4 s waiting) - the folds on phones and tablets, the swirl on desktops -->
+<link rel="preload" href="../assets/hero4/bg-l.webp?v=658a2af09f" as="image" media="(max-width: 1099.98px)" fetchpriority="high">
+<link rel="preload" href="../assets/hero5/bg-r.webp?v=c3d6510c55" as="image" media="(min-width: 1100px)" fetchpriority="high">
 <script>/* the page's width without the scrollbar, for the desktop first screen (site.css: --u = that width / 1774, at most
    1440 / 1774; the two layers of its waves lie against the two edges), kept current as the width changes; and the
    window's height as the page opened (--tq-vh), for the phones' first screen: taken again only when the width changes
@@ -97,6 +102,7 @@ try{if(localStorage.getItem('tqNoTranslate')){var d=document.documentElement,m=d
 try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(n){var v=q.get(n);if(v){u[n]=v.slice(0,200);h=1}});if(h){var c=encodeURIComponent(JSON.stringify(u));if(c.length>3500){for(var k in u)u[k]=u[k].slice(0,60);c=encodeURIComponent(JSON.stringify(u))}document.cookie='tq_utm='+c+';max-age=2592000;path=/;SameSite=Lax'+(location.protocol=='https:'?';Secure':'');if(window.fetch)fetch('/api/utm?'+new URLSearchParams(u),{keepalive:true}).catch(function(){})}}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2?v=f11d729bb0" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/intl/noto-sans-thai-400-800-thai.woff2?v=4dd2ca6f6a" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/h1/prompt-h2.woff2?v=9050d80382" as="font" type="font/woff2" crossorigin>
 <style id="site-css" data-prefix="../">
 @font-face {
   font-family: 'Inter';
@@ -533,6 +539,12 @@ html:lang(vi) .tq-lang__menu .tq-lang__page { display: block; }
 @media (prefers-reduced-motion: reduce) {
 .tq-ncta { transition: none; }
 }
+[data-how-step] h3, [data-how-step] p { transition: color .5s ease; }
+[data-how-step]:not([data-on]) h3 { color: #8c8c8c !important; }
+[data-how-step]:not([data-on]) p { color: #737373 !important; }
+[data-how-step] [data-how-icon] svg { transition: opacity .5s ease; }
+[data-how-step]:not([data-on]) [data-how-icon] svg { opacity: .38; }
+.tq-ncta, .tq-pc__paper { background-image: linear-gradient(transparent, transparent); }
 @media (max-width: 640px) {
 .tq-ncta { --u: 0.4375px; }
 }
@@ -1115,7 +1127,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tq-hs__t { font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; letter-spacing: 0; font-size: calc(var(--u) * 48 * var(--hsk, .74)); }
 .tq-hs__t .tq-hs__pill { font-size: calc(var(--u) * 40 * var(--hsk, .74)); }
 .tq-hs__pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 20); height: calc(var(--u) * 77); padding: 0 calc(var(--u) * 27) 0 calc(var(--u) * 32); font-size: calc(var(--u) * 40); line-height: 1;
-  border: 0 solid transparent; border-image: url(../assets/hero5/pill.webp?v=c63e6063b1) 0 120 0 120 fill / 0 calc(var(--u) * 55.7) 0 calc(var(--u) * 55.7) / calc(var(--u) * 11.1) calc(var(--u) * 11.1) calc(var(--u) * 41.7) calc(var(--u) * 11.1) stretch; }
+  border: 0 solid transparent; border-image: url(../assets/hero5/pill.webp?v=875341072d) 0 60 0 60 fill / 0 calc(var(--u) * 55.7) 0 calc(var(--u) * 55.7) / calc(var(--u) * 11.1) calc(var(--u) * 11.1) calc(var(--u) * 41.7) calc(var(--u) * 11.1) stretch; }
 .tq-hs__link { flex: none; width: calc(var(--u) * 44); height: calc(var(--u) * 44); }
 .tq-hs [data-hl] { animation: 14s ease-in-out infinite; }
 .tq-hs svg[data-hl="1"] { animation-name: tqHsGlow1; }
@@ -1218,7 +1230,7 @@ html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8
 .tq-hm__ts { display: block; margin-top: calc(var(--d) * 6.4); font-size: calc(var(--d) * 41 * var(--tk, 1)); line-height: 1.15; color: #2d2e31; }
 .tq-hm__pill { display: flex; align-items: center; gap: calc(var(--d) * 24); box-sizing: border-box; width: fit-content; max-width: 100%; height: calc(var(--d) * 100); margin-top: calc(var(--d) * 20);
     padding: 0 calc(var(--d) * 36) 0 calc(var(--d) * 40); font-size: calc(var(--d) * 36 * var(--pm, 1)); line-height: 1; color: #0b0b0c; white-space: nowrap;
-    border: 0 solid transparent; border-image: url(../assets/hero5/pill.webp?v=c63e6063b1) 0 120 0 120 fill / 0 calc(var(--d) * 72) 0 calc(var(--d) * 72) / calc(var(--d) * 14.4) calc(var(--d) * 14.4) calc(var(--d) * 54) calc(var(--d) * 14.4) stretch; }
+    border: 0 solid transparent; border-image: url(../assets/hero5/pill.webp?v=875341072d) 0 60 0 60 fill / 0 calc(var(--d) * 72) 0 calc(var(--d) * 72) / calc(var(--d) * 14.4) calc(var(--d) * 14.4) calc(var(--d) * 54) calc(var(--d) * 14.4) stretch; }
 .tq-hm__pill .tq-hs__link { flex: none; width: calc(var(--d) * 50); height: calc(var(--d) * 50); color: #e7131b; animation: tqHmLink 9s ease-in-out infinite; }
 .tq-hm__step:first-child { padding-bottom: calc(var(--d) * 60); }
 :lang(it) #signup { --hk: 1.049; }
@@ -1417,6 +1429,7 @@ h1, h2 { line-height: 1.2 !important; }
   </div>
 
 
+  <main>
   <section id="signup" data-screen-label="Hero — sign up" style="position: relative; padding: clamp(10px, 1.6vw, 22px) clamp(16px, 4vw, 56px) var(--tq-half);">
     <div data-hero-panel="" style="position: relative; max-width: 1240px; margin: clamp(16px, 2vw, 26px) auto 0; padding: clamp(24px, 3.5vw, 48px) clamp(16px, 3vw, 40px) clamp(48px, 7vw, 96px); border-radius: clamp(28px, 4vw, 48px); background: linear-gradient(160deg, #f4f4f5 0%, #ececee 100%); overflow: hidden;">
       <div data-hero-field="" style="position: relative; min-height: clamp(620px, 66vw, 900px); display:flex; align-items:center; justify-content:center;">
@@ -1583,12 +1596,12 @@ if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(c
         <div class="tq-rv-by"><span class="tq-rv-av">TB</span><span class="tq-rv-who"><b>Topbrokers Team</b><span>TradeQuo review · Oct 5, 2026</span></span></div>
       </article>
       <article class="tq-rv" data-rep-card>
-        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="../assets/reviews/logo-trustpilot.webp?v=676175161d" alt="Trustpilot" style="--lh: 39.5;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="5 จาก 5">★★★★★</span></span></div>
+        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="../assets/reviews/logo-trustpilot.webp?v=d14c62c0be" width="422" height="108" alt="Trustpilot" style="--lh: 39.5;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="5 จาก 5">★★★★★</span></span></div>
         <p class="tq-rv-q">“I had a lovely support. Her name was Adrianna and she was suuuper nice &amp; really helped me. It was also so fast.”</p>
         <div class="tq-rv-by"><span class="tq-rv-av">LH</span><span class="tq-rv-who"><b>Linda Hennemann</b><span>US · Aug 28, 2026</span></span></div>
       </article>
       <article class="tq-rv" data-rep-card>
-        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="../assets/reviews/logo-myfxbook.webp?v=6f222927eb" alt="Myfxbook" style="--lh: 41.2;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="5 จาก 5">★★★★★</span></span></div>
+        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="../assets/reviews/logo-myfxbook.webp?v=b2cb1ec4a3" width="417" height="114" alt="Myfxbook" style="--lh: 41.2;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="5 จาก 5">★★★★★</span></span></div>
         <p class="tq-rv-q">“The best customer service I have ever experienced… Deposits and withdrawals are processed on time. Nothing to add, nothing to take away.”</p>
         <div class="tq-rv-by"><span class="tq-rv-av tq-rv-av--1">F</span><span class="tq-rv-who"><b>fotooliw87</b><span>3–5 years with TradeQuo · Jul 16</span></span></div>
       </article>
@@ -1598,7 +1611,7 @@ if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(c
         <div class="tq-rv-by"><span class="tq-rv-av">DF</span><span class="tq-rv-who"><b>DailyForex Editorial</b><span>TradeQuo broker review</span></span></div>
       </article>
       <article class="tq-rv" data-rep-card>
-        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="../assets/reviews/logo-fastbull.webp?v=f66b4f1916" alt="FastBull" style="--lh: 31.5;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="5 จาก 5">★★★★★</span></span></div>
+        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="../assets/reviews/logo-fastbull.webp?v=12994568dc" width="459" height="87" alt="FastBull" style="--lh: 31.5;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="5 จาก 5">★★★★★</span></span></div>
         <p class="tq-rv-q">“Lightning fast withdrawal, easy deposit guided by friendly HUMAN support which i appreciates alot. Keep providing the low spread and i will stay FOREVER!”</p>
         <div class="tq-rv-by"><span class="tq-rv-av tq-rv-av--1">C</span><span class="tq-rv-who"><b>clarence.zero</b><span>South Korea · Raw Account · Jun 3, 2025</span></span></div>
       </article>
@@ -1648,7 +1661,7 @@ if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(c
         <div class="tq-pc__printer">
           <div class="tq-pc__paper" data-ref="inv" data-invoice="">
             <div class="tq-pc__top">
-              <span class="tq-pc__brand"><img src="../assets/logo-partners-dark.png?v=4b14b1515a" alt="TradeQuo Partners" width="1200" height="110"></span>
+              <span class="tq-pc__brand"><img src="../assets/logo-partners-dark.webp?v=1284362f94" alt="TradeQuo Partners" width="720" height="66"></span>
             </div>
             <div class="tq-pc__meta">
               <div><span>เลขที่เอกสาร</span><span data-inv-no=""></span></div>
@@ -1678,7 +1691,7 @@ if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(c
       <h2 class="tq-h2" style="margin: 0; color: #0a0a0a;" data-fitw>จากสมัครถึงรับเงินครั้งแรก<br><span style="color: #e7131b;">ในสามขั้นตอน</span></h2>
     </div>
     <div data-how-steps="" style="max-width: 1240px; margin: clamp(36px, 5vw, 64px) auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px) clamp(12px, 2vw, 28px);">
-        <div data-how-step="" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 clamp(4px, 1vw, 16px); opacity: .38; transform: translateY(6px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1);">
+        <div data-how-step="" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 clamp(4px, 1vw, 16px); transform: translateY(6px); transition: transform .5s cubic-bezier(.2,.8,.2,1);">
           <div data-how-icon="" style="display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin-bottom: 4px; border-radius: 50%; background: transparent; transition: background .5s ease;"><svg width="66" height="66" viewBox="0 0 44 44" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="5" width="22" height="31" rx="3" stroke="#0a0a0a"></rect><circle cx="21" cy="15" r="4" stroke="#e7131b"></circle><path d="M14.5 26c1.2-3.4 3.6-5 6.5-5s5.3 1.6 6.5 5" stroke="#e7131b"></path><circle cx="32" cy="34" r="6" fill="#fff" stroke="#e7131b"></circle><path d="m29.6 34 1.7 1.7 3.2-3.4" stroke="#e7131b"></path></svg></div>
           <h3 style="margin: 0; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.15; letter-spacing: -.03em; font-weight: 700; color: #0a0a0a; text-wrap: balance;">เปิดบัญชีของคุณ</h3>
           <p style="margin: 0; max-width: 34ch; font-size: 14.5px; line-height: 1.5; color: #5b5b5b; text-wrap: pretty;">ลงทะเบียนกับ TradeQuo Partners และยืนยันตัวตนให้เรียบร้อย</p>
@@ -1687,7 +1700,7 @@ if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(c
           <span style="position: relative; width: 2px; height: 22px; border-radius: 1px; background: #ececee; overflow: hidden;"><span data-how-arrow-fill="" style="position: absolute; left: 0; top: 0; width: 100%; height: 0%; background: #e7131b;"></span></span>
           <svg width="12" height="8" viewBox="0 0 12 8" style="margin-top: -1px;"><path data-how-arrow-head="" d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="#d6d6d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition: stroke .3s ease;"></path></svg>
         </div>
-        <div data-how-step="" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 clamp(4px, 1vw, 16px); opacity: .38; transform: translateY(6px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1);">
+        <div data-how-step="" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 clamp(4px, 1vw, 16px); transform: translateY(6px); transition: transform .5s cubic-bezier(.2,.8,.2,1);">
           <div data-how-icon="" style="display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin-bottom: 4px; border-radius: 50%; background: transparent; transition: background .5s ease;"><svg width="66" height="66" viewBox="0 0 44 44" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="13" r="6" stroke="#0a0a0a"></circle><path d="M6 34c0-6 4.9-10 11-10 2.4 0 4.6.6 6.4 1.7" stroke="#0a0a0a"></path><rect x="25" y="25" width="13" height="11" rx="2.5" stroke="#e7131b"></rect><path d="M31.5 28v5M29 30.5h5" stroke="#e7131b"></path></svg></div>
           <h3 style="margin: 0; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.15; letter-spacing: -.03em; font-weight: 700; color: #0a0a0a; text-wrap: balance;">สมัครโปรแกรม IB</h3>
           <p style="margin: 0; max-width: 34ch; font-size: 14.5px; line-height: 1.5; color: #5b5b5b; text-wrap: pretty;">ส่งคำขอใน Client Portal เราพิจารณาทุกใบสมัครภายใน 24 ชั่วโมง</p>
@@ -1696,7 +1709,7 @@ if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(c
           <span style="position: relative; width: 2px; height: 22px; border-radius: 1px; background: #ececee; overflow: hidden;"><span data-how-arrow-fill="" style="position: absolute; left: 0; top: 0; width: 100%; height: 0%; background: #e7131b;"></span></span>
           <svg width="12" height="8" viewBox="0 0 12 8" style="margin-top: -1px;"><path data-how-arrow-head="" d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="#d6d6d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition: stroke .3s ease;"></path></svg>
         </div>
-        <div data-how-step="" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 clamp(4px, 1vw, 16px); opacity: .38; transform: translateY(6px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1);">
+        <div data-how-step="" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 0 clamp(4px, 1vw, 16px); transform: translateY(6px); transition: transform .5s cubic-bezier(.2,.8,.2,1);">
           <div data-how-icon="" style="display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; margin-bottom: 4px; border-radius: 50%; background: transparent; transition: background .5s ease;"><svg width="66" height="66" viewBox="0 0 44 44" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="5" width="5" height="16" rx="2.5" stroke="#e7131b"></rect><rect x="6" y="31" width="9" height="4" rx="2" stroke="#e7131b"></rect><rect x="18" y="27" width="9" height="4" rx="2" stroke="#e7131b"></rect><rect x="18" y="33" width="9" height="4" rx="2" stroke="#e7131b"></rect><rect x="30" y="23" width="9" height="4" rx="2" stroke="#e7131b"></rect><rect x="30" y="29" width="9" height="4" rx="2" stroke="#e7131b"></rect><rect x="30" y="35" width="9" height="4" rx="2" stroke="#e7131b"></rect><path d="M31 13l7-7M33 6h5v5" stroke="#0a0a0a"></path></svg></div>
           <h3 style="margin: 0; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.15; letter-spacing: -.03em; font-weight: 700; color: #0a0a0a; text-wrap: balance;">แชร์ลิงก์ แล้วรับรายได้</h3>
           <p style="margin: 0; max-width: 34ch; font-size: 14.5px; line-height: 1.5; color: #5b5b5b; text-wrap: pretty;">รับลิงก์แนะนำของคุณ แชร์ให้ผู้ติดตาม และรับรายได้จากกิจกรรมในตลาดของลูกค้าคุณ</p>
@@ -1898,6 +1911,7 @@ if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(c
     </div>
   </section>
   </div>
+  </main>
 
   <div data-fab="" style="position: fixed; right: 16px; bottom: 16px; z-index: 60; display: none; flex-direction: column; align-items: flex-end; gap: 12px;">
     <div data-fab-list="" style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
@@ -1995,12 +2009,12 @@ if(location.hash==='#signup'&&mq.matches)addEventListener('load',function(){if(c
 
   <footer style="padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 56px); background: #fff; border-top: 1px solid #ececee;">
     <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: center;">
-      <img loading="lazy" decoding="async" src="../assets/logo-partners-dark.png?v=4b14b1515a" alt="TradeQuo Partners" width="1200" height="110" style="height: 20px; width: auto; justify-self: start;">
+      <img loading="lazy" decoding="async" src="../assets/logo-partners-dark.webp?v=1284362f94" alt="TradeQuo Partners" width="720" height="66" style="height: 20px; width: auto; justify-self: start;">
     </div>
   </footer>
 </div>
 
 <script src="../assets/js/transition.js?v=f60783e549" defer></script>
-<script src="../assets/js/landing.js?v=de87087906" defer></script>
+<script src="../assets/js/landing.js?v=180e788df1" defer></script>
 </body>
 </html>

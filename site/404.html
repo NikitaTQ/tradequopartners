@@ -274,6 +274,11 @@ html:lang(vi) [data-fab] { display: flex !important; }
 [data-fanmenu] > div:hover { z-index: 9 !important; }
 @keyframes tqFanVeil { from { opacity: 0; } to { opacity: 1; } }
 @keyframes tq-logo-idle { from { --tqo: -1; } to { --tqo: 1; } }
+[data-how-step] h3, [data-how-step] p { transition: color .5s ease; }
+[data-how-step]:not([data-on]) h3 { color: #8c8c8c !important; }
+[data-how-step]:not([data-on]) p { color: #737373 !important; }
+[data-how-step] [data-how-icon] svg { transition: opacity .5s ease; }
+[data-how-step]:not([data-on]) [data-how-icon] svg { opacity: .38; }
 @keyframes tq-crys-idle { from { --tqo: -1; } to { --tqo: 1; } }
 .hv-red-bg:hover { background:#c70f16 !important; }
 [data-fab] { pointer-events: none; }

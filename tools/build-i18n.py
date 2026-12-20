@@ -29,7 +29,7 @@ DOMAIN = 'https://tradequopartners.com'
 
 # Pages built from templates. slug '' is the landing; the others live under it, per language.
 PAGES = [
-    {'id': 'landing', 'template': 'landing.html', 'slug': ''},
+    {'id': 'landing', 'template': 'landing.html', 'slug': '', 'h2Preload': True},   # the first screen's steps and card heading are in the H2 face: preloaded with the H1 one (PageSpeed: 0.4 s waiting for it)
     {'id': 'programs', 'template': 'programs.html', 'slug': 'programs', 'css': 'partner', 'h2Preload': True},   # the program cards' names (first screen) are in the H2 face: it is preloaded too, so they are set in it from the first paint
     {'id': 'commission', 'template': 'commission.html', 'slug': 'partner-terms', 'css': 'partner'},   # was commission-plan (netlify.toml redirects)
     # IB Tools: its table of contents (fan, FAB) is TOC['ibtools'] below. ('display': 'h2' preloads the H2 face instead

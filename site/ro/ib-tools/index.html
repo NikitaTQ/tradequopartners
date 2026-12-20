@@ -400,6 +400,12 @@ html:lang(vi) .tq-lang__menu .tq-lang__page { display: block; }
 @media (prefers-reduced-motion: reduce) {
 .tq-ncta { transition: none; }
 }
+[data-how-step] h3, [data-how-step] p { transition: color .5s ease; }
+[data-how-step]:not([data-on]) h3 { color: #8c8c8c !important; }
+[data-how-step]:not([data-on]) p { color: #737373 !important; }
+[data-how-step] [data-how-icon] svg { transition: opacity .5s ease; }
+[data-how-step]:not([data-on]) [data-how-icon] svg { opacity: .38; }
+.tq-ncta, .tq-pc__paper { background-image: linear-gradient(transparent, transparent); }
 @media (max-width: 640px) {
 .tq-ncta { --u: 0.4375px; }
 }
@@ -2584,13 +2590,13 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
 
   <footer style="padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 56px); background: #fff; border-top: 1px solid #ececee;">
     <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: center;">
-      <img loading="lazy" decoding="async" src="../../assets/logo-partners-dark.png?v=4b14b1515a" alt="TradeQuo Partners" width="1200" height="110" style="height: 20px; width: auto; justify-self: start;">
+      <img loading="lazy" decoding="async" src="../../assets/logo-partners-dark.webp?v=1284362f94" alt="TradeQuo Partners" width="720" height="66" style="height: 20px; width: auto; justify-self: start;">
     </div>
   </footer>
 </div>
 
 <script src="../../assets/js/transition.js?v=f60783e549" defer></script>
-<script src="../../assets/js/landing.js?v=de87087906" defer></script>
+<script src="../../assets/js/landing.js?v=180e788df1" defer></script>
 <script src="../../assets/js/ib-copy.js?v=c9f8fcf8c4" defer></script>
 <script src="../../assets/js/ib-insights.js?v=265e1f3576" defer></script>
 <script src="../../assets/js/ib-hole.js?v=9a3c239443" defer></script>
