@@ -1565,7 +1565,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-hm__pill { display: flex; align-items: center; gap: calc(var(--d) * 23); width: fit-content; max-width: 100%; margin: calc(var(--d) * 19.2) 0 0 calc(var(--d) * 5);
     font-size: calc(var(--d) * 35); line-height: 1; color: #0b0b0c; white-space: nowrap; }
   [dir="rtl"] .tq-hm__pill { margin: calc(var(--d) * 19.2) calc(var(--d) * 5) 0 0; }
-  .tq-hm__pill .tq-hs__link { flex: none; width: calc(var(--d) * 45); height: calc(var(--d) * 45); color: #e7131b; animation: tqHmLink 9s ease-in-out infinite; }
+  .tq-hm__pill .tq-hs__link { flex: none; width: calc(var(--d) * 45); height: calc(var(--d) * 45); color: #e7131b; }
   .tq-hm__step:first-child { padding-bottom: calc(var(--d) * 43.2); }
 @media (max-width: 1099.98px) {
   /* each language's first screen as tall as it is (measured, in the design's units from the top of the first screen to the
@@ -1574,9 +1574,8 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   :lang(th) #signup, :lang(ar) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --hk: 1.023; }
 }
   :lang(ar) .tq-hm__label, :lang(th) .tq-hm__label, :lang(ja) .tq-hm__label, :lang(ko) .tq-hm__label, :lang(zh) .tq-hm__label { letter-spacing: .04em; text-transform: none; }
-  /* the running line (owner: "бежит строка" along the steps): a 9 s round - a glint crosses the 87%; along step 01's line a
-     red line runs from its dash to the end while a red light runs through its words and its number glows; then step 02;
-     then step 03, its line running on to the button just as a shine crosses it. Nothing moves with reduced motion. */
+  /* the lines under the steps, drawn once in turn as the page opens (step 01's, 02's, then 03's) and kept; a glint crosses
+     the 87% and a dim red shine the button every 9 s. Nothing moves with reduced motion. */
   .tq-hm__step::after { right: 0; width: auto; transform-origin: 0 50%; transform: scaleX(.0664); opacity: 0;
     background: linear-gradient(90deg, #e7131b 0%, #e7131b 90%, #ff6b70 100%); box-shadow: 0 0 6px rgba(231, 19, 27, .5); animation: 9s cubic-bezier(.45, 0, .25, 1) both; }   /* once: a line drawn stays (owner, 23 Dec 2026: the lines never go back) */
   [dir="rtl"] .tq-hm__step::after { left: 0; transform-origin: 100% 50%; background: linear-gradient(270deg, #e7131b 0%, #e7131b 90%, #ff6b70 100%); }
@@ -1585,18 +1584,16 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-hm__step:nth-child(1)::after { animation-name: tqHmRun1; }
   .tq-hm__step:nth-child(2)::after { animation-name: tqHmRun2; }
   .tq-hm__step:nth-child(3)::after { animation-name: tqHmRun3; }
-  .tq-hm__tt { background: linear-gradient(90deg, #0b0b0c 0 38%, #e7131b 46% 54%, #0b0b0c 62% 100%) 100% 0 / 300% 100% no-repeat; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: 9s ease-in-out infinite; }
-  [dir="rtl"] .tq-hm__tt { background-image: linear-gradient(270deg, #0b0b0c 0 38%, #e7131b 46% 54%, #0b0b0c 62% 100%); }
-  .tq-hm__step:nth-child(1) .tq-hm__tt { animation-name: tqHmSweep1; }
-  .tq-hm__step:nth-child(2) .tq-hm__tt { animation-name: tqHmSweep2; }
-  .tq-hm__step:nth-child(3) .tq-hm__tt { animation-name: tqHmSweep3; }
-  [dir="rtl"] .tq-hm__step:nth-child(1) .tq-hm__tt { animation-name: tqHmSweep1r; }
-  [dir="rtl"] .tq-hm__step:nth-child(2) .tq-hm__tt { animation-name: tqHmSweep2r; }
-  [dir="rtl"] .tq-hm__step:nth-child(3) .tq-hm__tt { animation-name: tqHmSweep3r; }
-  .tq-hm__n { animation: 9s ease-in-out infinite; }
-  .tq-hm__step:nth-child(1) .tq-hm__n { animation-name: tqHmNum1; }
-  .tq-hm__step:nth-child(2) .tq-hm__n { animation-name: tqHmNum2; }
-  .tq-hm__step:nth-child(3) .tq-hm__n { animation-name: tqHmNum3; }
+  /* the running line, as on desktops (owner, 23 Dec 2026): a 6 s round, 2 s a step - a red line runs under "INVITE CLIENTS",
+     the words a little larger (x1.035) and red meanwhile; then under the word of step 02 ("engage"), then under "daily" of
+     step 03 (<run> in hm.s2 and hm.s3); and again (tqRunZ1-3, tqRunL1-3) */
+  .tq-hm__step:nth-child(1) .tq-hs__run { animation-name: tqRunZ1; }
+  .tq-hm__step:nth-child(1) .tq-hs__run::after { animation-name: tqRunL1; }
+  .tq-hm__step:nth-child(2) .tq-hs__run { animation-name: tqRunZ2; }
+  .tq-hm__step:nth-child(2) .tq-hs__run::after { animation-name: tqRunL2; }
+  .tq-hm__step:nth-child(3) .tq-hs__run { animation-name: tqRunZ3; }
+  .tq-hm__step:nth-child(3) .tq-hs__run::after { animation-name: tqRunL3; }
+  .tq-hm .tq-hs__run::after { bottom: -.08em; height: max(2px, calc(var(--d) * 4)); }
   .tq-hm .tq-hs__big::after { -webkit-mask: url(../hero6m/87.webp) 0 0 / 100% 100% no-repeat; mask: url(../hero6m/87.webp) 0 0 / 100% 100% no-repeat;
     -webkit-mask-image: image-set(url(../hero6m/87.avif) type("image/avif"), url(../hero6m/87.webp) type("image/webp")); mask-image: image-set(url(../hero6m/87.avif) type("image/avif"), url(../hero6m/87.webp) type("image/webp"));
     background: linear-gradient(105deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, .8) 50%, rgba(255, 255, 255, 0) 58%) 100% 0 / 300% 100% no-repeat; animation: tqHmGlint 9s ease-in-out infinite; }
@@ -1643,16 +1640,6 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 @keyframes tqHmRun1 { 0%, 13% { transform: scaleX(.0664); opacity: 0; } 14% { opacity: 1; } 25%, 100% { transform: scaleX(1); opacity: 1; } }
 @keyframes tqHmRun2 { 0%, 28% { transform: scaleX(.0664); opacity: 0; } 29% { opacity: 1; } 40%, 100% { transform: scaleX(1); opacity: 1; } }
 @keyframes tqHmRun3 { 0%, 43% { transform: scaleX(.0664); opacity: 0; } 44% { opacity: 1; } 55% { transform: scaleX(1); opacity: 1; } 61%, 100% { transform: scaleX(1); opacity: 0; } }
-@keyframes tqHmSweep1 { 0%, 13% { background-position: 100% 0; } 25%, 100% { background-position: 0 0; } }
-@keyframes tqHmSweep2 { 0%, 28% { background-position: 100% 0; } 40%, 100% { background-position: 0 0; } }
-@keyframes tqHmSweep3 { 0%, 43% { background-position: 100% 0; } 55%, 100% { background-position: 0 0; } }
-@keyframes tqHmSweep1r { 0%, 13% { background-position: 0 0; } 25%, 100% { background-position: 100% 0; } }
-@keyframes tqHmSweep2r { 0%, 28% { background-position: 0 0; } 40%, 100% { background-position: 100% 0; } }
-@keyframes tqHmSweep3r { 0%, 43% { background-position: 0 0; } 55%, 100% { background-position: 100% 0; } }
-@keyframes tqHmNum1 { 0%, 13%, 31%, 100% { text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 20% { text-shadow: 0 0 .45em rgba(231, 19, 27, .65); } }
-@keyframes tqHmNum2 { 0%, 28%, 46%, 100% { text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 35% { text-shadow: 0 0 .45em rgba(231, 19, 27, .65); } }
-@keyframes tqHmNum3 { 0%, 43%, 61%, 100% { text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 50% { text-shadow: 0 0 .45em rgba(231, 19, 27, .65); } }
-@keyframes tqHmLink { 0%, 13%, 31%, 100% { filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } 20% { filter: drop-shadow(0 0 4px rgba(231, 19, 27, .75)); } }
 @keyframes tqHmGlint { 0%, 3% { background-position: 100% 0; } 12%, 100% { background-position: 0 0; } }
 @keyframes tqHmShine { 0%, 57% { background-position: 100% 0; } 79%, 100% { background-position: 0 0; } }
 @media (max-width: 640px) {
@@ -1678,5 +1665,5 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup .tq-ghl-skel u { gap: 14px; height: 57px; margin-top: 9px; font-size: 15px; border-image-width: 0 17px 0 17px; border-image-outset: 8.5px 0 12px 0; }
   #signup .tq-ghl-skel u::after { width: 17.5px; height: 12.25px; }
 }
-@media (prefers-reduced-motion: reduce) { .tq-hm__tt, .tq-hm__n, .tq-hm__step::before, .tq-hm__step::after, .tq-hm__cta::before, .tq-hm .tq-hs__big::after, .tq-hm__pill .tq-hs__link { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .tq-hm__step::before, .tq-hm__step::after, .tq-hm__cta::before, .tq-hm .tq-hs__big::after { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { .tq-hs__run, .tq-hs__hl, .tq-hs__run::after, .tq-hs__hl::after, .tq-hs svg[data-hl="1"] { animation: none; } .tq-hs__hl, .tq-hs__big, .tq-hs svg[data-hl="1"] { color: #e7131b; } }   /* no motion: no line, the lit word and the figure red */
