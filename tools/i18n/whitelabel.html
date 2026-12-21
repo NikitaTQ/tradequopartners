@@ -134,12 +134,13 @@
       </div>
     </section>
 
-    <!-- 3. Lite or Pro: one table (EnterTrade's comparison), Pro's column dark; a button under each -->
-    <section id="packages" class="tp-sec wl-pack" data-screen-label="White Label · Lite or Pro">
-      <div class="tp-wrap">
-        <div class="tp-head">
-          <h2 class="tp-h2 tq-h2" data-fitw>{{wl.pack.title}}</h2>
-          <p class="tp-sub">{{wl.pack.sub}}</p>
+    <!-- 3. Lite or Pro, the owner's design (21 Dec 2026): a chrome heading, the white table for the component and Lite
+         columns and a raised dark card for Pro (both drawn by whitelabel.css), a button under each -->
+    <section id="packages" class="wl-pack" data-screen-label="White Label · Lite or Pro">
+      <div class="wl-pack__in">
+        <div class="wl-pack__head">
+          <h2 class="wl-pack__h tq-h2" aria-label="{{@wl.pack.title}}"><span>{{wl.pack.lite}}</span> <small>{{wl.pack.or}}</small> <span>{{wl.pack.pro}}</span><i>?</i></h2>
+          <p class="wl-pack__sub">{{wl.pack.sub}}</p>
         </div>
         <div class="wl-table" role="table" aria-label="{{@wl.pack.title}}">
           <div class="wl-tr wl-tr--head" role="row">
@@ -159,8 +160,8 @@
           <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r10}}</span><span role="cell">{{wl.pack.r10l}}</span><span role="cell" class="wl-pro">{{wl.pack.r10p}}</span></div>
           <div class="wl-tr wl-tr--foot" role="row">
             <span role="cell"></span>
-            <span role="cell"><a class="wl-btn" href="#demo">{{wl.pack.go1}}</a></span>
-            <span role="cell" class="wl-pro"><a class="wl-btn wl-btn--red" href="#demo">{{wl.pack.go2}}</a></span>
+            <span role="cell"><a class="wl-btn" href="#demo">{{wl.pack.go1}}<svg viewBox="0 0 24 16" fill="none" aria-hidden="true"><path d="M1 8h20M15 2l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span>
+            <span role="cell" class="wl-pro"><a class="wl-btn wl-btn--chrome" href="#demo">{{wl.pack.go2}}<i><svg viewBox="0 0 24 16" fill="none" aria-hidden="true"><path d="M1 8h20M15 2l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></span>
           </div>
         </div>
       </div>
