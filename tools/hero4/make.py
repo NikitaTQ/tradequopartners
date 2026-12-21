@@ -6,7 +6,7 @@ right (the page's glass card, site.css .tq-gcard). The words are the page's (18 
 
   site/assets/hero4/bg-l.webp   the left layer of the background (the silk folds; the page lays it at the screen's
                                 left edge, site.css): the design with its words, numbers and pill wiped. The right
-                                layer and the glass pill are made by tools/hero5 (bg.py, pill.py) from the later design.
+                                layer is made by tools/hero5/bg.py from the later design.
 
 Run: python3 tools/hero4/make.py
 """
