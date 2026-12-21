@@ -41,6 +41,9 @@ PAGES = [
     # Partner Network (November 2026; public and in the header since 15 December 2026): the program's own page, English
     # only for now, like the one above (README: Страница Partner Network). Its table of contents is TOC['network'].
     {'id': 'network', 'template': 'network.html', 'slug': 'partner-network', 'css': ['partner', 'network']},
+    # White Label (21 December 2026): EnterTrade's white-label solutions (a brokerage, an academy, private communities),
+    # English only for now (strings/whitelabel/en.json), not in the header's menu yet. Its contents: TOC['whitelabel'].
+    {'id': 'whitelabel', 'template': 'whitelabel.html', 'slug': 'white-label', 'css': ['partner', 'whitelabel'], 'h2Preload': True},
 ]
 # The site navigation in the header: the pages, in this order (Marketing Tools was removed in November 2026; Partner
 # Network and For Influencers added on 15 December 2026, after Partner Programs: they are programs) (page id, path under
@@ -61,6 +64,7 @@ TOC = {
     # Partner Network (private): its blocks in order; labels net.toc.*
     'network': [('start', 'net.toc.start'), ('why', 'net.toc.why'), ('pays', 'net.toc.pays'), ('find', 'net.toc.find'), ('move', 'net.toc.move'), ('branches', 'net.toc.br'), ('how', 'nav.how'), ('questions', 'nav.faq')],
     # IB Tools (November 2026): its blocks in order (the closing call is not listed, as on the other pages); labels ib.toc.*
+    'whitelabel': [('start', 'wl.toc.start'), ('launch', 'wl.toc.launch'), ('packages', 'wl.toc.pack'), ('addons', 'wl.toc.add'), ('steps', 'wl.toc.steps'), ('questions', 'nav.faq'), ('demo', 'wl.toc.demo')],
     'ibtools': [('desk', 'ib.toc.desk'), ('network', 'ib.toc.net'), ('flow', 'ib.toc.act'), ('insights', 'ib.toc.ins'), ('copy', 'ib.toc.cp'), ('outlooks', 'ib.toc.sig'), ('premium', 'ib.toc.tv'), ('questions', 'nav.faq')],
 }
 languages = json.load(open(os.path.join(I18N, 'languages.json'), encoding='utf-8'))

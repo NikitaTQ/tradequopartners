@@ -9,6 +9,7 @@ site/                          то, что публикуется
   index.html  programs/  partner-network/  for-influencers/  partner-terms/  ib-tools/
                                английские страницы (собираются, руками не править)
   ar/ de/ … zh-hant/           те же шесть страниц на остальных 17 языках
+  white-label/                 White Label (пока только английский, в меню нет)
   404.html                     страница 404 (написана руками, сборка её не трогает)
   assets/css/                  site.css (все страницы), partner.css, network.css, influencers.css
   assets/js/                   landing.js (общая логика всех страниц) и скрипты отдельных блоков
@@ -262,6 +263,18 @@ cd site && python3 -m http.server 8000
 6. **`#outlooks`** — канал рыночных обзоров (статичный, `ib.sig.*`), значки `assets/ib/ch-telegram.webp`, `ch-whatsapp.webp`, `tv-mark.webp`, `ch-xmp.svg`.
 7. **`#premium`** — TradingView Premium (`ib.tv.*`): `assets/marketing/tradingview.webp`, `tradingview-app.webp`, объёмный «0» `assets/ib/tv-zero.webp`, логотип `logo-partners-light.png`.
 8. **`#questions`** — `faq.1–5` (те же, что на главной). 9. Финальный блок (`ib.end.*`).
+
+## White Label (`/white-label/`)
+
+Отдельный лендинг про white-label решения EnterTrade. Пока **только английский** (строки есть только в `strings/whitelabel/en.json`, `wl.*`), **в меню не добавлен** (в `NAV` его нет; в sitemap есть). Шаблон `whitelabel.html`, стили `partner.css` + `whitelabel.css`, скрипты: свой встроенный (имя бренда и вкладки), `landing.min.js`, `ghl-mini.js`. Цены — «по запросу». Названия провайдеров copy investing не показываем (только картинка, без цифр доходности). `tools/h1-fonts.py` не берёт в файлы шрифтов других языков заголовки страниц, у которых нет строк на этом языке.
+
+1. **`#start`** — хиро: H1, две кнопки, три цифры (2 weeks, 6+ years, 0%); справа поле «Type your brand» — введённое имя подставляется во все картинки страницы (`[data-wl-input]` → `[data-wl-brand]`, первая буква → `[data-wl-ini]`), под ним клиентский портал с этим именем.
+2. **`#launch`** — «What do you want to launch?»: вкладки Brokerage / Academy / Communities (`wl-t1–3` / `wl-p1–3`), у каждой список и картинка-макет (портал, курс, чат в мессенджере).
+3. **`#packages`** — таблица Lite / Pro (`wl.pack.r1–r10`), колонка Pro тёмная; на телефоне название строки над двумя ячейками.
+4. **`#addons`** — четыре карточки: Client toolkit, Copy investing, Affiliate plans, A-FBI anti-fraud; ряд подключённых сервисов.
+5. **`#steps`** — запуск за ~2 недели: пять шагов на линии и «кто что делает» (ваша команда / EnterTrade).
+6. **`#questions`** — FAQ `wl.faq.1–6`.
+7. **`#demo`** — «Book a 30-minute demo» + мини-форма GHL «TQP-IB - Mini» (`.tq-mini`, та же, что на Partner Terms). Потом — подвал.
 
 ## Custom CSS форм в GoHighLevel
 
