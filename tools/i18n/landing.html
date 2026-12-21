@@ -162,6 +162,12 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
         </div>
       </div>
       <script>window.__tqVh&&__tqVh()</script>
+      <script>/* the steps' running line stops once the visitor is in the form (its fields are in the CRM's frame: the page loses
+         focus to it), not to pull the eye away while they type (owner, 23 Dec 2026) */
+      (function(){var s=document.querySelector('.tq-hs'),f=document.getElementById('inline-oATPdPZdtyA4pG1R67Oi');if(!s||!f)return;
+      var still=function(){s.classList.add('is-still');};
+      addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===f)still();},0);});
+      f.closest('form').addEventListener('focusin',still);})();</script>
       <span id="tq-hero-end" hidden></span>
     </div>
 
