@@ -1390,16 +1390,19 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 .tq-hs__link { flex: none; width: calc(var(--u) * 44); height: calc(var(--u) * 44); }
 /* red, one after another, and they stay: the link icon at 1 s, the lit word of step 02 at 2 s, the figure of step 03 at
    3 s; all three held 10 s (to 13 s), then they go out together and it starts again (a 14 s round; owner, 18 Dec 2026) */
-/* the running line (owner, 23 Dec 2026): a 4.5 s round, 1.5 s a step - a red line runs under "INVITE CLIENTS", the
+/* the running line (owner, 23 Dec 2026): a 6 s round, 2 s a step - a red line runs under "INVITE CLIENTS", the
    words a little larger (x1.035) and red meanwhile (the link icon red with them); it ends, they go back, and the same
    under the lit word of step 02, then under step 03's phrase up to its 87%; then again. Nothing moves with reduced motion. */
-.tq-hs__run, .tq-hs__hl { position: relative; display: inline-block; transform-origin: 50% 60%; animation: 4.5s cubic-bezier(.45, 0, .25, 1) infinite; }
+.tq-hs__run, .tq-hs__hl { position: relative; display: inline-block; transform-origin: 50% 60%; animation: 6s cubic-bezier(.45, 0, .25, 1) infinite; }
 .tq-hs__run::after, .tq-hs__hl::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.1em; height: max(2px, calc(var(--u) * 3)); border-radius: 2px; background: #e7131b; pointer-events: none;
-  transform-origin: 0 50%; transform: scaleX(0); animation: 4.5s cubic-bezier(.45, 0, .25, 1) infinite; }
+  transform-origin: 0 50%; transform: scaleX(0); animation: 6s cubic-bezier(.45, 0, .25, 1) infinite; }
 [dir="rtl"] .tq-hs__run::after, [dir="rtl"] .tq-hs__hl::after { transform-origin: 100% 50%; }
 .tq-hs__step:nth-child(1) .tq-hs__run { animation-name: tqRunZ1; }
 .tq-hs__step:nth-child(1) .tq-hs__run::after { animation-name: tqRunL1; }
-.tq-hs svg[data-hl="1"] { animation: tqRunC1 4.5s cubic-bezier(.45, 0, .25, 1) infinite; }
+.tq-hs svg[data-hl="1"] { animation: tqRunC1 6s cubic-bezier(.45, 0, .25, 1) infinite; }
+.tq-hs .tq-hs__big { color: #e7131b; }   /* the 87% red all the time (owner, 23 Dec 2026) */
+/* still once the visitor is in the form (the card's script: .is-still): nothing moves beside it while they type */
+.tq-hs.is-still .tq-hs__run, .tq-hs.is-still .tq-hs__hl, .tq-hs.is-still .tq-hs__run::after, .tq-hs.is-still .tq-hs__hl::after, .tq-hs.is-still svg[data-hl="1"] { animation: none; }
 .tq-hs__hl { animation-name: tqRunZ2; }
 .tq-hs__hl::after { animation-name: tqRunL2; bottom: -.06em; }
 .tq-hs__step:nth-child(3) .tq-hs__run { animation-name: tqRunZ3; }
