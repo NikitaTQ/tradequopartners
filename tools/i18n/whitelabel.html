@@ -24,36 +24,34 @@
        investing provider is not named. The page's own styles: whitelabel.css; the brand preview and the tabs: the script
        at the foot. -->
   <main class="wl">
-    <!-- 1. First screen: the heading and the line on the left, the two buttons, three figures; on the right a client
-         portal in the partner's name (typed in the box over it; the academy and the channel below take it too) -->
+    <!-- 1. First screen, the owner's design (21 Dec 2026, tools/whitelabel/hero-design.webp): the heading, the line, two
+         buttons and three figures on the left; on the right the glass card and ribbons (a picture, assets/whitelabel/hero*.webp,
+         its inside cleared by tools/whitelabel/make.py) with the client portal written over it live, so the brand typed in
+         the pill reaches the portal and the pictures further down. Laid out in the design's own pixels (--u, whitelabel.css). -->
     <section id="start" class="wl-hero" data-screen-label="White Label hero">
       <div class="wl-hero__in">
         <div class="wl-hero__copy">
-          <span class="wl-k">{{wl.hero.k}}</span>
           <h1 class="wl-hero__h1 tq-h2">{{wl.hero.t1}}<br><span class="wl-red">{{wl.hero.t2}}</span></h1>
           <p class="wl-hero__lead">{{wl.hero.lead}}</p>
           <div class="wl-hero__ctas">
-            <a class="tp-glint" href="#demo">
-              <span class="tp-glint__sweep" aria-hidden="true"></span>
-              <span class="tp-glint__label">{{wl.hero.cta}}</span>
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            </a>
+            <a class="wl-cta" href="#demo">{{wl.hero.cta}}<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10.5M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
             <a class="wl-ghost" href="#launch">{{wl.hero.cta2}}</a>
           </div>
           <ul class="wl-nums">
             <li><b>{{wl.hero.n1}}</b><span>{{wl.hero.n1t}}</span></li>
             <li><b>{{wl.hero.n2}}</b><span>{{wl.hero.n2t}}</span></li>
-            <li><b>{{wl.hero.n3}}</b><span>{{wl.hero.n3t}}</span></li>
+            <li><b class="wl-red">{{wl.hero.n3}}</b><span>{{wl.hero.n3t}}</span></li>
           </ul>
         </div>
         <div class="wl-hero__viz">
-          <label class="wl-brand">
-            <span class="wl-brand__l">{{wl.hero.brand}}</span>
-            <input class="wl-brand__in" type="text" maxlength="16" value="{{@wl.hero.def}}" data-wl-input spellcheck="false" autocomplete="off">
-          </label>
-          <div class="wl-dev" aria-hidden="true">
-            <div class="wl-dev__bar"><span class="wl-logo" data-wl-ini>Y</span><b data-wl-brand>{{wl.hero.def}}</b><i>{{wl.hero.portal}}</i></div>
-            <div class="wl-dev__body">
+          <div class="wl-hero__art">
+            <label class="wl-brand">
+              <svg class="wl-brand__pen" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.2 4.8l4 4M4 20l1-4.6L15.6 4.8a1.9 1.9 0 0 1 2.7 0l.9.9a1.9 1.9 0 0 1 0 2.7L8.6 19 4 20z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <span class="wl-brand__l">{{wl.hero.brand}}</span>
+              <input class="wl-brand__in" type="text" maxlength="16" value="{{@wl.hero.def}}" data-wl-input spellcheck="false" autocomplete="off">
+            </label>
+            <div class="wl-dev" aria-hidden="true">
+              <div class="wl-dev__bar"><span class="wl-logo" data-wl-ini>Y</span><b data-wl-brand>{{wl.hero.def}}</b><i>{{wl.hero.portal}}</i></div>
               <p class="wl-dev__hi">{{wl.hero.welcome}} <b data-wl-brand>{{wl.hero.def}}</b></p>
               <ol class="wl-dev__steps">
                 <li class="is-done">{{wl.hero.s1}}</li>
@@ -61,8 +59,8 @@
                 <li class="is-next">{{wl.hero.s3}}</li>
               </ol>
               <div class="wl-dev__tiles">
-                <span><i class="wl-ico wl-ico--cap"></i><b data-wl-brand>{{wl.hero.def}}</b> {{wl.hero.tile1}}</span>
-                <span><i class="wl-ico wl-ico--chat"></i><b data-wl-brand>{{wl.hero.def}}</b> {{wl.hero.tile2}}</span>
+                <span><i class="wl-ico wl-ico--cap"></i><b data-wl-brand>{{wl.hero.def}}</b>&nbsp;{{wl.hero.tile1}}</span>
+                <span><i class="wl-ico wl-ico--chat"></i><b data-wl-brand>{{wl.hero.def}}</b>&nbsp;{{wl.hero.tile2}}</span>
               </div>
             </div>
           </div>

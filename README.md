@@ -218,57 +218,7 @@ cd site && python3 -m http.server 8000
 
 Шаблон `network.html`, строки `strings/network/<язык>.json` (`net.*`; слова, которые рисуют сцены, — `net.js.*`, страница кладёт их в `<script id="tq-t">`), стили `network.css` + `partner.css`.
 
-1. **`#start`** — хиро: холст `<logo-zoom>` (`assets/js/logo-zoom.js`, исходник макета — `tools/network/logo-zoom-design.js`), знак `assets/network/logo-mark.webp`.
-2. **`#why`** — сравнение (общий блок).
-3. **`#pays`** «One network. Every tier pays.» — `<net-chain>` (`assets/js/net-chain.js`), слои `assets/network/chain/*.webp` ← `python3 tools/network/chain_scene.py` (из `tools/network/chain-src/`). Пять сцен; имена и суммы — демонстрационные.
-4. **`#find`** — радар `<net-radar>` (`assets/js/net-radar.js`), слои `assets/network/radar/base.webp`, `sweep.webp`, `hub.webp` и `radar.json` ← `python3 tools/network/radar_scene.py` (из `tools/network/radar-src/design.webp`). Грузится за 600px до блока.
-5. **`#move`** — перенос сети, 3D: `<net-move>` (`assets/js/net-move.js`, three.js из `vendor/three@0.184.0`, грузится за 400px до блока), знак `assets/network/move/tq-mark.webp`; исходник макета — `tools/network/move-src/`.
-6. **`#branches`** — Network insights с IB Tools (`ib-insights.js`, `ib.ins.*`).
-7. How it works. 8. **`#questions`** — `net.faq.1–7`. 9. Финальный блок.
-
-## For Influencers (`/for-influencers/`)
-
-Шаблон `influencers.html`, строки `strings/influencers/<язык>.json` (`inf.*`), стили `influencers.css` + `partner.css`, скрипт `orbit.js`. Оглавления у страницы нет. Картинки — в `site/assets/influencers/`, инструменты — в `tools/influencers/`.
-
-1. **`#hero`** — картинка `hero-{666,998,1331}.webp` ← `hero_v2.py` (из `hero-design-v2.webp`); кнопка-клавиша `.inf-btn--key`.
-2. **`#platforms`** «Wherever your audience is» — сцена с орбитой, три платформы (Instagram, Telegram, YouTube): `orbit-<платформа>-{1100,1774}.webp` и `orbit-*-ext-*.webp` ← `creators.py` (картинку YouTube готовит `youtube.py`). На телефонах (до 640px) вместо сцены — карточка `asm-*.webp` ← `audience_m.py`. Кнопка «Accept invitation» — `btn-accept-{700,1270}.webp` ← `accept_btn.py`.
-3. **`#numbers`** «Three numbers» — стеклянные строки `nums-row.webp` и красный металл цифр `nums-red.webp` ← `nums_glass.py`; ∞ — маска `nums-loop-*.svg`.
-4. **Калькулятор:** на телефонах `#calc-phone` (стеклянный чемодан, `calc-*.webp` ← `calc_case.py`), с 641px `#calc` (металлический кейс со стеклянной крышкой, `case2-*.webp` ← `case2.py`). Расчёт в `orbit.js`: клиенты × `LOTS` (130 лотов в месяц) × `RATE` ($7.50).
-5. **`#how`** «So simple it fits in a DM» — анимация переписки (`orbit.js`), картинки `dm-*.webp`.
-6. **`#trips`** Incentive trips — `trips-{520,780,1040}.webp` ← `trips.py` (из `trips-design-2.webp`); вода в «ON US.» — `nums-water-*.webp`.
-7. **`#questions`** — `inf.faq.1–6`.
-8. Финальный блок (`.inf-final`, только на телефонах).
-9. **`#star`** «Next star» — `star-band-*.webp`, `star-scene-console-770.webp`, для телефонов `star-footer-m-*.webp` и `star-console-680.webp` ← `star_black.py`. `star_scene.py`, `star_footer.py`, `star_planet.py` — прежние дизайны, пишут в те же файлы: не запускать.
-
-## Partner Terms (`/partner-terms/`)
-
-Шаблон `commission.html`, строки `strings/commission/<язык>.json` (`cp.*`), стили `partner.css`, скрипты `plan.js`, `ghl-mini.js`.
-
-1. **`#earnings`** — H1 `cp.earn.h1` и три карточки-примера (Content creator, Group owners, Education business). Суммы записаны в разметке и не пересчитываются: клиенты × лоты × $7.50, день — 1/30 месяца, год — 12 месяцев. Наклон, выбор и свайпер на узких экранах — `plan.js`.
-2. **`#calculator`** — тот же калькулятор, что на главной, заголовок `cp.hero.h1`.
-3. **`#payouts`** «Paid every day. No fees.» — четыре шага (`cp.pay.*`), подсветка по очереди раз в 1,9 с (`[data-stepper]`, `startSteppers`).
-4. **`#perks`** — «More than commission» и сравнение (общий блок).
-5. **`#join`** — мини-форма GHL (см. ниже), заголовок и строка `cp.join.*`.
-6. How it works. 7. **`#questions`** — `cp.faq.1–6`. 8. Финальный блок.
-
-## IB Tools (`/ib-tools/`)
-
-Шаблон `ibtools.html`, строки `strings/ibtools/<язык>.json` (`ib.*`), стили `partner.css`, скрипты `ib-copy.js`, `ib-insights.js`, `ib-hole.js`. Фон страницы — серый блоков (`.tq-ibpage`).
-
-1. **`#desk`** — хиро: H1, кнопка «Become a partner» (`.tq-rglass`) и сравнение «Other programs vs Our IB program»: картинка `assets/ib/hero-vs.webp` (телефон — `hero-vs-m.webp`) с живыми словами поверх (`ib.win.*`, `ib.top.*`). Пересборка картинок: `cd tools/ib-hero && python3 erase.py && python3 compose.py`, затем `python3 glow.py` (ровное красное свечение на картинке для телефона), `python3 lockup.py` (логотип), `python3 inline-vs.py` (лёгкая копия как data URI в `partner.css`, метки `TQ-VS-LQ`), потом сборка.
-2. **`#network`** — сеть Sub-IB: статичный SVG `partials/ib-net-svg.html` и `ib-net-svg-m.html` ← `cd tools && node build-ib-net.mjs`; кнопка-таймер «Start» (`startStartTimer`).
-3. **`#flow`** — «чёрная дыра» на canvas (`ib-hole.js`), подписи `ib.hole.c1–c5` (через `data-c*`), на компьютере с мышью — WebGL-линза.
-4. **`#insights`** — Network + clients (`ib-insights.js`, `ib.ins.*`; имена и суммы — демо).
-5. **`#copy`** — копирование стратегий: `partials/ib-copy.html`, `ib-copy.js`, руки `assets/ib/hand-provider.webp`, `hand-client.webp`, лента `copy-ribbon.webp`; сцена закреплена на время прокрутки.
-6. **`#outlooks`** — канал рыночных обзоров (статичный, `ib.sig.*`), значки `assets/ib/ch-telegram.webp`, `ch-whatsapp.webp`, `tv-mark.webp`, `ch-xmp.svg`.
-7. **`#premium`** — TradingView Premium (`ib.tv.*`): `assets/marketing/tradingview.webp`, `tradingview-app.webp`, объёмный «0» `assets/ib/tv-zero.webp`, логотип `logo-partners-light.png`.
-8. **`#questions`** — `faq.1–5` (те же, что на главной). 9. Финальный блок (`ib.end.*`).
-
-## White Label (`/white-label/`)
-
-Отдельный лендинг про white-label решения EnterTrade. Пока **только английский** (строки есть только в `strings/whitelabel/en.json`, `wl.*`), **в меню не добавлен** (в `NAV` его нет; в sitemap есть). Шаблон `whitelabel.html`, стили `partner.css` + `whitelabel.css`, скрипты: свой встроенный (имя бренда и вкладки), `landing.min.js`, `ghl-mini.js`. Цены — «по запросу». Названия провайдеров copy investing не показываем (только картинка, без цифр доходности). `tools/h1-fonts.py` не берёт в файлы шрифтов других языков заголовки страниц, у которых нет строк на этом языке.
-
-1. **`#start`** — хиро: H1, две кнопки, три цифры (2 weeks, 6+ years, 0%); справа поле «Type your brand» — введённое имя подставляется во все картинки страницы (`[data-wl-input]` → `[data-wl-brand]`, первая буква → `[data-wl-ini]`), под ним клиентский портал с этим именем.
+1. **`#start`** — хиро по макету владельца (21.12.2026, белый с красным, `tools/whitelabel/hero-design.webp`, 1834×858): слева H1 в три строки, текст, две кнопки (`.wl-cta`, `.wl-ghost`), три цифры; справа стеклянная карточка и ленты — картинка `assets/whitelabel/hero.webp` (x 580–1834 макета, компьютер) и `hero-m.webp` (x 940–1710, экраны уже 1100 px). Картинки: `python3 tools/whitelabel/make.py` (убирает текст слева и всё внутри карточки и поля → `art-1x.png`), затем апскейл ×2 (ESRGAN, `art-2x.png`), затем `python3 tools/whitelabel/cut.py`. Всё внутри карточки и поля — живой HTML поверх картинки, в пикселях макета (`--u` = один пиксель макета; на компьютере весь первый экран масштабируется со страницей до 2200 px). Поле «Type your brand» подставляет имя во все картинки страницы (`[data-wl-input]` → `[data-wl-brand]`, первая буква → `[data-wl-ini]`); длинное имя обрезается многоточием.
 2. **`#launch`** — «What do you want to launch?»: вкладки Brokerage / Academy / Communities (`wl-t1–3` / `wl-p1–3`), у каждой список и картинка-макет (портал, курс, чат в мессенджере).
 3. **`#packages`** — таблица Lite / Pro (`wl.pack.r1–r10`), колонка Pro тёмная; на телефоне название строки над двумя ячейками.
 4. **`#addons`** — четыре карточки: Client toolkit, Copy investing, Affiliate plans, A-FBI anti-fraud; ряд подключённых сервисов.
