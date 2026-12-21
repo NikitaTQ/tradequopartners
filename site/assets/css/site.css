@@ -1555,6 +1555,15 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   [dir="rtl"] .tq-hm__step, [dir="rtl"] .tq-hm__step + .tq-hm__step, [dir="rtl"] .tq-hm__step:first-child, [dir="rtl"] .tq-hm__step:last-child { padding: calc(var(--d) * 21.8) 0 0 calc(var(--d) * 29); }
   .tq-hm__step:last-child { border-top-color: transparent; }
   .tq-hm__step::before, .tq-hm__step::after { top: -1.5px; bottom: auto; }
+  /* the line drawn as the process goes (owner, 23 Dec 2026): at first only step 01's; step 02's (grey, its black dash at
+     its start) draws on in its turn, then step 03's red one; both stay to the end of the round, go, and it starts again */
+  .tq-hm__step:nth-child(2) { border-top-color: transparent; }
+  .tq-hm__step:nth-child(2)::before { width: 100%; height: 2px; background: linear-gradient(#0b0b0c, #0b0b0c) 0 0 / calc(var(--d) * 58) 2px no-repeat, linear-gradient(#cbcacf, #cbcacf) 0 .5px / 100% 1px no-repeat; }
+  [dir="rtl"] .tq-hm__step:nth-child(2)::before { background-position: 100% 0, 0 .5px; }
+  .tq-hm__step:nth-child(2)::before, .tq-hm__step:nth-child(3)::before { transform-origin: 0 50%; animation: 9s cubic-bezier(.45, 0, .25, 1) infinite; }
+  [dir="rtl"] .tq-hm__step:nth-child(2)::before, [dir="rtl"] .tq-hm__step:nth-child(3)::before { transform-origin: 100% 50%; }
+  .tq-hm__step:nth-child(2)::before { animation-name: tqHmDraw2; }
+  .tq-hm__step:nth-child(3)::before { animation-name: tqHmDraw3; }
   .tq-hm__n { display: block; margin: 0 0 calc(var(--d) * 12.1); font-size: calc(var(--d) * 21.8); }
   .tq-hm__tt { font-size: calc(var(--d) * 27.9 * var(--tk, 1)); }
   .tq-hm__ts { margin-top: calc(var(--d) * 3.6); font-size: calc(var(--d) * 20.6 * var(--tk, 1)); }
@@ -1610,6 +1619,8 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 @keyframes tqHmNum2 { 0%, 28%, 46%, 100% { text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 35% { text-shadow: 0 0 .45em rgba(231, 19, 27, .65); } }
 @keyframes tqHmNum3 { 0%, 43%, 61%, 100% { text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 50% { text-shadow: 0 0 .45em rgba(231, 19, 27, .65); } }
 @keyframes tqHmLink { 0%, 13%, 31%, 100% { filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } 20% { filter: drop-shadow(0 0 4px rgba(231, 19, 27, .75)); } }
+@keyframes tqHmDraw2 { 0%, 28% { transform: scaleX(0); opacity: 1; } 40%, 93% { transform: scaleX(1); opacity: 1; } 99%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes tqHmDraw3 { 0%, 43% { transform: scaleX(0); opacity: 1; } 55%, 93% { transform: scaleX(1); opacity: 1; } 99%, 100% { transform: scaleX(1); opacity: 0; } }
 @keyframes tqHmGlint { 0%, 3% { background-position: 100% 0; } 12%, 100% { background-position: 0 0; } }
 @keyframes tqHmShine { 0%, 57% { background-position: 100% 0; } 79%, 100% { background-position: 0 0; } }
 @media (max-width: 640px) {
@@ -1636,4 +1647,4 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup .tq-ghl-skel u { gap: 14px; height: 57px; margin-top: 9px; font-size: 15px; border-image-width: 0 17px 0 17px; border-image-outset: 8.5px 0 12px 0; }
   #signup .tq-ghl-skel u::after { width: 17.5px; height: 12.25px; }
 }
-@media (prefers-reduced-motion: reduce) { .tq-hm__tt, .tq-hm__n, .tq-hm__step::after, .tq-hm__cta::before, .tq-hm .tq-hs__big::after, .tq-hm__pill .tq-hs__link { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .tq-hm__tt, .tq-hm__n, .tq-hm__step::before, .tq-hm__step::after, .tq-hm__cta::before, .tq-hm .tq-hs__big::after, .tq-hm__pill .tq-hs__link { animation: none !important; } }
