@@ -34,5 +34,15 @@ ka = np.clip(pm[..., 3], 0, 1); trgb = pm[..., :3] / np.maximum(ka, 1e-4)[..., N
 T = Image.fromarray(np.clip(np.dstack([trgb, ka * 255]), 0, 255).astype(np.uint8), 'RGBA')
 out = Image.fromarray(np.clip(face, 0, 255).astype(np.uint8), 'RGBA')
 out.alpha_composite(T)
+# the loop through the card's hole: its leftmost point (40, 190) sits in the hole; below that and left of the frame's outer
+# edge (x 79 here) it runs behind the frame, so it is taken out, and it darkens as it goes in
+o = np.asarray(out).astype(np.float64)
+yy, xx = np.mgrid[0:H, 0:W]
+left = xx < 79
+o[..., 3] *= 1 - (left & (yy > 184))   # ends in the hole's upper part: its lower part shows below it
+shade = np.where(left, np.clip((yy - 166) / 18, 0, 1), 0) * .55
+o[..., :3] *= (1 - shade)[..., None]
+out = Image.fromarray(np.clip(o, 0, 255).astype(np.uint8), 'RGBA')
 out.save(os.path.join(HERE, 'tag-hang-check.png'))
+out.resize((640, 640), Image.LANCZOS).save(os.path.join(HERE, '..', '..', 'site', 'assets', 'whitelabel', 'tag-hang.webp'), quality=88, method=6)
 print('lettering centre', [round(v) for v in c0], '->', [round(v) for v in c1])
