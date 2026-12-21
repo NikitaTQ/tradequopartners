@@ -5,7 +5,7 @@
 .wl { --ink: #0b0b0c; --red: #e7131b; --grey: #5b5b5b; --line: #e4e4e1; --soft: #f5f5f3; }
 .wl-red { color: var(--red); }
 /* ---- 1. first screen: the owner's design (tools/whitelabel/hero-design.webp, 1834 x 858), laid out in its pixels
-   (21 Dec 2026: without the ribbons, the card a fifth smaller with the owner's glass tag behind it at the upper right):
+   (21 Dec 2026: without the ribbons, the card a fifth smaller, the owner's glass tag hung on its upper right corner):
    --u is one design pixel. On computers (1100 px and wider) the whole design scales with the page: the copy on the left,
    the glass card and pill (card.webp, cut out of the art by tools/whitelabel/card.py) with the client portal written over
    it live, the tag (tag.webp, tools/whitelabel/tag.py) behind it. Below 1100 px: the text, the card, the tag. */
@@ -34,7 +34,11 @@
 .wl-hero__card { position: absolute; z-index: 1; width: calc(var(--u) * 840); height: calc(var(--u) * 800); background: url(../whitelabel/card.webp) 0 0 / 100% 100% no-repeat; transform-origin: 0 0; }
 .wl-hero__art { position: absolute; left: calc(var(--u) * -260); top: calc(var(--u) * -20); height: calc(var(--u) * 858); width: calc(var(--u) * 1194); }
 /* the glass tag (tag.webp, the owner's, its teal made red, the EnterTrade logo as it is) behind the card */
-.wl-hero__tag { position: absolute; z-index: 0; display: block; height: auto; pointer-events: none; user-select: none; }
+.wl-hero__tag { position: absolute; z-index: 2; display: block; height: auto; pointer-events: none; user-select: none; }
+/* a hang tag on the product: it sways a little about its loop (the picture's x 84%, y 26%) */
+@keyframes wlSway { from { transform: rotate(-2.2deg); } to { transform: rotate(1.6deg); } }
+.wl-hero__tag { transform-origin: 84% 26%; animation: wlSway 3.8s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .wl-hero__tag { animation: none; } }
 /* the pill: the brand typed here goes everywhere ([data-wl-input], the script at the foot) */
 .wl-brand { position: absolute; left: calc(var(--u) * 409); top: calc(var(--u) * 55); width: calc(var(--u) * 458); height: calc(var(--u) * 48);
   display: flex; align-items: center; padding-inline-start: calc(var(--u) * 21); border-radius: calc(var(--u) * 24); cursor: text; transition: box-shadow .2s; }
@@ -89,8 +93,8 @@
   .wl-nums span { margin-top: calc(var(--u) * 5); font-size: max(12.5px, calc(var(--u) * 17)); }
   /* the picture starts at the design's x 580; the portal's places below are counted from x 640 */
   .wl-hero__viz { position: absolute; inset: 0; }
-  .wl-hero__card { left: calc(var(--u) * 750); top: calc(var(--u) * 118); transform: scale(.76); }
-  .wl-hero__tag { left: calc(var(--u) * 1290); top: calc(var(--u) * 52); width: calc(var(--u) * 540); }
+  .wl-hero__card { left: calc(var(--u) * 830); top: calc(var(--u) * 118); transform: scale(.76); }
+  .wl-hero__tag { left: calc(var(--u) * 1316); top: calc(var(--u) * 4); width: calc(var(--u) * 319); }   /* on the card's upper right corner, its loop outside */
 }
 @media (max-width: 1099.98px) {
   .wl-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 720px; margin: 0 auto; padding: clamp(28px, 6vw, 56px) 16px 8px; }
@@ -107,7 +111,7 @@
   .wl-hero__viz { --u: calc(min(100cqw - 8px, 660px) / 772); width: calc(var(--u) * 772); margin: 6px auto 0; padding-top: calc(var(--u) * 790); }
   .wl-hero__card { left: calc(var(--u) * -34); top: 0; }
   .wl-brand__in { padding: 0 calc(var(--u) * 4) 0 calc(var(--u) * 14); }
-  .wl-hero__tag { position: relative; width: min(86%, 480px); margin: -4% auto -16%; }   /* its picture has room around the tag */
+  .wl-hero__tag { position: relative; z-index: 0; width: min(62%, 340px); margin: -17% 6% -12% auto; }   /* hung from under the card: its loop behind the card's lower edge */
 }
 @media (max-width: 640px) {
   .wl-hero__ctas { width: 100%; }
