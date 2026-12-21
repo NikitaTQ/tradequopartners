@@ -1384,21 +1384,19 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 /* the size: English keeps its lines as before (INVITE CLIENTS + the pill / THEY ENGAGE WITH THE MARKETS / EARN UP TO 87%
    OF THE SPREAD. / GET PAID DAILY.), measured at 1440 px with ~2% to spare; longer languages a little smaller, so that
    they keep theirs too (Italian and Ukrainian wrap one line, rather than go smaller still) */
-/* a line under each step (owner, 23 Dec 2026, as on phones): black under 01 and 02, red under 03, as long as the longest
-   step, in the middle of the room between them; drawn once, each with its step's red (1, 2, 3 s), and kept */
-.tq-hs__steps { width: fit-content; max-width: 100%; }
-.tq-hs__step { position: relative; }
-.tq-hs__step::after { content: ''; position: absolute; left: 0; right: 0; bottom: calc(var(--u) * -41); height: 2px; background: #0b0b0c; pointer-events: none;
-  transform-origin: 0 50%; animation: tqHsLine .8s cubic-bezier(.45, 0, .25, 1) .6s both; }
-.tq-hs__step:nth-child(2)::after { animation-delay: 1.6s; }
-.tq-hs__step:nth-child(3)::after { animation-delay: 2.6s; background: linear-gradient(90deg, #e7131b 0 90%, rgba(231, 19, 27, .3) 97%, rgba(231, 19, 27, 0)); }
-[dir="rtl"] .tq-hs__step::after { transform-origin: 100% 50%; }
-[dir="rtl"] .tq-hs__step:nth-child(3)::after { background: linear-gradient(270deg, #e7131b 0 90%, rgba(231, 19, 27, .3) 97%, rgba(231, 19, 27, 0)); }
+/* underlined, once and in turn with their red (owner, 23 Dec 2026): the link icon of step 01, then the word of step 02;
+   the line in their colour, so it lights up and goes dark with them */
+.tq-hs__ul, .tq-hs__hl { position: relative; }
+.tq-hs__ul { display: inline-flex; align-self: center; }
+.tq-hs__ul::after, .tq-hs__hl::after { content: ''; position: absolute; left: 0; right: 0; height: max(2px, calc(var(--u) * 2.6)); background: currentColor; border-radius: 2px; pointer-events: none;
+  transform-origin: 0 50%; animation: tqHsLine .6s cubic-bezier(.45, 0, .25, 1) .6s both; }
+.tq-hs__ul::after { bottom: calc(var(--u) * -5); }
+.tq-hs__hl::after { bottom: -.06em; animation-delay: 1.6s; }
+[dir="rtl"] .tq-hs__ul::after, [dir="rtl"] .tq-hs__hl::after { transform-origin: 100% 50%; }
 @keyframes tqHsLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .tq-hs__step::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tq-hs__ul::after, .tq-hs__hl::after { animation: none; } }
 /* step 01's "via your link": the link icon and the words, no glass (owner, 23 Dec 2026: the glass went to the 87%) */
 .tq-hs__pill { display: inline-flex; align-items: baseline; gap: calc(var(--u) * 16); font-size: calc(var(--u) * 40); line-height: 1; }   /* its words on the line of "INVITE CLIENTS" */
-.tq-hs__pill .tq-hs__link { align-self: center; }
 /* the 87% of step 03 in the crystal pill (owner, 23 Dec 2026: "the glass of via your link on the 87%, only the 87%"):
    tools/hero5/pill.py, see-through, its shadow under it; its face 1.22 of the figure's size tall (the design's 83 px face
    is its 1.22 em, so its rounded ends are .8826 em, 12 px of room round it .176 em, 45 under it .661 em) */
@@ -1408,7 +1406,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 /* red, one after another, and they stay: the link icon at 1 s, the lit word of step 02 at 2 s, the figure of step 03 at
    3 s; all three held 10 s (to 13 s), then they go out together and it starts again (a 14 s round; owner, 18 Dec 2026) */
 .tq-hs [data-hl] { animation: 14s ease-in-out infinite; }
-.tq-hs svg[data-hl="1"] { animation-name: tqHsGlow1; }
+.tq-hs [data-hl="1"] { animation-name: tqHsGlow1; }
 .tq-hs [data-hl="2"] { animation-name: tqHsGlow2; }
 .tq-hs [data-hl="3"] { animation-name: tqHsGlow3; }
 @keyframes tqHsGlow1 { 0%, 4.29% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } 7.14%, 92.86% { color: #e7131b; filter: drop-shadow(0 0 6px rgba(231, 19, 27, .55)); } 97.14%, 100% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } }
