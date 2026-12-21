@@ -394,3 +394,64 @@
   .wl-btn--chrome { padding: 0 44px 0 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .wl-panel.is-on { animation: none; } .wl-scr, .wl-scr.is-on { transition: none; } }
+
+/* ---- the site's block standard on desktops (owner, 21 Dec 2026: "the block sizes of /ib-tools/"): every block below the
+   first screen keeps half the gap between blocks (--tq-half) above and under its content, its content about as wide as
+   IB Tools' (--sp-w x 1.06: 994-1054 px at 1440) and the block about as tall as its blocks (--cb-h, ~816 px at 1440);
+   headings at the side-by-side size (--sp-h2), text at --sp-p. The owner's designs keep their look, scaled to that. ---- */
+@media (min-width: 1100px) {
+  /* "What do you want to launch?": the design scaled so its content (x 77..1700) is that wide; half the gap above the
+     heading (design y 134) and under the slab's glow (y 790); the ribbon fades out at the right and the top */
+  .wl-launch__in { --u: calc(var(--sp-w) * 1.06 / 1623); margin: calc(var(--tq-half) - var(--u) * 134) auto calc(var(--tq-half) - var(--u) * 108); }
+  .wl-launch__h { --h2s: var(--sp-h2); font-size: var(--sp-h2); }
+  .wl-launch__sub { font-size: max(var(--sp-p), calc(var(--u) * 24)); }
+  .wl-launch__viz {
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 86%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 86%, transparent); mask-composite: intersect; }
+}
+@media (min-width: 901px) {
+  .wl-pack, .wl-add, .wl-steps { padding: var(--tq-half) 16px; }
+  .wl-pack__in, .wl-add__in, .wl-steps__in { max-width: calc(var(--sp-w) * 1.06); }
+  /* Lite or Pro: the table's rows closer, so the whole block stands about --cb-h tall */
+  .wl-pack__h { font-size: clamp(42px, 3.9vw, 56px); }
+  .wl-pack__sub { max-width: 640px; margin-top: 12px; font-size: max(16px, calc(var(--sp-p) * 1.15)); line-height: 1.45; }
+  .wl-table { margin-top: 28px; }
+  .wl-tr > span { padding-top: 5px; padding-bottom: 5px; padding-inline: clamp(16px, 2vw, 28px); font-size: var(--sp-p); line-height: 1.3; }
+  .wl-tr > .wl-pro { padding-inline: clamp(18px, 2.4vw, 32px) clamp(16px, 2vw, 28px); }
+  .wl-tr--head > span { padding-top: 20px; padding-bottom: 12px; }
+  .wl-tr--head > span:first-child { padding-top: 24px; font-size: 13px; }
+  .wl-tr--head b { font-size: 28px; }
+  .wl-tr--head small { font-size: 13px; }
+  .wl-tr--foot > span { padding-top: 18px; padding-bottom: 26px; }
+  .wl-tr--foot > .wl-pro { padding-bottom: 22px; }
+  .wl-btn { height: 46px; font-size: 13px; }
+  /* everything your brand runs on */
+  .wl-add__h { --h2s: var(--sp-h2); font-size: var(--sp-h2); }
+  .wl-add__sub { font-size: max(16px, calc(var(--sp-p) * 1.1)); }
+  .wl-add__head { padding-bottom: 24px; }
+  .wl-cols { margin-top: 16px; }
+  .wl-col__k { font-size: 12px; }
+  .wl-col__t { font-size: 20px; }
+  .wl-col__p { font-size: var(--sp-p); }
+  .wl-col__txt { padding-inline: 22px; gap: 6px; }
+  .wl-int { margin-top: 26px; padding-top: 18px; }
+  .wl-int__l, .wl-int__list li { font-size: var(--sp-p); }
+  /* the launch steps */
+  .wl-steps__h { font-size: clamp(24px, 2.3vw, 34px); }
+  .wl-line { --bd: 64px; margin-top: 44px; }
+  .wl-line h3 { margin-top: 18px; font-size: 19px; }
+  .wl-line p { margin-top: 8px; font-size: var(--sp-p); }
+  .wl-who2 { margin-top: 44px; padding: 20px 0; }
+  .wl-who2 p { font-size: var(--sp-p); }
+  .wl-who2 b { font-size: 20px; }
+  .wl-who2 svg { width: 40px; }
+  /* the demo request: text on one side, the form on the other, as IB Tools' side-by-side blocks */
+  .wl-demo__in { width: var(--sp-w); max-width: none; padding: 0; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: var(--sp-gap); }
+  .wl-demo__copy .tp-h2 { --h2s: var(--sp-h2); }
+  .wl-demo__copy .tp-sub { font-size: calc(var(--sp-p) * 1.25); }
+}
+/* the demo's list (the launch block's list is sized in design pixels; this one in the page's) */
+.wl-demo .wl-ticks { gap: 12px; }
+.wl-demo .wl-ticks li { padding-inline-start: 36px; font-size: var(--sp-p, 16px); line-height: 1.45; }
+.wl-demo .wl-ticks li::before { top: 0; width: 24px; height: 24px; }
+.wl-demo .wl-note { font-size: 14px; }
