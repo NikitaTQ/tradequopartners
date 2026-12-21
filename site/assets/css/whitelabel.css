@@ -455,3 +455,18 @@
 .wl-demo .wl-ticks li { padding-inline-start: 36px; font-size: var(--sp-p, 16px); line-height: 1.45; }
 .wl-demo .wl-ticks li::before { top: 0; width: 24px; height: 24px; }
 .wl-demo .wl-note { font-size: 14px; }
+
+/* the glass strand joining the blocks (the script under the page): over the blocks' backgrounds, under everything else;
+   it only ever runs through the margins and the gaps between blocks */
+.wl { position: relative; }
+.wl-strand { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; overflow: visible; }
+.wl > section > * { position: relative; z-index: 2; }
+@media (max-width: 1099.98px) { .wl-strand { display: none; } }
+
+/* soft hand-overs between the blocks: the grey of Lite or Pro and the warm white of the steps fade into the page's
+   white at their top and foot (no hard edge where one block ends and the next begins) */
+.wl-pack { background: linear-gradient(180deg, #fdfdfd 0%, rgba(253, 253, 253, 0) 24%, rgba(253, 253, 253, 0) 76%, #fdfdfd 100%),
+  radial-gradient(70% 60% at 50% 45%, #f4f4f6 0%, #ebebee 70%, #e7e7ea 100%); }
+.wl-steps { background: linear-gradient(180deg, #fdfdfd 0%, rgba(253, 253, 253, 0) 26%, rgba(253, 253, 253, 0) 74%, #fdfdfd 100%),
+  radial-gradient(80% 70% at 50% 45%, #fcf9f9 0%, #f6f1f1 100%); }
+.wl-add, .wl > #questions, .wl-demo { background: #fdfdfd; }
