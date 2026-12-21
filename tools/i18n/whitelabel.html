@@ -68,71 +68,65 @@
       </div>
     </section>
 
-    <!-- 2. What to launch: three tabs (the script at the foot), each its three lines and a picture in the partner's name -->
-    <section id="launch" class="tp-sec wl-launch" data-screen-label="White Label · What to launch">
-      <div class="tp-wrap">
-        <div class="tp-head">
-          <h2 class="tp-h2 tq-h2" data-fitw>{{wl.launch.title}}</h2>
-          <p class="tp-sub">{{wl.launch.sub}}</p>
-        </div>
-        <div class="wl-tabs" role="tablist" aria-label="{{@wl.launch.title}}">
-          <button type="button" role="tab" id="wl-t1" aria-controls="wl-p1" aria-selected="true" class="is-on">{{wl.launch.t1}}</button>
-          <button type="button" role="tab" id="wl-t2" aria-controls="wl-p2" aria-selected="false" tabindex="-1">{{wl.launch.t2}}</button>
-          <button type="button" role="tab" id="wl-t3" aria-controls="wl-p3" aria-selected="false" tabindex="-1">{{wl.launch.t3}}</button>
-        </div>
-        <div class="wl-panels">
+    <!-- 2. What to launch, the owner's design (21 Dec 2026, tools/whitelabel/launch-design.webp, green turned to the site's
+         red): the heading, the line, three tabs with icons and each tab's list on the left; on the right the glass slab
+         (a picture, assets/whitelabel/launch.webp, its face cleared by tools/whitelabel/launch.py) with the chosen tab's
+         screen written over it live, in the partner's name (the script at the foot switches the tabs and the screens) -->
+    <section id="launch" class="wl-launch" data-screen-label="White Label · What to launch">
+      <div class="wl-launch__in">
+        <div class="wl-launch__copy">
+          <h2 class="wl-launch__h tq-h2">{{wl.launch.h}}</h2>
+          <p class="wl-launch__sub">{{wl.launch.sub}}</p>
+          <div class="wl-tabs" role="tablist" aria-label="{{@wl.launch.title}}">
+            <button type="button" role="tab" id="wl-t1" aria-controls="wl-p1" aria-selected="true" class="is-on"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 4v24M16 3v26M26 5v22"/><rect x="3" y="9" width="6" height="11" rx="1.5"/><rect x="13" y="13" width="6" height="9" rx="1.5"/><rect x="23" y="8" width="6" height="10" rx="1.5"/></svg>{{wl.launch.t1}}</button>
+            <button type="button" role="tab" id="wl-t2" aria-controls="wl-p2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 12l14-7 14 7-14 7z"/><path d="M8 15.5v7c4.5 3.5 11.5 3.5 16 0v-7"/><path d="M28 13v8"/></svg>{{wl.launch.t2}}</button>
+            <button type="button" role="tab" id="wl-t3" aria-controls="wl-p3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="5"/><path d="M3 27c0-5.5 4-9 9-9s9 3.5 9 9"/><path d="M20 5.5a5 5 0 0 1 0 9.5M23 18.5c3.5 1 6 4 6 8.5"/></svg>{{wl.launch.t3}}</button>
+          </div>
           <div class="wl-panel is-on" role="tabpanel" id="wl-p1" aria-labelledby="wl-t1">
-            <div class="wl-panel__copy">
-              <ul class="wl-ticks"><li>{{wl.launch.b1}}</li><li>{{wl.launch.b2}}</li><li>{{wl.launch.b3}}</li></ul>
-              <a class="wl-link" href="#packages">{{wl.launch.bgo}} <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="wl-mock wl-mock--portal" aria-hidden="true">
-              <div class="wl-mock__side"><span class="wl-logo" data-wl-ini>Y</span><i></i><i></i><i></i><i></i></div>
-              <div class="wl-mock__main">
-                <p class="wl-mock__t">{{wl.mock.dash}} · <b data-wl-brand>{{wl.hero.def}}</b></p>
-                <div class="wl-mock__cards">
-                  <span><small>KYC</small><b class="wl-ok">{{wl.mock.verified}}</b></span>
-                  <span><small>{{wl.mock.funding}}</small><b>{{wl.mock.assets}}</b></span>
-                </div>
-                <div class="wl-chart">
-                  <svg viewBox="0 0 300 110" preserveAspectRatio="none"><defs><linearGradient id="wl-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7131b" stop-opacity=".28"/><stop offset="1" stop-color="#e7131b" stop-opacity="0"/></linearGradient></defs><path d="M0 86 L24 80 L48 84 L72 66 L96 70 L120 52 L144 58 L168 40 L192 46 L216 30 L240 36 L264 20 L300 14 L300 110 L0 110 Z" fill="url(#wl-g)"/><path d="M0 86 L24 80 L48 84 L72 66 L96 70 L120 52 L144 58 L168 40 L192 46 L216 30 L240 36 L264 20 L300 14" fill="none" stroke="#e7131b" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
-                  <small>{{wl.mock.charts}}</small>
-                </div>
-              </div>
-            </div>
+            <ul class="wl-ticks"><li>{{wl.launch.b1}}</li><li>{{wl.launch.b2}}</li><li>{{wl.launch.b3}}</li></ul>
+            <a class="wl-link" href="#packages">{{wl.launch.bgo}}<svg viewBox="0 0 24 16" fill="none" aria-hidden="true"><path d="M1 8h20M15 2l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
           <div class="wl-panel" role="tabpanel" id="wl-p2" aria-labelledby="wl-t2" hidden>
-            <div class="wl-panel__copy">
-              <ul class="wl-ticks"><li>{{wl.launch.a1}}</li><li>{{wl.launch.a2}}</li><li>{{wl.launch.a3}}</li></ul>
-              <p class="wl-note">{{wl.launch.anote}}</p>
-              <a class="wl-link" href="#demo">{{wl.launch.go}} <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="wl-mock wl-mock--academy" aria-hidden="true">
-              <div class="wl-mock__video"><span class="wl-play"></span><p><b data-wl-brand>{{wl.hero.def}}</b> {{wl.hero.tile1}}</p></div>
-              <div class="wl-mock__course">
-                <p class="wl-mock__t">{{wl.mock.course}} · {{wl.mock.lesson}}</p>
-                <div class="wl-prog"><i style="width: 33%"></i></div>
-                <ol class="wl-outline"><li class="is-done">{{wl.mock.o1}}</li><li class="is-done">{{wl.mock.o2}}</li><li class="is-cur">{{wl.mock.o3}}</li><li>{{wl.mock.o4}}</li></ol>
-                <p class="wl-live"><i></i>{{wl.mock.live}}</p>
-              </div>
-            </div>
+            <ul class="wl-ticks"><li>{{wl.launch.a1}}</li><li>{{wl.launch.a2}}</li><li>{{wl.launch.a3}}</li></ul>
+            <p class="wl-note">{{wl.launch.anote}}</p>
+            <a class="wl-link" href="#demo">{{wl.launch.go}}<svg viewBox="0 0 24 16" fill="none" aria-hidden="true"><path d="M1 8h20M15 2l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
           <div class="wl-panel" role="tabpanel" id="wl-p3" aria-labelledby="wl-t3" hidden>
-            <div class="wl-panel__copy">
-              <ul class="wl-ticks"><li>{{wl.launch.c1}}</li><li>{{wl.launch.c2}}</li><li>{{wl.launch.c3}}</li></ul>
-              <p class="wl-note">{{wl.launch.cnote}}</p>
-              <a class="wl-link" href="#demo">{{wl.launch.go}} <span aria-hidden="true">→</span></a>
+            <ul class="wl-ticks"><li>{{wl.launch.c1}}</li><li>{{wl.launch.c2}}</li><li>{{wl.launch.c3}}</li></ul>
+            <p class="wl-note">{{wl.launch.cnote}}</p>
+            <a class="wl-link" href="#demo">{{wl.launch.go}}<svg viewBox="0 0 24 16" fill="none" aria-hidden="true"><path d="M1 8h20M15 2l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+        <div class="wl-launch__viz" aria-hidden="true">
+          <div class="wl-launch__art">
+            <!-- the three screens on the slab's face, tilted as in the design (skew); one shows at a time -->
+            <div class="wl-scr is-on" data-scr="wl-p1">
+              <p class="wl-scr__top"><span class="wl-logo" data-wl-ini>Y</span>{{wl.mock.dash}} · <b data-wl-brand>{{wl.hero.def}}</b></p>
+              <div class="wl-scr__card wl-scr__c1"><small>KYC</small><b class="wl-ok">{{wl.mock.verified}}</b></div>
+              <div class="wl-scr__card wl-scr__c2"><small>{{wl.mock.funding}}</small><b>{{wl.mock.assets}}</b></div>
+              <div class="wl-scr__card wl-scr__chart">
+                <svg viewBox="0 0 560 220" preserveAspectRatio="none"><defs><linearGradient id="wl-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7131b" stop-opacity=".34"/><stop offset="1" stop-color="#e7131b" stop-opacity="0"/></linearGradient></defs><path d="M0 147 L50 136.5 L90 143.8 L135 115.5 L175 118.7 L220 88.2 L262 96.6 L306 62 L350 68.2 L395 46.2 L437 51.5 L482 19.9 L522 13.7 L558 3.2 L558 220 L0 220 Z" fill="url(#wl-g)"/><path d="M0 147 L50 136.5 L90 143.8 L135 115.5 L175 118.7 L220 88.2 L262 96.6 L306 62 L350 68.2 L395 46.2 L437 51.5 L482 19.9 L522 13.7 L558 3.2" fill="none" stroke="#e7131b" stroke-width="2.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+                <small>{{wl.mock.charts}}</small>
+              </div>
             </div>
-            <div class="wl-mock wl-mock--phone" aria-hidden="true">
-              <div class="wl-phone">
-                <div class="wl-phone__bar"><span class="wl-logo" data-wl-ini>Y</span><p><b data-wl-brand>{{wl.hero.def}}</b> {{wl.mock.bot}}</p></div>
-                <div class="wl-phone__chat">
-                  <p class="wl-msg">{{wl.mock.m1}}</p>
-                  <p class="wl-msg wl-msg--me">{{wl.mock.m2}}</p>
-                  <p class="wl-msg">{{wl.mock.m3}}</p>
-                  <span class="wl-msg__btn">{{wl.mock.join}}</span>
-                </div>
-                <div class="wl-phone__apps"><span>Telegram</span><span>Discord</span><span>WhatsApp</span></div>
+            <div class="wl-scr" data-scr="wl-p2">
+              <p class="wl-scr__top"><span class="wl-logo" data-wl-ini>Y</span><b data-wl-brand>{{wl.hero.def}}</b>&nbsp;{{wl.hero.tile1}}</p>
+              <div class="wl-scr__card wl-scr__video"><span class="wl-play"></span><small>{{wl.mock.o3}}</small></div>
+              <div class="wl-scr__card wl-scr__course">
+                <small>{{wl.mock.course}} · {{wl.mock.lesson}}</small>
+                <div class="wl-prog"><i></i></div>
+                <ol class="wl-outline"><li class="is-done">{{wl.mock.o1}}</li><li class="is-done">{{wl.mock.o2}}</li><li class="is-cur">{{wl.mock.o3}}</li><li>{{wl.mock.o4}}</li></ol>
+              </div>
+              <p class="wl-scr__card wl-live"><i></i>{{wl.mock.live}}</p>
+            </div>
+            <div class="wl-scr" data-scr="wl-p3">
+              <p class="wl-scr__top"><span class="wl-logo" data-wl-ini>Y</span><b data-wl-brand>{{wl.hero.def}}</b>&nbsp;{{wl.mock.bot}}</p>
+              <div class="wl-scr__card wl-scr__chat">
+                <p class="wl-msg">{{wl.mock.m1}}</p>
+                <p class="wl-msg wl-msg--me">{{wl.mock.m2}}</p>
+                <p class="wl-msg">{{wl.mock.m3}}</p>
+                <span class="wl-msg__btn">{{wl.mock.join}}</span>
+                <p class="wl-apps"><span>Telegram</span><span>Discord</span><span>WhatsApp</span></p>
               </div>
             </div>
           </div>
@@ -292,7 +286,8 @@ document.querySelectorAll('[data-wl-ini]').forEach(function(e){e.textContent=v.c
 if(inp){inp.addEventListener('input',put);put();}
 var tabs=[].slice.call(document.querySelectorAll('.wl-tabs [role="tab"]'));
 var pick=function(t,focus){tabs.forEach(function(b){var on=b===t;b.classList.toggle('is-on',on);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
-var p=document.getElementById(b.getAttribute('aria-controls'));if(p){p.hidden=!on;p.classList.toggle('is-on',on);}});if(focus)t.focus();};
+var id=b.getAttribute('aria-controls'),p=document.getElementById(id);if(p){p.hidden=!on;p.classList.toggle('is-on',on);}
+var sc=document.querySelector('.wl-scr[data-scr="'+id+'"]');if(sc)sc.classList.toggle('is-on',on);});if(focus)t.focus();};
 tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b);});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
 if(document.dir==='rtl')d=-d;if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true);}});});})();</script>
 <script src="{{root}}assets/js/transition.js" defer></script>
