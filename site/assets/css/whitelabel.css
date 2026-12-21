@@ -456,11 +456,10 @@
 .wl-demo .wl-ticks li::before { top: 0; width: 24px; height: 24px; }
 .wl-demo .wl-note { font-size: 14px; }
 
-/* the glass strand joining the blocks (the script under the page): over the blocks' backgrounds, under everything else;
-   it only ever runs through the margins and the gaps between blocks */
+/* the glass fibre from the first screen's ribbons into the slab's ribbon (the script under the page): over both
+   pictures, under the header; nothing to click */
 .wl { position: relative; }
-.wl-strand { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; overflow: visible; }
-.wl > section > * { position: relative; z-index: 2; }
+.wl-strand { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; overflow: visible; }
 @media (max-width: 1099.98px) { .wl-strand { display: none; } }
 
 /* soft hand-overs between the blocks: the grey of Lite or Pro and the warm white of the steps fade into the page's
