@@ -14,7 +14,6 @@
      finds only once it lays the screen out (PageSpeed: 0.4 s waiting) - the folds on phones and tablets, the swirl on desktops -->
 <link rel="preload" href="{{root}}assets/hero4/bg-l.webp" as="image" media="(max-width: 1099.98px)" fetchpriority="high">
 <link rel="preload" href="{{root}}assets/hero5/bg-r.webp" as="image" media="(min-width: 1100px)" fetchpriority="high">
-<link rel="preload" href="{{root}}assets/hero6m/{{f87}}-2x.avif" as="image" type="image/avif" media="(min-width: 1100px)" fetchpriority="high">
 <link rel="preload" href="{{root}}assets/hero5/card.webp" as="image" media="(min-width: 1100px)" fetchpriority="high">
 <link rel="preload" href="{{root}}assets/ghl/apply-545.webp" as="image" media="(min-width: 1100px)" fetchpriority="high">
 <link rel="expect" href="#tq-hero-end" blocking="render">
@@ -24,7 +23,11 @@
    (a turned phone), never when only the height does - an on-screen keyboard shrinks the window in many phone browsers
    (and in the apps' own browsers) and the first screen shrank with it, the form under it jumping up and back down
    (owner, 21 Dec 2026) */
-(function(){var r=document.documentElement,w=-1,f=function(){var cw=r.clientWidth;r.style.setProperty('--hw',cw+'px');if(cw!==w){w=cw;r.style.setProperty('--tq-vh',innerHeight+'px');}};f();
+(function(){var r=document.documentElement,w=-1,vh=function(){var b=document.body,h=innerHeight;if(!b)return h;var d=document.createElement('div');
+d.style.cssText='position:fixed;top:0;bottom:0;left:0;width:1px;visibility:hidden;pointer-events:none';b.appendChild(d);var k=d.offsetHeight;b.removeChild(d);return k>100?Math.min(h,k):h;},
+f=function(){var cw=r.clientWidth;r.style.setProperty('--hw',cw+'px');if(cw!==w){w=cw;r.style.setProperty('--tq-vh',vh()+'px');}};f();
+window.__tqVh=function(){w=-1;f();};   /* again once the body is in: the box that fixed things (the language button) stand in, which in some
+   browsers is shorter than innerHeight (a bar at the foot: owner's phone, 23 Dec 2026, the button under the language button) */
 if(window.ResizeObserver)new ResizeObserver(f).observe(r);else addEventListener('resize',f);})();</script>
 <title>{{meta.title}}</title>
 <meta name="description" content="{{@meta.description}}">
@@ -76,8 +79,8 @@ if(window.ResizeObserver)new ResizeObserver(f).observe(r);else addEventListener(
              87% cut from the design: tools/hero6m/cut87.py; its words the page's own), the three steps with their lines
              (black dashes at 01 and 02, red under 03) and, on phones and tablets, "Become a partner" going to the glass card
              under the first screen (#apply). A line runs along each step's line in turn while its words light up, then a
-             shine crosses the button and the 87% (site.css .tq-hm). Desktops: the block left of the card, the steps side by
-             side on one line (owner, 23 Dec 2026). -->
+             shine crosses the button and the 87% (site.css .tq-hm). Phones and tablets only: desktops have the steps (.tq-hs)
+             below, in large type beside the card (owner, 23 Dec 2026: the process first on a large screen). -->
         <div data-glass="" class="tq-hm">
           <p class="tq-hm__label tq-hface"><span aria-hidden="true"></span>{{hm.label}}</p>
           <h1 class="tq-hm__h1 tq-hface">{{hm.h1}}</h1>
@@ -87,6 +90,14 @@ if(window.ResizeObserver)new ResizeObserver(f).observe(r);else addEventListener(
             <li class="tq-hm__step"><span class="tq-hm__n" aria-hidden="true">03</span><p class="tq-hm__t tq-hface"><span class="tq-hm__tt">{{hm.s3}}</span></p></li>
           </ol>
           <a class="tq-hs__cta tq-hm__cta" href="#apply"><span>{{nav.cta}}</span></a>
+        </div>
+        <div data-glass="" class="tq-hs">
+          <h1 class="tq-hw__label tq-hw__h1 tq-hface"><span aria-hidden="true"></span>{{hs.h1}}</h1>
+          <ol class="tq-hs__steps">
+            <li class="tq-hs__step"><span class="tq-hs__n" aria-hidden="true">01</span><p class="tq-hs__t tq-hs__t--1 tq-hface"><span>{{hs.s1}}</span> <span class="tq-hs__pill"><svg class="tq-hs__link" data-hl="1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><span>{{hs.pill}}</span></span></p></li>
+            <li class="tq-hs__step"><span class="tq-hs__n" aria-hidden="true">02</span><p class="tq-hs__t tq-hface">{{hs.s2}}</p></li>
+            <li class="tq-hs__step"><span class="tq-hs__n" aria-hidden="true">03</span><p class="tq-hs__t tq-hface"><span class="tq-hs__l">{{hs.s3}}</span> <span class="tq-hs__l">{{hs.s3b}}</span></p></li>
+          </ol>
         </div>
         <div data-ref="stage" data-hero-stage="" id="apply" style="position:relative; z-index:2; width:min(560px,86%); transform:translateX(4%);">
           <form data-agreement="" style="position:relative; z-index:2; width:100%; padding:clamp(40px,5.4vw,60px) clamp(52px,7vw,78px) clamp(34px,4.4vw,48px) clamp(28px,5.6vw,58px); border-radius:2px; background:linear-gradient(180deg, #fbfbf9 0%, #f5f5f2 100%); box-shadow:0 1px 0 #e9e9e5, 0 50px 90px -34px rgba(10,10,10,.34), 0 2px 8px rgba(10,10,10,.07); display:flex; flex-direction:column; gap:14px; overflow:hidden;">
@@ -150,6 +161,7 @@ var s=q.toString();f.src=f.getAttribute('data-src')+(s?'?'+s:'');})();</script>
 
         </div>
       </div>
+      <script>window.__tqVh&&__tqVh()</script>
       <span id="tq-hero-end" hidden></span>
     </div>
 

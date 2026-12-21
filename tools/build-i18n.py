@@ -390,7 +390,6 @@ for page in PAGES:
             'mnavLinks': mnav_links(home, page['id'], s), 'lsheetItems': lang_sheet_items(lang, slug), 'langCount': str(len(languages)),
             'langCode': html.escape(SHORT.get(code, code.upper())), 'langName': html.escape(lang['name']),
             'embedQuery': '' if code == 'en' else '?lang=' + code,
-            'f87': '87-tr' if code == 'tr' else '87',   # the first screen's 87% picture (desktops ask for it early: landing.html)
             # "become a partner" links in shared blocks: scroll to the form on the landing, go to it elsewhere
             'signupHref': (home + '#signup') if slug else '#signup',
             'signupNav': ' data-page-link' if slug else '',
