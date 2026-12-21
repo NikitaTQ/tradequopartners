@@ -1384,34 +1384,33 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 /* the size: English keeps its lines as before (INVITE CLIENTS + the pill / THEY ENGAGE WITH THE MARKETS / EARN UP TO 87%
    OF THE SPREAD. / GET PAID DAILY.), measured at 1440 px with ~2% to spare; longer languages a little smaller, so that
    they keep theirs too (Italian and Ukrainian wrap one line, rather than go smaller still) */
-/* underlined, once and in turn with their red (owner, 23 Dec 2026): the link icon of step 01, then the word of step 02;
-   the line in their colour, so it lights up and goes dark with them */
-.tq-hs__ul, .tq-hs__hl { position: relative; }
-.tq-hs__ul { display: inline-flex; align-self: center; }
-.tq-hs__ul::after, .tq-hs__hl::after { content: ''; position: absolute; left: 0; right: 0; height: max(2px, calc(var(--u) * 2.6)); background: currentColor; border-radius: 2px; pointer-events: none;
-  transform-origin: 0 50%; animation: tqHsLine .6s cubic-bezier(.45, 0, .25, 1) .6s both; }
-.tq-hs__ul::after { bottom: calc(var(--u) * -5); }
-.tq-hs__hl::after { bottom: -.06em; animation-delay: 1.6s; }
-[dir="rtl"] .tq-hs__ul::after, [dir="rtl"] .tq-hs__hl::after { transform-origin: 100% 50%; }
-@keyframes tqHsLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .tq-hs__ul::after, .tq-hs__hl::after { animation: none; } }
 /* step 01's "via your link": the link icon and the words, no glass (owner, 23 Dec 2026: the glass went to the 87%) */
 .tq-hs__pill { display: inline-flex; align-items: baseline; gap: calc(var(--u) * 16); font-size: calc(var(--u) * 40); line-height: 1; }   /* its words on the line of "INVITE CLIENTS" */
-/* the 87% of step 03 in the crystal pill (owner, 23 Dec 2026: "the glass of via your link on the 87%, only the 87%"):
-   tools/hero5/pill.py, see-through, its shadow under it; its face 1.22 of the figure's size tall (the design's 83 px face
-   is its 1.22 em, so its rounded ends are .8826 em, 12 px of room round it .176 em, 45 under it .661 em) */
-.tq-hs .tq-hs__big { display: inline-flex; align-items: center; height: 1.22em; padding: 0 .3em 0 .32em; margin: -.14em .1em -.2em; line-height: 1; vertical-align: middle;
-  border: 0 solid transparent; border-image: url(../hero5/pill.webp) 0 60 0 60 fill / 0 .8826em 0 .8826em / .176em .176em .661em .176em stretch; }
+.tq-hs__pill .tq-hs__link { align-self: center; }
 .tq-hs__link { flex: none; width: calc(var(--u) * 44); height: calc(var(--u) * 44); }
 /* red, one after another, and they stay: the link icon at 1 s, the lit word of step 02 at 2 s, the figure of step 03 at
    3 s; all three held 10 s (to 13 s), then they go out together and it starts again (a 14 s round; owner, 18 Dec 2026) */
-.tq-hs [data-hl] { animation: 14s ease-in-out infinite; }
-.tq-hs [data-hl="1"] { animation-name: tqHsGlow1; }
-.tq-hs [data-hl="2"] { animation-name: tqHsGlow2; }
-.tq-hs [data-hl="3"] { animation-name: tqHsGlow3; }
-@keyframes tqHsGlow1 { 0%, 4.29% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } 7.14%, 92.86% { color: #e7131b; filter: drop-shadow(0 0 6px rgba(231, 19, 27, .55)); } 97.14%, 100% { color: #0b0b0c; filter: drop-shadow(0 0 0 rgba(231, 19, 27, 0)); } }
-@keyframes tqHsGlow2 { 0%, 11.43% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 14.29%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
-@keyframes tqHsGlow3 { 0%, 18.57% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } 21.43%, 92.86% { color: #e7131b; text-shadow: 0 0 .35em rgba(231, 19, 27, .38); } 97.14%, 100% { color: #0b0b0c; text-shadow: 0 0 0 rgba(231, 19, 27, 0); } }
+/* the running line (owner, 23 Dec 2026): a 4.5 s round, 1.5 s a step - a red line runs under "INVITE CLIENTS", the
+   words a little larger (x1.035) and red meanwhile (the link icon red with them); it ends, they go back, and the same
+   under the lit word of step 02, then under step 03's phrase up to its 87%; then again. Nothing moves with reduced motion. */
+.tq-hs__run, .tq-hs__hl { position: relative; display: inline-block; transform-origin: 50% 60%; animation: 4.5s cubic-bezier(.45, 0, .25, 1) infinite; }
+.tq-hs__run::after, .tq-hs__hl::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.1em; height: max(2px, calc(var(--u) * 3)); border-radius: 2px; background: #e7131b; pointer-events: none;
+  transform-origin: 0 50%; transform: scaleX(0); animation: 4.5s cubic-bezier(.45, 0, .25, 1) infinite; }
+[dir="rtl"] .tq-hs__run::after, [dir="rtl"] .tq-hs__hl::after { transform-origin: 100% 50%; }
+.tq-hs__step:nth-child(1) .tq-hs__run { animation-name: tqRunZ1; }
+.tq-hs__step:nth-child(1) .tq-hs__run::after { animation-name: tqRunL1; }
+.tq-hs svg[data-hl="1"] { animation: tqRunC1 4.5s cubic-bezier(.45, 0, .25, 1) infinite; }
+.tq-hs__hl { animation-name: tqRunZ2; }
+.tq-hs__hl::after { animation-name: tqRunL2; bottom: -.06em; }
+.tq-hs__step:nth-child(3) .tq-hs__run { animation-name: tqRunZ3; }
+.tq-hs__step:nth-child(3) .tq-hs__run::after { animation-name: tqRunL3; bottom: .02em; }
+@keyframes tqRunZ1 { 0% { transform: scale(1); color: #0b0b0c; } 4%, 29% { transform: scale(1.035); color: #e7131b; } 33.33%, 100% { transform: scale(1); color: #0b0b0c; } }
+@keyframes tqRunZ2 { 0%, 33.33% { transform: scale(1); color: #0b0b0c; } 37.33%, 62.33% { transform: scale(1.035); color: #e7131b; } 66.67%, 100% { transform: scale(1); color: #0b0b0c; } }
+@keyframes tqRunZ3 { 0%, 66.67% { transform: scale(1); color: #0b0b0c; } 70.67%, 95.67% { transform: scale(1.035); color: #e7131b; } 100% { transform: scale(1); color: #0b0b0c; } }
+@keyframes tqRunC1 { 0% { color: #0b0b0c; } 4%, 29% { color: #e7131b; } 33.33%, 100% { color: #0b0b0c; } }
+@keyframes tqRunL1 { 0% { transform: scaleX(0); opacity: 1; } 29% { transform: scaleX(1); opacity: 1; } 33.33% { transform: scaleX(1); opacity: 0; } 33.34%, 100% { transform: scaleX(0); opacity: 0; } }
+@keyframes tqRunL2 { 0%, 33.33% { transform: scaleX(0); opacity: 1; } 62.33% { transform: scaleX(1); opacity: 1; } 66.67% { transform: scaleX(1); opacity: 0; } 66.68%, 100% { transform: scaleX(0); opacity: 0; } }
+@keyframes tqRunL3 { 0%, 66.67% { transform: scaleX(0); opacity: 1; } 95.67% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 /* the glass card */
 #signup form[data-agreement] { min-height: calc(var(--u) * 785); padding: 0 var(--gp) 40px !important; gap: 0 !important; border-radius: 51px !important; background: none !important;
   border: 0 solid transparent; border-image: url(../hero5/card.webp) 140 136 240 136 fill / 60px 58px 103px 58px stretch !important;   /* not the border shorthand with !important: it would reset border-image */
@@ -1483,7 +1482,8 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * 44); }   /* by the words' first line, not the big figure's top */   /* the big figure's taller line takes this much more room than the design leaves */
   #signup { --hsk: .74; }
   /* "03" by its words' first line, as "01" and "02" sit by theirs (the big figure's taller line, in this face and size) */
-  #signup .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * (30 * var(--hsk) - 22.6)); }   /* by its words' first line, the glass round the 87% making that line taller */
+  .tq-hs__step:nth-child(3) { margin-top: calc(var(--u) * -31); }
+  #signup .tq-hs__step:nth-child(3) .tq-hs__n { margin-top: calc(var(--u) * (30 * var(--hsk) - 7.8)); }
   /* (in Exo 2 every Latin, Cyrillic and Vietnamese language's steps and H1 fit at the English size, measured at 1440 px) */
   :lang(ar) #signup, :lang(th) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --hsk: .8; }
 }
@@ -1676,4 +1676,4 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup .tq-ghl-skel u::after { width: 17.5px; height: 12.25px; }
 }
 @media (prefers-reduced-motion: reduce) { .tq-hm__tt, .tq-hm__n, .tq-hm__step::before, .tq-hm__step::after, .tq-hm__cta::before, .tq-hm .tq-hs__big::after, .tq-hm__pill .tq-hs__link { animation: none !important; } }
-@media (prefers-reduced-motion: reduce) { .tq-hs [data-hl] { animation: none; color: #e7131b; } }   /* no motion: all three lit, as the round ends */
+@media (prefers-reduced-motion: reduce) { .tq-hs__run, .tq-hs__hl, .tq-hs__run::after, .tq-hs__hl::after, .tq-hs svg[data-hl="1"] { animation: none; } .tq-hs__hl, .tq-hs__big, .tq-hs svg[data-hl="1"] { color: #e7131b; } }   /* no motion: no line, the lit word and the figure red */
