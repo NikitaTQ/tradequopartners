@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{wl.meta.title}}</title>
+<meta name="description" content="{{@wl.meta.description}}">
+<link rel="canonical" href="{{canonical}}">
+{{hreflang}}
+<meta name="theme-color" content="#ffffff">
+{{> head}}
+</head>
+<body>
+<div class="tp">
+
+  {{> page-header-start}}
+  {{> page-header-end}}
+
+  <!-- White Label (owner, 21 Dec 2026): EnterTrade's white-label solutions for partners - a brokerage, an academy, a
+       private community - on TradeQuo Partners; English only for now (strings/whitelabel/en.json). Seven blocks and the
+       footer, like the other pages: the first screen with the partner's own name in a client portal, what to launch (three
+       tabs), Lite or Pro, what the brand runs on, the launch, the questions, the demo request (the site's mini form,
+       GoHighLevel "TQP-IB - Mini"). Facts are EnterTrade's own page's (owner, 21 Dec 2026); pricing on request; the copy
+       investing provider is not named. The page's own styles: whitelabel.css; the brand preview and the tabs: the script
+       at the foot. -->
+  <main class="wl">
+    <!-- 1. First screen: the heading and the line on the left, the two buttons, three figures; on the right a client
+         portal in the partner's name (typed in the box over it; the academy and the channel below take it too) -->
+    <section id="start" class="wl-hero" data-screen-label="White Label hero">
+      <div class="wl-hero__in">
+        <div class="wl-hero__copy">
+          <span class="wl-k">{{wl.hero.k}}</span>
+          <h1 class="wl-hero__h1 tq-h2">{{wl.hero.t1}}<br><span class="wl-red">{{wl.hero.t2}}</span></h1>
+          <p class="wl-hero__lead">{{wl.hero.lead}}</p>
+          <div class="wl-hero__ctas">
+            <a class="tp-glint" href="#demo">
+              <span class="tp-glint__sweep" aria-hidden="true"></span>
+              <span class="tp-glint__label">{{wl.hero.cta}}</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </a>
+            <a class="wl-ghost" href="#launch">{{wl.hero.cta2}}</a>
+          </div>
+          <ul class="wl-nums">
+            <li><b>{{wl.hero.n1}}</b><span>{{wl.hero.n1t}}</span></li>
+            <li><b>{{wl.hero.n2}}</b><span>{{wl.hero.n2t}}</span></li>
+            <li><b>{{wl.hero.n3}}</b><span>{{wl.hero.n3t}}</span></li>
+          </ul>
+        </div>
+        <div class="wl-hero__viz">
+          <label class="wl-brand">
+            <span class="wl-brand__l">{{wl.hero.brand}}</span>
+            <input class="wl-brand__in" type="text" maxlength="16" value="{{@wl.hero.def}}" data-wl-input spellcheck="false" autocomplete="off">
+          </label>
+          <div class="wl-dev" aria-hidden="true">
+            <div class="wl-dev__bar"><span class="wl-logo" data-wl-ini>Y</span><b data-wl-brand>{{wl.hero.def}}</b><i>{{wl.hero.portal}}</i></div>
+            <div class="wl-dev__body">
+              <p class="wl-dev__hi">{{wl.hero.welcome}} <b data-wl-brand>{{wl.hero.def}}</b></p>
+              <ol class="wl-dev__steps">
+                <li class="is-done">{{wl.hero.s1}}</li>
+                <li class="is-done">{{wl.hero.s2}}</li>
+                <li class="is-next">{{wl.hero.s3}}</li>
+              </ol>
+              <div class="wl-dev__tiles">
+                <span><i class="wl-ico wl-ico--cap"></i><b data-wl-brand>{{wl.hero.def}}</b> {{wl.hero.tile1}}</span>
+                <span><i class="wl-ico wl-ico--chat"></i><b data-wl-brand>{{wl.hero.def}}</b> {{wl.hero.tile2}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. What to launch: three tabs (the script at the foot), each its three lines and a picture in the partner's name -->
+    <section id="launch" class="tp-sec wl-launch" data-screen-label="White Label · What to launch">
+      <div class="tp-wrap">
+        <div class="tp-head">
+          <h2 class="tp-h2 tq-h2" data-fitw>{{wl.launch.title}}</h2>
+          <p class="tp-sub">{{wl.launch.sub}}</p>
+        </div>
+        <div class="wl-tabs" role="tablist" aria-label="{{@wl.launch.title}}">
+          <button type="button" role="tab" id="wl-t1" aria-controls="wl-p1" aria-selected="true" class="is-on">{{wl.launch.t1}}</button>
+          <button type="button" role="tab" id="wl-t2" aria-controls="wl-p2" aria-selected="false" tabindex="-1">{{wl.launch.t2}}</button>
+          <button type="button" role="tab" id="wl-t3" aria-controls="wl-p3" aria-selected="false" tabindex="-1">{{wl.launch.t3}}</button>
+        </div>
+        <div class="wl-panels">
+          <div class="wl-panel is-on" role="tabpanel" id="wl-p1" aria-labelledby="wl-t1">
+            <div class="wl-panel__copy">
+              <ul class="wl-ticks"><li>{{wl.launch.b1}}</li><li>{{wl.launch.b2}}</li><li>{{wl.launch.b3}}</li></ul>
+              <a class="wl-link" href="#packages">{{wl.launch.bgo}} <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="wl-mock wl-mock--portal" aria-hidden="true">
+              <div class="wl-mock__side"><span class="wl-logo" data-wl-ini>Y</span><i></i><i></i><i></i><i></i></div>
+              <div class="wl-mock__main">
+                <p class="wl-mock__t">{{wl.mock.dash}} · <b data-wl-brand>{{wl.hero.def}}</b></p>
+                <div class="wl-mock__cards">
+                  <span><small>KYC</small><b class="wl-ok">{{wl.mock.verified}}</b></span>
+                  <span><small>{{wl.mock.funding}}</small><b>{{wl.mock.assets}}</b></span>
+                </div>
+                <div class="wl-chart">
+                  <svg viewBox="0 0 300 110" preserveAspectRatio="none"><defs><linearGradient id="wl-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7131b" stop-opacity=".28"/><stop offset="1" stop-color="#e7131b" stop-opacity="0"/></linearGradient></defs><path d="M0 86 L24 80 L48 84 L72 66 L96 70 L120 52 L144 58 L168 40 L192 46 L216 30 L240 36 L264 20 L300 14 L300 110 L0 110 Z" fill="url(#wl-g)"/><path d="M0 86 L24 80 L48 84 L72 66 L96 70 L120 52 L144 58 L168 40 L192 46 L216 30 L240 36 L264 20 L300 14" fill="none" stroke="#e7131b" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+                  <small>{{wl.mock.charts}}</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wl-panel" role="tabpanel" id="wl-p2" aria-labelledby="wl-t2" hidden>
+            <div class="wl-panel__copy">
+              <ul class="wl-ticks"><li>{{wl.launch.a1}}</li><li>{{wl.launch.a2}}</li><li>{{wl.launch.a3}}</li></ul>
+              <p class="wl-note">{{wl.launch.anote}}</p>
+              <a class="wl-link" href="#demo">{{wl.launch.go}} <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="wl-mock wl-mock--academy" aria-hidden="true">
+              <div class="wl-mock__video"><span class="wl-play"></span><p><b data-wl-brand>{{wl.hero.def}}</b> {{wl.hero.tile1}}</p></div>
+              <div class="wl-mock__course">
+                <p class="wl-mock__t">{{wl.mock.course}} · {{wl.mock.lesson}}</p>
+                <div class="wl-prog"><i style="width: 33%"></i></div>
+                <ol class="wl-outline"><li class="is-done">{{wl.mock.o1}}</li><li class="is-done">{{wl.mock.o2}}</li><li class="is-cur">{{wl.mock.o3}}</li><li>{{wl.mock.o4}}</li></ol>
+                <p class="wl-live"><i></i>{{wl.mock.live}}</p>
+              </div>
+            </div>
+          </div>
+          <div class="wl-panel" role="tabpanel" id="wl-p3" aria-labelledby="wl-t3" hidden>
+            <div class="wl-panel__copy">
+              <ul class="wl-ticks"><li>{{wl.launch.c1}}</li><li>{{wl.launch.c2}}</li><li>{{wl.launch.c3}}</li></ul>
+              <p class="wl-note">{{wl.launch.cnote}}</p>
+              <a class="wl-link" href="#demo">{{wl.launch.go}} <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="wl-mock wl-mock--phone" aria-hidden="true">
+              <div class="wl-phone">
+                <div class="wl-phone__bar"><span class="wl-logo" data-wl-ini>Y</span><p><b data-wl-brand>{{wl.hero.def}}</b> {{wl.mock.bot}}</p></div>
+                <div class="wl-phone__chat">
+                  <p class="wl-msg">{{wl.mock.m1}}</p>
+                  <p class="wl-msg wl-msg--me">{{wl.mock.m2}}</p>
+                  <p class="wl-msg">{{wl.mock.m3}}</p>
+                  <span class="wl-msg__btn">{{wl.mock.join}}</span>
+                </div>
+                <div class="wl-phone__apps"><span>Telegram</span><span>Discord</span><span>WhatsApp</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Lite or Pro: one table (EnterTrade's comparison), Pro's column dark; a button under each -->
+    <section id="packages" class="tp-sec wl-pack" data-screen-label="White Label · Lite or Pro">
+      <div class="tp-wrap">
+        <div class="tp-head">
+          <h2 class="tp-h2 tq-h2" data-fitw>{{wl.pack.title}}</h2>
+          <p class="tp-sub">{{wl.pack.sub}}</p>
+        </div>
+        <div class="wl-table" role="table" aria-label="{{@wl.pack.title}}">
+          <div class="wl-tr wl-tr--head" role="row">
+            <span role="columnheader">{{wl.pack.col}}</span>
+            <span role="columnheader"><b>{{wl.pack.lite}}</b><small>{{wl.pack.lited}}</small></span>
+            <span role="columnheader" class="wl-pro"><b>{{wl.pack.pro}}</b><small>{{wl.pack.prod}}</small></span>
+          </div>
+          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r1}}</span><span role="cell">{{wl.pack.r1l}}</span><span role="cell" class="wl-pro">{{wl.pack.r1p}}</span></div>
+          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r2}}</span><span role="cell">{{wl.pack.r2l}}</span><span role="cell" class="wl-pro">{{wl.pack.r2p}}</span></div>
+          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r3}}</span><span role="cell">{{wl.pack.r3l}}</span><span role="cell" class="wl-pro">{{wl.pack.r3p}}</span></div>
+          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r4}}</span><span role="cell">{{wl.pack.r4l}}</span><span role="cell" class="wl-pro">{{wl.pack.r4p}}</span></div>
+          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r5}}</span><span role="cell">{{wl.pack.r5l}}</span><span role="cell" class="wl-pro">{{wl.pack.r5p}}</span></div>
+          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r6}}</span><span role="cell">{{wl.pack.r6l}}</span><span role="cell" class="wl-pro">{{wl.pack.r6p}}</span></div>
+          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r7}}</span><span role="cell">{{wl.pack.r7l}}</span><span role="cell" class="wl-pro">{{wl.pack.r7p}}</span></div>
+          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r8}}</span><span role="cell">{{wl.pack.r8l}}</span><span role="cell" class="wl-pro">{{wl.pack.r8p}}</span></div>
+          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r9}}</span><span role="cell">{{wl.pack.r9l}}</span><span role="cell" class="wl-pro">{{wl.pack.r9p}}</span></div>
+          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r10}}</span><span role="cell">{{wl.pack.r10l}}</span><span role="cell" class="wl-pro">{{wl.pack.r10p}}</span></div>
+          <div class="wl-tr wl-tr--foot" role="row">
+            <span role="cell"></span>
+            <span role="cell"><a class="wl-btn" href="#demo">{{wl.pack.go1}}</a></span>
+            <span role="cell" class="wl-pro"><a class="wl-btn wl-btn--red" href="#demo">{{wl.pack.go2}}</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. What the brand runs on: four cards (the toolkit, copy investing, affiliate plans, A-FBI), each with a small
+         picture; the services connected out of the box under them -->
+    <section id="addons" class="tp-sec wl-add" data-screen-label="White Label · Add-ons">
+      <div class="tp-wrap">
+        <div class="tp-head">
+          <h2 class="tp-h2 tq-h2" data-fitw>{{wl.add.title}}</h2>
+          <p class="tp-sub">{{wl.add.sub}}</p>
+        </div>
+        <div class="wl-cards">
+          <article class="wl-card">
+            <div class="wl-card__viz wl-viz-kit" aria-hidden="true"><span>{{wl.add.c1}}</span><span>{{wl.add.c2}}</span><span>{{wl.add.c3}}</span><span>{{wl.add.c4}}</span><span>{{wl.add.c5}}</span><span>{{wl.add.c6}}</span></div>
+            <span class="wl-card__k">{{wl.add.1k}}</span>
+            <h3 class="wl-card__t">{{wl.add.1t}}</h3>
+            <p class="wl-card__p">{{wl.add.1p}}</p>
+          </article>
+          <article class="wl-card">
+            <div class="wl-card__viz wl-viz-copy" aria-hidden="true">
+              <span class="wl-who"><i></i><u></u><em class="is-on">{{wl.add.following}}</em></span>
+              <span class="wl-who"><i></i><u></u><em>{{wl.add.follow}}</em></span>
+              <svg viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 50 L30 44 L60 46 L90 32 L120 34 L150 20 L200 12" fill="none" stroke="#e7131b" stroke-width="2.2" vector-effect="non-scaling-stroke"/><path d="M0 54 L30 49 L60 51 L90 38 L120 40 L150 27 L200 19" fill="none" stroke="#9a9aa2" stroke-width="1.6" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/></svg>
+            </div>
+            <span class="wl-card__k">{{wl.add.2k}}</span>
+            <h3 class="wl-card__t">{{wl.add.2t}}</h3>
+            <p class="wl-card__p">{{wl.add.2p}}</p>
+          </article>
+          <article class="wl-card">
+            <div class="wl-card__viz wl-viz-tree" aria-hidden="true">
+              <svg viewBox="0 0 200 92"><g stroke="#c9c9ce" stroke-width="1.6" fill="none"><path d="M100 18 L52 50 M100 18 L148 50 M52 50 L28 80 M52 50 L76 80 M148 50 L124 80 M148 50 L172 80"/></g><circle cx="100" cy="16" r="9" fill="#e7131b"/><g fill="#0b0b0c"><circle cx="52" cy="50" r="7"/><circle cx="148" cy="50" r="7"/></g><g fill="#9a9aa2"><circle cx="28" cy="80" r="6"/><circle cx="76" cy="80" r="6"/><circle cx="124" cy="80" r="6"/><circle cx="172" cy="80" r="6"/></g></svg>
+              <p><span>{{wl.add.p1}}</span><span class="is-on">{{wl.add.p2}}</span><span>{{wl.add.p3}}</span></p>
+            </div>
+            <span class="wl-card__k">{{wl.add.3k}}</span>
+            <h3 class="wl-card__t">{{wl.add.3t}}</h3>
+            <p class="wl-card__p">{{wl.add.3p}}</p>
+          </article>
+          <article class="wl-card">
+            <div class="wl-card__viz wl-viz-fraud" aria-hidden="true">
+              <svg viewBox="0 0 200 80"><g stroke="#e7131b" stroke-width="1.6" stroke-dasharray="4 3"><path d="M40 40 L100 22 M40 40 L100 58 M100 22 L160 40 M100 58 L160 40"/></g><g fill="#0b0b0c"><circle cx="40" cy="40" r="9"/><circle cx="100" cy="22" r="9"/><circle cx="100" cy="58" r="9"/><circle cx="160" cy="40" r="9"/></g></svg>
+              <p class="wl-flag">{{wl.add.flag}}</p>
+            </div>
+            <span class="wl-card__k">{{wl.add.4k}}</span>
+            <h3 class="wl-card__t">{{wl.add.4t}}</h3>
+            <p class="wl-card__p">{{wl.add.4p}}</p>
+          </article>
+        </div>
+        <div class="wl-int">
+          <span class="wl-int__l">{{wl.add.int}}</span>
+          <span>TradingView</span><span>Sumsub</span><span>CoinsBuy</span><span>Telegram</span><span>Discord</span><span>WhatsApp</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. The launch: five steps on one line (under each other on phones), who does what under them -->
+    <section id="steps" class="tp-sec wl-steps" data-screen-label="White Label · Launch">
+      <div class="tp-wrap">
+        <div class="tp-head"><h2 class="tp-h2 tq-h2" data-fitw>{{wl.steps.title}}</h2></div>
+        <ol class="wl-line">
+          <li><b>01</b><h3>{{wl.steps.1t}}</h3><p>{{wl.steps.1p}}</p></li>
+          <li><b>02</b><h3>{{wl.steps.2t}}</h3><p>{{wl.steps.2p}}</p></li>
+          <li><b>03</b><h3>{{wl.steps.3t}}</h3><p>{{wl.steps.3p}}</p></li>
+          <li><b>04</b><h3>{{wl.steps.4t}}</h3><p>{{wl.steps.4p}}</p></li>
+          <li><b>05</b><h3>{{wl.steps.5t}}</h3><p>{{wl.steps.5p}}</p></li>
+        </ol>
+        <div class="wl-who2">
+          <p><b>{{wl.steps.yout}}</b>{{wl.steps.youp}}</p>
+          <p><b>{{wl.steps.ett}}</b>{{wl.steps.etp}}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section id="questions" class="tp-sec" data-screen-label="White Label FAQ">
+      <div class="tp-wrap tp-faq">
+        <div class="tp-faq__side">
+          <span class="tp-pill">{{faq.pill}}</span>
+          <h2 class="tp-h2 tq-h2" data-fitw>{{wl.faq.title}}</h2>
+          <p class="tp-sub">{{wl.faq.sub}}</p>
+        </div>
+        <div class="tp-faq__list">
+{{faq:wl.faq:6}}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Demo request: what the call covers on the left, the site's mini form on the right (GoHighLevel "TQP-IB - Mini",
+         as on Partner Terms: assets/js/ghl-mini.js; requests go into the same funnel) -->
+    <section id="demo" class="tp-sec wl-demo" data-screen-label="White Label · Request a demo">
+      <div class="tp-wrap wl-demo__in">
+        <div class="wl-demo__copy">
+          <h2 class="tp-h2 tq-h2" data-fitw>{{wl.demo.title}}</h2>
+          <p class="tp-sub">{{wl.demo.sub}}</p>
+          <ul class="wl-ticks"><li>{{wl.demo.1}}</li><li>{{wl.demo.2}}</li><li>{{wl.demo.3}}</li></ul>
+          <p class="wl-note">{{wl.demo.note}}</p>
+        </div>
+        <div class="tq-mini wl-demo__form" data-ghl-mini="SWdgmgN5VI6OTZJv7JWT" data-ghl-name="TQP-IB  - Mini" data-ghl-height="845">
+          <div class="tq-mini__in"><div class="tq-mini__skel" aria-hidden="true"><b></b><b></b><b></b><em></em></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- this page's table of contents, as on the other pages: the red menu on phones (data-fab), the fan on desktop -->
+  <div data-fab="" style="position: fixed; right: 16px; bottom: 16px; z-index: 60; display: none; flex-direction: column; align-items: flex-end; gap: 12px;">
+    <div data-fab-list="" style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+      {{fabLinks}}
+    </div>
+    {{> fab-button}}
+  </div>
+
+  {{fanMenu}}
+
+{{> footer}}
+</div>
+
+<script>/* the partner's own name in the pictures (typed in the first screen's box), and the three tabs of "What do you want to launch?" */
+(function(){var inp=document.querySelector('[data-wl-input]'),def=inp?inp.defaultValue:'';
+var put=function(){var v=(inp.value||'').trim()||def;document.querySelectorAll('[data-wl-brand]').forEach(function(e){e.textContent=v;});
+document.querySelectorAll('[data-wl-ini]').forEach(function(e){e.textContent=v.charAt(0).toUpperCase();});};
+if(inp){inp.addEventListener('input',put);put();}
+var tabs=[].slice.call(document.querySelectorAll('.wl-tabs [role="tab"]'));
+var pick=function(t,focus){tabs.forEach(function(b){var on=b===t;b.classList.toggle('is-on',on);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
+var p=document.getElementById(b.getAttribute('aria-controls'));if(p){p.hidden=!on;p.classList.toggle('is-on',on);}});if(focus)t.focus();};
+tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b);});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+if(document.dir==='rtl')d=-d;if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true);}});});})();</script>
+<script src="{{root}}assets/js/transition.js" defer></script>
+<script src="{{root}}assets/js/landing.min.js" defer></script>
+<script src="{{root}}assets/js/ghl-mini.js" defer></script>
+</body>
+</html>

@@ -71,6 +71,9 @@ def text_of(cls, lang):
     for f, inner in headings(cls):
         if f.endswith('404.html') and lang != 'en':
             continue   # the 404 page is English only
+        own = os.path.join(I18N, 'strings', os.path.basename(f)[:-5])
+        if os.path.isdir(own) and not os.path.exists(os.path.join(own, lang + '.json')):
+            continue   # a page not yet in this language (White Label is English only) adds no letters to its files
         t = re.sub(r'{{\s*([\w.-]+)\s*}}', lambda m: S.get(m.group(1), ''), inner)
         text += ' ' + html.unescape(re.sub(r'<[^>]+>', '', t))
     return text
