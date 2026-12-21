@@ -1545,18 +1545,11 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
     background-image: image-set(url(../hero6m/87.avif) type("image/avif"), url(../hero6m/87.webp) type("image/webp")); }   /* AVIF: 33 KB against the WebP's 78 (not asked for early: that held back the fonts and the first paint by 0.2 s on a slow phone) */
   .tq-hm .tq-hs__big::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
   :lang(tr) .tq-hm .tq-hs__big { width: calc(var(--d) * 626.7); background-image: url(../hero6m/87-tr.webp); background-image: image-set(url(../hero6m/87-tr.avif) type("image/avif"), url(../hero6m/87-tr.webp) type("image/webp")); }
-  /* the three steps: the number red, the words in two lines (the second lighter), a line under steps 01 and 02 with a short
-     red dash at its start */
+  /* the three steps: the number red, the words in two lines (the second lighter); no lines between them (owner, 23 Dec 2026) */
   .tq-hm__steps { list-style: none; margin: 0; padding: calc(var(--d) * 58) 0 0; }   /* the design's room under the corners and a little more (owner, 23 Dec 2026) */
   .tq-hm__step { position: relative; display: grid; grid-template-columns: calc(var(--d) * 121) minmax(0, 1fr); align-items: start; padding: 0 0 calc(var(--d) * 37.2); }
   .tq-hm__step + .tq-hm__step { padding-top: calc(var(--d) * 27.3); }
   .tq-hm__step:last-child { padding-top: calc(var(--d) * 32.6); padding-bottom: calc(var(--d) * 46.8); }
-  .tq-hm__step { border-bottom: 1px solid #cbcacf; }
-  .tq-hm__step::before, .tq-hm__step::after { content: ''; position: absolute; left: 0; bottom: -1.5px; height: 2px; pointer-events: none; }
-  .tq-hm__step::before { width: calc(var(--d) * 58); background: #0b0b0c; }   /* under 01 and 02 black, under 03 a red line (owner, 23 Dec 2026) */
-  .tq-hm__step:last-child::before { width: 100%; background: linear-gradient(90deg, #e7131b 0 90%, rgba(231, 19, 27, .3) 97%, rgba(231, 19, 27, 0)); }
-  [dir="rtl"] .tq-hm__step:last-child::before { background: linear-gradient(270deg, #e7131b 0 90%, rgba(231, 19, 27, .3) 97%, rgba(231, 19, 27, 0)); }
-  [dir="rtl"] .tq-hm__step::before, [dir="rtl"] .tq-hm__step::after { left: auto; right: 0; }
   .tq-hm__n { margin-top: calc(var(--d) * 10.3); color: #e7131b; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--d) * 38); line-height: 1; }
   .tq-hm__t { margin: 0; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: 0; text-transform: uppercase; }   /* size 0: its own line (a fixed 16 px in the script's face) never makes a step taller than its words */
   .tq-hm__tt { display: inline-block; vertical-align: top; font-size: calc(var(--d) * 50 * var(--tk, 1)); line-height: 1.12; color: #0b0b0c; }   /* as wide as its words: the light runs through them, not through empty room */
@@ -1574,16 +1567,8 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   :lang(th) #signup, :lang(ar) #signup, :lang(ja) #signup, :lang(ko) #signup, :lang(zh) #signup { --hk: 1.023; }
 }
   :lang(ar) .tq-hm__label, :lang(th) .tq-hm__label, :lang(ja) .tq-hm__label, :lang(ko) .tq-hm__label, :lang(zh) .tq-hm__label { letter-spacing: .04em; text-transform: none; }
-  /* the lines under the steps, drawn once in turn as the page opens (step 01's, 02's, then 03's) and kept; a glint crosses
-     the 87% and a dim red shine the button every 9 s. Nothing moves with reduced motion. */
-  .tq-hm__step::after { right: 0; width: auto; transform-origin: 0 50%; transform: scaleX(.0664); opacity: 0;
-    background: linear-gradient(90deg, #e7131b 0%, #e7131b 90%, #ff6b70 100%); box-shadow: 0 0 6px rgba(231, 19, 27, .5); animation: 9s cubic-bezier(.45, 0, .25, 1) both; }   /* once: a line drawn stays (owner, 23 Dec 2026: the lines never go back) */
-  [dir="rtl"] .tq-hm__step::after { left: 0; transform-origin: 100% 50%; background: linear-gradient(270deg, #e7131b 0%, #e7131b 90%, #ff6b70 100%); }
-  .tq-hm__step:not(:last-child)::after { background: linear-gradient(90deg, #0b0b0c 0%, #0b0b0c 90%, #5a5b61 100%); box-shadow: none; }
-  [dir="rtl"] .tq-hm__step:not(:last-child)::after { background: linear-gradient(270deg, #0b0b0c 0%, #0b0b0c 90%, #5a5b61 100%); }
-  .tq-hm__step:nth-child(1)::after { animation-name: tqHmRun1; }
-  .tq-hm__step:nth-child(2)::after { animation-name: tqHmRun2; }
-  .tq-hm__step:nth-child(3)::after { animation-name: tqHmRun3; }
+  /* a glint crosses the 87% and a dim red shine the button every 9 s (no lines under the steps: owner, 23 Dec 2026).
+     Nothing moves with reduced motion. */
   /* the running line, as on desktops (owner, 23 Dec 2026): a 6 s round, 2 s a step - a red line runs under "INVITE CLIENTS",
      the words a little larger (x1.035) and red meanwhile; then under the word of step 02 ("engage"), then under "daily" of
      step 03 (<run> in hm.s2 and hm.s3); and again (tqRunZ1-3, tqRunL1-3) */
@@ -1637,9 +1622,6 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup [data-hero-stage] { max-width: var(--cw); margin: 28px auto 0; scroll-margin-top: calc(var(--tq-hh, 60px) + 12px); }
   #signup form[data-agreement] { min-height: 0 !important; }
 }
-@keyframes tqHmRun1 { 0%, 13% { transform: scaleX(.0664); opacity: 0; } 14% { opacity: 1; } 25%, 100% { transform: scaleX(1); opacity: 1; } }
-@keyframes tqHmRun2 { 0%, 28% { transform: scaleX(.0664); opacity: 0; } 29% { opacity: 1; } 40%, 100% { transform: scaleX(1); opacity: 1; } }
-@keyframes tqHmRun3 { 0%, 43% { transform: scaleX(.0664); opacity: 0; } 44% { opacity: 1; } 55% { transform: scaleX(1); opacity: 1; } 61%, 100% { transform: scaleX(1); opacity: 0; } }
 @keyframes tqHmGlint { 0%, 3% { background-position: 100% 0; } 12%, 100% { background-position: 0 0; } }
 @keyframes tqHmShine { 0%, 57% { background-position: 100% 0; } 79%, 100% { background-position: 0 0; } }
 @media (max-width: 640px) {
@@ -1665,5 +1647,5 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   #signup .tq-ghl-skel u { gap: 14px; height: 57px; margin-top: 9px; font-size: 15px; border-image-width: 0 17px 0 17px; border-image-outset: 8.5px 0 12px 0; }
   #signup .tq-ghl-skel u::after { width: 17.5px; height: 12.25px; }
 }
-@media (prefers-reduced-motion: reduce) { .tq-hm__step::before, .tq-hm__step::after, .tq-hm__cta::before, .tq-hm .tq-hs__big::after { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .tq-hm__cta::before, .tq-hm .tq-hs__big::after { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) { .tq-hs__run, .tq-hs__hl, .tq-hs__run::after, .tq-hs__hl::after, .tq-hs svg[data-hl="1"] { animation: none; } .tq-hs__hl, .tq-hs__big, .tq-hs svg[data-hl="1"] { color: #e7131b; } }   /* no motion: no line, the lit word and the figure red */
