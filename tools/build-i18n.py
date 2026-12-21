@@ -89,6 +89,7 @@ PAIRED = {
     'rate': ('<span data-inv-rate>', '</span>'),
     'hl': ('<span class="tq-hs__hl" data-hl="2">', '</span>'),   # the first screen's lit word (step 02)
     'big': ('<span class="tq-hs__big" data-hl="3">', '</span>'),   # the first screen's big figure (step 03)
+    'run': ('<span class="tq-hs__run">', '</span>'),   # the desktops' step 03 phrase the running line goes under (up to its figure)
     'la': ('<span class="tq-hm__la">', '</span>'),   # the phones' first screen: the H1's first line (with the figure)
     'lb': ('<span class="tq-hm__lb">', '</span>'),   # ... and its second, larger line
 }
