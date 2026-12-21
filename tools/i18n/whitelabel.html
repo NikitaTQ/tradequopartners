@@ -24,7 +24,6 @@
        investing provider is not named. The page's own styles: whitelabel.css; the brand preview and the tabs: the script
        at the foot. -->
   <main class="wl">
-    <svg class="wl-strand" aria-hidden="true" focusable="false"></svg>
     <!-- 1. First screen, the owner's design (21 Dec 2026, tools/whitelabel/hero-design.webp): the heading, the line, two
          buttons and three figures on the left; on the right the glass card and ribbons (a picture, assets/whitelabel/hero*.webp,
          its inside cleared by tools/whitelabel/make.py) with the client portal written over it live, so the brand typed in
@@ -45,23 +44,26 @@
           </ul>
         </div>
         <div class="wl-hero__viz">
-          <div class="wl-hero__art">
-            <label class="wl-brand">
-              <svg class="wl-brand__pen" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.2 4.8l4 4M4 20l1-4.6L15.6 4.8a1.9 1.9 0 0 1 2.7 0l.9.9a1.9 1.9 0 0 1 0 2.7L8.6 19 4 20z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-              <span class="wl-brand__l">{{wl.hero.brand}}</span>
-              <input class="wl-brand__in" type="text" maxlength="16" value="{{@wl.hero.def}}" data-wl-input spellcheck="false" autocomplete="off">
-            </label>
-            <div class="wl-dev" aria-hidden="true">
-              <div class="wl-dev__bar"><span class="wl-logo" data-wl-ini>Y</span><b data-wl-brand>{{wl.hero.def}}</b><i>{{wl.hero.portal}}</i></div>
-              <p class="wl-dev__hi">{{wl.hero.welcome}} <b data-wl-brand>{{wl.hero.def}}</b></p>
-              <ol class="wl-dev__steps">
-                <li class="is-done">{{wl.hero.s1}}</li>
-                <li class="is-done">{{wl.hero.s2}}</li>
-                <li class="is-next">{{wl.hero.s3}}</li>
-              </ol>
-              <div class="wl-dev__tiles">
-                <span><i class="wl-ico wl-ico--cap"></i><b data-wl-brand>{{wl.hero.def}}</b>&nbsp;{{wl.hero.tile1}}</span>
-                <span><i class="wl-ico wl-ico--chat"></i><b data-wl-brand>{{wl.hero.def}}</b>&nbsp;{{wl.hero.tile2}}</span>
+          <img class="wl-hero__tag" src="{{root}}assets/whitelabel/tag.webp" width="900" height="900" alt="{{@wl.hero.tagalt}}" decoding="async">
+          <div class="wl-hero__card">
+            <div class="wl-hero__art">
+              <label class="wl-brand">
+                <svg class="wl-brand__pen" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.2 4.8l4 4M4 20l1-4.6L15.6 4.8a1.9 1.9 0 0 1 2.7 0l.9.9a1.9 1.9 0 0 1 0 2.7L8.6 19 4 20z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                <span class="wl-brand__l">{{wl.hero.brand}}</span>
+                <input class="wl-brand__in" type="text" maxlength="16" value="{{@wl.hero.def}}" data-wl-input spellcheck="false" autocomplete="off">
+              </label>
+              <div class="wl-dev" aria-hidden="true">
+                <div class="wl-dev__bar"><span class="wl-logo" data-wl-ini>Y</span><b data-wl-brand>{{wl.hero.def}}</b><i>{{wl.hero.portal}}</i></div>
+                <p class="wl-dev__hi">{{wl.hero.welcome}} <b data-wl-brand>{{wl.hero.def}}</b></p>
+                <ol class="wl-dev__steps">
+                  <li class="is-done">{{wl.hero.s1}}</li>
+                  <li class="is-done">{{wl.hero.s2}}</li>
+                  <li class="is-next">{{wl.hero.s3}}</li>
+                </ol>
+                <div class="wl-dev__tiles">
+                  <span><i class="wl-ico wl-ico--cap"></i><b data-wl-brand>{{wl.hero.def}}</b>&nbsp;{{wl.hero.tile1}}</span>
+                  <span><i class="wl-ico wl-ico--chat"></i><b data-wl-brand>{{wl.hero.def}}</b>&nbsp;{{wl.hero.tile2}}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -299,35 +301,18 @@ var id=b.getAttribute('aria-controls'),p=document.getElementById(id);if(p){p.hid
 var sc=document.querySelector('.wl-scr[data-scr="'+id+'"]');if(sc)sc.classList.toggle('is-on',on);});if(focus)t.focus();};
 tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b);});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
 if(document.dir==='rtl')d=-d;if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true);}});});})();</script>
-<script>/* the glass fibre between the first two blocks (owner, 21 Dec 2026: "join them with the glass of the pictures, quietly"):
-   a few thin glass strands leave the ribbons under the first screen's card at its lower right and curve down into the
-   ribbon by the slab of "What do you want to launch?", their ends melting into both pictures. Placed from the two
-   pictures' own boxes and design pixels (hero: x 580..1834 x 858; slab: x 760..1751 x 898), computers from 1100px. */
-(function(){var svg=document.querySelector('.wl-strand'),main=svg&&svg.parentNode,hv=document.querySelector('.wl-hero__viz'),lv=document.querySelector('.wl-launch__viz');
-if(!svg||!hv||!lv||!window.ResizeObserver)return;var mq=matchMedia('(min-width: 1100px)'),raf=0,f=function(n){return n.toFixed(1);};
-var draw=function(){raf=0;if(!mq.matches){svg.innerHTML='';return;}
-var mr=main.getBoundingClientRect(),a=hv.getBoundingClientRect(),b=lv.getBoundingClientRect(),W=main.clientWidth,H=main.scrollHeight;
-var ku=a.width/1254,kl=b.width/991,
- P=function(X,Y){return[a.left-mr.left+(X-580)*ku,a.top-mr.top+Y*ku];},Q=function(X,Y){return[b.left-mr.left+(X-760)*kl,b.top-mr.top+Y*kl];};
-/* three strands: from the card's lower right corner (where the ribbons run into its rim), round out to the right and
-   down into the slab's ribbon; each a little apart so they read as one fibre */
-/* the lower ends spread across the slab's ribbon (its width runs along 0.8, 0.6; it heads -0.6, 0.8 into the slab) */
-var E=function(t){return Q(1626+0.8*t,152+0.6*t);},C=function(t){return Q(1692+0.8*t,64+0.6*t);};
-var S=[[P(1678,716),P(1792,776),C(0),E(0)],[P(1668,724),P(1776,800),C(-16),E(-16)],[P(1688,706),P(1810,756),C(16),E(16)],
- [P(1660,730),P(1760,818),C(-32),E(-32)],[P(1694,700),P(1822,740),C(32),E(32)]];
-var paths=S.map(function(s){return'M'+f(s[0][0])+' '+f(s[0][1])+' C'+f(s[1][0])+' '+f(s[1][1])+' '+f(s[2][0])+' '+f(s[2][1])+' '+f(s[3][0])+' '+f(s[3][1]);});
-var y0=S[4][0][1],y1=S[3][3][1],x0=Math.min.apply(null,S.map(function(s){return Math.min(s[0][0],s[3][0]);}))-40,x1=Math.max.apply(null,S.map(function(s){return Math.max(s[1][0],s[2][0]);}))+40;
-svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width',W);svg.setAttribute('height',H);
-var ends='<linearGradient id="wl-ff" gradientUnits="userSpaceOnUse" x1="0" y1="'+f(y0-6)+'" x2="0" y2="'+f(y1+6)+'"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
- '<mask id="wl-fm" maskUnits="userSpaceOnUse" x="'+f(x0)+'" y="'+f(y0-20)+'" width="'+f(x1-x0)+'" height="'+f(y1-y0+40)+'"><rect x="'+f(x0)+'" y="'+f(y0-20)+'" width="'+f(x1-x0)+'" height="'+f(y1-y0+40)+'" fill="url(#wl-ff)"/></mask>';
-var g='';paths.forEach(function(d,i){var w=[4.6,4,3.6,3,2.8][i];
- g+='<path d="'+d+'" stroke="rgba(150,152,162,.42)" stroke-width="'+(w+1.6)+'"/>'+
-    '<path d="'+d+'" stroke="rgba(255,255,255,.95)" stroke-width="'+w+'"/>'+
-    '<path d="'+d+'" stroke="'+(i===1||i===3?'rgba(231,19,27,.4)':'rgba(205,207,215,.7)')+'" stroke-width="'+(w*.34)+'" transform="translate(.9 .9)"/>'+
-    '<path d="'+d+'" stroke="#fff" stroke-width="'+(w*.3)+'" transform="translate(-.9 -.9)"/>';});
-svg.innerHTML='<defs>'+ends+'</defs><g mask="url(#wl-fm)" fill="none" stroke-linecap="round" opacity=".85">'+g+'</g>';};
-var go=function(){if(!raf)raf=requestAnimationFrame(draw);};
-new ResizeObserver(go).observe(main);mq.addEventListener('change',go);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('load',go);go();})();</script>
+<script>/* the launch steps, one by one (owner, 21 Dec 2026): the red line runs to the next badge, the badge lights up red and
+   the one before keeps a red number; after 05 a pause, then all over again. Only while the block is on screen; with reduced
+   motion the drawing stays as it is (05 red). whitelabel.css has the looks. */
+(function(){var ol=document.querySelector('.wl-line');if(!ol||matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
+var li=[].slice.call(ol.children),n=li.length,t=0,k=-1,run=false;
+var set=function(on){ol.style.setProperty('--p',(Math.max(0,on)/(n-1)).toFixed(3));};
+var light=function(on){li.forEach(function(e,i){e.classList.toggle('is-on',i===on);e.classList.toggle('is-done',i<on);});};
+var step=function(){if(!run)return;
+ if(k<n-1){k++;set(k);t=setTimeout(function(){light(k);t=setTimeout(step,k===n-1?2600:650);},k===0?150:900);}
+ else{ol.classList.add('is-reset');k=-1;light(-1);set(0);requestAnimationFrame(function(){requestAnimationFrame(function(){ol.classList.remove('is-reset');t=setTimeout(step,500);});});}};
+ol.classList.add('is-anim');set(0);
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!run){run=true;k=-1;light(-1);set(0);t=setTimeout(step,400);}else if(!e.isIntersecting&&run){run=false;clearTimeout(t);}});},{threshold:.35}).observe(ol);})();</script>
 <script src="{{root}}assets/js/transition.js" defer></script>
 <script src="{{root}}assets/js/landing.min.js" defer></script>
 <script src="{{root}}assets/js/ghl-mini.js" defer></script>

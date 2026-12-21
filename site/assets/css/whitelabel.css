@@ -4,10 +4,11 @@
    demo request beside the site's mini form (site.css .tq-mini). */
 .wl { --ink: #0b0b0c; --red: #e7131b; --grey: #5b5b5b; --line: #e4e4e1; --soft: #f5f5f3; }
 .wl-red { color: var(--red); }
-/* ---- 1. first screen: the owner's design (tools/whitelabel/hero-design.webp, 1834 x 858), laid out in its pixels:
-   --u is one design pixel. On computers (1100 px and wider) the whole design scales with the page; the glass card and the
-   ribbons are a picture (hero.webp, the design's x 580..1834 with the inside of the card and the pill cleared) and the
-   client portal is written over it live. Below 1100 px the text stacks over the card (hero-m.webp, the design's x 940..1710). */
+/* ---- 1. first screen: the owner's design (tools/whitelabel/hero-design.webp, 1834 x 858), laid out in its pixels
+   (21 Dec 2026: without the ribbons, the card a fifth smaller with the owner's glass tag behind it at the upper right):
+   --u is one design pixel. On computers (1100 px and wider) the whole design scales with the page: the copy on the left,
+   the glass card and pill (card.webp, cut out of the art by tools/whitelabel/card.py) with the client portal written over
+   it live, the tag (tag.webp, tools/whitelabel/tag.py) behind it. Below 1100 px: the text, the card, the tag. */
 .wl-hero { container-type: inline-size; overflow: hidden; background: #fefefe; }
 .wl-hero__in { position: relative; }
 .wl-hero__h1 { margin: 0; padding-inline-start: 0; color: var(--ink); letter-spacing: .005em; line-height: .93; }
@@ -27,8 +28,13 @@
 .wl-nums b { font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; line-height: 1; color: var(--ink); white-space: nowrap; }
 .wl-nums b.wl-red { color: var(--red); }
 .wl-nums span { color: #333; line-height: 1.22; }
-.wl-hero__viz { position: relative; overflow: hidden; }
-.wl-hero__art { position: absolute; top: 0; height: calc(var(--u) * 858); width: calc(var(--u) * 1194); }
+.wl-hero__viz { position: relative; }
+/* the card and the pill (card.webp: the design's x 900..1740, y 20..820 cut out of the art, ribbons gone) with the live
+   portal on it; the portal's places stay counted from the design's x 640, y 0 */
+.wl-hero__card { position: absolute; z-index: 1; width: calc(var(--u) * 840); height: calc(var(--u) * 800); background: url(../whitelabel/card.webp) 0 0 / 100% 100% no-repeat; transform-origin: 0 0; }
+.wl-hero__art { position: absolute; left: calc(var(--u) * -260); top: calc(var(--u) * -20); height: calc(var(--u) * 858); width: calc(var(--u) * 1194); }
+/* the glass tag (tag.webp, the owner's, its teal made red, the EnterTrade logo as it is) behind the card */
+.wl-hero__tag { position: absolute; z-index: 0; display: block; height: auto; pointer-events: none; user-select: none; }
 /* the pill: the brand typed here goes everywhere ([data-wl-input], the script at the foot) */
 .wl-brand { position: absolute; left: calc(var(--u) * 409); top: calc(var(--u) * 55); width: calc(var(--u) * 458); height: calc(var(--u) * 48);
   display: flex; align-items: center; padding-inline-start: calc(var(--u) * 21); border-radius: calc(var(--u) * 24); cursor: text; transition: box-shadow .2s; }
@@ -69,27 +75,22 @@
 
 @media (min-width: 1100px) {
   /* up to 2200 px the design fills the page; wider, it sits in the middle */
-  .wl-hero__in { --u: calc(min(100cqw, 2200px) / 1834); width: calc(var(--u) * 1834); height: calc(var(--u) * 858); margin: 0 auto; }
-  .wl-hero__copy { position: absolute; z-index: 1; left: calc(var(--u) * 99); top: calc(var(--u) * 104); width: calc(var(--u) * 800); }
-  .wl-hero__h1 { --h2s: calc(var(--u) * 85); font-size: calc(var(--u) * 85); }
-  .wl-hero__lead { width: calc(var(--u) * 760); margin-top: calc(var(--u) * 22); font-size: max(15px, calc(var(--u) * 29)); line-height: 1.31; }
-  .wl-hero__ctas { gap: calc(var(--u) * 24); margin-top: calc(var(--u) * 38); }
-  .wl-cta, .wl-ghost { height: calc(var(--u) * 66); padding: 0 calc(var(--u) * 42); font-size: calc(var(--u) * 26); }
-  .wl-ghost { height: calc(var(--u) * 64); margin-top: calc(var(--u) * 1); padding: 0 calc(var(--u) * 41); font-size: calc(var(--u) * 23); }
-  .wl-nums { width: calc(var(--u) * 733); margin-top: calc(var(--u) * 44); padding-top: calc(var(--u) * 33); grid-template-columns: 242fr 284fr 207fr; }
-  .wl-nums li { min-height: calc(var(--u) * 88); }
-  .wl-nums li + li { padding-inline-start: calc(var(--u) * 36); }
-  .wl-nums b { font-size: calc(var(--u) * 46); line-height: .9; }
-  .wl-nums span { margin-top: calc(var(--u) * 6); font-size: max(12.5px, calc(var(--u) * 20)); }
-  .wl-nums li:last-child span { white-space: nowrap; }
+  .wl-hero__in { --u: calc(min(100cqw, 2200px) / 1834); width: calc(var(--u) * 1834); height: calc(var(--u) * 800); margin: 0 auto; }
+  .wl-hero__copy { position: absolute; z-index: 1; left: calc(var(--u) * 99); top: calc(var(--u) * 138); width: calc(var(--u) * 660); }
+  .wl-hero__h1 { --h2s: calc(var(--u) * 68); font-size: calc(var(--u) * 68); }
+  .wl-hero__lead { width: calc(var(--u) * 640); margin-top: calc(var(--u) * 20); font-size: max(15px, calc(var(--u) * 24.5)); line-height: 1.34; }
+  .wl-hero__ctas { gap: calc(var(--u) * 20); margin-top: calc(var(--u) * 32); }
+  .wl-cta, .wl-ghost { height: calc(var(--u) * 56); padding: 0 calc(var(--u) * 35); font-size: max(14px, calc(var(--u) * 22)); }
+  .wl-ghost { height: calc(var(--u) * 54); margin-top: calc(var(--u) * 1); padding: 0 calc(var(--u) * 34); font-size: max(13px, calc(var(--u) * 19.5)); }
+  .wl-nums { width: calc(var(--u) * 616); margin-top: calc(var(--u) * 37); padding-top: calc(var(--u) * 28); grid-template-columns: 203fr 239fr 174fr; }
+  .wl-nums li { min-height: calc(var(--u) * 74); }
+  .wl-nums li + li { padding-inline-start: calc(var(--u) * 30); }
+  .wl-nums b { font-size: calc(var(--u) * 39); line-height: .9; }
+  .wl-nums span { margin-top: calc(var(--u) * 5); font-size: max(12.5px, calc(var(--u) * 17)); }
   /* the picture starts at the design's x 580; the portal's places below are counted from x 640 */
-  .wl-hero__viz { position: absolute; inset: 0 0 0 calc(var(--u) * 580); background: url(../whitelabel/hero.webp) 0 0 / 100% 100% no-repeat;
-    -webkit-mask-image: linear-gradient(180deg, #000 90%, transparent); mask-image: linear-gradient(180deg, #000 90%, transparent); }
-  .wl-hero__art { left: calc(var(--u) * 60); }
-}
-@media (min-width: 2200px) {   /* past the design's width: the ribbons also fade into the page at the right */
-  .wl-hero__viz { -webkit-mask-image: linear-gradient(180deg, #000 90%, transparent), linear-gradient(90deg, #000 88%, transparent); -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(180deg, #000 90%, transparent), linear-gradient(90deg, #000 88%, transparent); mask-composite: intersect; }
+  .wl-hero__viz { position: absolute; inset: 0; }
+  .wl-hero__card { left: calc(var(--u) * 750); top: calc(var(--u) * 118); transform: scale(.76); }
+  .wl-hero__tag { left: calc(var(--u) * 1290); top: calc(var(--u) * 52); width: calc(var(--u) * 540); }
 }
 @media (max-width: 1099.98px) {
   .wl-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 720px; margin: 0 auto; padding: clamp(28px, 6vw, 56px) 16px 8px; }
@@ -102,12 +103,11 @@
   .wl-nums li:not(:last-child) { padding-inline-end: 8px; }
   .wl-nums b { font-size: clamp(22px, 5.4vw, 34px); }
   .wl-nums span { margin-top: 6px; font-size: clamp(12px, 2vw, 15px); }
-  /* the card: the design's x 940..1710 across the page (up to 720 px) */
-  .wl-hero__viz { --u: calc(min(100cqw, 720px) / 770); width: calc(var(--u) * 770); height: calc(var(--u) * 858); margin: 0 auto;
-    background: url(../whitelabel/hero-m.webp) 0 0 / 100% 100% no-repeat;
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 6%, #000 90%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(180deg, transparent, #000 6%, #000 90%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
-  .wl-hero__art { left: calc(var(--u) * -300); }
+  /* the card across the page (its rim, x 938..1710 of the design, up to 660 px), the tag under it, a little behind its shadow */
+  .wl-hero__viz { --u: calc(min(100cqw - 8px, 660px) / 772); width: calc(var(--u) * 772); margin: 6px auto 0; padding-top: calc(var(--u) * 790); }
+  .wl-hero__card { left: calc(var(--u) * -34); top: 0; }
+  .wl-brand__in { padding: 0 calc(var(--u) * 4) 0 calc(var(--u) * 14); }
+  .wl-hero__tag { position: relative; width: min(86%, 480px); margin: -4% auto -16%; }   /* its picture has room around the tag */
 }
 @media (max-width: 640px) {
   .wl-hero__ctas { width: 100%; }
@@ -216,6 +216,7 @@
     -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%); -webkit-mask-composite: source-in;
     mask-image: linear-gradient(180deg, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%); mask-composite: intersect; }
 }
+@media (min-width: 1300px) { .wl-nums li:last-child span { white-space: nowrap; } }
 @media (min-width: 2200px) {
   .wl-launch__viz { -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 88%, transparent); -webkit-mask-composite: source-in;
     mask-image: linear-gradient(180deg, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 88%, transparent); mask-composite: intersect; }
@@ -401,13 +402,13 @@
    headings at the side-by-side size (--sp-h2), text at --sp-p. The owner's designs keep their look, scaled to that. ---- */
 @media (min-width: 1100px) {
   /* "What do you want to launch?": the design scaled so its content (x 77..1700) is that wide; half the gap above the
-     heading (design y 134) and under the slab's glow (y 790); the ribbon fades out at the right and the top */
+     heading (design y 134) and under the slab's glow (y 790) */
   .wl-launch__in { --u: calc(var(--sp-w) * 1.06 / 1623); margin: calc(var(--tq-half) - var(--u) * 134) auto calc(var(--tq-half) - var(--u) * 108); }
   .wl-launch__h { --h2s: var(--sp-h2); font-size: var(--sp-h2); }
   .wl-launch__sub { font-size: max(var(--sp-p), calc(var(--u) * 24)); }
   .wl-launch__viz {
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 86%, transparent); -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(180deg, transparent, #000 10%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 86%, transparent); mask-composite: intersect; }
+    -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(180deg, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%); mask-composite: intersect; }
 }
 @media (min-width: 901px) {
   .wl-pack, .wl-add, .wl-steps { padding: var(--tq-half) 16px; }
@@ -456,12 +457,6 @@
 .wl-demo .wl-ticks li::before { top: 0; width: 24px; height: 24px; }
 .wl-demo .wl-note { font-size: 14px; }
 
-/* the glass fibre from the first screen's ribbons into the slab's ribbon (the script under the page): over both
-   pictures, under the header; nothing to click */
-.wl { position: relative; }
-.wl-strand { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; overflow: visible; }
-@media (max-width: 1099.98px) { .wl-strand { display: none; } }
-
 /* soft hand-overs between the blocks: the grey of Lite or Pro and the warm white of the steps fade into the page's
    white at their top and foot (no hard edge where one block ends and the next begins) */
 .wl-pack { background: linear-gradient(180deg, #fdfdfd 0%, rgba(253, 253, 253, 0) 24%, rgba(253, 253, 253, 0) 76%, #fdfdfd 100%),
@@ -469,3 +464,35 @@
 .wl-steps { background: linear-gradient(180deg, #fdfdfd 0%, rgba(253, 253, 253, 0) 26%, rgba(253, 253, 253, 0) 74%, #fdfdfd 100%),
   radial-gradient(80% 70% at 50% 45%, #fcf9f9 0%, #f6f1f1 100%); }
 .wl-add, .wl > #questions, .wl-demo { background: #fdfdfd; }
+
+/* the launch steps, one by one (owner, 21 Dec 2026): the script under the page sets .is-anim on the line, --p (how far the red
+   line has run, 0..1) and on the steps .is-on (the one it has reached: red glass) and .is-done (passed: a red number).
+   The red glass is a layer of its own (::before) so it can fade in and out; without the script (or with reduced motion)
+   the last step stays red as drawn. */
+.wl-line b { position: relative; isolation: isolate; transition: color .4s, transform .45s cubic-bezier(.2, .8, .2, 1); }
+.wl-line b::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: 50%; opacity: 0; transition: opacity .45s;
+  background: radial-gradient(circle at 45% 28%, #ff7a7f 0%, #f0262e 32%, #d10f17 62%, #8f070c 100%);
+  box-shadow: inset 0 calc(var(--bd) * .06) calc(var(--bd) * .08) rgba(255, 200, 200, .55), inset 0 calc(var(--bd) * -.08) calc(var(--bd) * .12) rgba(70, 0, 3, .4),
+    0 0 0 calc(var(--bd) * .045) rgba(255, 255, 255, .7), 0 calc(var(--bd) * .16) calc(var(--bd) * .26) calc(var(--bd) * -.08) rgba(200, 10, 18, .5); }
+.wl-line li:last-child b::before { opacity: 1; }
+.wl-line.is-anim li b { color: #1a1a1c; text-shadow: none; }
+.wl-line.is-anim li:last-child b { background: radial-gradient(circle at 50% 30%, #ffffff 0%, #f6f6f8 45%, #dedee2 88%, #cfcfd4 100%);
+  box-shadow: inset 0 calc(var(--bd) * .06) calc(var(--bd) * .08) rgba(255, 255, 255, .95), inset 0 calc(var(--bd) * -.07) calc(var(--bd) * .12) rgba(0, 0, 0, .1),
+    0 0 0 calc(var(--bd) * .045) rgba(255, 255, 255, .85), 0 0 0 calc(var(--bd) * .055) rgba(0, 0, 0, .08), 0 calc(var(--bd) * .16) calc(var(--bd) * .2) calc(var(--bd) * -.1) rgba(0, 0, 0, .28); }
+.wl-line.is-anim li b::before { opacity: 0; }
+.wl-line.is-anim li.is-done b { color: #d10f17; }
+.wl-line.is-anim li.is-on b { color: #fff; text-shadow: 0 1px 2px rgba(90, 0, 4, .45); transform: scale(1.07); }
+.wl-line.is-anim li.is-on b::before { opacity: 1; }
+.wl-line li h3 { transition: color .4s; }
+.wl-line.is-anim li.is-on h3 { color: #c40c13; }
+/* the red line running from badge to badge */
+.wl-line::after { content: ''; position: absolute; left: 10%; top: calc(var(--bd) / 2); width: calc(80% * var(--p, 0)); height: 2px; margin-top: -1px; border-radius: 2px;
+  background: linear-gradient(90deg, #f0262e, #d10f17); box-shadow: 0 0 8px rgba(231, 19, 27, .45); opacity: 0; transition: width .9s cubic-bezier(.45, 0, .25, 1), opacity .4s; }
+.wl-line.is-anim::after { opacity: 1; }
+.wl-line > li { z-index: 1; }   /* the badges over both lines */
+.wl-line::before, .wl-line::after { z-index: 0; }
+.wl-line.is-reset::after, .wl-line.is-reset li b, .wl-line.is-reset li b::before { transition: none; }
+@media (max-width: 899.98px) {
+  .wl-line::after { left: calc(var(--bd) / 2 - 1px); top: calc(var(--bd) / 2); width: 2px; height: calc((100% - var(--bd)) * var(--p, 0)); margin: 0;
+    background: linear-gradient(180deg, #f0262e, #d10f17); transition: height .9s cubic-bezier(.45, 0, .25, 1), opacity .4s; }
+}
