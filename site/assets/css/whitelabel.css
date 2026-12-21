@@ -38,9 +38,8 @@
 /* a hang tag on the product: it sways a little about its loop (the picture's x 84%, y 26%) */
 @keyframes wlSway { from { transform: rotate(-2.2deg); } to { transform: rotate(1.6deg); } }
 .wl-hero__tag { transform-origin: 84% 26%; animation: wlSway 3.8s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .wl-hero__tag, .wl-hero__hook { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .wl-hero__tag { animation: none; } }
 .wl-hero__viz picture { display: contents; }
-.wl-hero__hook { display: none; }
 /* the pill: the brand typed here goes everywhere ([data-wl-input], the script at the foot) */
 .wl-brand { position: absolute; left: calc(var(--u) * 409); top: calc(var(--u) * 55); width: calc(var(--u) * 458); height: calc(var(--u) * 48);
   display: flex; align-items: center; padding-inline-start: calc(var(--u) * 21); border-radius: calc(var(--u) * 24); cursor: text; transition: box-shadow .2s; }
@@ -96,13 +95,10 @@
   /* the picture starts at the design's x 580; the portal's places below are counted from x 640 */
   .wl-hero__viz { position: absolute; inset: 0; }
   .wl-hero__card { left: calc(var(--u) * 830); top: calc(var(--u) * 118); transform: scale(.76); }
-  /* the tag hung on the card's right rim (owner, 21 Dec 2026): tag-hang.webp, its loop on the left. The rim (the card picture's
-     x 797.5 of 840, scaled .76 from 830) is at 1436, its glass edge 12 wide; the loop's tip, left of the edge's inner side (1424:
-     6.3% of the picture), is drawn behind the card (.wl-hero__hook, the same picture clipped to that strip), the rest in front,
-     over the glass edge: the loop goes round the rim. Both sway together about that point (6.3% 22%). */
-  .wl-hero__tag, .wl-hero__hook { left: calc(var(--u) * 1405); top: calc(var(--u) * 247); width: calc(var(--u) * 300); transform-origin: 6.3% 22%; }
-  .wl-hero__tag { clip-path: inset(0 0 0 6.3%); }
-  .wl-hero__hook { display: block; position: absolute; z-index: 0; aspect-ratio: 1; background: url(../whitelabel/tag-hang.webp) 0 0 / 100% 100% no-repeat; clip-path: inset(0 93.7% 0 0); pointer-events: none; animation: wlSway 3.8s ease-in-out infinite alternate; }
+  /* the tag hung on the card (owner, 21 Dec 2026): tag-hang.webp, its loop on the left, goes into a hole drilled in the
+     card's right frame (card.webp; the hole's centre is at 1423.6, 295.8 here: the loop's point 40, 190 of 900 in the tag).
+     It sways about that point. */
+  .wl-hero__tag { left: calc(var(--u) * 1410.2); top: calc(var(--u) * 232.5); width: calc(var(--u) * 300); transform-origin: 4.44% 21.1%; }
 }
 @media (max-width: 1099.98px) {
   .wl-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 720px; margin: 0 auto; padding: clamp(28px, 6vw, 56px) 16px 8px; }
