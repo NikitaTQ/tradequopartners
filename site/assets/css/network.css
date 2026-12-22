@@ -17,14 +17,20 @@
 .nh__h1 { margin: 0; padding: 0; font-size: clamp(34px, 4.6vw, 72px); line-height: 1.02; letter-spacing: -.01em; color: #0e0e10; text-wrap: nowrap; max-width: 100%; }   /* max-width: a longer language's line steps down to fit (data-fitw) */
 .nh__red { color: #e7131b; }
 .nh__p { margin: 0; max-width: 460px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; color: #3e3e46; text-wrap: pretty; }
-.nh__cta { align-self: flex-start; display: flex; align-items: center; gap: 18px; height: 64px; box-sizing: border-box; padding: 0 24px 0 8px; border-radius: 20px;
-  background: linear-gradient(180deg, #232327, #0e0e10); box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 22px 40px -18px rgba(14,14,16,.6);
+/* the button: the owner's design (22 Dec 2026), a dark glossy pill, a red three-ball network on its left (it rises over
+   the pill's top) and a red glossy ball with a plus on its right; all drawn in code (the inline svg) */
+.nh__cta { align-self: flex-start; position: relative; display: flex; align-items: center; gap: 16px; height: 64px; box-sizing: border-box; padding: 0; padding-inline: 86px 10px; border-radius: 999px;
+  background: linear-gradient(180deg, #34343a 0%, #17171a 46%, #070708 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 6px rgba(0,0,0,.5), 0 22px 40px -18px rgba(14,14,16,.65);
   color: #fff; font-weight: 700; font-size: 19px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; transition: box-shadow .3s ease; -webkit-tap-highlight-color: transparent; }
-.nh__cta:hover, .nh__cta:focus-visible { color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 26px 48px -16px rgba(231,19,27,.55); }
+.nh__cta:hover, .nh__cta:focus-visible { color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.26), inset 0 -2px 6px rgba(0,0,0,.5), 0 26px 48px -16px rgba(231,19,27,.55); }
 .nh__cta:focus-visible { outline: 2px solid #e7131b; outline-offset: 4px; }
-.nh__plus { flex: none; width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 500; line-height: 1;
-  background: linear-gradient(180deg, #ff3b44, #c40e16); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 14px -4px rgba(231,19,27,.7); }
-.nh__chev { color: rgba(255,255,255,.5); font-size: 22px; line-height: 1; }
+.nh__mol { position: absolute; inset-inline-start: 12px; top: -14px; width: 64px; height: 72px; filter: drop-shadow(0 4px 5px rgba(0,0,0,.45)); transition: transform .35s ease; }
+.nh__mol svg { display: block; width: 100%; height: 100%; }
+.nh__cta:hover .nh__mol { transform: translateY(-2px) rotate(-6deg); }
+.nh__add { flex: none; position: relative; width: 44px; height: 44px; border-radius: 50%; margin-inline-start: 6px;
+  background: radial-gradient(circle at 36% 30%, #ff9d94 0, #f0362c 22%, #a8110d 62%, #3c0403 100%); box-shadow: 0 4px 10px -2px rgba(231,19,27,.6), inset 0 -2px 4px rgba(0,0,0,.35); }
+.nh__add::before, .nh__add::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 2.5px; margin: -1.25px 0 0 -9px; border-radius: 2px; background: #fff; }
+.nh__add::after { transform: rotate(90deg); }
 /* narrower than 820px (the design's narrow layout): the scene above, the words under it */
 @media (max-width: 819px) {
   .nh__copy { justify-content: flex-end; padding-bottom: 40px; }
@@ -32,12 +38,16 @@
 /* phones (owner's wish): the heading, the scene, the button, on one screen; no line */
 @media (max-width: 640px) {
   .nh { --hh: 80px; min-height: 480px; }
-  .nh__copy { justify-content: stretch; padding: 26px 20px 28px; }
+  .nh__copy { justify-content: stretch; padding: 26px 20px 82px; }   /* the button clear of the language button (58 px, 16 px from the bottom) by 8 px */
   .nh__col { height: 100%; max-width: none; justify-content: space-between; gap: 0; }
   .nh__p { display: none; }
   .nh__h1 { font-size: clamp(30px, 10.4vw, 44px); }
   .nh__cta { align-self: stretch; justify-content: center; height: 60px; font-size: 18px; }
-  .nh__chev { margin-left: auto; } .nh__plus { margin-right: auto; }
+  .nh__add { margin-inline-start: auto; } .nh__cta-t { margin-inline-start: auto; }
+  /* narrow phones: a smaller network and ball so every language's words fit between them */
+  .nh__cta { gap: 10px; padding-inline: 72px 8px; font-size: clamp(14px, 4.4vw, 18px); }
+  .nh__mol { inset-inline-start: 10px; top: -12px; width: 54px; height: 61px; }
+  .nh__add { width: 40px; height: 40px; }
 }
 
 /* How a network pays: the heading and the line under it, then the glass of the chain (below) */

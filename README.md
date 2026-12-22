@@ -219,7 +219,7 @@ cd site && python3 -m http.server 8000
 
 Шаблон `network.html`, строки `strings/network/<язык>.json` (`net.*`; слова, которые рисуют сцены, — `net.js.*`, страница кладёт их в `<script id="tq-t">`), стили `network.css` + `partner.css`.
 
-1. **`#start`** — хиро: холст `<logo-zoom>` (`assets/js/logo-zoom.js`, исходник макета — `tools/network/logo-zoom-design.js`), знак `assets/network/logo-mark.webp`.
+1. **`#start`** — хиро: холст `<logo-zoom>` (`assets/js/logo-zoom.js`, исходник макета — `tools/network/logo-zoom-design.js`), знак `assets/network/logo-mark.webp`. Кнопка «Become a partner» по макету владельца (22.12.2026): тёмная глянцевая капсула, слева красная «сеть» из трёх шаров (inline SVG `.nh__mol`, выступает над капсулой), справа красный шар с плюсом (`.nh__add`); стороны логические — в арабском зеркально. На телефоне части меньше, и кнопка поднята над кнопкой языка (отступ снизу 82 px), проверено на 18 языках при 320 px.
 2. **`#why`** — сравнение (общий блок).
 3. **`#pays`** «One network. Every tier pays.» — `<net-chain>` (`assets/js/net-chain.js`), слои `assets/network/chain/*.webp` ← `python3 tools/network/chain_scene.py` (из `tools/network/chain-src/`). Пять сцен; имена и суммы — демонстрационные.
 4. **`#find`** — радар `<net-radar>` (`assets/js/net-radar.js`), слои `assets/network/radar/base.webp`, `sweep.webp`, `hub.webp` и `radar.json` ← `python3 tools/network/radar_scene.py` (из `tools/network/radar-src/design.webp`). Грузится за 600px до блока.
