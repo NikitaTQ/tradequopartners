@@ -130,3 +130,28 @@
   .nm__sub { font-size: 9.5px; letter-spacing: .12em; min-height: 12px; align-self: start; }
   .nm__clk { font-size: 46px; min-height: 40px; }
 }
+
+/* the glass buttons of "Every tier pays" and "Move your network" (owner's designs, 22 Dec 2026; tools/network/cta/cut.py):
+   the design's picture without its words as a three-slice background (its ends kept, the middle stretched to the words,
+   which the page writes in each language). --s: display px per picture px (the pictures are half the design's size). */
+.pn-cta { --s: .4; display: inline-flex; align-items: center; box-sizing: border-box; max-width: 100%; white-space: nowrap; text-decoration: none; color: #0b0b0c;
+  font-family: 'Inter', sans-serif; letter-spacing: -.012em; border: 0 solid transparent; border-image-repeat: stretch; transition: transform .25s ease, filter .25s ease; -webkit-tap-highlight-color: transparent; }
+.pn-cta b { font-weight: 700; }
+.pn-cta__more { font-weight: 400; color: #2b2b2e; }
+/* the dot between the two parts, spaced as in the designs (earn: a grey middle dot, .36em each side; move: a black bullet) */
+.pn-cta__dot { margin: 0 .36em; font-weight: 400; color: #2b2b2e; }
+.pn-cta--move .pn-cta__dot { margin: 0 .46em 0 .42em; font-weight: 700; color: #0b0b0c; }
+.pn-cta:hover { transform: translateY(-2px); filter: drop-shadow(0 10px 14px rgba(231, 19, 27, .16)); color: #0b0b0c; }
+.pn-cta:focus-visible { outline: 2px solid #e7131b; outline-offset: 4px; }
+/* earn: 972x193; ends 166 and 186 (the back pills' round ends and the bead, the ball); the words from 118.5 to 176.5 from
+   the sides, their caps' middle at 56.7% */
+.pn-cta--earn { height: calc(193px * var(--s)); padding: calc(193px * var(--s) * .134) calc(176.5px * var(--s)) 0 calc(118.5px * var(--s)); font-size: calc(42.5px * var(--s));
+  border-image-source: url(../network/cta-earn.webp); border-image-slice: 0 186 0 166 fill; border-image-width: 0 calc(186px * var(--s)) 0 calc(166px * var(--s)); }
+/* move: 952x183; ends 146 (with the grip) and 96; the words from 185 and 100 from the sides, their caps' middle at 49% */
+.pn-cta--move { --s: .36; height: calc(183px * var(--s)); padding: 0 calc(100px * var(--s)) calc(183px * var(--s) * .02) calc(185px * var(--s)); font-size: calc(55px * var(--s));
+  border-image-source: url(../network/cta-move.webp); border-image-slice: 0 96 0 146 fill; border-image-width: 0 calc(96px * var(--s)) 0 calc(146px * var(--s)); }
+[dir="rtl"] .pn-cta--earn { padding-left: calc(176.5px * var(--s)); padding-right: calc(118.5px * var(--s)); border-image-source: url(../network/cta-earn-rtl.webp); border-image-slice: 0 166 0 186 fill; border-image-width: 0 calc(166px * var(--s)) 0 calc(186px * var(--s)); }
+[dir="rtl"] .pn-cta--move { padding-left: calc(100px * var(--s)); padding-right: calc(185px * var(--s)); border-image-source: url(../network/cta-move-rtl.webp); border-image-slice: 0 146 0 96 fill; border-image-width: 0 calc(146px * var(--s)) 0 calc(96px * var(--s)); }
+.pn-cta.is-short .pn-cta__dot, .pn-cta.is-short .pn-cta__more { display: none; }
+.pn-cta-row { display: flex; justify-content: center; margin-top: clamp(16px, 1.6vw, 24px); }   /* close under the chain: the block stays near the site's standard height */
+.nm__top .pn-cta { align-self: flex-start; margin-top: 8px; }

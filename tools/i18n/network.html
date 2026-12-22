@@ -60,6 +60,7 @@
           <p class="tp-sub net-pay__sub">{{net.pay.sub}}</p>
         </div>
         <net-chain class="net-chain" controls data-cb="0.6"></net-chain>
+        <div class="pn-cta-row"><a class="pn-cta pn-cta--earn" href="{{signupHref}}"{{signupNav}}><b>{{net.pay.cta1}}</b><span class="pn-cta__dot" aria-hidden="true">·</span><span class="pn-cta__more">{{net.pay.cta2}}</span></a></div>
       </div>
     </section>
 
@@ -86,6 +87,7 @@
           <span class="nm__k">{{net.move.k}}</span>
           <h2 class="nm__h2 tq-h2"><span>{{net.move.h1}}</span> <span>{{net.move.h2}}</span> <span class="nm__red">{{net.move.h3}}</span></h2>
           <p class="nm__p"><strong>{{net.move.lead1}}</strong> {{net.move.lead2}}</p>
+          <a class="pn-cta pn-cta--move" href="{{signupHref}}"{{signupNav}}><b>{{net.move.cta1}}</b><span class="pn-cta__dot" aria-hidden="true">•</span><span class="pn-cta__more">{{net.move.cta2}}</span></a>
         </div>
         <div class="nm__viz"><net-move variant="tree" hud="external"></net-move></div>
         <div class="nm__clock">
@@ -187,5 +189,23 @@
 <script src="{{root}}assets/js/net-chain.js" defer></script>
 <script src="{{root}}assets/js/net-move.js" defer></script>
 <script src="{{root}}assets/js/net-radar.js" defer></script>
+<script>
+/* the glass buttons (.pn-cta, network.css) scale as a whole (--s) to the room they have; if that would make their words
+   smaller than 13 px, the part after the dot is left out on that screen and the rest is fitted again */
+(function () {
+  var els = document.querySelectorAll('.pn-cta');
+  function fit() {
+    els.forEach(function (a) {
+      a.style.removeProperty('--s'); a.classList.remove('is-short'); a.style.maxWidth = 'none';
+      var base = parseFloat(getComputedStyle(a).getPropertyValue('--s')), par = a.parentElement, ps = getComputedStyle(par);
+      var room = par.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight), k = room / a.scrollWidth;
+      if (parseFloat(getComputedStyle(a).fontSize) * k < 13) { a.classList.add('is-short'); k = room / a.scrollWidth; }
+      if (k < 1) a.style.setProperty('--s', (base * k).toFixed(4));
+      a.style.maxWidth = '';
+    });
+  }
+  fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
 </body>
 </html>
