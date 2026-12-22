@@ -1069,11 +1069,13 @@
       el.style.maxWidth = el.dataset.mw0; el.style.fontSize = el.dataset.fs0;
       if (!el.offsetParent) return;                                     /* hidden, e.g. the hero lead on phones */
       const split = [...el.querySelectorAll('br')].some((b) => getComputedStyle(b).display !== 'none');
-      const base = parseFloat(getComputedStyle(el).fontSize);
+      let base = parseFloat(getComputedStyle(el).fontSize);
+      const z = zoomAt(el);                                             /* a block zoomed to 85% on desktops (site.css) */
+      if (z < 1 && base * z < 13.95) { base = 14 / z; put(el, 'font-size', base.toFixed(2) + 'px'); }   /* the floor of small words (startTextFloor), zoomed blocks only */
       put(el, 'max-width', 'none');
       const room = el.offsetWidth;                                      /* the widest the column lets it be */
       for (const k of [1, .95, .9, .85, .8, .75, .7, .65]) {
-        if (base * k < 15) break;                                       /* never under 15px: more lines instead */
+        if (base * k < 15 || base * k * z < 13.95) break;              /* never under 15px, nor 14px on screen: more lines instead */
         if (k < 1) put(el, 'font-size', (base * k).toFixed(1) + 'px');
         if (!split) {                                                   /* split by hand: the <br> makes the two lines */
           el.style.whiteSpace = 'nowrap'; el.style.width = 'max-content'; put(el, 'max-width', 'none');
@@ -1345,6 +1347,51 @@
     fitDrum();
   }
 
+  /* ---- a floor for small words in the 85% blocks (owner, 22 Dec 2026; site.css zooms every block but the first screens
+   * to 85% on desktops) ------------------------------------------------------------------------------------------------
+   * On screen at least 14px for reading text, 12px for small labels and numbers, 10px for capital tags. Only the words
+   * listed here (pictures of UI, a receipt, phone screens, stars keep their size), only raised, never lowered. The size
+   * on screen is the computed one times every zoom above it; inside a picture the block standard zooms ([data-cb], its
+   * --cbk) the size is written against --cbk, so it holds whatever zoom that picture gets later. */
+  const zoomAt = (e, skip) => { let z = 1; for (let a = e; a; a = a.parentElement) if (a !== skip) z *= parseFloat(getComputedStyle(a).zoom) || 1; return z; };
+  const FLOOR = [
+    [14, '.tq-rv-q, #how p, .tq-launch__btn, .tq-crys__label, #reach .tq-logo > span, '
+      + '.tp-glint__label, .tp-roll__a, .tq-cmp__go-l, .tq-cmp__l, .tq-cmp__o, .tq-cmp__t > span > b, .tp-pill3__label, '
+      + '.tp-dome-btn, .nm__p, .tq-ibx__lead, .inf-trip__p, .inf-trip__rows li > span, .inf-trip__rows li > b, .inf-btn__t, '
+      + '.dm__sub, .dm-row__t, .tp-pds__step > p, .tq-ibcp__step > span + span, .tq-copy__label, .tq-cast__label, .tq-horizon > span, '
+      + '.wl-launch__sub, .wl-tabs > button, .wl-panel .wl-ticks li, .wl-link, .wl-tr > span, '
+      + '.wl-col__p, .wl-int__l, .wl-int__list li, .wl-line li > p, .wl-who2__i p, .wl-demo .wl-ticks li'],
+    [12, '.tq-rv-who > span, .tq-rv-who > b, [data-faq-side] > div:first-child, [data-faq-toggle] > span:first-child, .tp-faq__side > .tp-pill, '
+      + '.tp-faq__list button > span:first-child, .tp-roll__b, .tq-cmp__oh > b, .tq-cmp__oh > span, .tq-cmp__t small, .pf-dr__chip, '
+      + '.tq-ibi__b, .tq-ibi__cur span, .tp-pds__n, .tq-ibcp__step > span:first-child, .tq-ibs__chs li, .wl-tr--head small, .wl-note, '
+      + '.tq-start-live > span, .tq-chrome__label'],   /* not the trips belt (.inf-belt__t, 11.2px): its strap holds no more in the long languages */
+    [10, '.tq-rv-pill, .tq-launch__label, .tq-film__l, .tq-cmp__th > span, .tp-dome__stat > span, .pf-dr__meta, .nm__k, .nm__sub, '
+      + '.tp-pds__chip, .tq-start__label, .dm-row__v .tq-h2, .inf-orbit__bar > button']
+  ];
+  function startTextFloor() {
+    const mq = matchMedia('(min-width: 1100px)');
+    let done = [];
+    const fix = () => {
+      done.forEach((e) => e.style.removeProperty('font-size'));
+      done = [];
+      if (!mq.matches) return;
+      FLOOR.forEach(([min, sel]) => $$(sel).forEach((e) => {
+        if (!e.closest('[data-screen-label]:not([data-hero]):not([data-fullsize])') || done.includes(e)) return;
+        const cb = e.closest('[data-cb]');
+        const z = zoomAt(e, cb);
+        const k = cb ? (parseFloat(cb.style.getPropertyValue('--cbk')) || 1) : 1;
+        if (parseFloat(getComputedStyle(e).fontSize) * z * k >= min - .05) return;
+        const px = (min / z).toFixed(2) + 'px';
+        e.style.setProperty('font-size', cb ? 'calc(' + px + ' / var(--cbk, 1))' : px, 'important');
+        done.push(e);
+      }));
+    };
+    fix();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fix);
+    let t = 0;
+    addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fix, 150); });
+  }
+
   /* ---- the block standard for a heading + picture block (owner's wish, November 2026) --------------------------------
    * From 901px (two-column layouts; tablets and phones keep theirs) such a block is about as tall as the black hole of /ib-tools/ (site.css --cb-h, half the site's gap above
    * and under it included): its picture ([data-cb], the part that scales; the value is how small it may get, so the type
@@ -1426,6 +1473,7 @@
   startProgSwiper();
   startFitWide();
   startNumbersCta();
+  startTextFloor();   /* before the block standard: the words first, then the pictures fitted round them */
   startBlockStd();
   startSteppers();
   startPerkCaptions();
