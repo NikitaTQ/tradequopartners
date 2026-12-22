@@ -190,6 +190,23 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
   [data-screen-label]:not([data-hero]):not([data-fullsize]) .tq-mini { zoom: calc(1 / .85); }
   #signup [data-numbers] { zoom: .85; }   /* the home's numbers sit inside its first screen's section but are a block of their own */
 }
+/* TEST on the English home only (owner, 22 Dec 2026): a floor for small words in the 85% blocks, on screen at least 14px
+   for reading text, 12px for small labels, 10px for capital tags (the sizes below are those divided by .85). The
+   receipt of the calculator, the stars and the avatars' initials are pictures and keep their size. */
+@media (min-width: 1100px) {
+  :root[lang="en"] main:has(> #signup) .tq-rv-q,
+  :root[lang="en"] main:has(> #signup) .tq-launch__btn,
+  :root[lang="en"] main:has(> #signup) #reach .tq-logo > span,
+  :root[lang="en"] main:has(> #signup) .tq-crys__label { font-size: 16.47px; }
+  :root[lang="en"] main:has(> #signup) #how p,
+  :root[lang="en"] main:has(> #signup) #faq [data-faq-side] > p { font-size: 16.47px !important; }   /* set inline in their markup */
+  :root[lang="en"] main:has(> #signup) .tq-rv-who > span { font-size: 14.12px; }
+  :root[lang="en"] main:has(> #signup) #faq [data-faq-side] > div:first-child,
+  :root[lang="en"] main:has(> #signup) #faq [data-faq-toggle] > span:first-child { font-size: 14.12px !important; }
+  :root[lang="en"] main:has(> #signup) .tq-rv-pill,
+  :root[lang="en"] main:has(> #signup) .tq-launch__label { font-size: 11.76px; }
+  :root[lang="en"] main:has(> #signup) .tq-film__l { font-size: calc(11.76px / var(--cbk, 1)); }   /* the film is zoomed again to fit its block (--cbk, landing.js) */
+}
 /* such a block's picture ([data-cb]) is zoomed to fit it by landing.js (startBlockStd), which sets --cbk to the zoom;
    a heading inside the picture (a card holding its own title) and the line under it keep their size */
 [data-cb] h2.tq-h2, [data-cb] .tp-head .tp-sub { zoom: calc(1 / var(--cbk, 1)); }
