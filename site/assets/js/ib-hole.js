@@ -540,7 +540,7 @@
     if (fine) {
       root.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
-        const r = root.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+        const r = root.getBoundingClientRect(), z = root.currentCSSZoom || 1; mx = (e.clientX - r.left) / z; my = (e.clientY - r.top) / z;
         if (!over) { lx = mx; ly = my; } over = true;
         if (lens === null) lensInit();
       });

@@ -225,7 +225,7 @@
       return;
     }
 
-    const rect = r.getBoundingClientRect();
+    const rr = r.getBoundingClientRect(), rz = r.currentCSSZoom || 1, rect = { width: rr.width / rz, height: rr.height / rz };   /* in its own pixels inside a zoomed block (site.css) */
     const g = geo();
     const cx = rect.width * g.planet[0], cy = rect.height * g.planet[1];
     const R = Math.max(...[[0, 0], [rect.width, 0], [0, rect.height * g.reach], [rect.width, rect.height * g.reach]].map(([x, y]) => Math.hypot(x - cx, y - cy))) + 260;   /* to the far corners (and the strip's) */
@@ -471,7 +471,7 @@
     let z;
     if (PHONE.matches) z = Math.min(1, col / 400);
     else if (innerWidth > 900) {
-      const ss = getComputedStyle(sec), d = dm.getBoundingClientRect().height, rest = sec.getBoundingClientRect().height - d;
+      const sz = sec.currentCSSZoom || 1, ss = getComputedStyle(sec), d = dm.getBoundingClientRect().height / sz, rest = sec.getBoundingClientRect().height / sz - d;
       const std = probe.offsetHeight ? (probe.offsetHeight + parseFloat(ss.paddingTop) + parseFloat(ss.paddingBottom) - probe.offsetWidth - rest) / Math.max(1, d) : 1;
       z = Math.max(.55, Math.min(1, col / 1160, (window.innerHeight - 250) / Math.max(1, dm.offsetHeight), Math.max(.6, std)));
     } else z = Math.max(.55, Math.min(1, col / 1160, (window.innerHeight - 250) / Math.max(1, dm.offsetHeight)));

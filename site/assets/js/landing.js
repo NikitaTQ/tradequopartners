@@ -527,7 +527,7 @@
         });
         return;
       }
-      const lr = line.getBoundingClientRect(), W = lr.width;
+      const lr = line.getBoundingClientRect(), W = lr.width, zl = line.currentCSSZoom || 1;   /* a zoomed block (site.css, 85% on desktops) reports its sizes zoomed */
       const k = (now - t0) % CYCLE;
       let w, op = 1;
       if (k < RUN) { const p = k / RUN; w = W * (p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); }
@@ -537,7 +537,7 @@
       /* all layout reads first, then writes — no forced re-layout per dot */
       const rtl = document.documentElement.dir === 'rtl';   /* step 1 sits on the right, the fill grows from there */
       const reached = dots.map((d) => { const dr = d.getBoundingClientRect(); return w >= (rtl ? lr.right - dr.right : dr.left - lr.left); });
-      if (fill) { fill.style.width = w + 'px'; fill.style.opacity = op; }
+      if (fill) { fill.style.width = (w / zl) + 'px'; fill.style.opacity = op; }
       reached.forEach((on, i) => set(i, op > .5 && on));
     };
     /* animate only while the section is on screen; resume the cycle near where it was */
@@ -1370,9 +1370,9 @@
       const cs = getComputedStyle(sec);
       /* the block's height: the standard's, plus whatever more than the site's gap its own padding holds */
       const T = probe.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) - probe.offsetWidth;
-      const H = (k) => { set(el, k); return sec.getBoundingClientRect().height; };
+      const H = (k) => { set(el, k); return sec.offsetHeight; };   /* the block's own pixels: a zoomed block (site.css) is measured against the standard in its own units */
       if (H(1) <= T + 1) return;
-      el.style.width = el.getBoundingClientRect().width + 'px';
+      el.style.width = el.offsetWidth + 'px';
       const min = parseFloat(el.dataset.cb) || 0.5;
       const goal = Math.max(T, H(min) + 1);   /* where it cannot get there, as small as still helps */
       let lo = min, hi = 1;

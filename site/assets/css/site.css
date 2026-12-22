@@ -180,6 +180,16 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
   }
 }
 @media (min-width: 901px) { :root { --cb-h: min(40vw + 240px, 893px); } }
+/* Desktops: every block but the first screen at 85%, as if zoomed (owner, 22 Dec 2026: the White Label size less 15%, one
+   size for all). zoom keeps a block's backgrounds full width and scales everything in it, its words too; the scripts that
+   turn page measures into sizes read them in the block's own pixels (currentCSSZoom / offset sizes). Not zoomed: the
+   first screens ([data-hero]), the home's pinned Infinite Flow scene ([data-fullsize], it fills the window), and the GHL
+   mini forms (.tq-mini, back to their own size so nothing about the form changes). Phones and tablets keep 100%. */
+@media (min-width: 1100px) {
+  [data-screen-label]:not([data-hero]):not([data-fullsize]) { zoom: .85; }
+  [data-screen-label]:not([data-hero]):not([data-fullsize]) .tq-mini { zoom: calc(1 / .85); }
+  #signup [data-numbers] { zoom: .85; }   /* the home's numbers sit inside its first screen's section but are a block of their own */
+}
 /* such a block's picture ([data-cb]) is zoomed to fit it by landing.js (startBlockStd), which sets --cbk to the zoom;
    a heading inside the picture (a card holding its own title) and the line under it keep their size */
 [data-cb] h2.tq-h2, [data-cb] .tp-head .tp-sub { zoom: calc(1 / var(--cbk, 1)); }
