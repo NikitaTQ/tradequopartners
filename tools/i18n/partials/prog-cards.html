@@ -64,7 +64,7 @@
       const els = cards.map((c) => $(sel, c)).filter(Boolean);
       els.forEach((e) => { e.style.minHeight = ''; });
       if (!wide.matches) return;
-      const h = Math.max(...els.map((e) => e.getBoundingClientRect().height));
+      const h = Math.max(...els.map((e) => e.offsetHeight));   /* own pixels: the block is zoomed on desktops (site.css) */
       els.forEach((e) => { e.style.minHeight = h + 'px'; });
     });
     /* the three names in one size: the smallest the fitting left (a long word steps its own name down, data-fitw) */

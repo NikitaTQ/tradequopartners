@@ -173,7 +173,8 @@
   /* how far the 2.1 screens of scroll have passed (0..1) → p: the first half to .30, the second from .30 to 1. The stage
      holds still from where its sticky top puts it (0, or mid-screen on desktops: partner.css) */
   function target() {
-    var r = root.getBoundingClientRect(), track = r.height - stage.offsetHeight, top = parseFloat(getComputedStyle(stage).top) || 0,
+    var z = root.currentCSSZoom || 1,   /* zoomed on desktops (site.css): the page reports zoomed sizes, the stage's own are not */
+      r = root.getBoundingClientRect(), track = r.height - stage.offsetHeight * z, top = (parseFloat(getComputedStyle(stage).top) || 0) * z,
       f = track > 0 ? cl((top - r.top) / track) : 1;
     return f < .5 ? .3 * f / .5 : .3 + .7 * (f - .5) / .5;
   }
