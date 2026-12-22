@@ -297,7 +297,8 @@
 .wl-gbtn--pro:hover { filter: drop-shadow(0 10px 18px rgba(231, 19, 27, .35)); }
 .wl-gbtn:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 .wl-gbtn--lite, .wl-gbtn--pro { width: min(100%, clamp(170px, 15vw, 216px)); }
-.wl-gbtn--stack { width: min(100%, 400px); margin-top: clamp(14px, 1.4vw, 20px); }
+.wl-add__go { display: flex; justify-content: center; margin-top: clamp(26px, 3vw, 42px); }   /* the button at the block's foot (owner, 22 Dec 2026) */
+.wl-gbtn--stack { width: min(100%, 400px); }
 /* the demo buttons (owner's designs, 22 Dec 2026; tools/whitelabel/demobtns.py): the first screen's dark one with a glass tag,
    the launch block's red one with a mortarboard (Academy, Communities), "Plan my launch" with a rocket under the launch
    steps, "Request my demo · 30 min" by the demo form */
@@ -421,9 +422,10 @@
   .wl-launch__in { --u: calc(var(--sp-w) * 1.06 / 1623); margin: calc(var(--tq-half) - var(--u) * 134) auto calc(var(--tq-half) - var(--u) * 108); }
   .wl-launch__h { --h2s: var(--sp-h2); font-size: var(--sp-h2); }
   .wl-launch__sub { font-size: max(var(--sp-p), calc(var(--u) * 24)); }
+  /* the floor fades out on three sides: left, foot and right (owner, 22 Dec 2026: no hard edge where the picture ends) */
   .wl-launch__viz {
-    -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%); -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(180deg, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%); mask-composite: intersect; }
+    -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 86%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(180deg, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 86%, transparent); mask-composite: intersect; }
 }
 @media (min-width: 901px) {
   .wl-pack, .wl-add, .wl-steps { padding: var(--tq-half) 16px; }
