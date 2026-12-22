@@ -76,10 +76,10 @@
 
 @media (min-width: 1100px) {
   /* up to 2200 px the design fills the page; wider, it sits in the middle */
-  .wl-hero__in { --u: calc(min(100cqw, 2200px) / 1834); width: calc(var(--u) * 1834); height: calc(var(--u) * 800); margin: 0 auto; }
-  /* centred (owner, 22 Dec 2026): the words to the tag's far end sit with equal room left and right, and the content
-     midway between the header and the block's foot (it was 10 lower and 43 to the left of that, in design pixels) */
-  .wl-hero__copy { position: absolute; z-index: 1; left: calc(var(--u) * 109); top: calc(var(--u) * 95); width: calc(var(--u) * 660); }
+  .wl-hero__in { --u: calc(min(100cqw, 2200px) / 1834); width: calc(var(--u) * 1834); height: calc(var(--u) * 718); margin: 0 auto; }
+  /* centred (owner, 22 Dec 2026): the words to the tag's far end sit with equal room left and right; then raised by half
+     the room under the header (84 design pixels), the block as much shorter (718), so the room above and below match */
+  .wl-hero__copy { position: absolute; z-index: 1; left: calc(var(--u) * 111); top: calc(var(--u) * 54); width: calc(var(--u) * 660); }
   .wl-hero__h1 { --h2s: calc(var(--u) * 68); font-size: calc(var(--u) * 68); }
   .wl-hero__lead { width: calc(var(--u) * 640); margin-top: calc(var(--u) * 20); font-size: max(15px, calc(var(--u) * 24.5)); line-height: 1.34; }
   .wl-hero__ctas { gap: calc(var(--u) * 20); margin-top: calc(var(--u) * 32); }
@@ -94,12 +94,13 @@
   .wl-nums span { margin-top: calc(var(--u) * 5); font-size: max(12.5px, calc(var(--u) * 17)); }
   /* the picture starts at the design's x 580; the portal's places below are counted from x 640 */
   .wl-hero__viz { position: absolute; inset: 0; }
-  .wl-hero__card { left: calc(var(--u) * 840); top: calc(var(--u) * 75); transform: scale(.76); }
+  .wl-hero__card { left: calc(var(--u) * 842); top: calc(var(--u) * 34); transform: scale(.76); }
   /* the tag hung on the card (owner, 21 Dec 2026): tag-hang.webp, its loop on the left, goes into a hole drilled in the
-     card's right frame (card.webp; the hole's centre is at 1433.6, 252.8 here: the loop's point 40, 190 of 900 in the tag).
+     card's right frame (card.webp; the hole's centre is at 1435.6, 211.8 here: the loop's point 40, 190 of 900 in the tag).
      It sways about that point. */
-  .wl-hero__tag { left: calc(var(--u) * 1420.2); top: calc(var(--u) * 189.5); width: calc(var(--u) * 300); transform-origin: 4.44% 21.1%; }
+  .wl-hero__tag { left: calc(var(--u) * 1422.2); top: calc(var(--u) * 148.5); width: calc(var(--u) * 300); transform-origin: 4.44% 21.1%; }
 }
+@media (min-width: 1100px) and (max-width: 1279.98px) { .wl-hero__in { height: calc(var(--u) * 790); } }   /* the words, at their least size, run longer here */
 @media (max-width: 1099.98px) {
   .wl-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 720px; margin: 0 auto; padding: clamp(28px, 6vw, 56px) 16px 8px; }
   .wl-hero__h1 { --h2s: clamp(30px, 8.6vw, 60px); font-size: clamp(30px, 8.6vw, 60px); }
