@@ -14,14 +14,10 @@
 .wl-hero__h1 { margin: 0; padding-inline-start: 0; color: var(--ink); letter-spacing: .005em; line-height: .93; }
 .wl-hero__lead { margin: 0; color: #333; text-wrap: pretty; }
 .wl-hero__ctas { display: flex; flex-wrap: wrap; }
-.wl-cta, .wl-ghost { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.wl-cta { gap: .6em; color: #fff; background: linear-gradient(180deg, #f2353b 0%, #dd1219 52%, #b80b12 100%);
-  box-shadow: 0 14px 24px -14px rgba(190, 10, 16, .75), inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -2px 0 rgba(110, 0, 4, .35); transition: filter .2s, transform .2s; }
-.wl-cta svg { width: 1em; height: 1em; }
-.wl-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.wl-ghost { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .wl-ghost { color: var(--ink); background: #fff; border: 2px solid var(--ink); transition: background .2s, color .2s; }
 .wl-ghost:hover { background: var(--ink); color: #fff; }
-.wl-cta:focus-visible, .wl-ghost:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.wl-ghost:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 .wl-nums { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1.5px solid #dadada; }
 .wl-nums li { display: flex; flex-direction: column; min-width: 0; }
 .wl-nums li + li { border-inline-start: 1.5px solid #d2d2d2; }
@@ -85,8 +81,10 @@
   .wl-hero__h1 { --h2s: calc(var(--u) * 68); font-size: calc(var(--u) * 68); }
   .wl-hero__lead { width: calc(var(--u) * 640); margin-top: calc(var(--u) * 20); font-size: max(15px, calc(var(--u) * 24.5)); line-height: 1.34; }
   .wl-hero__ctas { gap: calc(var(--u) * 20); margin-top: calc(var(--u) * 32); }
-  .wl-cta, .wl-ghost { height: calc(var(--u) * 56); padding: 0 calc(var(--u) * 35); font-size: max(14px, calc(var(--u) * 22)); }
-  .wl-ghost { height: calc(var(--u) * 54); margin-top: calc(var(--u) * 1); padding: 0 calc(var(--u) * 34); font-size: max(13px, calc(var(--u) * 19.5)); }
+  .wl-ghost { height: calc(var(--u) * 54); margin-top: calc(var(--u) * 1); padding: 0 calc(var(--u) * 26); font-size: max(13px, calc(var(--u) * 18.5)); }
+  .wl-hero .wl-hero__ctas { flex-wrap: nowrap; align-items: center; }
+  .wl-hero .wl-hero__ctas .wl-gbtn--hero { flex: 0 1 auto; min-width: 0; width: calc(var(--u) * 322); }   /* beside "See what you can launch" on one line; gives way first where it is tight */
+  .wl-hero .wl-ghost { flex: none; }   /* beside "See what you can launch" on one line */
   .wl-nums { width: calc(var(--u) * 616); margin-top: calc(var(--u) * 37); padding-top: calc(var(--u) * 28); grid-template-columns: 203fr 239fr 174fr; }
   .wl-nums li { min-height: calc(var(--u) * 74); }
   .wl-nums li + li { padding-inline-start: calc(var(--u) * 30); }
@@ -105,7 +103,7 @@
   .wl-hero__h1 { --h2s: clamp(30px, 8.6vw, 60px); font-size: clamp(30px, 8.6vw, 60px); }
   .wl-hero__lead { font-size: clamp(16px, 2.6vw, 19px); line-height: 1.5; }
   .wl-hero__ctas { gap: 12px; margin-top: 4px; }
-  .wl-cta, .wl-ghost { height: 54px; padding: 0 26px; font-size: 16px; }
+  .wl-ghost { height: 54px; padding: 0 26px; font-size: 16px; }
   .wl-nums { width: 100%; margin-top: 10px; padding-top: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .wl-nums li + li { padding-inline-start: clamp(12px, 3vw, 28px); }
   .wl-nums li:not(:last-child) { padding-inline-end: 8px; }
@@ -219,6 +217,7 @@
   .wl-ticks li::before { top: calc(var(--u) * 2); width: calc(var(--u) * 34); height: calc(var(--u) * 34); }
   .wl-note { margin-top: calc(var(--u) * 20); font-size: max(14px, calc(var(--u) * 20)); }
   .wl-link { gap: calc(var(--u) * 14); margin-top: calc(var(--u) * 46); font-size: max(15px, calc(var(--u) * 24)); }
+  .wl-gbtn--cap { margin-top: calc(var(--u) * 40); }
   /* the floor under the slab is a little grey: its left edge and foot fade into the page */
   .wl-launch__viz { position: absolute; inset: 0 0 0 calc(var(--u) * 760); background: url(../whitelabel/launch.webp) 0 0 / 100% 100% no-repeat;
     -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%); -webkit-mask-composite: source-in;
@@ -243,6 +242,7 @@
   .wl-ticks li::before { top: 0; width: 24px; height: 24px; }
   .wl-note { margin-top: 14px; font-size: 14px; }
   .wl-link { gap: 10px; margin-top: 20px; font-size: 16px; }
+  .wl-gbtn--cap { margin-top: 18px; }
   /* the slab: the design's x 890..1570, y 140..790 across the page (up to 720 px) */
   .wl-launch__viz { --u: calc(min(100cqw, 720px) / 680); width: calc(var(--u) * 680); height: calc(var(--u) * 650); margin: 8px auto 0;
     background: url(../whitelabel/launch.webp) calc(var(--u) * -130) calc(var(--u) * -140) / calc(var(--u) * 991) calc(var(--u) * 898) no-repeat;
@@ -295,6 +295,16 @@
 .wl-gbtn:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 .wl-gbtn--lite, .wl-gbtn--pro { width: min(100%, clamp(170px, 15vw, 216px)); }
 .wl-gbtn--stack { width: min(100%, 400px); margin-top: clamp(14px, 1.4vw, 20px); }
+/* the demo buttons (owner's designs, 22 Dec 2026; tools/whitelabel/demobtns.py): the first screen's dark one with a glass tag,
+   the launch block's red one with a mortarboard (Academy, Communities), "Plan my launch" with a rocket under the launch
+   steps, "Request my demo · 30 min" by the demo form */
+.wl-hero .wl-gbtn--hero { width: min(100%, 300px); align-self: center; }
+.wl-gbtn--cap { width: min(100%, 330px); }
+.wl-steps__go { display: flex; justify-content: center; margin-top: clamp(26px, 3vw, 42px); }
+.wl-gbtn--plan { width: min(100%, 340px); }
+.wl-gbtn--d30 { width: min(100%, 360px); margin-top: 4px; }
+.wl-gbtn--hero:hover, .wl-gbtn--plan:hover { filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .22)); }
+.wl-gbtn--cap:hover, .wl-gbtn--d30:hover { filter: drop-shadow(0 10px 18px rgba(231, 19, 27, .3)); }
 
 /* ---- 4. what the brand runs on: the owner's design (21 Dec 2026). The heading and its line side by side over a rule,
    four columns (an illustration from the design, then the text, a thin line between the texts), the services
@@ -460,8 +470,8 @@
 /* the same glass tag beside the demo form (owner, 21 Dec 2026), swaying about its loop like the one in the first screen */
 .wl-demo__tag { display: block; width: min(86%, 340px); height: auto; margin: -6px 0 -40px -10px; pointer-events: none; user-select: none; transform-origin: 84% 26%; animation: wlSway 3.8s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .wl-demo__tag { animation: none; } }
-/* one column: smaller, to the right of "Pricing on request.", so the form does not move far down */
-@media (max-width: 899.98px) { .wl-demo__tag { width: min(54%, 240px); margin: -62px -6px -30px auto; } }
+/* one column: smaller, at the right under the demo button, so the form does not move far down */
+@media (max-width: 899.98px) { .wl-demo__tag { width: min(54%, 240px); margin: -8px -6px -30px auto; } }   /* under the demo button, clear of it */
 
 /* soft hand-overs between the blocks: the grey of Lite or Pro and the warm white of the steps fade into the page's
    white at their top and foot (no hard edge where one block ends and the next begins) */
