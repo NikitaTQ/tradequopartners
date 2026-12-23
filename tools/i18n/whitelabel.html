@@ -127,35 +127,50 @@
       </div>
     </section>
 
-    <!-- 3. Lite or Pro, the owner's design (21 Dec 2026): a chrome heading, the white table for the component and Lite
-         columns and a raised dark card for Pro (both drawn by whitelabel.css), a button under each -->
+    <!-- 3. Lite or Pro: the chrome heading, then two plan cards (owner, 23 Dec 2026: the table looked like Excel): Lite on
+         white, Pro raised on dark with a red glow; the rows where they differ, aligned across both cards; what both have
+         in one strip under them; a glass button at each card's foot -->
     <section id="packages" class="wl-pack" data-screen-label="White Label · Lite or Pro">
       <div class="wl-pack__in">
         <div class="wl-pack__head">
           <h2 class="wl-pack__h tq-h2" aria-label="{{@wl.pack.title}}"><span>{{wl.pack.lite}}</span> <small>{{wl.pack.or}}</small> <span>{{wl.pack.pro}}</span><i>?</i></h2>
           <p class="wl-pack__sub">{{wl.pack.sub}}</p>
         </div>
-        <div class="wl-table" role="table" aria-label="{{@wl.pack.title}}">
-          <div class="wl-tr wl-tr--head" role="row">
-            <span role="columnheader">{{wl.pack.col}}</span>
-            <span role="columnheader"><b>{{wl.pack.lite}}</b><small>{{wl.pack.lited}}</small></span>
-            <span role="columnheader" class="wl-pro"><b>{{wl.pack.pro}}</b><small>{{wl.pack.prod}}</small></span>
-          </div>
-          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r1}}</span><span role="cell">{{wl.pack.r1l}}</span><span role="cell" class="wl-pro">{{wl.pack.r1p}}</span></div>
-          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r2}}</span><span role="cell">{{wl.pack.r2l}}</span><span role="cell" class="wl-pro">{{wl.pack.r2p}}</span></div>
-          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r3}}</span><span role="cell">{{wl.pack.r3l}}</span><span role="cell" class="wl-pro">{{wl.pack.r3p}}</span></div>
-          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r4}}</span><span role="cell">{{wl.pack.r4l}}</span><span role="cell" class="wl-pro">{{wl.pack.r4p}}</span></div>
-          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r5}}</span><span role="cell">{{wl.pack.r5l}}</span><span role="cell" class="wl-pro">{{wl.pack.r5p}}</span></div>
-          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r6}}</span><span role="cell">{{wl.pack.r6l}}</span><span role="cell" class="wl-pro">{{wl.pack.r6p}}</span></div>
-          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r7}}</span><span role="cell">{{wl.pack.r7l}}</span><span role="cell" class="wl-pro">{{wl.pack.r7p}}</span></div>
-          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r8}}</span><span role="cell">{{wl.pack.r8l}}</span><span role="cell" class="wl-pro">{{wl.pack.r8p}}</span></div>
-          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r9}}</span><span role="cell">{{wl.pack.r9l}}</span><span role="cell" class="wl-pro">{{wl.pack.r9p}}</span></div>
-          <div class="wl-tr" role="row"><span role="rowheader">{{wl.pack.r10}}</span><span role="cell">{{wl.pack.r10l}}</span><span role="cell" class="wl-pro">{{wl.pack.r10p}}</span></div>
-          <div class="wl-tr wl-tr--foot" role="row">
-            <span role="cell"></span>
-            <span role="cell"><a class="wl-gbtn wl-gbtn--lite" href="#demo"><img src="{{root}}assets/whitelabel/btn-lite.webp" srcset="{{root}}assets/whitelabel/btn-lite-1x.webp 1x, {{root}}assets/whitelabel/btn-lite.webp 2x" width="488" height="150" alt="" loading="lazy" decoding="async"><span class="wl-gbtn__t">{{wl.pack.go1}}</span></a></span>
-            <span role="cell" class="wl-pro"><a class="wl-gbtn wl-gbtn--pro" href="#demo"><img src="{{root}}assets/whitelabel/btn-pro.webp" srcset="{{root}}assets/whitelabel/btn-pro-1x.webp 1x, {{root}}assets/whitelabel/btn-pro.webp 2x" width="488" height="150" alt="" loading="lazy" decoding="async"><span class="wl-gbtn__t">{{wl.pack.go2}}</span></a></span>
-          </div>
+        <div class="wl-plans">
+          <article class="wl-plan wl-plan--lite">
+            <header class="wl-plan__head"><h3 class="wl-plan__n">{{wl.pack.lite}}</h3><p class="wl-plan__d">{{wl.pack.lited}}</p></header>
+            <ul class="wl-plan__list" role="list">
+              <li class="is-ok"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r1}}</span><b class="wl-plan__v">{{wl.pack.r1l}}</b></li>
+              <li class="is-ok"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r2}}</span><b class="wl-plan__v">{{wl.pack.r2l}}</b></li>
+              <li class="is-mid"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r3}}</span><b class="wl-plan__v">{{wl.pack.r3l}}</b></li>
+              <li class="is-mid"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r4}}</span><b class="wl-plan__v">{{wl.pack.r4l}}</b></li>
+              <li class="is-ok"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r5}}</span><b class="wl-plan__v">{{wl.pack.r5l}}</b></li>
+              <li class="is-no"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r9}}</span><b class="wl-plan__v">{{wl.pack.no}}</b></li>
+              <li class="is-no"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r10}}</span><b class="wl-plan__v">{{wl.pack.no}}</b></li>
+            </ul>
+            <div class="wl-plan__go"><a class="wl-gbtn wl-gbtn--lite" href="#demo"><img src="{{root}}assets/whitelabel/btn-lite.webp" srcset="{{root}}assets/whitelabel/btn-lite-1x.webp 1x, {{root}}assets/whitelabel/btn-lite.webp 2x" width="488" height="150" alt="" loading="lazy" decoding="async"><span class="wl-gbtn__t">{{wl.pack.go1}}</span></a></div>
+          </article>
+          <article class="wl-plan wl-plan--pro">
+            <header class="wl-plan__head"><h3 class="wl-plan__n">{{wl.pack.pro}}</h3><p class="wl-plan__d">{{wl.pack.prod}}</p></header>
+            <ul class="wl-plan__list" role="list">
+              <li class="is-ok"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r1}}</span><b class="wl-plan__v">{{wl.pack.r1p}}</b></li>
+              <li class="is-ok"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r2}}</span><b class="wl-plan__v">{{wl.pack.r2p}}</b></li>
+              <li class="is-ok"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r3}}</span><b class="wl-plan__v">{{wl.pack.r3p}}</b></li>
+              <li class="is-ok"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r4}}</span><b class="wl-plan__v">{{wl.pack.r4p}}</b></li>
+              <li class="is-ok"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r5}}</span><b class="wl-plan__v">{{wl.pack.r5p}}</b></li>
+              <li class="is-ok"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r9}}</span><b class="wl-plan__v">{{wl.pack.r9p}}</b></li>
+              <li class="is-ok"><i class="wl-ic" aria-hidden="true"></i><span class="wl-plan__k">{{wl.pack.r10}}</span><b class="wl-plan__v">{{wl.pack.r10p}}</b></li>
+            </ul>
+            <div class="wl-plan__go"><a class="wl-gbtn wl-gbtn--pro" href="#demo"><img src="{{root}}assets/whitelabel/btn-pro.webp" srcset="{{root}}assets/whitelabel/btn-pro-1x.webp 1x, {{root}}assets/whitelabel/btn-pro.webp 2x" width="488" height="150" alt="" loading="lazy" decoding="async"><span class="wl-gbtn__t">{{wl.pack.go2}}</span></a></div>
+          </article>
+        </div>
+        <div class="wl-both">
+          <span class="wl-both__t">{{wl.pack.both}}</span>
+          <ul class="wl-both__list" role="list">
+            <li><i class="wl-ic" aria-hidden="true"></i><span class="wl-both__k">{{wl.pack.r6}}</span><b class="wl-both__v">{{wl.pack.r6l}}</b></li>
+            <li><i class="wl-ic" aria-hidden="true"></i><span class="wl-both__k">{{wl.pack.r7}}</span><b class="wl-both__v">{{wl.pack.r7l}}</b></li>
+            <li><i class="wl-ic" aria-hidden="true"></i><span class="wl-both__k">{{wl.pack.r8}}</span><b class="wl-both__v">{{wl.pack.r8l}}</b></li>
+          </ul>
         </div>
       </div>
     </section>

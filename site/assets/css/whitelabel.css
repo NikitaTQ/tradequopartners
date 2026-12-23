@@ -238,9 +238,9 @@
   .wl-tabs button svg { display: none; }
 }
 
-/* ---- 3. Lite or Pro: the owner's design (21 Dec 2026). A light grey stage; the heading in chrome (LITE or PRO, the
-   question mark red); the component and Lite columns on a white card, Pro on a raised dark card with a red glow
-   (.wl-table::before / ::after behind the cells: the white card 63.25% wide, the design's 797 of 1262 px). ---- */
+/* ---- 3. Lite or Pro (23 Dec 2026, was a table): a light grey stage; the heading in chrome (LITE or PRO, the question
+   mark red); two plan cards whose rows share one grid (subgrid), so each row sits level across both; Lite white, Pro
+   raised on dark with a red glow (its ::before reaches past the card); what both have in a strip under them. ---- */
 .wl-pack { padding: clamp(56px, 7vw, 96px) 16px clamp(64px, 8vw, 110px); background: radial-gradient(70% 60% at 50% 35%, #f6f6f8 0%, #ececef 70%, #e6e6e9 100%); }
 .wl-pack__in { max-width: 1262px; margin: 0 auto; }
 .wl-pack__head { text-align: center; }
@@ -249,27 +249,53 @@
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .22)); }
 .wl-pack__h small { font-size: .44em; vertical-align: .32em; margin: 0 .08em; }
 .wl-pack__h i { font-style: normal; color: var(--red); filter: drop-shadow(0 3px 4px rgba(190, 10, 16, .35)); }
+.wl-plans { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(9, auto); column-gap: clamp(18px, 2.4vw, 30px);
+  max-width: 1000px; margin: clamp(30px, 3.4vw, 46px) auto 0; }
+.wl-plan { position: relative; isolation: isolate; display: grid; grid-row: span 9; grid-template-rows: subgrid; row-gap: 0;
+  padding: clamp(22px, 2.4vw, 30px) clamp(20px, 2.6vw, 34px) clamp(24px, 2.6vw, 32px); border-radius: 24px; color: #111113; }
+.wl-plan--lite { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 26px 50px -30px rgba(20, 20, 24, .38); }
+.wl-plan--pro { color: #f4f4f6; }
+.wl-plan--pro::before { content: ''; position: absolute; z-index: -1; inset: -14px 0 -18px; border-radius: 28px;
+  background: radial-gradient(70% 150px at 50% 0%, rgba(231, 19, 27, .55), rgba(231, 19, 27, 0) 100%), linear-gradient(180deg, #1b1b1e 0%, #0b0b0c 42%, #050506 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .2), inset 0 2px 0 rgba(255, 140, 140, .35), 0 34px 56px -26px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .5); }
+.wl-plan__head { padding-bottom: clamp(14px, 1.4vw, 18px); }
+.wl-plan__n { margin: 0; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-size: clamp(28px, 3vw, 40px); font-weight: 800; line-height: 1;
+  letter-spacing: .06em; text-transform: uppercase; }
+.wl-plan--pro .wl-plan__n { color: #fff; text-shadow: 0 0 22px rgba(231, 19, 27, .45); }
+.wl-plan__d { margin: 8px 0 0; font-size: 14px; line-height: 1.35; color: #5c5c61; }
+.wl-plan--pro .wl-plan__d { color: #d6d6dc; }
+.wl-plan__list { display: contents; }
+.wl-plan__list li { display: grid; grid-template-columns: 24px 1fr; column-gap: 14px; align-content: center; padding: 11px 0;
+  border-top: 1px solid #ececef; list-style: none; }
+.wl-plan--pro .wl-plan__list li { border-top-color: rgba(255, 255, 255, .09); }
+.wl-plan__list .wl-ic { grid-row: span 2; align-self: center; }
+.wl-plan__k { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #8a8a90; }
+.wl-plan--pro .wl-plan__k { color: #a5a5ad; }
+.wl-plan__v { margin-top: 2px; font-size: 17px; font-weight: 700; line-height: 1.3; }
+.wl-plan--lite .is-mid .wl-plan__v { color: #55555a; font-weight: 600; }
+.wl-plan--lite .is-no .wl-plan__v { color: #a2a2a8; font-weight: 500; }
+.wl-plan__go { display: flex; justify-content: center; align-items: flex-end; padding-top: clamp(18px, 2vw, 26px); border-top: 1px solid #ececef; }
+.wl-plan--pro .wl-plan__go { border-top-color: rgba(255, 255, 255, .09); }
+/* the marks: a check in a circle (grey on Lite, red and glowing on Pro); "shared" a ring with a dot; "not included" a dash */
+.wl-ic { position: relative; width: 24px; height: 24px; border-radius: 50%; background: #ececef; }
+.wl-ic::after { content: ''; position: absolute; left: 9px; top: 5px; width: 5px; height: 10px; border: solid #2b2b2e; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.wl-plan--pro .wl-ic { background: rgba(231, 19, 27, .2); box-shadow: 0 0 14px rgba(231, 19, 27, .45), inset 0 0 0 1px rgba(255, 90, 95, .45); }
+.wl-plan--pro .wl-ic::after { border-color: #ff4d53; }
+.wl-plan--lite .is-mid .wl-ic { background: none; box-shadow: inset 0 0 0 2px #cfcfd4; }
+.wl-plan--lite .is-mid .wl-ic::after { left: 9px; top: 9px; width: 6px; height: 6px; border: 0; border-radius: 50%; background: #9c9ca2; transform: none; }
+.wl-plan--lite .is-no .wl-ic { background: none; box-shadow: inset 0 0 0 1.5px #dcdce0; }
+.wl-plan--lite .is-no .wl-ic::after { left: 7px; top: 11px; width: 10px; height: 2px; border: 0; border-radius: 2px; background: #b4b4ba; transform: none; }
+/* in both plans: one line of chips under the cards */
+.wl-both { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 14px; max-width: 1100px; margin: clamp(34px, 3.4vw, 46px) auto 0; }
+.wl-both__t { width: 100%; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #6a6a6f; }
+.wl-both__list { display: contents; }
+.wl-both__list li { display: flex; align-items: center; gap: 10px; padding: 9px 18px 9px 10px; border-radius: 999px; list-style: none;
+  background: rgba(255, 255, 255, .85); box-shadow: inset 0 0 0 1px #e3e3e7, 0 10px 22px -16px rgba(0, 0, 0, .35); }
+.wl-both .wl-ic { width: 20px; height: 20px; flex: none; background: rgba(231, 19, 27, .12); }
+.wl-both .wl-ic::after { left: 7px; top: 3.5px; width: 4.5px; height: 9px; border-color: var(--red); }
+.wl-both__k { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #8a8a90; }
+.wl-both__v { font-size: 15px; font-weight: 700; color: #111113; }
 .wl-pack__sub { max-width: 800px; margin: clamp(14px, 1.6vw, 22px) auto 0; font-size: clamp(16px, 1.9vw, 27px); line-height: 1.42; color: #3a3a3d; text-wrap: balance; }
-.wl-table { position: relative; isolation: isolate; margin-top: clamp(28px, 3vw, 40px); padding: 0; }
-.wl-table::before { content: ''; position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; width: calc(63.25% + 24px); border-radius: 20px; background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 24px 50px -30px rgba(20, 20, 24, .35); }
-.wl-table::after { content: ''; position: absolute; z-index: -1; left: 63.25%; right: 0; top: -12px; bottom: -16px; border-radius: 26px;
-  background: radial-gradient(60% 110px at 50% 0%, rgba(231, 19, 27, .55), rgba(231, 19, 27, 0) 100%), linear-gradient(180deg, #1a1a1d 0%, #0a0a0b 40%, #050506 100%);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .22), inset 0 2px 0 rgba(255, 140, 140, .35), 0 30px 50px -24px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .5); }
-.wl-tr { display: grid; grid-template-columns: 369fr 428fr 463fr; }
-.wl-tr > span { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; padding: 11px clamp(16px, 2.5vw, 34px); border-bottom: 1px solid #e2e2e4;
-  font-size: clamp(15px, 1.5vw, 21px); line-height: 1.25; color: #111; }
-.wl-tr > span + span { border-inline-start: 1px solid #e2e2e4; }
-.wl-tr > span[role="rowheader"] { font-weight: 700; color: #0b0b0c; }
-.wl-tr > .wl-pro { border-inline-start: 0; border-bottom-color: rgba(255, 255, 255, .13); color: #f4f4f6; padding-inline: clamp(16px, 3vw, 42px) clamp(16px, 2.5vw, 34px); }
-.wl-tr--head > span { padding-top: clamp(20px, 2.1vw, 30px); padding-bottom: clamp(14px, 1.4vw, 18px); }
-.wl-tr--head > span:first-child { padding-top: clamp(26px, 2.8vw, 40px); font-size: clamp(14px, 1.4vw, 20px); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #0b0b0c; }
-.wl-tr--head b { font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-size: clamp(26px, 2.8vw, 40px); line-height: 1; letter-spacing: .06em; text-transform: uppercase; color: #0b0b0c; }
-.wl-tr--head small { font-size: clamp(13px, 1.35vw, 19px); color: #2a2a2c; font-weight: 500; }
-.wl-tr--head > .wl-pro b { color: #fff; }
-.wl-tr--head > .wl-pro small { color: #e8e8ec; }
-.wl-tr--foot > span { padding-top: clamp(22px, 2.2vw, 30px); padding-bottom: clamp(36px, 3.6vw, 52px); border-bottom: 0; align-items: center; }
-.wl-tr--foot > .wl-pro { padding-bottom: clamp(30px, 3vw, 44px); }
 /* the glass buttons (owner's designs, 22 Dec 2026; tools/whitelabel/buttons.py): pictures with their words in them
    (the page is English only), a link round each, its name from the picture's alt */
 .wl-gbtn { display: inline-block; line-height: 0; border-radius: 999px; transition: transform .25s ease, filter .25s ease; -webkit-tap-highlight-color: transparent; }
@@ -380,20 +406,14 @@
   .wl-cols { grid-template-columns: 1fr; row-gap: 22px; }
   .wl-cols .wl-col .wl-col__txt { border: 0; padding: 0 4px; }
   .wl-col__img { width: 66%; margin: 0 auto; }
-  /* the table: Lite and Pro side by side, the component's name over each pair (on the white card's width) */
-  .wl-table::before { width: 100%; }
-  .wl-table::after { left: 50%; top: -8px; bottom: -8px; border-radius: 20px; }
-  .wl-tr { grid-template-columns: 1fr 1fr; }
-  .wl-tr > span { padding: 9px 12px; font-size: 14px; }
-  .wl-tr > span[role="rowheader"] { grid-column: 1 / -1; padding: 12px 12px 2px; border-bottom: 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6a6a6e; }
-  .wl-tr > span[role="rowheader"] + span { border-inline-start: 0; }
-  .wl-tr > .wl-pro { padding-inline: 14px 12px; }
-  .wl-tr--head > span:first-child, .wl-tr--foot > span:first-child { display: none; }
-  .wl-tr--head > span { padding-top: 18px; }
-  .wl-tr--head > span + span { border-inline-start: 0; }
-  .wl-tr--head b { font-size: 24px; }
-  .wl-tr--head small { font-size: 12px; }
-  .wl-tr--foot > span { padding: 16px 8px 22px; }
+  /* Lite or Pro: the cards one under the other, each its own grid */
+  .wl-plans { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 30px; }
+  .wl-plan { grid-row: auto; display: block; padding: 22px 20px 24px; }
+  .wl-plan--pro::before { inset: -8px 0; }
+  .wl-plan__list { display: block; margin: 0; padding: 0; }
+  .wl-plan__v { font-size: 16px; }
+  .wl-plan__list li { padding: 9px 0; }
+  .wl-both__list li { padding: 8px 14px 8px 9px; }
 }
 @media (prefers-reduced-motion: reduce) { .wl-panel.is-on { animation: none; } .wl-scr, .wl-scr.is-on { transition: none; } }
 
@@ -415,18 +435,10 @@
 @media (min-width: 901px) {
   .wl-pack, .wl-add, .wl-steps { padding: var(--tq-half) 16px; }
   .wl-pack__in, .wl-add__in, .wl-steps__in { max-width: calc(var(--sp-w) * 1.06); }
-  /* Lite or Pro: the table's rows closer, so the whole block stands about --cb-h tall */
+  /* Lite or Pro: the heading and the cards' rows a little closer */
   .wl-pack__h { font-size: clamp(42px, 3.9vw, 56px); }
   .wl-pack__sub { max-width: 640px; margin-top: 12px; font-size: max(16px, calc(var(--sp-p) * 1.15)); line-height: 1.45; }
-  .wl-table { margin-top: 28px; }
-  .wl-tr > span { padding-top: 5px; padding-bottom: 5px; padding-inline: clamp(16px, 2vw, 28px); font-size: var(--sp-p); line-height: 1.3; }
-  .wl-tr > .wl-pro { padding-inline: clamp(18px, 2.4vw, 32px) clamp(16px, 2vw, 28px); }
-  .wl-tr--head > span { padding-top: 20px; padding-bottom: 12px; }
-  .wl-tr--head > span:first-child { padding-top: 24px; font-size: 13px; }
-  .wl-tr--head b { font-size: 28px; }
-  .wl-tr--head small { font-size: 13px; }
-  .wl-tr--foot > span { padding-top: 18px; padding-bottom: 26px; }
-  .wl-tr--foot > .wl-pro { padding-bottom: 22px; }
+  .wl-plan__list li { padding: 8px 0; }
   /* everything your brand runs on */
   .wl-add__h { --h2s: var(--sp-h2); font-size: var(--sp-h2); }
   .wl-add__sub { font-size: max(16px, calc(var(--sp-p) * 1.1)); }
