@@ -44,28 +44,19 @@
           </ul>
         </div>
         <div class="wl-hero__viz">
-          <picture><source media="(min-width: 1100px)" srcset="{{root}}assets/whitelabel/tag-hang.webp"><img class="wl-hero__tag" src="{{root}}assets/whitelabel/tag.webp" width="900" height="900" alt="{{@wl.hero.tagalt}}" decoding="async"></picture>
-          <div class="wl-hero__card">
-            <div class="wl-hero__art">
-              <label class="wl-brand">
-                <svg class="wl-brand__pen" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.2 4.8l4 4M4 20l1-4.6L15.6 4.8a1.9 1.9 0 0 1 2.7 0l.9.9a1.9 1.9 0 0 1 0 2.7L8.6 19 4 20z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-                <span class="wl-brand__l">{{wl.hero.brand}}</span>
-                <input class="wl-brand__in" type="text" maxlength="16" value="{{@wl.hero.def}}" data-wl-input spellcheck="false" autocomplete="off">
-              </label>
-              <div class="wl-dev" aria-hidden="true">
-                <div class="wl-dev__bar"><span class="wl-logo" data-wl-ini>Y</span><b data-wl-brand>{{wl.hero.def}}</b><i>{{wl.hero.portal}}</i></div>
-                <p class="wl-dev__hi">{{wl.hero.welcome}} <b data-wl-brand>{{wl.hero.def}}</b></p>
-                <ol class="wl-dev__steps">
-                  <li class="is-done">{{wl.hero.s1}}</li>
-                  <li class="is-done">{{wl.hero.s2}}</li>
-                  <li class="is-next">{{wl.hero.s3}}</li>
-                </ol>
-                <div class="wl-dev__tiles">
-                  <span><i class="wl-ico wl-ico--cap"></i><b data-wl-brand>{{wl.hero.def}}</b>&nbsp;{{wl.hero.tile1}}</span>
-                  <span><i class="wl-ico wl-ico--chat"></i><b data-wl-brand>{{wl.hero.def}}</b>&nbsp;{{wl.hero.tile2}}</span>
-                </div>
-              </div>
-            </div>
+          <div class="wl-hero__pill">
+            <label class="wl-brand">
+              <svg class="wl-brand__pen" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.2 4.8l4 4M4 20l1-4.6L15.6 4.8a1.9 1.9 0 0 1 2.7 0l.9.9a1.9 1.9 0 0 1 0 2.7L8.6 19 4 20z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              <span class="wl-brand__l">{{wl.hero.brand}}</span>
+              <input class="wl-brand__in" type="text" maxlength="16" value="{{@wl.hero.def}}" data-wl-input spellcheck="false" autocomplete="off">
+            </label>
+          </div>
+          <div class="wl-shelf">
+            <img class="wl-shelf__img" src="{{root}}assets/whitelabel/shelf.webp" width="1207" height="1303" alt="{{@wl.hero.shelfalt}}" decoding="async" fetchpriority="high">
+            <b class="wl-shelf__sign" data-wl-brand data-wl-fit="53" aria-hidden="true">{{wl.hero.def}}</b>
+            <span class="wl-shelf__by wl-shelf__by--1" data-wl-brand data-wl-fit="15.6" aria-hidden="true">{{wl.hero.def}}</span>
+            <span class="wl-shelf__by wl-shelf__by--2" data-wl-brand data-wl-fit="12.6" aria-hidden="true">{{wl.hero.def}}</span>
+            <span class="wl-shelf__by wl-shelf__by--3" data-wl-brand data-wl-fit="19.4" aria-hidden="true">{{wl.hero.def}}</span>
           </div>
         </div>
       </div>
@@ -298,7 +289,8 @@
 (function(){var inp=document.querySelector('[data-wl-input]'),def=inp?inp.defaultValue:'';
 var put=function(){var v=(inp.value||'').trim()||def;document.querySelectorAll('[data-wl-brand]').forEach(function(e){e.textContent=v;});
 document.querySelectorAll('[data-wl-ini]').forEach(function(e){e.textContent=v.charAt(0).toUpperCase();});};
-if(inp){inp.addEventListener('input',put);put();}
+var fit=function(){document.querySelectorAll('[data-wl-fit]').forEach(function(e){e.style.fontSize='';var box=e.parentElement.clientWidth;if(!box)return;var max=parseFloat(e.getAttribute('data-wl-fit'))/100*box,w=e.scrollWidth;if(w>max)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*max/w).toFixed(2)+'px';});};
+if(inp){inp.addEventListener('input',function(){put();fit();});put();}fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 var tabs=[].slice.call(document.querySelectorAll('.wl-tabs [role="tab"]'));
 var pick=function(t,focus){tabs.forEach(function(b){var on=b===t;b.classList.toggle('is-on',on);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
 var id=b.getAttribute('aria-controls'),p=document.getElementById(id);if(p){p.hidden=!on;p.classList.toggle('is-on',on);}

@@ -29,17 +29,26 @@
 .wl-nums b.wl-red { color: var(--red); }
 .wl-nums span { color: #333; line-height: 1.22; }
 .wl-hero__viz { position: relative; }
-/* the card and the pill (card.webp: the design's x 900..1740, y 20..820 cut out of the art, ribbons gone) with the live
-   portal on it; the portal's places stay counted from the design's x 640, y 0 */
-.wl-hero__card { position: absolute; z-index: 1; width: calc(var(--u) * 840); height: calc(var(--u) * 800); background: url(../whitelabel/card.webp) 0 0 / 100% 100% no-repeat; transform-origin: 0 0; }
-.wl-hero__art { position: absolute; left: calc(var(--u) * -260); top: calc(var(--u) * -20); height: calc(var(--u) * 858); width: calc(var(--u) * 1194); }
-/* the glass tag (tag.webp, the owner's, its teal made red, the EnterTrade logo as it is) behind the card */
-.wl-hero__tag { position: absolute; z-index: 2; display: block; height: auto; pointer-events: none; user-select: none; }
-/* a hang tag on the product: it sways a little about its loop (the picture's x 84%, y 26%) */
+/* the brand shelf (owner's design, 23 Dec 2026; tools/whitelabel/shelf.py: shelf.webp, its four "Fantastic" taken out):
+   the brand typed in the field over it is written on the sign on its red rod (3D black letters, tilted with the rod)
+   and after "by" on its three plates; places in % of the picture, sizes in its width (cqw); a name too long for its
+   place gets smaller ([data-wl-fit], the script at the foot) */
+.wl-shelf { position: relative; container-type: inline-size; }
+.wl-shelf__img { display: block; width: 100%; height: auto; }
+.wl-shelf__sign { position: absolute; left: 42.87%; top: calc(14.43% - .864em); transform: translateX(-50%) rotate(-3.26deg); transform-origin: 50% 86%;
+  font: 800 10.03cqw/1 'Inter', sans-serif; letter-spacing: -.02em; white-space: nowrap; color: transparent;
+  background: linear-gradient(180deg, #5d5e64 0%, #232428 36%, #09090a 60%, #2a2b2f 100%); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 1px 0 #2e2e32) drop-shadow(0 2px 0 #1e1e21) drop-shadow(0 3px 0 #141416) drop-shadow(0 7px 7px rgba(0, 0, 0, .28)); }
+.wl-shelf__by { position: absolute; left: 23.86%; font: 700 2.39cqw/1 'Inter', sans-serif; letter-spacing: -.005em; white-space: nowrap; color: #f0383e; }
+.wl-shelf__by--1 { top: calc(34.46% - .864em); }
+.wl-shelf__by--2 { top: calc(57.64% - .864em); color: #c8232a; }   /* the light plate */
+.wl-shelf__by--3 { top: calc(80.12% - .864em); }
+/* a hang tag (the demo block's): it sways a little about its loop */
 @keyframes wlSway { from { transform: rotate(-2.2deg); } to { transform: rotate(1.6deg); } }
-.wl-hero__tag { transform-origin: 84% 26%; animation: wlSway 3.8s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .wl-hero__tag { animation: none; } }
-.wl-hero__viz picture { display: contents; }
+/* the field over the shelf: a light glass pill of its own (it was drawn in the old card's picture), at the size it had there */
+.wl-hero__pill { display: flex; justify-content: center; }
+.wl-hero__pill .wl-brand { position: relative; left: auto; top: auto; zoom: .76; background: linear-gradient(180deg, #fff, #f1f1f3);
+  border: 1.5px solid #dcdde1; box-shadow: 0 12px 26px -16px rgba(0, 0, 0, .4), inset 0 1px 0 #fff; }
 /* the pill: the brand typed here goes everywhere ([data-wl-input], the script at the foot) */
 .wl-brand { position: absolute; left: calc(var(--u) * 409); top: calc(var(--u) * 55); width: calc(var(--u) * 458); height: calc(var(--u) * 48);
   display: flex; align-items: center; padding-inline-start: calc(var(--u) * 21); border-radius: calc(var(--u) * 24); cursor: text; transition: box-shadow .2s; }
@@ -49,41 +58,13 @@
 .wl-brand__in { flex: 1; min-width: 0; height: calc(var(--u) * 32); margin-inline-start: calc(var(--u) * 30); padding: 0 calc(var(--u) * 12) 0 calc(var(--u) * 26);
   border: 0; border-inline-start: 1.5px solid #cecfd1; border-radius: 0; background: none; outline: none; color: var(--ink); caret-color: var(--ink);
   font: 700 max(16px, calc(var(--u) * 26.5))/1 'Inter', sans-serif; letter-spacing: -.01em; }
-/* the client portal inside the card (the card's inside: x 970..1673, y 164..712 of the design) */
-.wl-dev { position: absolute; left: calc(var(--u) * 330); top: calc(var(--u) * 164); width: calc(var(--u) * 703); height: calc(var(--u) * 548); color: #111; }
-.wl-dev__bar { position: absolute; inset: 0 0 auto; height: calc(var(--u) * 94); display: flex; align-items: center; padding: 0 calc(var(--u) * 46) 0 calc(var(--u) * 48);
-  border-bottom: 1px solid rgba(0, 0, 0, .11); box-shadow: 0 1px 0 rgba(255, 255, 255, .8); }
-.wl-dev__bar .wl-logo { width: calc(var(--u) * 57); height: calc(var(--u) * 57); border-radius: calc(var(--u) * 13); font-size: calc(var(--u) * 34);
-  background: linear-gradient(180deg, #f3373d 0%, #d6121a 60%, #b70b12 100%); box-shadow: 0 calc(var(--u) * 7) calc(var(--u) * 12) calc(var(--u) * -5) rgba(170, 8, 14, .55), inset 0 1px 0 rgba(255, 255, 255, .4); }
-.wl-dev__bar b { margin-inline-start: calc(var(--u) * 25); max-width: calc(var(--u) * 330); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(var(--u) * 29.4); font-weight: 700; letter-spacing: -.01em; }
-.wl-dev__bar i { margin-inline-start: auto; font-style: normal; font-size: calc(var(--u) * 22); color: #2b2b2b; white-space: nowrap; }
-.wl-dev__hi { position: absolute; left: calc(var(--u) * 50); top: calc(var(--u) * 119); width: calc(var(--u) * 610); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-size: calc(var(--u) * 41.5); font-weight: 700; line-height: 1; letter-spacing: -.015em; }
-.wl-dev__steps { position: absolute; left: calc(var(--u) * 38); top: calc(var(--u) * 197); width: calc(var(--u) * 637); display: flex; flex-direction: column; gap: calc(var(--u) * 13); margin: 0; padding: 0; list-style: none; }
-.wl-dev__steps li, .wl-dev__tiles span { background: linear-gradient(180deg, rgba(255, 255, 255, .86), rgba(246, 246, 248, .74));
-  box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 16) calc(var(--u) * -10) rgba(0, 0, 0, .22), inset 0 1px 0 #fff; }
-.wl-dev__steps li { display: flex; align-items: center; gap: calc(var(--u) * 23); height: calc(var(--u) * 58); padding-inline-start: calc(var(--u) * 26); border-radius: calc(var(--u) * 29);
-  font-size: calc(var(--u) * 22); font-weight: 600; white-space: nowrap; }
-.wl-dev__steps li::before { content: ''; flex: none; width: calc(var(--u) * 36); height: calc(var(--u) * 36); border-radius: 50%;
-  background: #fafafa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.8 8.4l2.7 2.7 5.7-6' fill='none' stroke='%23111' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 50% no-repeat; box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 5) rgba(0, 0, 0, .16), inset 0 1px 0 #fff; }
-.wl-dev__steps .is-next { font-weight: 700; font-size: calc(var(--u) * 23.4); background: linear-gradient(90deg, #ffece9 0%, #ffd9d6 100%);
-  box-shadow: inset 0 0 0 calc(var(--u) * 1.6) #e01a20, 0 calc(var(--u) * 10) calc(var(--u) * 20) calc(var(--u) * -12) rgba(231, 19, 27, .55); }
-.wl-dev__steps .is-next::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h9.5M8.6 4.2 12.4 8l-3.8 3.8' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 52% no-repeat, linear-gradient(180deg, #f2353b, #c40c13); box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 7) rgba(180, 10, 16, .4); }
-.wl-dev__tiles { position: absolute; left: calc(var(--u) * 38); top: calc(var(--u) * 425); width: calc(var(--u) * 637); display: grid; grid-template-columns: 308fr 311fr; gap: calc(var(--u) * 18); }
-.wl-dev__tiles span { display: block; height: calc(var(--u) * 76); padding-inline: calc(var(--u) * 22) calc(var(--u) * 5); border-radius: calc(var(--u) * 18); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-size: calc(var(--u) * 20.2); line-height: calc(var(--u) * 76); color: #222; }
-.wl-dev__tiles b { font-weight: 700; color: #111; }
-.wl-ico { display: inline-block; width: calc(var(--u) * 42); height: calc(var(--u) * 42); margin-inline-end: calc(var(--u) * 19); vertical-align: middle; border-radius: calc(var(--u) * 11);
-  background: #f3f3f4 center / 58% no-repeat; box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0, 0, 0, .08); }
-.wl-ico--cap { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9.5l10-5 10 5-10 5z'/%3E%3Cpath d='M6 11.5v4.5c3 2.2 9 2.2 12 0v-4.5'/%3E%3C/svg%3E"); }
-.wl-ico--chat { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 5h15v10.5H9.5L4.5 19.5z'/%3E%3C/svg%3E"); }
 
 @media (min-width: 1100px) {
   /* up to 2200 px the design fills the page; wider, it sits in the middle */
-  .wl-hero__in { --u: calc(min(100cqw, 2200px) / 1834); width: calc(var(--u) * 1834); height: calc(var(--u) * 718); margin: 0 auto; }
+  .wl-hero__in { --u: calc(min(100cqw, 2200px) / 1834); width: calc(var(--u) * 1834); height: calc(var(--u) * 872); margin: 0 auto; }
   /* centred (owner, 22 Dec 2026): the words to the tag's far end sit with equal room left and right; then raised by half
      the room under the header (84 design pixels), the block as much shorter (718), so the room above and below match */
-  .wl-hero__copy { position: absolute; z-index: 2; left: calc(var(--u) * 111); top: calc(var(--u) * 54); width: calc(var(--u) * 660); }   /* over the card's clear left edge, which reaches under the buttons */
+  .wl-hero__copy { position: absolute; z-index: 2; left: calc(var(--u) * 150); top: calc(var(--u) * 145); width: calc(var(--u) * 660); }   /* level with the middle of the right side */
   .wl-hero__h1 { --h2s: calc(var(--u) * 68); font-size: calc(var(--u) * 68); }
   .wl-hero__lead { width: calc(var(--u) * 640); margin-top: calc(var(--u) * 20); font-size: max(15px, calc(var(--u) * 24.5)); line-height: 1.34; }
   .wl-hero__ctas { gap: calc(var(--u) * 20); margin-top: calc(var(--u) * 32); }
@@ -93,15 +74,12 @@
   .wl-nums li + li { padding-inline-start: calc(var(--u) * 30); }
   .wl-nums b { font-size: calc(var(--u) * 39); line-height: .9; }
   .wl-nums span { margin-top: calc(var(--u) * 5); font-size: max(12.5px, calc(var(--u) * 17)); }
-  /* the picture starts at the design's x 580; the portal's places below are counted from x 640 */
-  .wl-hero__viz { position: absolute; inset: 0; }
-  .wl-hero__card { left: calc(var(--u) * 842); top: calc(var(--u) * 34); transform: scale(.76); }
-  /* the tag hung on the card (owner, 21 Dec 2026): tag-hang.webp, its loop on the left, goes into a hole drilled in the
-     card's right frame (card.webp; the hole's centre is at 1435.6, 211.8 here: the loop's point 40, 190 of 900 in the tag).
-     It sways about that point. */
-  .wl-hero__tag { left: calc(var(--u) * 1422.2); top: calc(var(--u) * 148.5); width: calc(var(--u) * 300); transform-origin: 4.44% 21.1%; }
+  /* the right side (owner, 23 Dec 2026): the field over the shelf, its right edge as far from the page's as the words' left
+     edge (150), from the words' top line (54) down to 788 (the field 36.5 + 18 + the shelf 680); the block 84 under it */
+  .wl-hero__viz { position: absolute; z-index: 1; left: calc(var(--u) * 1054); top: calc(var(--u) * 54); width: calc(var(--u) * 630);
+    display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 18); }
+  .wl-shelf { width: 100%; }
 }
-@media (min-width: 1100px) and (max-width: 1279.98px) { .wl-hero__in { height: calc(var(--u) * 790); } }   /* the words, at their least size, run longer here */
 @media (max-width: 1099.98px) {
   .wl-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 720px; margin: 0 auto; padding: clamp(28px, 6vw, 56px) 16px 8px; }
   .wl-hero__h1 { --h2s: clamp(30px, 8.6vw, 60px); font-size: clamp(30px, 8.6vw, 60px); }
@@ -112,11 +90,11 @@
   .wl-nums li:not(:last-child) { padding-inline-end: 8px; }
   .wl-nums b { font-size: clamp(22px, 5.4vw, 34px); }
   .wl-nums span { margin-top: 6px; font-size: clamp(12px, 2vw, 15px); }
-  /* the card across the page (its rim, x 938..1710 of the design, up to 660 px), the tag under it, a little behind its shadow */
-  .wl-hero__viz { --u: calc(min(100cqw - 8px, 660px) / 772); width: calc(var(--u) * 772); margin: 6px auto 0; padding-top: calc(var(--u) * 790); }
-  .wl-hero__card { left: calc(var(--u) * -34); top: 0; }
+  /* under the words: the field, then the shelf (up to 520 px) */
+  .wl-hero__viz { --u: min(.9px, calc((100cqw - 40px) / 400)); display: flex; flex-direction: column; align-items: center; gap: 14px;
+    max-width: 560px; margin: 8px auto 0; padding: 0 16px 28px; }
+  .wl-shelf { width: min(100%, 520px); }
   .wl-brand__in { padding: 0 calc(var(--u) * 4) 0 calc(var(--u) * 14); }
-  .wl-hero__tag { position: relative; z-index: 0; width: min(62%, 340px); margin: -17% 6% -12% auto; }   /* hung from under the card: its loop behind the card's lower edge */
 }
 @media (max-width: 640px) {
   /* phones: one under the other at one scale, the demo the row's width; the see button's picture starts with a clear
