@@ -1360,12 +1360,12 @@
       + '.tp-dome-btn, .nm__p, .tq-ibx__lead, .inf-trip__p, .inf-trip__rows li > span, .inf-trip__rows li > b, .inf-btn__t, '
       + '.dm__sub, .dm-row__t, .tp-pds__step > p, .tq-ibcp__step > span + span, .tq-copy__label, .tq-cast__label, .tq-horizon > span, '
       + '.wl-launch__sub, .wl-tabs > button, .wl-panel .wl-ticks li, .wl-link, .wl-plan__v, .wl-plan__d, .wl-both__v, '
-      + '.wl-col__p, .wl-int__l, .wl-int__list li, .wl-line li > p, .wl-who2__i p, .wl-demo .wl-ticks li'],
+      + '.wl-acc__p p, .wl-int__l, .wl-int__list li, .wl-line li > p, .wl-who2__i p, .wl-demo .wl-ticks li'],
     [12, '.tq-rv-who > span, .tq-rv-who > b, [data-faq-side] > div:first-child, [data-faq-toggle] > span:first-child, .tp-faq__side > .tp-pill, '
       + '.tp-faq__list button > span:first-child, .tp-roll__b, .tq-cmp__oh > b, .tq-cmp__oh > span, .tq-cmp__t small, .pf-dr__chip, '
       + '.tq-ibi__b, .tq-ibi__cur span, .tp-pds__n, .tq-ibcp__step > span:first-child, .tq-ibs__chs li, .wl-plan__k, .wl-both__k, .wl-both__t, .wl-note, '
       + '.tq-start-live > span, .tq-chrome__label'],   /* not the trips belt (.inf-belt__t, 11.2px): its strap holds no more in the long languages */
-    [10, '.tq-rv-pill, .tq-launch__label, .tq-film__l, .tq-cmp__th > span, .tp-dome__stat > span, .pf-dr__meta, .nm__k, .nm__sub, '
+    [10, '.wl-acc__k, .tq-rv-pill, .tq-launch__label, .tq-film__l, .tq-cmp__th > span, .tp-dome__stat > span, .pf-dr__meta, .nm__k, .nm__sub, '
       + '.tp-pds__chip, .tq-start__label, .dm-row__v .tq-h2, .inf-orbit__bar > button']
   ];
   function startTextFloor() {
