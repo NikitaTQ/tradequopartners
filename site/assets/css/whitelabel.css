@@ -61,7 +61,7 @@
 
 @media (min-width: 1100px) {
   /* up to 2200 px the design fills the page; wider, it sits in the middle */
-  .wl-hero__in { --u: calc(min(100cqw, 2200px) / 1834); width: calc(var(--u) * 1834); height: calc(var(--u) * 872); margin: 0 auto; }
+  .wl-hero__in { --u: calc(min(100cqw, 2200px) / 1834); width: calc(var(--u) * 1834); height: calc(var(--u) * 832); margin: 0 auto; }   /* 23 Dec 2026: 40 less, the shelf raised by as much */
   /* centred (owner, 22 Dec 2026): the words to the tag's far end sit with equal room left and right; then raised by half
      the room under the header (84 design pixels), the block as much shorter (718), so the room above and below match */
   .wl-hero__copy { position: absolute; z-index: 2; left: calc(var(--u) * 150); top: calc(var(--u) * 145); width: calc(var(--u) * 660); }   /* level with the middle of the right side */
@@ -76,7 +76,7 @@
   .wl-nums span { margin-top: calc(var(--u) * 5); font-size: max(12.5px, calc(var(--u) * 17)); }
   /* the right side (owner, 23 Dec 2026): the field over the shelf, its right edge as far from the page's as the words' left
      edge (150), from the words' top line (54) down to 788 (the field 36.5 + 18 + the shelf 680); the block 84 under it */
-  .wl-hero__viz { position: absolute; z-index: 1; left: calc(var(--u) * 1054); top: calc(var(--u) * 54); width: calc(var(--u) * 630);
+  .wl-hero__viz { position: absolute; z-index: 1; left: calc(var(--u) * 1054); top: calc(var(--u) * 14); width: calc(var(--u) * 630);
     display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 18); }
   .wl-shelf { width: 100%; }
 }
