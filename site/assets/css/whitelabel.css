@@ -338,10 +338,20 @@
 .wl-col__k { font-size: clamp(12px, 1.05vw, 15px); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
 .wl-col__t { margin: 0; font-size: clamp(20px, 1.85vw, 26px); font-weight: 800; line-height: 1.15; color: #0b0b0c; }
 .wl-col__p { margin: 2px 0 0; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.42; color: #1f1f21; }
-.wl-int { display: flex; align-items: center; gap: clamp(20px, 3.4vw, 56px); margin-top: clamp(28px, 2.8vw, 40px); padding-top: clamp(20px, 2vw, 28px); border-top: 1px solid #dcdcde; }
-.wl-int__l { flex: none; padding-inline-end: clamp(20px, 3.4vw, 56px); border-inline-end: 1px solid #cfcfd2; font-size: clamp(14px, 1.3vw, 18px); line-height: 2.4; color: #4a4a4d; }
-.wl-int__list { display: flex; flex-wrap: wrap; gap: 6px clamp(22px, 3.4vw, 52px); margin: 0; padding: 0; list-style: none; }
-.wl-int__list li { font-size: clamp(15px, 1.4vw, 19px); font-weight: 700; color: #0b0b0c; }
+/* connected out of the box, the owner's design (23 Dec 2026): a grey line, a red bead, the words spaced wide, a bead, a
+   line; under them the six services, each mark (cut from the design, int-*.webp) and its name, spread across the row.
+   Sizes in the design's pixels (--k: the row is its 1669 px) */
+.wl-int { --k: calc(100cqw / 1669); container-type: inline-size; margin-top: clamp(30px, 3vw, 44px); }
+.wl-int__head { display: flex; align-items: center; gap: calc(var(--k) * 17); }
+.wl-int__head::before, .wl-int__head::after { content: ''; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(190, 190, 195, .2), #c2c2c7 22%); }
+.wl-int__head::after { background: linear-gradient(270deg, rgba(190, 190, 195, .2), #c2c2c7 22%); }
+.wl-ball { flex: none; width: max(9px, calc(var(--k) * 20)); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ffc0b6 0%, #f2392f 24%, #c8130f 56%, #6e0707 100%); box-shadow: 0 1px 2px rgba(110, 0, 0, .35); }
+.wl-int__l { margin: 0 calc(var(--k) * 20 - .3em) 0 calc(var(--k) * 20); font-size: max(12px, calc(var(--k) * 29)); font-weight: 600; line-height: 1;
+  letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; color: #58585c; }
+.wl-int__list { display: flex; justify-content: space-between; align-items: center; margin: calc(var(--k) * 58) 0 0; padding: 0; list-style: none; }
+.wl-int__list li { display: flex; align-items: center; gap: calc(var(--k) * 15); font: 800 calc(var(--k) * 34.4)/1 'Inter', sans-serif; letter-spacing: -.03em; color: #0b0b0c; }
+.wl-int__list img { display: block; width: calc(var(--k) * var(--w)); height: auto; }
 
 /* ---- 5. the launch: the owner's design (21 Dec 2026). The heading on one line; five glass badges on a hairline (the
    last one red glass), each step's title and line centred under it; who does what on one glass panel. ---- */
@@ -386,8 +396,7 @@
 }
 @media (max-width: 899.98px) {
   .wl-add__head { grid-template-columns: 1fr; gap: 14px; }
-  .wl-int { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .wl-int__l { padding: 0; border: 0; line-height: 1.4; }
+  .wl-int__l { font-size: 12px; letter-spacing: .18em; margin: 0 calc(6px - .18em) 0 6px; }
   /* the steps one under another: the badge on the left, the hairline down through the badges */
   .wl-line { grid-template-columns: 1fr; gap: 22px; --bd: 58px; }
   .wl-line::before { left: calc(var(--bd) / 2 - 1px); right: auto; top: calc(var(--bd) / 2); bottom: calc(var(--bd) / 2); width: 2px; height: auto; margin: 0; }
@@ -402,7 +411,12 @@
 @media (max-width: 899.98px) {
   .wl-demo__in { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 900px) {
+  .wl-int { --k: .5px; }
+  .wl-int__list { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; row-gap: 18px; margin-top: 24px; }
+}
 @media (max-width: 640px) {
+  .wl-int__list { grid-template-columns: repeat(2, auto); }   /* phones: two across */
   .wl-cols { grid-template-columns: 1fr; row-gap: 22px; }
   .wl-cols .wl-col .wl-col__txt { border: 0; padding: 0 4px; }
   .wl-col__img { width: 66%; margin: 0 auto; }
@@ -448,8 +462,7 @@
   .wl-col__t { font-size: 20px; }
   .wl-col__p { font-size: var(--sp-p); }
   .wl-col__txt { padding-inline: 22px; gap: 6px; }
-  .wl-int { margin-top: 26px; padding-top: 18px; }
-  .wl-int__l, .wl-int__list li { font-size: var(--sp-p); }
+  .wl-int { margin-top: 30px; }
   /* the launch steps */
   .wl-steps__h { font-size: clamp(24px, 2.3vw, 34px); }
   .wl-line { --bd: 64px; margin-top: 44px; }
