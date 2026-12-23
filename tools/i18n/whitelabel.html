@@ -47,8 +47,7 @@
           <div class="wl-hero__pill">
             <label class="wl-brand">
               <svg class="wl-brand__pen" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15.2 4.8l4 4M4 20l1-4.6L15.6 4.8a1.9 1.9 0 0 1 2.7 0l.9.9a1.9 1.9 0 0 1 0 2.7L8.6 19 4 20z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-              <span class="wl-brand__l">{{wl.hero.brand}}</span>
-              <input class="wl-brand__in" type="text" maxlength="16" value="{{@wl.hero.def}}" data-wl-input spellcheck="false" autocomplete="off">
+              <input class="wl-brand__in" type="text" maxlength="16" value="" placeholder="{{@wl.hero.brand}}" aria-label="{{@wl.hero.brand}}" data-def="{{@wl.hero.def}}" data-wl-input spellcheck="false" autocomplete="off">
             </label>
           </div>
           <div class="wl-shelf">
@@ -286,7 +285,7 @@
 </div>
 
 <script>/* the partner's own name in the pictures (typed in the first screen's box), and the three tabs of "What do you want to launch?" */
-(function(){var inp=document.querySelector('[data-wl-input]'),def=inp?inp.defaultValue:'';
+(function(){var inp=document.querySelector('[data-wl-input]'),def=inp?inp.getAttribute('data-def'):'';
 var put=function(){var v=(inp.value||'').trim()||def;document.querySelectorAll('[data-wl-brand]').forEach(function(e){e.textContent=v;});
 document.querySelectorAll('[data-wl-ini]').forEach(function(e){e.textContent=v.charAt(0).toUpperCase();});};
 var fit=function(){document.querySelectorAll('[data-wl-fit]').forEach(function(e){e.style.fontSize='';var box=e.parentElement.clientWidth;if(!box)return;var max=parseFloat(e.getAttribute('data-wl-fit'))/100*box,w=e.scrollWidth;if(w>max)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*max/w).toFixed(2)+'px';});};
