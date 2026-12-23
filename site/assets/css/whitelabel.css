@@ -16,12 +16,12 @@
 .wl-hero__ctas { display: flex; flex-wrap: wrap; }
 /* the first screen's pair (owner's design, 23 Dec 2026; tools/whitelabel/pairbtn.py): the dark "Request a demo" ends in a
    point that sits in the notch of the light "See what you can launch" (down to the launch block), the gap between them a
-   little wider than in the design (about 60 design px for 36). Sized in % of their row (the pair is 1988 design px wide:
-   873 + 1334 less an overlap of 219), bottoms aligned; the demo button lies on top and takes clicks only on its own shape
+   little wider than in the design (about 60 design px for 36), their lengths swapped (owner: the demo the long one).
+   Sized in % of their row (the pair is 1988 design px wide: 1185 + 1022 less an overlap of 219), bottoms aligned; the demo button lies on top and takes clicks only on its own shape
    (clip-path), so the see button's clear corner under its point does not steal them */
 .wl-hero .wl-hero__ctas { flex-wrap: nowrap; align-items: flex-end; gap: 0; width: min(100%, 688px); }
-.wl-hero .wl-gbtn--hero { position: relative; z-index: 1; flex: none; width: 43.9%; clip-path: polygon(0 0, 86% 0, 86% 10%, 100% 53%, 86% 97%, 86% 100%, 0 100%); }
-.wl-hero .wl-gbtn--see { flex: none; width: 67.1%; margin-left: -11%; }
+.wl-hero .wl-gbtn--hero { position: relative; z-index: 1; flex: none; width: 59.6%; clip-path: polygon(0 0, 89.3% 0, 89.3% 10%, 100% 53%, 89.3% 97%, 89.3% 100%, 0 100%); }
+.wl-hero .wl-gbtn--see { flex: none; width: 51.4%; margin-left: -11%; }
 .wl-nums { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1.5px solid #dadada; }
 .wl-nums li { display: flex; flex-direction: column; min-width: 0; }
 .wl-nums li + li { border-inline-start: 1.5px solid #d2d2d2; }
@@ -83,11 +83,11 @@
   .wl-hero__in { --u: calc(min(100cqw, 2200px) / 1834); width: calc(var(--u) * 1834); height: calc(var(--u) * 718); margin: 0 auto; }
   /* centred (owner, 22 Dec 2026): the words to the tag's far end sit with equal room left and right; then raised by half
      the room under the header (84 design pixels), the block as much shorter (718), so the room above and below match */
-  .wl-hero__copy { position: absolute; z-index: 1; left: calc(var(--u) * 111); top: calc(var(--u) * 54); width: calc(var(--u) * 660); }
+  .wl-hero__copy { position: absolute; z-index: 2; left: calc(var(--u) * 111); top: calc(var(--u) * 54); width: calc(var(--u) * 660); }   /* over the card's clear left edge, which reaches under the buttons */
   .wl-hero__h1 { --h2s: calc(var(--u) * 68); font-size: calc(var(--u) * 68); }
   .wl-hero__lead { width: calc(var(--u) * 640); margin-top: calc(var(--u) * 20); font-size: max(15px, calc(var(--u) * 24.5)); line-height: 1.34; }
   .wl-hero__ctas { gap: calc(var(--u) * 20); margin-top: calc(var(--u) * 32); }
-  .wl-hero .wl-hero__ctas { width: calc(var(--u) * 650); }   /* the pair, as wide as the words above it */
+  .wl-hero .wl-hero__ctas { width: calc(var(--u) * 700); }   /* the pair a little wider than the words above it (the short one's words stay legible); clear of the card (from 873) */
   .wl-nums { width: calc(var(--u) * 616); margin-top: calc(var(--u) * 37); padding-top: calc(var(--u) * 28); grid-template-columns: 203fr 239fr 174fr; }
   .wl-nums li { min-height: calc(var(--u) * 74); }
   .wl-nums li + li { padding-inline-start: calc(var(--u) * 30); }
@@ -119,11 +119,11 @@
   .wl-hero__tag { position: relative; z-index: 0; width: min(62%, 340px); margin: -17% 6% -12% auto; }   /* hung from under the card: its loop behind the card's lower edge */
 }
 @media (max-width: 640px) {
-  /* phones: one under the other, the words of both the same size; the see button's picture starts with a clear strip
-     (11.2% of it, where the demo's point sat), so it is drawn that much wider and set that much left: its glass spans the row */
+  /* phones: one under the other at one scale, the demo the row's width; the see button's picture starts with a clear
+     strip (where the demo's point sat), set that far left so its glass starts where the demo's does */
   .wl-hero .wl-hero__ctas { flex-direction: column; align-items: flex-start; width: 100%; }
-  .wl-hero .wl-gbtn--hero { width: 73.7%; }
-  .wl-hero .wl-gbtn--see { width: 112.6%; margin: 10px 0 0 -12.6%; }
+  .wl-hero .wl-gbtn--hero { width: 100%; }
+  .wl-hero .wl-gbtn--see { width: 86.2%; margin: 10px 0 0 -12.6%; }
 }
 .wl-logo { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(180deg, #ff3e45, #b30b12); color: #fff; font: 800 16px/1 'Inter', sans-serif; }
 
