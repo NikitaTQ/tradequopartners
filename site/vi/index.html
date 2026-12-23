@@ -75,7 +75,11 @@ if(window.ResizeObserver)new ResizeObserver(f).observe(r);else addEventListener(
    Events: cta_click (a button or link to the request form: its words, where on the page, where it goes),
    language_switch, generate_lead (the CRM's form sent: a message from its frame that says so; every message from it is
    kept in window.tqGhlMessages, to find the right one by a test). Scrolls, outbound links and the like: GA4's own
-   enhanced measurement. */
+   enhanced measurement.
+   Meta pixel Lead (owner's ad team, 23 Dec 2026): the same moment as generate_lead (a CRM form sent; its frame is another
+   site, so a submit listener on this page never hears it), once a form a page; and, as the team's snippet asked, any
+   <form> of this page's own sent. The pixel itself (fbq, with its PageView) comes from the GTM container after load:
+   until it is there the Lead waits for it, up to 10 s. */
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
 gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
@@ -88,12 +92,14 @@ var h=a.getAttribute('href')||'',c=(a.className&&a.className.baseVal!==undefined
 if(a.hasAttribute('hreflang')){gtag('event','language_switch',{language:a.getAttribute('hreflang')});return;}
 if(/#signup\b/.test(h)||/(^|\s|-|_)(cta|gbtn|glint|ncta|dock)/.test(c)||a.hasAttribute('data-fan-cta')){
 gtag('event','cta_click',{cta_text:((a.innerText||a.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim()).slice(0,100),cta_location:where(a),link_url:h.slice(0,200)});}},true);
+var lead=function(){if(window.fbq){fbq('track','Lead');return;}var n=0,t=setInterval(function(){if(window.fbq){clearInterval(t);fbq('track','Lead');}else if(++n>=40)clearInterval(t);},250);};
+document.addEventListener('submit',function(e){if(e.target&&e.target.tagName==='FORM')lead();},true);
 var sent={};window.tqGhlMessages=[];
 addEventListener('message',function(e){if(!/(leadconnectorhq|msgsndr|gohighlevel)\.com$/.test((e.origin||'').replace(/^https?:\/\//,'').split(':')[0]))return;
 var t='';try{t=typeof e.data==='string'?e.data:JSON.stringify(e.data);}catch(x){}t=String(t).slice(0,300);if(window.tqGhlMessages.length<50)window.tqGhlMessages.push(t);
 if(!/form[-_ ]?submit|submitted|submission|thank[-_ ]?you/i.test(t))return;
 var name='';[].forEach.call(document.querySelectorAll('iframe[data-form-name]'),function(f){if(f.contentWindow===e.source)name=(f.getAttribute('data-form-name')||'').trim();});
-if(sent[name])return;sent[name]=1;gtag('event','generate_lead',{form_name:name||'GHL form',page_location:location.href});});})();
+if(sent[name])return;sent[name]=1;gtag('event','generate_lead',{form_name:name||'GHL form',page_location:location.href});lead();});})();
 </script>
 
 <link rel="preload" href="../assets/head/logo-partners.webp?v=977f6e2f11" as="image" media="(min-width: 641px)" fetchpriority="high">
