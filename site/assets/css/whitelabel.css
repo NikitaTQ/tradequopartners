@@ -35,7 +35,7 @@
    place gets smaller ([data-wl-fit], the script at the foot) */
 .wl-shelf { position: relative; container-type: inline-size; }
 .wl-shelf__img { display: block; width: 100%; height: auto; }
-.wl-shelf__sign { position: absolute; left: 42.87%; top: calc(14.43% - .864em); transform: translateX(-50%) rotate(-3.26deg); transform-origin: 50% 86%;
+.wl-shelf__sign { position: absolute; left: 42.87%; top: calc(13.05% - .864em); transform: translateX(-50%) rotate(-3.26deg); transform-origin: 50% 86%;
   font: 800 10.03cqw/1 'Inter', sans-serif; letter-spacing: -.02em; white-space: nowrap; color: transparent;
   background: linear-gradient(180deg, #5d5e64 0%, #232428 36%, #09090a 60%, #2a2b2f 100%); -webkit-background-clip: text; background-clip: text;
   filter: drop-shadow(0 1px 0 #2e2e32) drop-shadow(0 2px 0 #1e1e21) drop-shadow(0 3px 0 #141416) drop-shadow(0 7px 7px rgba(0, 0, 0, .28)); }
@@ -52,11 +52,11 @@
 /* the pill: the brand typed here goes everywhere ([data-wl-input], the script at the foot) */
 .wl-brand { position: absolute; left: calc(var(--u) * 409); top: calc(var(--u) * 55); width: calc(var(--u) * 458); height: calc(var(--u) * 48);
   display: flex; align-items: center; padding-inline-start: calc(var(--u) * 21); border-radius: calc(var(--u) * 24); cursor: text; transition: box-shadow .2s; }
+.wl-brand__in::placeholder { color: #6b6e74; font-weight: 500; opacity: 1; }
 .wl-brand:focus-within { box-shadow: 0 0 0 2px rgba(231, 19, 27, .35); }
 .wl-brand__pen { flex: none; width: calc(var(--u) * 26); height: calc(var(--u) * 26); color: #1a1a1a; }
-.wl-brand__l { flex: none; margin-inline-start: calc(var(--u) * 19); font-size: calc(var(--u) * 19.5); font-weight: 500; color: #5d6066; white-space: nowrap; }
-.wl-brand__in { flex: 1; min-width: 0; height: calc(var(--u) * 32); margin-inline-start: calc(var(--u) * 30); padding: 0 calc(var(--u) * 12) 0 calc(var(--u) * 26);
-  border: 0; border-inline-start: 1.5px solid #cecfd1; border-radius: 0; background: none; outline: none; color: var(--ink); caret-color: var(--ink);
+.wl-brand__in { flex: 1; min-width: 0; height: calc(var(--u) * 32); margin-inline-start: calc(var(--u) * 16); padding: 0 calc(var(--u) * 12) 0 0;
+  border: 0; border-radius: 0; background: none; outline: none; color: var(--ink); caret-color: var(--ink);
   font: 700 max(16px, calc(var(--u) * 26.5))/1 'Inter', sans-serif; letter-spacing: -.01em; }
 
 @media (min-width: 1100px) {
@@ -94,7 +94,7 @@
   .wl-hero__viz { --u: min(.9px, calc((100cqw - 40px) / 400)); display: flex; flex-direction: column; align-items: center; gap: 14px;
     max-width: 560px; margin: 8px auto 0; padding: 0 16px 28px; }
   .wl-shelf { width: min(100%, 520px); }
-  .wl-brand__in { padding: 0 calc(var(--u) * 4) 0 calc(var(--u) * 14); }
+  .wl-brand__in { padding: 0 calc(var(--u) * 4) 0 0; }
 }
 @media (max-width: 640px) {
   /* phones: one under the other at one scale, the demo the row's width; the see button's picture starts with a clear
