@@ -405,10 +405,10 @@
 
 /* /for-influencers/: "Next star", the last block: its night sky's stars, drawn once on one canvas (again when its size
  * changes): small faint ones, a few brighter with a soft halo. They fade in and out with the band (a CSS mask). */
-(() => {
-  const cv = document.querySelector('[data-star-sky]');
-  const ctx = cv && cv.getContext && cv.getContext('2d');
+document.querySelectorAll('[data-star-sky]').forEach((cv) => {   /* the top one, and on desktops one over the way out at the foot */
+  const ctx = cv.getContext && cv.getContext('2d');
   if (!ctx) return;
+  const foot = cv.dataset.starSky === 'foot';
   let built = '';
   const draw = () => {
     const w = cv.clientWidth, h = cv.clientHeight, key = w + 'x' + h;
@@ -418,14 +418,14 @@
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    let seed = 7;
+    let seed = foot ? 13 : 7;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   /* the same sky every time */
     if (matchMedia('(min-width: 641px)').matches) {
       /* desktops: the canvas lies over the light-to-night ramp above the picture (influencers.css): stars ink from the
          home FAQ's grey on the light to white on the night, the brightest as small four-point sparks (as on the home) */
       const n = Math.round(w * h / 5200);
       for (let i = 0; i < n; i++) {
-        const x = rnd() * w, y = (.08 + rnd() * .9) * h, b = rnd(), k = y / h, e = k * k * (3 - 2 * k);
+        const x = rnd() * w, y = (.08 + rnd() * .84) * h, b = rnd(), k = foot ? 1 - y / h : y / h, e = k * k * (3 - 2 * k);   /* white on the night, grey on the light */
         ctx.fillStyle = 'rgb(' + Math.round(132 + 123 * e) + ',' + Math.round(138 + 117 * e) + ',' + Math.round(147 + 108 * e) + ')';
         ctx.globalAlpha = .3 + b * .6;
         if (b > .9) {
@@ -454,7 +454,7 @@
   draw();
   if ('ResizeObserver' in window) new ResizeObserver(draw).observe(cv);
   else window.addEventListener('resize', draw, { passive: true });
-})();
+});
 
 /* /for-influencers/: "How it works" (owner's "How It Works · DM v2"). The chat plays the four steps, 3.6 s each: a
  * typing bubble; at 0.7 s the step's card comes in (its capsule lit, its fill and its story bar running across over
