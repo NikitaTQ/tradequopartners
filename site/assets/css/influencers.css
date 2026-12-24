@@ -1017,3 +1017,9 @@ footer { border-top-color: transparent !important; }
   .inf-trip__rows { order: 5; }
   .inf-trip .inf-belt { order: 6; }
 }
+
+/* ---- Phones: the first screen's button clear of the round language button (owner, 24.12.2026): smaller and centred,
+   as wide as the screen leaves left of the globe, mirrored (100vw - 160px, at most 81% of the column) ---- */
+@media (max-width: 640px) {
+  .inf-btn.inf-hero__cta { width: min(81%, calc(100vw - 160px)); align-self: center; margin-inline: auto; }
+}
