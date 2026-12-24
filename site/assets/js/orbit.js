@@ -589,7 +589,8 @@ document.querySelectorAll('[data-star-sky]').forEach((cv) => {   /* the top one,
   const tabs = [...root.querySelectorAll('[data-asm-tab]')];
   const ORDER = ['yt', 'tg', 'ig'];
   const set = (p) => { root.dataset.p = p; tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.asmTab === p))); };
-  const fit = () => { const w = wrap.clientWidth; if (w) card.style.zoom = Math.min(1.2, w / 358).toFixed(4); };
+  /* 85% of the column (owner, 24.12.2026: the block 15% smaller on phones) */
+  const fit = () => { const w = wrap.clientWidth; if (w) card.style.zoom = (Math.min(1.2, w / 358) * .85).toFixed(4); };
   fit();
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(wrap);
   else window.addEventListener('resize', fit, { passive: true });
