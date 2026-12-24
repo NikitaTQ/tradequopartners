@@ -82,8 +82,8 @@
       + p('wcr', 'stroke="#FF2A36" stroke-opacity=".55" stroke-width="11.6" filter="url(#wbl)"') + p('wcr', 'stroke="#E7131B" stroke-width="3.6"') + p('wcr', 'stroke="#FFC2C6" stroke-width="1"', -0.8);
   };
   /* the invite's light (a red bead) and the money's couriers (each client's avatar in a red disc), at the picture's scale */
-  const INV = '<g class="dinv" style="display:none"><circle r="15.5" fill="#FF2A36" fill-opacity=".32" filter="url(#wbl)"/><circle r="6.4" fill="#FF2A36"/><circle r="2.8" fill="#FFFFFF"/></g>';
-  const COURIER = i => `<g class="dot" style="display:none"><circle r="36" fill="#FF2A36" fill-opacity=".22"/><circle r="23.8" fill="#FFFFFF"/><circle r="21.4" fill="#E7131B"/><clipPath id="cav${i}"><circle r="18.8"/></clipPath><circle r="18.8" fill="#3A3C42"/><image x="-18.8" y="-18.8" width="37.6" height="37.6" clip-path="url(#cav${i})" preserveAspectRatio="xMidYMid slice" href="${P['c' + i].img}"/></g>`;
+  const INV = '<svg class="mv dinv" width="80" height="80" viewBox="-40 -40 80 80" style="display:none"><defs><filter id="wblv" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.3"/></filter></defs><circle r="15.5" fill="#FF2A36" fill-opacity=".32" filter="url(#wblv)"/><circle r="6.4" fill="#FF2A36"/><circle r="2.8" fill="#FFFFFF"/></svg>';
+  const COURIER = i => `<svg class="mv dot" width="80" height="80" viewBox="-40 -40 80 80" style="display:none"><g><circle r="36" fill="#FF2A36" fill-opacity=".22"/><circle r="23.8" fill="#FFFFFF"/><circle r="21.4" fill="#E7131B"/><clipPath id="cav${i}"><circle r="18.8"/></clipPath><circle r="18.8" fill="#3A3C42"/><image x="-18.8" y="-18.8" width="37.6" height="37.6" clip-path="url(#cav${i})" preserveAspectRatio="xMidYMid slice" href="${P['c' + i].img}"/></g></svg>`;
 
   const avatar = o => o.img ? `<img class="av" src="${o.img}" alt="">` : `<div class="av ini">${o.ini}</div>`;
   const logo = '<span class="lg"><img src="' + MARK + '" alt=""></span>';
@@ -108,6 +108,9 @@
 .lab.w .s{color:#E4E6EA}
 .lab .v{margin-top:10px;font:700 33.5px/1 Inter,sans-serif;letter-spacing:-.03em;color:#FFFFFF;font-variant-numeric:tabular-nums}
 svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.wa{position:absolute;left:0;top:0;pointer-events:none}
+svg.mv{position:absolute;left:-40px;top:-40px;overflow:visible;pointer-events:none;will-change:transform}
+@media (max-width:640px){svg.wr [filter]{filter:none}svg.wr .wiv[stroke="#000"]{stroke-opacity:.1}}
 .wa{transition:opacity 1s}
 .dv{position:absolute;opacity:0;scale:.82;translate:0 16px;transition:opacity .7s,scale .9s cubic-bezier(.2,.8,.2,1),translate .9s cubic-bezier(.2,.8,.2,1)}
 .dv.vis{opacity:1;scale:1;translate:0 0}
@@ -189,7 +192,7 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .tab:hover .l,.tab.cur .l{color:#0E0E10}
 .tab.cur .n{color:#E7131B}
 .tab .bar{position:relative;display:block;height:3px;border-radius:2px;background:#DCDDE1;overflow:hidden}
-.tab .bar b{position:absolute;left:0;top:0;bottom:0;width:0;background:#E7131B;border-radius:2px}
+.tab .bar b{position:absolute;left:0;top:0;bottom:0;width:100%;background:#E7131B;border-radius:2px;transform:scaleX(0);transform-origin:0 0}
 .cur-l{display:none;font:600 14px/1.2 Inter,sans-serif;color:#0E0E10;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cur-l .n{font:500 11px/1 Inter,sans-serif;letter-spacing:.08em;color:#E7131B;margin-right:8px}
 :host(.nar) .ctl{gap:12px;padding:0 16px}
@@ -211,17 +214,23 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
       const root = this.shadowRoot || this.attachShadow({ mode: 'open' });
       let panes = '';
       for (const id in SL) { const [x, y, f] = SL[id]; panes += `<div class="pane" data-p="${id}"><img src="${IMG(f)}" alt="" style="left:${x}px;top:${y}px" decoding="async">${labHTML(LAB[id === 'youR' ? 'you' : id], id === 'youR')}</div>`; }
-      let act = ''; for (const k in WIRES) act += tube(k, WIRES[k]);
+      let act = '', ti = 0;
+      for (const k in WIRES) {
+        const nums = WIRES[k].match(/-?[\d.]+/g).map(Number), ax = nums[0], ay = nums[1], bx = nums[nums.length - 2], by = nums[nums.length - 1], m = 44;
+        const x = Math.floor(Math.min(ax, bx) - m), y = Math.floor(Math.min(ay, by) - m), w = Math.ceil(Math.abs(bx - ax) + 2 * m), h = Math.ceil(Math.abs(by - ay) + 2 * m), id = 'wbl' + ti++;
+        act += `<svg class="wr" style="left:${x}px;top:${y}px" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}"><defs><filter id="${id}" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.3"/></filter></defs>`
+          + tube(k, WIRES[k]).split('url(#wbl)').join(`url(#${id})`) + '</svg>';
+      }
       const disc = (id, inner) => { const n = N[id]; return `<div class="dv pf${/^c/.test(id) ? ' cli' : ''}" data-n="${id}" style="left:${n.cx - n.r}px;top:${n.cy - n.r}px;width:${n.r * 2}px;height:${n.r * 2}px"><div class="halo"></div><i class="shd"></i>${inner}</div>`; };
       const devs = `<div class="dv phn" data-n="you" style="left:103px;top:205px;width:277px;height:553px"><div class="halo"></div><img src="${IMG('phone')}" alt="" style="left:0;top:0;width:277px;height:553px"><div class="scr"><div class="sb">9:41</div><i class="isl"></i><i class="bat"></i><div class="yh">${tt('net.js.ch.comm', 'PARTNER COMMISSIONS')}</div><div class="yb"></div><div class="yt">${tt('net.js.ch.today', 'Today')} <b></b></div><div class="yl"></div><div class="ycap">${tt('net.js.ch.days', 'LAST {n} DAYS', { n: 14 })}</div><div class="ybars">${BARS.map(v => `<i style="height:${v}%"></i>`).join('')}</div><div class="glow"></div></div></div>`
         + disc('l1', `<img src="${IMG('disc-l1')}" alt="" style="left:-.5px;top:-.5px;width:181px;height:181px">`)
         + disc('l2', `<img class="ph" src="${PR.l2.img}" alt="" style="left:${76.5 - 64.5}px;top:${76.5 - 64.5}px;width:129px;height:129px"><img class="rg" src="${IMG('ring-l2')}" alt="" style="left:-.5px;top:-.5px;width:155px;height:155px">`)
         + ['c0', 'c1', 'c2'].map(c => disc(c, `<img class="ph" src="${P[c].img}" alt="" style="left:${41.5 - 38.5}px;top:${41.5 - 38.5}px;width:77px;height:77px"><img class="rg" src="${IMG('ring-c')}" alt="" style="left:-.5px;top:-.5px;width:85px;height:85px"><i class="on-ring"></i><div class="pfn">${P[c].name}</div>`)).join('');
       root.innerHTML = `<style>${CSS}</style><div class="fit"><div class="stage"><div class="bgw">${panes}</div>`
-        + `<svg class="wr" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><filter id="wbl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3.3"/></filter></defs><g class="wa">${act}</g>${[0, 1, 2].map(COURIER).join('')}${INV}</svg>`
+        + `<div class="wa">${act}</div>${[0, 1, 2].map(COURIER).join('')}${INV}`
         + `<div class="devs">${devs}</div><div class="pops"></div></div><div class="capbox"><div class="cap"><span class="ck"></span><span class="cm"></span></div></div></div>${this.hasAttribute('controls') ? CTLHTML : ''}`;
       const $ = s => root.querySelector(s);
-      const stage = $('.stage'), capbox = $('.capbox'), capEl = $('.cap'), capK = $('.cap .ck'), capM = $('.cap .cm'), svg = $('svg.wr'), waG = $('.wa'), dotG = [...root.querySelectorAll('.dot')], invG = $('.dinv'), popsEl = $('.pops');
+      const stage = $('.stage'), capbox = $('.capbox'), capEl = $('.cap'), capK = $('.cap .ck'), capM = $('.cap .cm'), waG = $('.wa'), dotG = [...root.querySelectorAll('.dot')], invG = $('.dinv'), popsEl = $('.pops');
       const CTL = this.hasAttribute('controls');
 
       /* panes: each slab's layer and words, shown through a growing circle from the node that lit it */
@@ -240,13 +249,14 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
       /* the tubes */
       const W_ = {};
       for (const k in WIRES) {
-        const q = cl => [...svg.querySelectorAll(`.${cl}[data-k="${k}"]`)], cs = q('wcr'), hs = q('wiv'), c = cs[0], len = c.getTotalLength();
+        const q = cl => [...waG.querySelectorAll(`.${cl}[data-k="${k}"]`)], cs = q('wcr'), hs = q('wiv'), c = cs[0], len = c.getTotalLength();
         cs.concat(hs).forEach(p => { p.style.strokeDasharray = len + ' ' + len; p.style.strokeDashoffset = len; });
         const ts = q('wtr'); ts.forEach(p => { p.style.strokeDasharray = TR + ' ' + (len * 2 + TR); p.style.strokeDashoffset = TR; });
         W_[k] = { c, cs, hs, ts, len, oc: len, oh: len };
       }
       const so = (els, w, key, off) => { if (Math.abs(w[key] - off) < 0.05) return; w[key] = off; els.forEach(el => { el.style.strokeDashoffset = off; }); };
-      const hideDots = () => { dotG.forEach(g => { g.style.display = 'none'; }); invG.style.display = 'none'; };
+      const shown = new Map(), show = (el, on) => { if (shown.get(el) !== on) { shown.set(el, on); el.style.display = on ? '' : 'none'; } };
+      const hideDots = () => { dotG.forEach(g => show(g, false)); show(invG, false); };
 
       /* the fit: Ww = how much of the picture's width shows, s = the scale, camX = the window's left edge */
       let Ww = W, s = 1, camX = 0, focus = N.you.cx;
@@ -325,7 +335,7 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
         rvLock = false;
         for (let i = tw.length - 1; i >= 0; i--) if (tw[i].o) tw.splice(i, 1);
         for (const id in PS) { PS[id].r = 0; const e = PS[id].el; e.style.transition = 'none'; e.style.opacity = 1; }
-        for (const k in W_) { const w = W_[k]; so(w.cs, w, 'oc', w.len); so(w.hs, w, 'oh', w.len); w.ts.forEach(el => { el.style.strokeDashoffset = TR; }); }
+        for (const k in W_) { const w = W_[k]; so(w.cs, w, 'oc', w.len); so(w.hs, w, 'oh', w.len); w.ot = null; w.ts.forEach(el => { el.style.strokeDashoffset = TR; }); }
         waG.style.transition = 'none'; waG.style.opacity = 1;
         youV.textContent = '';
         paint();
@@ -382,7 +392,7 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
         ui = () => {
           const c = sceneAt();
           if (c !== curC) { curC = c; curL.innerHTML = tabs[c].querySelector('.hd').innerHTML; }
-          tabs.forEach((tb, i) => { const x = SC[i], f = !cur ? 1 : sat((t - x.a) / (x.b - x.a)); fills[i].style.width = (f * 100).toFixed(1) + '%'; tb.classList.toggle('cur', i === c); });
+          tabs.forEach((tb, i) => { const x = SC[i], f = (!cur ? 1 : sat((t - x.a) / (x.b - x.a))).toFixed(3); if (fills[i]._f !== f) { fills[i]._f = f; fills[i].style.transform = `scaleX(${f})`; } tb.classList.toggle('cur', i === c); });
           if (paused !== ppWas) { ppWas = paused; pp.classList.toggle('paused', paused); pp.setAttribute('aria-label', paused ? tt('net.js.ch.play', 'Play') : tt('net.js.ch.pause', 'Pause')); }
         };
       }
@@ -397,12 +407,15 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
           let inv = null; const live = [];
           cur.segs.forEach(sg => {
             if (t < sg.t0) return; const p = sat((t - sg.t0) / sg.d), e = sg.lin ? p : eio(p), w = W_[sg.k];
-            if (sg.f === 'inv') { so(w.hs, w, 'oh', w.len * (1 - e)); const o = TR - (w.len + TR) * e; w.ts.forEach(el => { el.style.strokeDashoffset = o; }); if (p < 1) inv = { w, p: e }; }
+            if (sg.f === 'inv') { so(w.hs, w, 'oh', w.len * (1 - e)); const o = (TR - (w.len + TR) * e).toFixed(1); if (w.ot !== o) { w.ot = o; w.ts.forEach(el => { el.style.strokeDashoffset = o; }); } if (p < 1) inv = { w, p: e }; }
             else { if (sg.i === 0 || sg.k.indexOf('>c') > 0) so(w.cs, w, 'oc', -w.len * (1 - e)); if (p < 1) live.push({ w, p: e, i: sg.i }); }
           });
-          hideDots();
-          if (inv) { const pt = inv.w.c.getPointAtLength(inv.w.len * inv.p); invG.style.display = ''; invG.setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`); fx = pt.x; }
-          live.forEach(l => { const pt = l.w.c.getPointAtLength(l.w.len * (1 - l.p)), g = dotG[l.i]; g.style.display = ''; g.setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`); if (l.i === 1) fx = pt.x; });
+          /* every point read first, then the writes: no layout forced between them */
+          const ip = inv && inv.w.c.getPointAtLength(inv.w.len * inv.p), lp = live.map(l => l.w.c.getPointAtLength(l.w.len * (1 - l.p)));
+          if (ip) { invG.style.transform = `translate3d(${ip.x.toFixed(1)}px,${ip.y.toFixed(1)}px,0)`; fx = ip.x; }
+          const on = [false, false, false];
+          live.forEach((l, j) => { const pt = lp[j]; on[l.i] = true; dotG[l.i].style.transform = `translate3d(${pt.x.toFixed(1)}px,${pt.y.toFixed(1)}px,0)`; if (l.i === 1) fx = pt.x; });
+          show(invG, !!ip); dotG.forEach((g, i) => show(g, on[i]));
           if (t >= cur.end) { cur = null; gap = 0.6; }
         } else { gap -= dt; if (gap <= 0) begin(); }
         paint();
