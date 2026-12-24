@@ -719,7 +719,7 @@ footer { border-top-color: transparent !important; }
 .inf-trip__rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: clamp(12px, 3cqw, 20px) 0; border-bottom: 1px solid rgba(11,11,13,.08); }
 .inf-trip__rows span { font-size: clamp(15px, 3.4cqw, 19px); color: #1a1a1f; }
 .inf-trip__rows b { font-size: clamp(15px, 3.4cqw, 19px); font-weight: 700; letter-spacing: .01em; text-transform: uppercase; white-space: nowrap; color: #0b0b0d; }
-.inf-trip__rows .inf-trip__red { color: #e7131b; }
+.inf-trip__rows .inf-trip__red { color: #c90f18; }   /* 5.3:1 on the page grey (audit) */
 .inf-trip__vis { min-width: 0; }
 .inf-trip__img { display: block; width: 100%; height: auto;
   -webkit-mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(180deg, transparent, #000 4%, #000 92%, transparent);
@@ -995,7 +995,7 @@ footer { border-top-color: transparent !important; }
   .dm-row__in { gap: 1px 9px; padding: 0 12px; }
   .dm-row__n { font-size: 19px; }
   .dm-row__t { font-size: 13px; line-height: 1.15; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  .dm-row__v .tq-h2 { font-size: 9px; letter-spacing: .12em; }
+  .dm-row__v .tq-h2 { font-size: 10.5px; letter-spacing: .1em; }
   .dm-row__ck { display: none; }
   .dm-row__gloss { left: 22px; right: 22px; }
   .inf-how .inf-btn-wrap { margin-top: 22px; }
@@ -1023,3 +1023,6 @@ footer { border-top-color: transparent !important; }
 @media (max-width: 640px) {
   .inf-btn.inf-hero__cta { width: min(81%, calc(100vw - 160px)); align-self: center; margin-inline: auto; }
 }
+
+/* the small red labels on the page's grey: a deeper red, 5.3:1 (audit, 24.12.2026; #e7131b was 4.2:1) */
+.inf-how__kick, .inf-trip__text .inf-trip__eyebrow { color: #c90f18; }

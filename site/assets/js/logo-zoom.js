@@ -235,7 +235,7 @@
       setTimeout(() => { if (!this._dead) resize(); }, 1200);
       setTimeout(() => { if (!this._dead) bake(); }, 60);
       this._vis = true;
-      this._io = new IntersectionObserver(es => { this._vis = es[0].isIntersecting; if (this._vis && !this._raf && !this._dead && this._frame && !REDUCE) this._raf = requestAnimationFrame(this._frame); }); this._io.observe(el);
+      this._io = new IntersectionObserver(es => { this._vis = es[0].isIntersecting; if (this._vis && !this._raf && !this._dead && this._frame && !REDUCE && !this._hold) this._raf = requestAnimationFrame(this._frame); }); this._io.observe(el);
 
       const A = { x: DOT.x - 0.75, y: DOT.y + 0.4 }, B = { x: LW / 2, y: LH / 2 };
       const pill = (x, y, text, bgc, al) => {
@@ -441,6 +441,15 @@
         const still = () => { if (this._dead || !gloss) return; this._dbgT = INTRO + PH.hold + PH.out + PH.logo * 0.8; this._vis = true; frame(performance.now()); cancelAnimationFrame(this._raf); };
         this._after = () => setTimeout(still, 0);
         setTimeout(still, 120);
+        return;
+      }
+      /* touch screens: the first frame now, the motion once the page has loaded and the browser is idle, so the drawing
+         does not compete with the page's first seconds (audit, 24.12.2026; 60 fps kept: at 30 the zoom-out stepped) */
+      if (COARSE && document.readyState !== 'complete') {
+        this._hold = true;
+        requestAnimationFrame(now => { if (this._dead) return; frame(now); cancelAnimationFrame(this._raf); this._raf = 0; });
+        const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1200 }) : f => setTimeout(f, 250);
+        addEventListener('load', () => idle(() => { this._hold = false; if (!this._dead && !this._raf && this._vis) this._raf = requestAnimationFrame(frame); }), { once: true });
         return;
       }
       this._raf = requestAnimationFrame(frame);

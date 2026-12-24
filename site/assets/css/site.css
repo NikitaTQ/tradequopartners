@@ -544,7 +544,7 @@ html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
 /* "How it works": a step not reached yet stays greyed, its words still readable (the whole step at 38% opacity was below
    the contrast the checkers ask for: PageSpeed, December 2026); its icon faint, as before */
 [data-how-step] h3, [data-how-step] p { transition: color .5s ease; }
-[data-how-step]:not([data-on]) h3 { color: #8c8c8c !important; }
+[data-how-step]:not([data-on]) h3 { color: #767676 !important; }   /* 4.5:1 on white (audit) */
 [data-how-step]:not([data-on]) p { color: #737373 !important; }
 [data-how-step] [data-how-icon] svg { transition: opacity .5s ease; }
 [data-how-step]:not([data-on]) [data-how-icon] svg { opacity: .38; }
@@ -1787,3 +1787,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   [data-how-arrow] > span { height: 16px !important; }
   [data-how-cta] { margin-top: 26px !important; }
 }
+
+/* words for screen readers and search engines only */
+.tq-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tq-rv-row:focus-visible { outline: 2px solid #e7131b; outline-offset: 4px; border-radius: 12px; }
