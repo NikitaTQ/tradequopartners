@@ -1096,7 +1096,7 @@
       els.forEach((el) => fitOne(el, rem));
     };
     fit();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    afterFonts(fit);
     let t = 0;
     addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
   }
@@ -1160,7 +1160,7 @@
       ds.forEach((d) => d.style.removeProperty('font-size'));
     };
     fit();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    afterFonts(fit);
     let t = 0;
     addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
   }
@@ -1183,7 +1183,7 @@
     });
     const all = () => { fit(); if (window.tqCutCards) window.tqCutCards(); };
     all();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+    afterFonts(all);
     let t = 0;
     addEventListener('resize', () => { clearTimeout(t); t = setTimeout(all, 150); });
   }
@@ -1202,7 +1202,7 @@
       el.style.maxWidth = '';
     };
     fit();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    afterFonts(fit);
     let t = 0;
     addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
   }
@@ -1341,7 +1341,7 @@
 
     addEventListener('resize', fitDrum);
     if (narrow.addEventListener) narrow.addEventListener('change', fitDrum);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDrum);
+    afterFonts(fitDrum);
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitDrum);
     roll(0);
     fitDrum();
@@ -1353,6 +1353,10 @@
    * listed here (pictures of UI, a receipt, phone screens, stars keep their size), only raised, never lowered. The size
    * on screen is the computed one times every zoom above it; inside a picture the block standard zooms ([data-cb], its
    * --cbk) the size is written against --cbk, so it holds whatever zoom that picture gets later. */
+  /* run again once the fonts are in, but only if they are still loading: when they are in already, fonts.ready is
+     settled and would run it a second time straight away (PageSpeed counted those layouts) */
+  const afterFonts = (f) => { const F = document.fonts; if (F && F.ready && F.status !== 'loaded') F.ready.then(f); };
+
   const zoomAt = (e, skip) => { let z = 1; for (let a = e; a; a = a.parentElement) if (a !== skip) z *= parseFloat(getComputedStyle(a).zoom) || 1; return z; };
   const FLOOR = [
     [14, '.tq-rv-q, #how p, .tq-launch__btn, .tq-crys__label, #reach .tq-logo > span, '
@@ -1390,7 +1394,7 @@
       todo.forEach(([e, v]) => { e.style.setProperty('font-size', v, 'important'); done.push(e); });
     };
     fix();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fix);
+    afterFonts(fix);
     let t = 0;
     addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fix, 150); });
   }
@@ -1426,16 +1430,19 @@
       /* the block's height: the standard's, plus whatever more than the site's gap its own padding holds */
       const T = probe.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) - probe.offsetWidth;
       const H = (k) => { set(el, k); return sec.offsetHeight; };   /* the block's own pixels: a zoomed block (site.css) is measured against the standard in its own units */
-      if (H(1) <= T + 1) return;
+      const h1 = H(1), key = sec.offsetWidth + '|' + h1 + '|' + T, was = el._cbFit;
+      if (h1 <= T + 1) { el._cbFit = null; return; }
+      if (was && was.key === key) { el.style.width = was.w; set(el, was.k); return; }   /* the same block as last time: the same answer */
       el.style.width = el.offsetWidth + 'px';
       const min = parseFloat(el.dataset.cb) || 0.5;
       const goal = Math.max(T, H(min) + 1);   /* where it cannot get there, as small as still helps */
       let lo = min, hi = 1;
       for (let i = 0; i < 10; i++) { const m = (lo + hi) / 2; if (H(m) <= goal) lo = m; else hi = m; }
       set(el, lo);
+      el._cbFit = { key, k: lo, w: el.style.width };
     };
     fit();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    afterFonts(fit);
     addEventListener('load', fit);
     let t = 0;
     addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
