@@ -113,6 +113,14 @@
    that block's heading 25% shorter than at first (owner's wish, November 2026): 157 -> 118px at 991px wide, 223 -> 167px
    at 1440 */
 @media (min-width: 901px) { .inf-hero { padding-bottom: clamp(24px, 2.4vw, 45px); } }
+/* desktops (owner, 24 Dec 2026): the first screen's content 12% larger, and higher in the window: the room around it split
+   1 above to 4 below instead of evenly (a third less between the header and the heading) */
+@media (min-width: 1100px) {
+  [data-rhythm] > .inf-hero { display: flex; flex-direction: column; }
+  .inf-hero::before { content: ''; flex: 1 1 0; }
+  .inf-hero::after { content: ''; flex: 4 1 0; }
+  .inf-hero__in { flex: none; width: 100%; zoom: 1.12; }
+}
 
 /* ---- tablets and phones: the text, then the scene full width ------------------------------------------------- */
 @media (max-width: 900px) {
