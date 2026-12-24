@@ -201,6 +201,9 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
   /* the home: "The program in numbers" is a block of its own inside the first screen's section. It starts at the window's
      foot (pulled up over the last 110 design px of the first screen, where the folds fade out) and fills a screen like the
      others, its content in the middle; no extra gap under it (owner, 24 Dec 2026: no long empty scroll after the first screen) */
+  /* the first screen is at least the window under the header (it starts 88 px down), its content in the middle: no next
+     block peeking under a short first screen (owner, 24 Dec 2026, For Influencers) */
+  [data-rhythm] > [data-hero] { min-height: calc(100svh - 88px); align-content: center; box-sizing: border-box; }
   [data-rhythm] #signup { padding-bottom: 0 !important; }
   [data-rhythm] #signup [data-numbers] { margin-top: calc(var(--u) * -110 / .85) !important; padding-top: 40px !important; padding-bottom: 40px;
     min-height: min(calc((100svh - 64px) * .9 / .85), calc(1000px / .85)); align-content: center; box-sizing: border-box; }
