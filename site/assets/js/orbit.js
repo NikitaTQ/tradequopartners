@@ -420,6 +420,25 @@
     ctx.clearRect(0, 0, w, h);
     let seed = 7;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   /* the same sky every time */
+    if (matchMedia('(min-width: 641px)').matches) {
+      /* desktops: the canvas lies over the light-to-night ramp above the picture (influencers.css): stars ink from the
+         home FAQ's grey on the light to white on the night, the brightest as small four-point sparks (as on the home) */
+      const n = Math.round(w * h / 5200);
+      for (let i = 0; i < n; i++) {
+        const x = rnd() * w, y = (.08 + rnd() * .9) * h, b = rnd(), k = y / h, e = k * k * (3 - 2 * k);
+        ctx.fillStyle = 'rgb(' + Math.round(132 + 123 * e) + ',' + Math.round(138 + 117 * e) + ',' + Math.round(147 + 108 * e) + ')';
+        ctx.globalAlpha = .3 + b * .6;
+        if (b > .9) {
+          const L = 3 + (b - .9) * 40, d = .8;
+          ctx.beginPath();
+          ctx.moveTo(x, y - L); ctx.lineTo(x + d, y); ctx.lineTo(x, y + L); ctx.lineTo(x - d, y); ctx.closePath();
+          ctx.moveTo(x - L, y); ctx.lineTo(x, y - d); ctx.lineTo(x + L, y); ctx.lineTo(x, y + d); ctx.closePath();
+          ctx.fill();
+        } else { const s = .8 + b * 1.3; ctx.fillRect(x - s / 2, y - s / 2, s, s); }
+      }
+      ctx.globalAlpha = 1;
+      return;
+    }
     const n = Math.round(w * h / 2600);
     for (let i = 0; i < n; i++) {
       const x = rnd() * w, y = rnd() * h, b = rnd(), r = .35 + b * b * 1.1;
