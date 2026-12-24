@@ -156,7 +156,7 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
    tablets and desktops, which had clamp(128px, 17.5vw, 252px)). Each block keeps half of it above and under its content
    (--tq-half); blocks whose content sits further in (scenes, panels, centred first screens) take that into account
    where they are styled. ib-hole.js (capTop) follows the same numbers. */
-:root { --tq-gap: 128px; --tq-half: calc(var(--tq-gap) / 2); }
+:root { --tq-gap: 147px; --tq-half: calc(var(--tq-gap) / 2); }   /* phones: 128px until 24.12.2026, then 15% more (owner) */
 @media (min-width: 641px) { :root { --tq-gap: clamp(102px, 14vw, 202px); } }
 /* The two block standards (owner's wish, November 2026; desktops, from 901px: tablets and phones keep their own layouts, the
    first screens are never touched):
