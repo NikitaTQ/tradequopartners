@@ -35,6 +35,7 @@
   const IMG = n => ROOT + 'network/chain/' + n + '.webp' + AV;
   const AVA = n => ROOT + 'influencers/asm-ava-' + n + '.webp';
   const MARK = ROOT + 'network/flow-mark.webp' + AV;
+  const MOB = matchMedia('(max-width: 640px)');   /* phones: the chain in one view (_mob), not the scenes */
   const W = 1649, H = 954, K = 1.288;   /* the world; K: the design's 1280px canvas to the picture's 1649px */
   const sat = v => Math.max(0, Math.min(1, v));
   const eo = t => 1 - Math.pow(1 - t, 3), eio = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -90,6 +91,56 @@
   const rowHTML = (r, isNew) => `<div class="row${isNew ? ' new hl' : ''}">${avatar(r)}<div class="rt"><div class="r1">${r.n}</div><div class="r2">${r.r}</div></div><div class="ra">+${money(r.a)}</div></div>`;
   const labHTML = (L, red) => `<div class="lab${L.w ? ' w' : ''}" style="left:${L.x}px;top:${L.y}px"><div class="a">${L.k}</div>` + (L.n ? `<div class="n">${L.n}</div>` : '')
     + `<div class="s">${L.s}</div>` + (red ? '<div class="v"></div>' : '') + '</div>';
+
+  const MCSS = `
+:host{display:block;position:relative;font-family:Inter,Arial,sans-serif;color:#0E0E10;-webkit-tap-highlight-color:transparent}
+.m{position:relative;z-index:0;padding:2px 16px 0}
+.r{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:76px;padding:8px 18px 8px 16px;box-sizing:border-box;margin-top:16px}
+.r:first-child{margin-top:0}
+.r::before{content:'';position:absolute;inset:0;z-index:-1;border:17px solid transparent;border-image:var(--sl) 58 fill / 17px stretch;filter:drop-shadow(0 10px 12px rgba(20,22,30,.16))}
+.av{position:relative;z-index:2;width:56px;height:56px}
+.av img{position:absolute;display:block}
+.av .ph{left:6px;top:6px;width:44px;height:44px;border-radius:50%;object-fit:cover}
+.av .rg,.av .ds{left:0;top:0;width:56px;height:56px}
+.av .mk{left:6px;top:6px;width:44px;height:44px;border-radius:50%;background:#0B0B0D;object-fit:contain;padding:9px;box-sizing:border-box}
+.t{min-width:0}
+.k{font:700 10px/1.25 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.n{margin-top:2px;font:700 15.5px/1.15 Inter,sans-serif;letter-spacing:-.01em}
+.s{margin-top:2px;font:400 11.5px/1.3 Inter,sans-serif;color:#4A4D55}
+.you .k,.you .n{color:#fff}.you .s{color:#C9CBD1}
+.pay{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.o{font:500 10.5px/1 Inter,sans-serif;color:#5F626A;white-space:nowrap}
+.amt{position:relative;z-index:2;font:700 13.5px/1 Inter,sans-serif;color:#fff;white-space:nowrap;padding:7px 11px;border-radius:99px;background:linear-gradient(180deg,#2E2F34,#1B1C20);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 6px 12px -6px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
+.you .amt{font-size:15px;padding:8px 12px;background:linear-gradient(180deg,#FF3B43,#C20F16);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px -6px rgba(231,19,27,.7)}
+.cl{display:flex;flex-direction:column-reverse;align-items:stretch;padding:34px 14px 12px}
+.cl .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cl .s{margin:0;text-align:end}
+.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:9px}
+.c{display:flex;flex-direction:column;align-items:center;gap:5px}
+.c .av{width:46px;height:46px}
+.c .av .ph{left:4px;top:4px;width:38px;height:38px}
+.c .av .rg{width:46px;height:46px}
+.c b{font:600 12px/1.2 Inter,sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cap{margin:14px 16px 0;text-align:center;font:500 13px/1.45 Inter,sans-serif;color:#4A4D55}
+.cap b{color:#E7131B;font-weight:700}
+/* the tubes (placed by the script, avatar centre to avatar centre) and the fan from the clients */
+.tb{position:absolute;z-index:1;width:12px;margin-left:-6px;border-radius:6px;overflow:hidden;pointer-events:none;
+  background:linear-gradient(90deg,#7F848C 0 9%,#E6E8EB 9% 28%,#FFFFFF 28% 40%,#E6E8EB 40% 58%,#B8BCC3 58% 66%,#E6E8EB 66% 91%,#7F848C 91%);box-shadow:0 2px 5px rgba(20,22,30,.18)}
+.tb i{position:absolute;left:2px;right:2px;top:0;height:26px;border-radius:4px;background:linear-gradient(180deg,rgba(255,42,54,0),#FF2A36 55%,#FFC2C6);box-shadow:0 0 8px 2px rgba(255,42,54,.55);opacity:0;transform:translateY(var(--h));animation:mUp 4s linear infinite;animation-delay:var(--d)}
+@keyframes mUp{0%{transform:translateY(var(--h));opacity:0}3%{opacity:1}15%{transform:translateY(-26px);opacity:1}16%,100%{transform:translateY(-26px);opacity:0}}
+svg.fan{position:absolute;left:0;top:0;z-index:1;overflow:visible;pointer-events:none}
+.fl{position:absolute;left:0;top:0;z-index:1;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FF2A36;box-shadow:0 0 0 3px rgba(255,42,54,.25),0 0 10px 3px rgba(255,42,54,.5);offset-rotate:0deg;opacity:0;animation:mFan 4s linear infinite}
+@keyframes mFan{0%{offset-distance:100%;opacity:0}3%{opacity:1}19%{offset-distance:0%;opacity:1}20%,100%{offset-distance:0%;opacity:0}}
+/* an amount lights up as the money reaches its level; a client's ring as its order goes */
+.hit{animation:mHit 4s ease-out infinite;animation-delay:var(--d)}
+@keyframes mHit{0%{transform:scale(1.14);box-shadow:0 0 0 3px rgba(231,19,27,.35),0 0 18px 4px rgba(231,19,27,.55)}14%,100%{transform:scale(1)}}
+.you .hit{animation-name:mHitY}
+@keyframes mHitY{0%{transform:scale(1.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 4px rgba(231,19,27,.3),0 0 24px 6px rgba(231,19,27,.7)}16%,100%{transform:scale(1)}}
+.c .av::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 3px #E7131B,0 0 14px 3px rgba(231,19,27,.5);opacity:0;animation:mOrd 4s ease-out infinite}
+@keyframes mOrd{0%{opacity:1}18%,100%{opacity:0}}
+:host(.off) *,:host(.off) *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.tb i,.fl{display:none}.hit,.c .av::after{animation:none}}
+`;
 
   const CSS = `
 :host{display:block;position:relative;overflow:hidden;font-family:Inter,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -207,11 +258,50 @@ svg.mv{position:absolute;left:-40px;top:-40px;overflow:visible;pointer-events:no
     + '</div></div><button class="nx" aria-label="' + tt('net.js.ch.next', 'Next scene') + '"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
 
   class NetChain extends HTMLElement {
-    connectedCallback() { if (this._on) return; this._on = true; setTimeout(() => { if (this._on) this._build(); }, 0); }
-    disconnectedCallback() { this._on = false; this._stop && this._stop(); }
+    connectedCallback() {
+      if (this._on) return; this._on = true; setTimeout(() => { if (this._on) this._build(); }, 0);
+      if (!this._mq) { this._mq = () => { if (this._on) this._build(); }; MOB.addEventListener('change', this._mq); }   /* a turn across 640px: the other version */
+    }
+    disconnectedCallback() { this._on = false; this._stop && this._stop(); if (this._mq) { MOB.removeEventListener('change', this._mq); this._mq = null; } }
+    /* phones: the chain in one view, top to bottom (owner, 24.12.2026; the scenes stay from 641px) */
+    _mob(root) {
+      this.style.height = ''; this._h = null; this.classList.remove('nar');
+      const n3 = { n: 3 }, ord = tt('net.js.ch.orders', '{n} orders', n3);
+      const row = (cls, av, k, n, sub, pay) => `<div class="r ${cls}" style="--sl:url('${IMG('m-' + cls)}')"><div class="av">${av}</div><div class="t"><div class="k">${k}</div>${n ? `<div class="n">${n}</div>` : ''}<div class="s">${sub}</div></div><div class="pay">${pay}</div></div>`;
+      const ring = (img, big) => `<img class="ph" src="${img}" alt=""><img class="rg" src="${IMG(big ? 'ring-l2' : 'ring-c')}" alt="">`;
+      const html = '<div class="m">'
+        + row('you', `<img class="mk" src="${MARK}" alt=""><img class="rg" src="${IMG('ring-l2')}" alt="">`, tt('net.js.ch.youK', 'YOU · IB'), '', tt('net.js.ch.youS', 'earn on every level below'), '<span class="amt hit" style="--d:2.6s">+$3.60</span>')
+        + row('l1', `<img class="ds" src="${IMG('disc-l1')}" alt="">`, tt('net.js.ch.lvK', 'SUB-IB · LEVEL {n}', { n: 1 }), PR.l1.name, tt('net.js.ch.l1S', 'invited by you'), `<span class="o">${ord}</span><span class="amt hit" style="--d:2s">+${money(PR.l1.amt * 3)}</span>`)
+        + row('l2', ring(PR.l2.img, true), tt('net.js.ch.lvK', 'SUB-IB · LEVEL {n}', { n: 2 }), PR.l2.name, tt('net.js.ch.invBy', 'invited by {name}', { name: PR.l1.name }), `<span class="o">${ord}</span><span class="amt hit" style="--d:1.4s">+${money(PR.l2.amt * 3)}</span>`)
+        + `<div class="r cl" style="--sl:url('${IMG('m-cl')}')"><div class="hd"><span class="k">${tt('net.js.ch.clK', 'THEIR CLIENTS')}</span><span class="s">${tt('net.js.ch.clS', 'brought by {name}', { name: PR.l2.name })}</span></div>`
+        + '<div class="cs">' + ['c0', 'c1', 'c2'].map(c => `<div class="c"><div class="av">${ring(P[c].img)}</div><b>${P[c].name}</b></div>`).join('') + '</div></div>'
+        + '<svg class="fan" aria-hidden="true"></svg><i class="fl"></i><i class="fl"></i><i class="fl"></i>'
+        + '<i class="tb" style="--d:.8s"><i></i></i><i class="tb" style="--d:1.4s"><i></i></i><i class="tb" style="--d:2s"><i></i></i>'
+        + `</div><p class="cap">${tt('net.js.ch.c7', 'You earn <b>{amount}</b> from three orders two levels down', { amount: '+$3.60' })}</p>`;
+      root.innerHTML = `<style>${MCSS}</style>${html}`;
+      const m = root.querySelector('.m'), rows = [...root.querySelectorAll('.r')], tbs = [...root.querySelectorAll('.tb')], fan = root.querySelector('.fan'), fls = [...root.querySelectorAll('.fl')];
+      /* the tubes from each level's avatar up to the one above it; the clients' fan into the last one */
+      const place = () => {
+        const mb = m.getBoundingClientRect(), c = e => { const b = e.getBoundingClientRect(); return { x: b.left - mb.left + b.width / 2, y: b.top - mb.top + b.height / 2, t: b.top - mb.top }; };
+        const av = rows.slice(0, 3).map(r => c(r.querySelector('.av'))), cl = rows[3], ct = cl.getBoundingClientRect().top - mb.top;
+        const cs = [...cl.querySelectorAll('.c .av')].map(c);
+        const seg = (el, x, y0, y1) => { el.style.left = x.toFixed(1) + 'px'; el.style.top = y0.toFixed(1) + 'px'; el.style.height = (y1 - y0).toFixed(1) + 'px'; el.style.setProperty('--h', (y1 - y0).toFixed(1) + 'px'); };
+        const jy = ct + 8;   /* where the clients' fan meets the tube: just inside the pink slab, over the clients (their words under them) */
+        seg(tbs[0], av[2].x, av[2].y, jy); seg(tbs[1], av[1].x, av[1].y, av[2].y); seg(tbs[2], av[0].x, av[0].y, av[1].y);
+        const paths = cs.map(q => { const y = q.t; return `M${av[2].x.toFixed(1)} ${jy.toFixed(1)} C${av[2].x.toFixed(1)} ${(jy + (y - jy) * .7).toFixed(1)} ${q.x.toFixed(1)} ${(y - (y - jy) * .5).toFixed(1)} ${q.x.toFixed(1)} ${y.toFixed(1)}`; });
+        fan.setAttribute('width', mb.width); fan.setAttribute('height', mb.height);
+        fan.innerHTML = paths.map(d => `<path d="${d}" fill="none" stroke="#7F848C" stroke-width="7" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#E6E8EB" stroke-width="5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" transform="translate(-1,-1)"/>`).join('');
+        fls.forEach((f, i) => { f.style.offsetPath = `path('${paths[i]}')`; });
+      };
+      place();
+      const ro = new ResizeObserver(place); ro.observe(m);
+      const io = new IntersectionObserver(es => this.classList.toggle('off', !es[0].isIntersecting)); io.observe(this);
+      this._stop = () => { ro.disconnect(); io.disconnect(); };
+    }
     _build() {
       this._stop && this._stop();
       const root = this.shadowRoot || this.attachShadow({ mode: 'open' });
+      if (MOB.matches) { this._mob(root); return; }
       let panes = '';
       for (const id in SL) { const [x, y, f] = SL[id]; panes += `<div class="pane" data-p="${id}"><img src="${IMG(f)}" alt="" style="left:${x}px;top:${y}px" decoding="async">${labHTML(LAB[id === 'youR' ? 'you' : id], id === 'youR')}</div>`; }
       let act = '', ti = 0;
