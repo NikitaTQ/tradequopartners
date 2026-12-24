@@ -238,6 +238,17 @@ footer { border-top-color: transparent !important; }
   .inf-star__big--2 { left: 10.486cqw; top: 16.289cqw; font-size: 3.632cqw; letter-spacing: -.0464em; }
   .inf-star__cta { left: 10.677cqw; top: 28.165cqw; width: 18.022cqw; }
 }
+/* the way into the night, like the home's card (owner, 24 Dec 2026: "the hand-over is harsh"): as the block comes up the
+   screen, its night grows from a rounded card to the full width, its top corners staying round; the foot still fades.
+   Where the browser cannot tie an animation to the scroll (or motion is reduced) it stays as it was. */
+@keyframes infStarGrow { from { clip-path: inset(7% 8% 0 8% round 40px); } to { clip-path: inset(0 0 0 0 round 32px 32px 0 0); } }
+@supports (animation-timeline: view()) {
+  @media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
+    .inf-star { view-timeline: --infStar block; }   /* the section's own place on the page (it clips with overflow: hidden, so view() on the inner box would look at it, not the page) */
+    .inf-star__in { animation: infStarGrow linear both; animation-timeline: --infStar; animation-range: entry 0% cover 42%;
+      -webkit-mask-image: linear-gradient(180deg, #000 93%, transparent 100%); mask-image: linear-gradient(180deg, #000 93%, transparent 100%); }
+  }
+}
 
 /* ---- Three numbers (owner's design, the light glass version, November 2026) --------------------------------------
    A light card; three glass pill rows (the design's glass as a 9-slice frame, nums-row.webp: its rim scales with the
