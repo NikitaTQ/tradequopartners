@@ -189,12 +189,21 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
   [data-screen-label]:not([data-hero]):not([data-fullsize]) { zoom: .85; }
   [data-screen-label]:not([data-hero]):not([data-fullsize]) .tq-mini { zoom: calc(1 / .85); }
   #signup [data-numbers] { zoom: .85; }   /* the home's numbers sit inside its first screen's section but are a block of their own */
-  /* one block, one screen (owner, 24 Dec 2026; on trial where the page's <main> has data-rhythm): every ordinary block at least
-     90% of the window under the 64 px header, at most 1000 px tall on screen, its content in the middle; a short block
-     leaves only the top of the next one in view. Not the first screen, the scroll scenes or the closing block. The block
-     is zoomed to .85 and so are viewport units, hence the / .85. */
-  [data-rhythm] > [data-screen-label]:not([data-hero]):not([data-fullsize]):not(.tp-night-sec) {
+  /* one block, one screen (owner, 24 Dec 2026; every page's <main> has data-rhythm): every ordinary block (the outermost
+     ones only) at least 90% of the window under the 64 px header, at most 1000 px tall on screen, its content in the
+     middle; a short block leaves only the top of the next one in view. Not the first screen, the scroll scenes or the
+     closing blocks. The block is zoomed to .85 and so are viewport units, hence the / .85. */
+  [data-rhythm] [data-screen-label]:not([data-screen-label] [data-screen-label]):not([data-hero]):not([data-fullsize]):not(.tp-night-sec):not(#reach):not(#star) {
     min-height: min(calc((100svh - 64px) * .9 / .85), calc(1000px / .85)); align-content: center; }
+  /* For Influencers keeps all of its gap under each block (0 above, two halves below): split evenly, so the content sits in
+     the middle of the screen (the same gap between blocks) */
+  [data-rhythm] .inf-nums, [data-rhythm] .inf-calc, [data-rhythm] .inf-how, [data-rhythm] .inf-trip { padding-top: var(--tq-half); padding-bottom: var(--tq-half); }
+  /* the home: "The program in numbers" is a block of its own inside the first screen's section. It starts at the window's
+     foot (pulled up over the last 110 design px of the first screen, where the folds fade out) and fills a screen like the
+     others, its content in the middle; no extra gap under it (owner, 24 Dec 2026: no long empty scroll after the first screen) */
+  [data-rhythm] #signup { padding-bottom: 0 !important; }
+  [data-rhythm] #signup [data-numbers] { margin-top: calc(var(--u) * -110 / .85) !important; padding-top: 40px !important; padding-bottom: 40px;
+    min-height: min(calc((100svh - 64px) * .9 / .85), calc(1000px / .85)); align-content: center; box-sizing: border-box; }
 }
 /* such a block's picture ([data-cb]) is zoomed to fit it by landing.js (startBlockStd), which sets --cbk to the zoom;
    a heading inside the picture (a card holding its own title) and the line under it keep their size */
