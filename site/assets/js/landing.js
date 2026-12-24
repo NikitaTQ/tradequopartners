@@ -1490,6 +1490,12 @@
   startNumbersCta();
   startTextFloor();   /* before the block standard: the words first, then the pictures fitted round them */
   startBlockStd();
+  /* SVG pulses (<animate>, the IB Tools button's chart) only while on screen: off it they still restyled the page every
+     frame (24.12.2026, the Partner Network chain block's smoothness on phones) */
+  (() => { const svgs = [...document.querySelectorAll('svg')].filter(v => v.pauseAnimations && v.querySelector('animate'));
+    if (!svgs.length || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? e.target.unpauseAnimations() : e.target.pauseAnimations())));
+    svgs.forEach(v => io.observe(v)); })();
   startSteppers();
   startPerkCaptions();
   startGlass();
