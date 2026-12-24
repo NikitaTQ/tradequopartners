@@ -95,7 +95,7 @@
   const MCSS = `
 :host{display:block;position:relative;font-family:Inter,Arial,sans-serif;color:#0E0E10;-webkit-tap-highlight-color:transparent}
 .m{position:relative;z-index:0;padding:2px 16px 0}
-.r{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:76px;padding:8px 18px 8px 16px;box-sizing:border-box;margin-top:16px}
+.r{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:72px;padding:8px 18px 8px 16px;box-sizing:border-box;margin-top:14px}
 .r:first-child{margin-top:0}
 .r::before{content:'';position:absolute;inset:0;z-index:-1;border:17px solid transparent;border-image:var(--sl) 58 fill / 17px stretch;filter:drop-shadow(0 10px 12px rgba(20,22,30,.16))}
 .av{position:relative;z-index:2;width:56px;height:56px}
@@ -112,34 +112,44 @@
 .o{font:500 10.5px/1 Inter,sans-serif;color:#5F626A;white-space:nowrap}
 .amt{position:relative;z-index:2;font:700 13.5px/1 Inter,sans-serif;color:#fff;white-space:nowrap;padding:7px 11px;border-radius:99px;background:linear-gradient(180deg,#2E2F34,#1B1C20);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 6px 12px -6px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
 .you .amt{font-size:15px;padding:8px 12px;background:linear-gradient(180deg,#FF3B43,#C20F16);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px -6px rgba(231,19,27,.7)}
-.cl{display:flex;flex-direction:column-reverse;align-items:stretch;padding:34px 14px 12px}
+.cl{display:flex;flex-direction:column-reverse;align-items:stretch;padding:32px 14px 11px}
 .cl .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .cl .s{margin:0;text-align:end}
-.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:9px}
+.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px}
 .c{display:flex;flex-direction:column;align-items:center;gap:5px}
 .c .av{width:46px;height:46px}
 .c .av .ph{left:4px;top:4px;width:38px;height:38px}
 .c .av .rg{width:46px;height:46px}
+.c .av::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 3px #E7131B,0 0 14px 3px rgba(231,19,27,.5);opacity:0;pointer-events:none}
 .c b{font:600 12px/1.2 Inter,sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cap{margin:14px 16px 0;text-align:center;font:500 13px/1.45 Inter,sans-serif;color:#4A4D55}
-.cap b{color:#E7131B;font-weight:700}
-/* the tubes (placed by the script, avatar centre to avatar centre) and the fan from the clients */
-.tb{position:absolute;z-index:1;width:12px;margin-left:-6px;border-radius:6px;overflow:hidden;pointer-events:none;
+/* what is not there yet: a level's avatar and words before it joins, the amounts before the money reaches them */
+.r>.av,.r>.t,.c,.cl .hd{opacity:0;transform:translateY(6px) scale(.94);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.pay{opacity:0;transform:translateX(8px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.r.in>.av,.r.in>.t,.c.in,.cl.in .hd{opacity:1;transform:none}
+.r.paid .pay{opacity:1;transform:none}
+.c:nth-child(2){transition-delay:.12s}.c:nth-child(3){transition-delay:.24s}
+/* the tubes (placed by the script, avatar centre to avatar centre) grow down as a level is invited; the fan */
+.tb{position:absolute;z-index:1;width:12px;margin-left:-6px;border-radius:6px;overflow:hidden;pointer-events:none;transform:scaleY(0);transform-origin:50% 0;transition:transform .9s cubic-bezier(.45,0,.2,1);
   background:linear-gradient(90deg,#7F848C 0 9%,#E6E8EB 9% 28%,#FFFFFF 28% 40%,#E6E8EB 40% 58%,#B8BCC3 58% 66%,#E6E8EB 66% 91%,#7F848C 91%);box-shadow:0 2px 5px rgba(20,22,30,.18)}
-.tb i{position:absolute;left:2px;right:2px;top:0;height:26px;border-radius:4px;background:linear-gradient(180deg,rgba(255,42,54,0),#FF2A36 55%,#FFC2C6);box-shadow:0 0 8px 2px rgba(255,42,54,.55);opacity:0;transform:translateY(var(--h));animation:mUp 4s linear infinite;animation-delay:var(--d)}
-@keyframes mUp{0%{transform:translateY(var(--h));opacity:0}3%{opacity:1}15%{transform:translateY(-26px);opacity:1}16%,100%{transform:translateY(-26px);opacity:0}}
-svg.fan{position:absolute;left:0;top:0;z-index:1;overflow:visible;pointer-events:none}
-.fl{position:absolute;left:0;top:0;z-index:1;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FF2A36;box-shadow:0 0 0 3px rgba(255,42,54,.25),0 0 10px 3px rgba(255,42,54,.5);offset-rotate:0deg;opacity:0;animation:mFan 4s linear infinite}
-@keyframes mFan{0%{offset-distance:100%;opacity:0}3%{opacity:1}19%{offset-distance:0%;opacity:1}20%,100%{offset-distance:0%;opacity:0}}
-/* an amount lights up as the money reaches its level; a client's ring as its order goes */
-.hit{animation:mHit 4s ease-out infinite;animation-delay:var(--d)}
-@keyframes mHit{0%{transform:scale(1.14);box-shadow:0 0 0 3px rgba(231,19,27,.35),0 0 18px 4px rgba(231,19,27,.55)}14%,100%{transform:scale(1)}}
-.you .hit{animation-name:mHitY}
-@keyframes mHitY{0%{transform:scale(1.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 4px rgba(231,19,27,.3),0 0 24px 6px rgba(231,19,27,.7)}16%,100%{transform:scale(1)}}
-.c .av::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 3px #E7131B,0 0 14px 3px rgba(231,19,27,.5);opacity:0;animation:mOrd 4s ease-out infinite}
-@keyframes mOrd{0%{opacity:1}18%,100%{opacity:0}}
-:host(.off) *,:host(.off) *::after{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.tb i,.fl{display:none}.hit,.c .av::after{animation:none}}
+.tb.in{transform:none}
+.tb i{position:absolute;left:2px;right:2px;top:0;height:26px;border-radius:4px;background:linear-gradient(180deg,rgba(255,42,54,0),#FF2A36 55%,#FFC2C6);box-shadow:0 0 8px 2px rgba(255,42,54,.55);opacity:0}
+.tb i.dn{background:linear-gradient(0deg,rgba(255,42,54,0),#FF2A36 55%,#FFC2C6)}
+svg.fan{position:absolute;left:0;top:0;z-index:1;overflow:visible;pointer-events:none;opacity:0;transition:opacity .15s}
+svg.fan.in{opacity:1}
+svg.fan path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.45,0,.2,1)}
+svg.fan.in path{stroke-dashoffset:0}
+.fl{position:absolute;left:0;top:0;z-index:1;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FF2A36;box-shadow:0 0 0 3px rgba(255,42,54,.25),0 0 10px 3px rgba(255,42,54,.5);offset-rotate:0deg;opacity:0}
+.fade{transition:opacity .6s ease}.m.out{opacity:0}
+/* the caption and the five bars, as under the desktop's picture */
+.cap{display:flex;align-items:center;gap:10px;min-height:48px;margin:14px 16px 0;padding:6px 14px 6px 6px;box-sizing:border-box;border-radius:99px;background:rgba(255,255,255,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 0 0 1px rgba(150,154,162,.28),0 10px 20px -14px rgba(20,22,30,.45)}
+.cap .ck{flex:none;font:600 11px/1 Inter,sans-serif;letter-spacing:.08em;color:#fff;background:#0E0E10;border-radius:99px;padding:8px 10px;font-variant-numeric:tabular-nums}
+.cap .cm{font:600 13px/1.3 Inter,sans-serif;color:#0E0E10;transition:opacity .22s}
+.cap .cm b{color:#E7131B}
+.cap.sw .cm{opacity:0}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 16px 0}
+.bars i{position:relative;height:3px;border-radius:2px;background:#D6D8DC;overflow:hidden}
+.bars i b{position:absolute;inset:0;background:#E7131B;transform:scaleX(0);transform-origin:0 0}
+[dir=rtl] .bars i b,:host([dir=rtl]) .bars i b{transform-origin:100% 0}
 `;
 
   const CSS = `
@@ -266,37 +276,76 @@ svg.mv{position:absolute;left:-40px;top:-40px;overflow:visible;pointer-events:no
     /* phones: the chain in one view, top to bottom (owner, 24.12.2026; the scenes stay from 641px) */
     _mob(root) {
       this.style.height = ''; this._h = null; this.classList.remove('nar');
-      const n3 = { n: 3 }, ord = tt('net.js.ch.orders', '{n} orders', n3);
+      const ord = tt('net.js.ch.orders', '{n} orders', { n: 3 });
       const row = (cls, av, k, n, sub, pay) => `<div class="r ${cls}" style="--sl:url('${IMG('m-' + cls)}')"><div class="av">${av}</div><div class="t"><div class="k">${k}</div>${n ? `<div class="n">${n}</div>` : ''}<div class="s">${sub}</div></div><div class="pay">${pay}</div></div>`;
       const ring = (img, big) => `<img class="ph" src="${img}" alt=""><img class="rg" src="${IMG(big ? 'ring-l2' : 'ring-c')}" alt="">`;
-      const html = '<div class="m">'
-        + row('you', `<img class="mk" src="${MARK}" alt=""><img class="rg" src="${IMG('ring-l2')}" alt="">`, tt('net.js.ch.youK', 'YOU · IB'), '', tt('net.js.ch.youS', 'earn on every level below'), '<span class="amt hit" style="--d:2.6s">+$3.60</span>')
-        + row('l1', `<img class="ds" src="${IMG('disc-l1')}" alt="">`, tt('net.js.ch.lvK', 'SUB-IB · LEVEL {n}', { n: 1 }), PR.l1.name, tt('net.js.ch.l1S', 'invited by you'), `<span class="o">${ord}</span><span class="amt hit" style="--d:2s">+${money(PR.l1.amt * 3)}</span>`)
-        + row('l2', ring(PR.l2.img, true), tt('net.js.ch.lvK', 'SUB-IB · LEVEL {n}', { n: 2 }), PR.l2.name, tt('net.js.ch.invBy', 'invited by {name}', { name: PR.l1.name }), `<span class="o">${ord}</span><span class="amt hit" style="--d:1.4s">+${money(PR.l2.amt * 3)}</span>`)
+      root.innerHTML = `<style>${MCSS}</style><div class="m fade">`
+        + row('you', `<img class="mk" src="${MARK}" alt=""><img class="rg" src="${IMG('ring-l2')}" alt="">`, tt('net.js.ch.youK', 'YOU · IB'), '', tt('net.js.ch.youS', 'earn on every level below'), '<span class="amt">+$3.60</span>')
+        + row('l1', `<img class="ds" src="${IMG('disc-l1')}" alt="">`, tt('net.js.ch.lvK', 'SUB-IB · LEVEL {n}', { n: 1 }), PR.l1.name, tt('net.js.ch.l1S', 'invited by you'), `<span class="o">${ord}</span><span class="amt">+${money(PR.l1.amt * 3)}</span>`)
+        + row('l2', ring(PR.l2.img, true), tt('net.js.ch.lvK', 'SUB-IB · LEVEL {n}', { n: 2 }), PR.l2.name, tt('net.js.ch.invBy', 'invited by {name}', { name: PR.l1.name }), `<span class="o">${ord}</span><span class="amt">+${money(PR.l2.amt * 3)}</span>`)
         + `<div class="r cl" style="--sl:url('${IMG('m-cl')}')"><div class="hd"><span class="k">${tt('net.js.ch.clK', 'THEIR CLIENTS')}</span><span class="s">${tt('net.js.ch.clS', 'brought by {name}', { name: PR.l2.name })}</span></div>`
         + '<div class="cs">' + ['c0', 'c1', 'c2'].map(c => `<div class="c"><div class="av">${ring(P[c].img)}</div><b>${P[c].name}</b></div>`).join('') + '</div></div>'
         + '<svg class="fan" aria-hidden="true"></svg><i class="fl"></i><i class="fl"></i><i class="fl"></i>'
-        + '<i class="tb" style="--d:.8s"><i></i></i><i class="tb" style="--d:1.4s"><i></i></i><i class="tb" style="--d:2s"><i></i></i>'
-        + `</div><p class="cap">${tt('net.js.ch.c7', 'You earn <b>{amount}</b> from three orders two levels down', { amount: '+$3.60' })}</p>`;
-      root.innerHTML = `<style>${MCSS}</style>${html}`;
-      const m = root.querySelector('.m'), rows = [...root.querySelectorAll('.r')], tbs = [...root.querySelectorAll('.tb')], fan = root.querySelector('.fan'), fls = [...root.querySelectorAll('.fl')];
-      /* the tubes from each level's avatar up to the one above it; the clients' fan into the last one */
+        + '<i class="tb"><i></i></i><i class="tb"><i></i></i><i class="tb"><i></i></i>'
+        + '</div><div class="cap" aria-live="polite"><span class="ck"></span><span class="cm"></span></div><div class="bars" aria-hidden="true">' + '<i><b></b></i>'.repeat(5) + '</div>';
+      const $$ = q => [...root.querySelectorAll(q)];
+      const m = root.querySelector('.m'), rows = $$('.r'), tbs = $$('.tb'), fan = root.querySelector('.fan'), fls = $$('.fl'), cls = $$('.c');
+      const cap = root.querySelector('.cap'), ck = cap.querySelector('.ck'), cm = cap.querySelector('.cm'), bars = $$('.bars b');
+      const amt = rows.slice(0, 3).map(r => r.querySelector('.amt'));
+      let H = [0, 0, 0], paths = [];
+      /* the tubes from each level's avatar down to the next; the clients' fan from the last one */
       const place = () => {
         const mb = m.getBoundingClientRect(), c = e => { const b = e.getBoundingClientRect(); return { x: b.left - mb.left + b.width / 2, y: b.top - mb.top + b.height / 2, t: b.top - mb.top }; };
-        const av = rows.slice(0, 3).map(r => c(r.querySelector('.av'))), cl = rows[3], ct = cl.getBoundingClientRect().top - mb.top;
-        const cs = [...cl.querySelectorAll('.c .av')].map(c);
-        const seg = (el, x, y0, y1) => { el.style.left = x.toFixed(1) + 'px'; el.style.top = y0.toFixed(1) + 'px'; el.style.height = (y1 - y0).toFixed(1) + 'px'; el.style.setProperty('--h', (y1 - y0).toFixed(1) + 'px'); };
-        const jy = ct + 8;   /* where the clients' fan meets the tube: just inside the pink slab, over the clients (their words under them) */
-        seg(tbs[0], av[2].x, av[2].y, jy); seg(tbs[1], av[1].x, av[1].y, av[2].y); seg(tbs[2], av[0].x, av[0].y, av[1].y);
-        const paths = cs.map(q => { const y = q.t; return `M${av[2].x.toFixed(1)} ${jy.toFixed(1)} C${av[2].x.toFixed(1)} ${(jy + (y - jy) * .7).toFixed(1)} ${q.x.toFixed(1)} ${(y - (y - jy) * .5).toFixed(1)} ${q.x.toFixed(1)} ${y.toFixed(1)}`; });
+        const av = rows.slice(0, 3).map(r => c(r.querySelector('.av'))), ct = rows[3].getBoundingClientRect().top - mb.top, jy = ct + 8;
+        const seg = (i, x, y0, y1) => { const el = tbs[i]; el.style.left = x.toFixed(1) + 'px'; el.style.top = y0.toFixed(1) + 'px'; el.style.height = (y1 - y0).toFixed(1) + 'px'; H[i] = y1 - y0; };
+        seg(0, av[0].x, av[0].y, av[1].y); seg(1, av[1].x, av[1].y, av[2].y); seg(2, av[2].x, av[2].y, jy);
+        paths = cls.map(e => c(e.querySelector('.av'))).map(q => `M${av[2].x.toFixed(1)} ${jy.toFixed(1)} C${av[2].x.toFixed(1)} ${(jy + (q.t - jy) * .7).toFixed(1)} ${q.x.toFixed(1)} ${(q.t - (q.t - jy) * .5).toFixed(1)} ${q.x.toFixed(1)} ${q.t.toFixed(1)}`);
         fan.setAttribute('width', mb.width); fan.setAttribute('height', mb.height);
-        fan.innerHTML = paths.map(d => `<path d="${d}" fill="none" stroke="#7F848C" stroke-width="7" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#E6E8EB" stroke-width="5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" transform="translate(-1,-1)"/>`).join('');
+        fan.innerHTML = paths.map(d => `<path d="${d}" pathLength="1" fill="none" stroke="#7F848C" stroke-width="7" stroke-linecap="round"/><path d="${d}" pathLength="1" fill="none" stroke="#E6E8EB" stroke-width="5" stroke-linecap="round"/><path d="${d}" pathLength="1" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" transform="translate(-1,-1)"/>`).join('');
         fls.forEach((f, i) => { f.style.offsetPath = `path('${paths[i]}')`; });
       };
       place();
       const ro = new ResizeObserver(place); ro.observe(m);
-      const io = new IntersectionObserver(es => this.classList.toggle('off', !es[0].isIntersecting)); io.observe(this);
-      this._stop = () => { ro.disconnect(); io.disconnect(); };
+
+      /* the steps, in seconds (the desktop's five scenes, unhurried) */
+      const say = (i, html) => { cap.classList.add('sw'); later(.22, () => { ck.textContent = '0' + (i + 1) + ' / 05'; cm.innerHTML = html; cap.classList.remove('sw'); }); };
+      const bar = (i, d) => { bars.forEach((b, j) => { if (j < i) { b.getAnimations().forEach(a => a.cancel()); b.style.transform = 'scaleX(1)'; } else if (j > i) b.style.transform = 'scaleX(0)'; }); bars[i].style.transform = 'scaleX(0)'; bars[i].animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: d * 1000, easing: 'linear', fill: 'forwards' }); };
+      const light = (i, down, d) => { const el = tbs[i].firstChild, h = H[i]; el.classList.toggle('dn', down); el.animate([{ transform: `translateY(${down ? -26 : h}px)`, opacity: 1 }, { transform: `translateY(${down ? h : -26}px)`, opacity: 1 }], { duration: d * 1000, easing: down ? 'cubic-bezier(.45,0,.2,1)' : 'linear' }); };
+      const hit = (el, you) => el.animate([{ transform: `scale(${you ? 1.18 : 1.14})`, boxShadow: '0 0 0 4px rgba(231,19,27,.3),0 0 22px 6px rgba(231,19,27,.6)' }, { transform: 'scale(1)' }], { duration: 800, easing: 'ease-out' });
+      const order = e => e.querySelector('.av').animate([{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 0 }], { duration: 1400, pseudoElement: '::after' });
+      const run = (f, d) => fls.forEach(x => x.animate([{ offsetDistance: '100%', opacity: 1 }, { offsetDistance: '0%', opacity: 1 }], { duration: d * 1000, easing: 'linear' }));
+      const reset = () => { rows.forEach(r => r.classList.remove('in', 'paid')); cls.forEach(c => c.classList.remove('in')); tbs.forEach(t => t.classList.remove('in')); fan.classList.remove('in'); m.classList.remove('out'); };
+      const PLAN = [
+        [0, () => { reset(); bar(0, 2.6); say(0, tt('net.js.ch.c1', 'You join as a partner and share your invite link')); }],
+        [.3, () => rows[0].classList.add('in')],
+        [2.6, () => { bar(1, 2.8); say(1, tt('net.js.ch.c2', '{name} joins with your link and becomes your sub-IB', { name: PR.l1.name })); tbs[0].classList.add('in'); light(0, true, .9); }],
+        [3.4, () => rows[1].classList.add('in')],
+        [5.4, () => { bar(2, 2.8); say(2, tt('net.js.ch.c3', '{a} invites {b}, one level deeper', { a: PR.l1.name, b: PR.l2.name })); tbs[1].classList.add('in'); light(1, true, .9); }],
+        [6.2, () => rows[2].classList.add('in')],
+        [8.2, () => { bar(3, 3); say(3, tt('net.js.ch.c4', '{name} brings in clients of its own', { name: PR.l2.name })); tbs[2].classList.add('in'); light(2, true, .8); }],
+        [8.9, () => { fan.classList.add('in'); rows[3].classList.add('in'); }],
+        [9.5, () => cls.forEach(c => c.classList.add('in'))],
+        [11.2, () => { bar(4, 7.6); say(4, tt('net.js.ch.c5', '{a}, {b} and {c} each place an order', { a: P.c0.name, b: P.c1.name, c: P.c2.name })); cls.forEach(order); }],
+        [12.6, () => { say(4, tt('net.js.ch.c6', 'The commissions run up every level at once')); run(0, .8); }],
+        [13.4, () => light(2, false, .6)],
+        [14.0, () => { rows[2].classList.add('paid'); hit(amt[2]); light(1, false, .6); }],
+        [14.6, () => { rows[1].classList.add('paid'); hit(amt[1]); light(0, false, .6); }],
+        [15.2, () => { rows[0].classList.add('paid'); hit(amt[0], true); say(4, tt('net.js.ch.c7', 'You earn <b>{amount}</b> from three orders two levels down', { amount: '+$3.60' })); }],
+        [18.8, () => m.classList.add('out')],
+        [19.5, () => go()]
+      ];
+      let tms = [];
+      const later = (sec, f) => tms.push(setTimeout(f, sec * 1000));
+      const stop = () => { tms.forEach(clearTimeout); tms = []; };
+      const go = () => { stop(); PLAN.forEach(([t, f]) => later(t, f)); };
+      /* reduce motion: the last step, still */
+      const still = () => { stop(); rows.forEach(r => r.classList.add('in', 'paid')); cls.forEach(c => c.classList.add('in')); tbs.forEach(t => t.classList.add('in')); fan.classList.add('in');
+        ck.textContent = '05 / 05'; cm.innerHTML = tt('net.js.ch.c7', 'You earn <b>{amount}</b> from three orders two levels down', { amount: '+$3.60' }); bars.forEach(b => { b.style.transform = 'scaleX(1)'; }); };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.querySelectorAll('.r>.av,.r>.t,.c,.cl .hd,.pay,.tb,svg.fan path').forEach(e => { e.style.transition = 'none'; }); still(); this._stop = () => ro.disconnect(); return; }
+      /* it plays only while on screen, and starts over there (as the desktop's) */
+      let on = false;
+      const io = new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v === on) return; on = v; if (v) go(); else stop(); }, { threshold: .25 }); io.observe(this);
+      this._stop = () => { stop(); ro.disconnect(); io.disconnect(); };
     }
     _build() {
       this._stop && this._stop();
