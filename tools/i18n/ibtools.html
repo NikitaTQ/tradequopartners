@@ -21,6 +21,8 @@
 <meta name="twitter:title" content="{{@ib.meta.title}}">
 <meta name="twitter:description" content="{{@ib.meta.ogDescription}}">
 <meta name="twitter:image" content="https://tradequopartners.com/og.png">
+<!-- the site's name and logo for search results (Google shows the site name above the title; audit, 24.12.2026) -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tradequopartners.com/#org","name":"TradeQuo Partners","url":"https://tradequopartners.com/","logo":"https://tradequopartners.com/assets/logo-partners-dark.png"},{"@type":"WebSite","@id":"https://tradequopartners.com/#site","name":"TradeQuo Partners","url":"https://tradequopartners.com/","publisher":{"@id":"https://tradequopartners.com/#org"},"inLanguage":"{{lang}}"}]}</script>
 {{> head}}
 <link rel="preload" href="{{root}}assets/ib/hero-vs.webp" as="image" media="(min-width: 641px)" fetchpriority="high">
 <link rel="preload" href="{{root}}assets/ib/hero-vs-m.webp" as="image" media="(max-width: 640px)" fetchpriority="high">
@@ -123,9 +125,9 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
             <p class="tq-ibx__lead tq-ibn__lead-m">{{ib.net.leadm}}</p>
             <div class="tq-ibx__ctas">
               <div class="tq-start-wrap" data-start-timer data-seconds="119">
-                <a class="tq-start" href="{{signupHref}}"{{signupNav}} aria-label="{{@ib.net.start}}: {{@ib.net.go}}">
+                <a class="tq-start" href="{{signupHref}}"{{signupNav}}>
                   <svg class="tq-start__dial" viewBox="0 0 200 200" fill="none" aria-hidden="true"><g class="tq-start__ticks"></g><circle cx="100" cy="100" r="86" stroke="rgba(10,10,10,0.08)" stroke-width="3"/><circle class="tq-start__arc" cx="100" cy="100" r="86" stroke="#E7131B" stroke-width="3" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="540.35" stroke-dashoffset="540.35"/></svg>
-                  <span class="tq-start__btn"><span class="tq-start__label tq-h2" data-fitw>{{ib.net.start}}</span><span class="tq-start__arrow"><svg width="7" height="7" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#E7131B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                  <span class="tq-start__btn"><span class="tq-start__label tq-h2" data-fitw>{{ib.net.start}}</span><span class="tq-sr">: {{ib.net.go}}</span><span class="tq-start__arrow"><svg width="7" height="7" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#E7131B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
                 </a>
                 <span class="tq-start-live"><span>{{ib.net.livein}}</span> <span class="tq-start__time">01:59</span></span>
               </div>
@@ -141,8 +143,16 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
           </div>
         </div>
       </div>
-      <script>/* hover a group of the network: it lights up, the rest dim; off it, Sub-IB 01 lit again */
-(function(){var s=document.currentScript.parentNode,set=function(g){if(g==null){s.setAttribute('data-hl','0');s.removeAttribute('data-act')}else{s.setAttribute('data-hl',g);s.setAttribute('data-act','')}};s.querySelectorAll('.sib-n[data-g]').forEach(function(n){n.addEventListener('mouseenter',function(){set(n.getAttribute('data-g'))});n.addEventListener('mouseleave',function(){set(null)})})})();</script>
+      <script>/* the network's picture: its SVG file (assets/ib/net-desk.svg, net-phone.svg; tools/build-ib-net.mjs) comes in as the
+   block nears the screen, only the one this screen shows (the other if the screen changes); until then a box of its
+   size holds its place (audit, 24.12.2026: it was 137 KB of every IB Tools page's HTML). Hover a group of the network:
+   it lights up, the rest dim; off it, Sub-IB 01 lit again. The picture's classes, kept by the build's style trimming:
+   sib-svg sib-s sib-l sib-l1 sib-l2 sib-lh sib-lp sib-n sib-b sib-main sib-sub sib-sub2 sib-client sib-tail sib-top */
+(function(){var s=document.currentScript.parentNode,set=function(g){if(g==null){s.setAttribute('data-hl','0');s.removeAttribute('data-act')}else{s.setAttribute('data-hl',g);s.setAttribute('data-act','')}};
+var bind=function(r){r.querySelectorAll('.sib-n[data-g]').forEach(function(n){n.addEventListener('mouseenter',function(){set(n.getAttribute('data-g'))});n.addEventListener('mouseleave',function(){set(null)})})};
+var near=false,load=function(){if(!near)return;s.querySelectorAll('.sib-ph[data-src]').forEach(function(p){if(!p.offsetWidth||p._l)return;p._l=1;fetch(p.getAttribute('data-src')).then(function(r){return r.text()}).then(function(t){var d=document.createElement('div');d.innerHTML=t;var v=d.querySelector('svg');if(v){p.replaceWith(v);bind(v.parentNode)}}).catch(function(){p._l=0})})};
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){near=true;io.disconnect();load()}},{rootMargin:'900px 0px'});io.observe(s)}else{near=true;load()}
+addEventListener('resize',load,{passive:true})})();</script>
     </section>
 
     <!-- Black hole (IB_Tools_Black_Hole design, Nov 2026 version), after the Sub-IB network: assets/js/ib-hole.js draws it on the canvas. Event chips

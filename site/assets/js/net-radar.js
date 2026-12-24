@@ -126,7 +126,7 @@
 .narrow .foot{flex-direction:column;justify-content:flex-end;gap:4px}
 .narrow .foot .sc,.narrow .foot .ct{font-size:11px;letter-spacing:.18em;gap:8px}
 .narrow .foot .sc b{width:8px;height:8px}
-.narrow .foot .ct em{font-size:20px}
+.narrow .foot .ct em{font-size:20px;color:#C90F18}
 @media (prefers-reduced-motion: reduce){.p.found .pu,.foot .sc b{animation:none}.card,.card *,.pb,.ln{transition:none!important}}`;
 
   class NetRadar extends HTMLElement {
