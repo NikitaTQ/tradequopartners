@@ -1414,6 +1414,11 @@
       const sec = el.closest('section');
       set(el, 1); el.style.width = '';
       if (!mq.matches || !sec || !el.offsetParent || !probe.offsetHeight) return;
+      /* measured without the one-block-one-screen minimum (data-rhythm), so the content keeps the standard's size */
+      sec.style.minHeight = '0px';
+      try { fitOne(el, sec); } finally { sec.style.minHeight = ''; }
+    });
+    const fitOne = (el, sec) => {
       const cs = getComputedStyle(sec);
       /* the block's height: the standard's, plus whatever more than the site's gap its own padding holds */
       const T = probe.offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) - probe.offsetWidth;
@@ -1425,7 +1430,7 @@
       let lo = min, hi = 1;
       for (let i = 0; i < 10; i++) { const m = (lo + hi) / 2; if (H(m) <= goal) lo = m; else hi = m; }
       set(el, lo);
-    });
+    };
     fit();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     addEventListener('load', fit);

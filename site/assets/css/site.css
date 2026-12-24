@@ -189,6 +189,12 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
   [data-screen-label]:not([data-hero]):not([data-fullsize]) { zoom: .85; }
   [data-screen-label]:not([data-hero]):not([data-fullsize]) .tq-mini { zoom: calc(1 / .85); }
   #signup [data-numbers] { zoom: .85; }   /* the home's numbers sit inside its first screen's section but are a block of their own */
+  /* one block, one screen (owner, 24 Dec 2026; on trial where the page's <main> has data-rhythm): every ordinary block at least
+     90% of the window under the 64 px header, at most 1000 px tall on screen, its content in the middle; a short block
+     leaves only the top of the next one in view. Not the first screen, the scroll scenes or the closing block. The block
+     is zoomed to .85 and so are viewport units, hence the / .85. */
+  [data-rhythm] > [data-screen-label]:not([data-hero]):not([data-fullsize]):not(.tp-night-sec) {
+    min-height: min(calc((100svh - 64px) * .9 / .85), calc(1000px / .85)); align-content: center; }
 }
 /* such a block's picture ([data-cb]) is zoomed to fit it by landing.js (startBlockStd), which sets --cbk to the zoom;
    a heading inside the picture (a card holding its own title) and the line under it keep their size */
