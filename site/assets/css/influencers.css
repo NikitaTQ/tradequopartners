@@ -993,10 +993,19 @@ footer { border-top-color: transparent !important; }
   .inf-how .inf-btn-wrap { margin-top: 22px; }
 
   .inf-trip__text .inf-trip__eyebrow { margin-bottom: 14px; }
-  .inf-trip__p { margin-top: 14px; font-size: 13.5px; line-height: 1.55; letter-spacing: .01em; }
+  .inf-trip__p { position: relative; margin-top: 14px; font-size: 13.5px; line-height: 1.5; letter-spacing: .01em; }
   .inf-trip__rows { margin-top: 12px; }
-  .inf-trip__rows li { padding: 8px 0; }
+  .inf-trip__rows li { padding: 7px 0; }
   .inf-trip__rows span, .inf-trip__rows b { font-size: 14px; }
   .inf-trip .inf-belt { margin-top: 16px; }
-  .inf-trip__vis { width: 58%; margin: 0 auto; }
+  /* the photos are the block's picture (owner, 24.12.2026): right under the heading, full width; the text column's
+     container moves to .inf-trip__in (same width on phones) so its cqw sizes stay */
+  .inf-trip__in { display: flex; flex-direction: column; align-items: stretch; gap: 0; container-type: inline-size; }
+  .inf-trip__text { display: contents; }
+  .inf-trip__text .inf-trip__eyebrow { order: 1; }
+  .inf-trip__h2 { order: 2; position: relative; z-index: 1; }   /* over the picture's empty top */
+  .inf-trip__vis { order: 3; width: calc(100% + 24px); margin: -22px -12px -40px; }   /* the picture's empty top and shadow tucked under the text */
+  .inf-trip__p { order: 4; }
+  .inf-trip__rows { order: 5; }
+  .inf-trip .inf-belt { order: 6; }
 }
