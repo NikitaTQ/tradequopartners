@@ -127,7 +127,15 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
       let W = 1280, H = 680, SC = 1, OX = 0, OY = 0;
       const sp = v => { tmp2.copy(v).project(cam); return [((tmp2.x + 1) / 2 * W - OX) / SC, ((1 - tmp2.y) / 2 * H - OY) / SC]; };
       const LP = [new THREE.Vector3(-PX, GY, MOB ? 1.2 : 2.3), new THREE.Vector3(PX, GY, MOB ? 1.2 : 2.3)];
-      const labels = () => LP.forEach((v, i) => { const [x, y] = sp(v); lab[i].style.left = x.toFixed(1) + 'px'; lab[i].style.top = (y + 14).toFixed(1) + 'px'; });
+      /* the two labels under the platforms, kept at least 28 px apart (owner, 24 Dec 2026: on phones "ANY BROKER" ran into
+         the TradeQuo Partners mark): if their centres are too close they move apart evenly; widths read only when a label changes */
+      const labels = () => {
+        const pts = LP.map(v => sp(v));
+        lab.forEach(l => { const im = l.querySelector('img'); if (l._t !== l.innerHTML || !l._w || (im && !im.complete)) { l._t = l.innerHTML; l._w = l.offsetWidth; } });   /* the mark's picture: measured again until it is in */
+        const need = (lab[0]._w + lab[1]._w) / 2 + 28, d = pts[1][0] - pts[0][0];
+        if (d < need) { const m = (need - d) / 2; pts[0][0] -= m; pts[1][0] += m; }
+        pts.forEach(([x, y], i) => { lab[i].style.left = x.toFixed(1) + 'px'; lab[i].style.top = (y + 14).toFixed(1) + 'px'; });
+      };
       const hud = (t, T0, TD) => {
         const done = t >= TD; clk.textContent = mmss(curRun * seg(t, T0, TD)); clk.style.color = done ? RED : '#0A0A0A';
         const nw = NARW && !clkE; sub.textContent = done ? (DX ? (nw ? tt('net.js.mv.done', 'DONE') : tt('net.js.mv.live', 'DONE · LIVE ON TRADEQUO PARTNERS')) : tt('net.js.mv.same', 'DONE · SAME STRUCTURE, NEW HOME')) : (DX && nw ? '' : curLab); sub.style.color = done ? RED : '#55585F';
