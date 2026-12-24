@@ -1498,3 +1498,42 @@
   .tq-ibcp__rail { display: none; }
 }
 @media (min-width: 1200px) and (prefers-reduced-motion: reduce) { .tq-ibcp { height: auto; } .tq-ibcp__stage { top: auto; } }
+
+/* ---- Phones: the long blocks fit one screen (owner, 24.12.2026: "просто уменьшить блок по размеру"): Who it's for,
+   the daily payouts panel and the TradingView card, smaller type and tighter spacing; the payout chips sit beside the
+   step number instead of over the step above ---- */
+@media (max-width: 640px) {
+  .pf-dr { padding: 24px 20px 22px; }
+  .pf-dr__top { gap: 14px; }
+  .pf-dr__chip { height: 31px; padding: 0 12px; }
+  .pf-dr__sent { margin-top: 18px; font-size: var(--drf, clamp(26px, 7.4vw, 38px)); }
+  .pf-dr__bot { row-gap: 14px; margin-top: 16px; padding-top: 14px; }
+  .pf-dr__gain { margin-top: 6px; font-size: 15.5px; line-height: 1.36; }
+  .pf-dr__go { height: 54px; }
+  .pf-dr__go-l { font-size: 17px; }
+
+  #payouts.tp-sec { padding-top: 40px; padding-bottom: 40px; }
+  .tp-pds { padding: 24px 18px 22px; gap: 16px; }
+  .tp-pds .tp-sub { font-size: 14px; line-height: 1.42; }
+  .tp-pds__track { padding-top: 6px; }
+  .tp-pds__steps { row-gap: 14px; }
+  .tp-pds__step { grid-template-columns: 46px minmax(0, 1fr); column-gap: 14px; }
+  .tp-pds__orb { width: 46px; height: 46px; }
+  .tp-pds__ic svg { width: 20px; height: 20px; }
+  .tp-pds__step.is-on .tp-pds__ball { transform: scale(1.08); box-shadow: 0 0 0 5px rgba(255,255,255,.6), 0 0 0 6px rgba(18,22,30,.08), 0 14px 24px -10px rgba(18,22,30,.5); }
+  .tp-pds__chip { top: -3px; left: calc(100% + 46px); height: 22px; padding: 0 9px; font-size: 11px; }
+  [dir="rtl"] .tp-pds__chip { left: auto; right: calc(100% + 46px); }
+  .tp-pds__n { margin-top: 0; font-size: 10px; }
+  .tp-pds__step h3 { margin-top: 3px; font-size: 16px; }
+  .tp-pds__step p { margin-top: 2px; font-size: 12.5px; line-height: 1.36; }
+  #payouts .tq-cta-row { margin-top: 16px; }
+
+  #premium.tp-sec { padding-top: 40px; padding-bottom: 40px; }
+  .tq-ibtv .tp-tv { padding: 26px 18px; }
+  .tq-ibtv .tq-ibtv__zero { margin-top: 10px; font-size: clamp(80px, 22vw, 200px); }
+  .tq-ibtv .tp-tv__h { margin-top: 12px; }
+  .tq-ibtv .tp-tv__bill { margin-top: 18px; }
+  .tq-ibtv .tp-tv__bill > div { padding: 10px 12px; }
+  .tq-ibtv .tp-tv__bill > .tp-tv__prod { padding: 11px 14px; }
+  .tq-ibtv .tq-chrome-wrap { margin-top: 20px; }
+}
