@@ -1405,6 +1405,24 @@
    * in a picture of UI stays legible) is zoomed to what its heading, button and gaps leave, never larger than it is. It
    * keeps its own layout (its width at 1x is held, so the zoom shrinks it as a whole) and its heading keeps its size
    * (site.css: --cbk undoes the zoom on it). Measured again on resize, once the fonts and the pictures are in. */
+  /* home, phones: the offer cards swipe in one row; dots under them show which one is in view */
+  function startFanDots() {
+    const stage = $('[data-fan] [data-fan-stage]');
+    if (!stage) return;
+    const cards = [...stage.children], fan = stage.closest('[data-fan]');
+    const dots = document.createElement('div');
+    dots.className = 'tq-fan-dots'; dots.setAttribute('aria-hidden', 'true');
+    cards.forEach(() => dots.appendChild(document.createElement('i')));
+    fan.after(dots);
+    const mark = () => {
+      const x = stage.scrollLeft, w = cards[0].offsetWidth + 12;
+      const k = Math.min(cards.length - 1, Math.round(x / w));
+      [...dots.children].forEach((d, i) => d.classList.toggle('is-on', i === k));
+    };
+    stage.addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+
   function startBlockStd() {
     const els = $$('[data-cb]');
     if (!els.length) return;
@@ -1489,6 +1507,7 @@
   startFitWide();
   startNumbersCta();
   startTextFloor();   /* before the block standard: the words first, then the pictures fitted round them */
+  startFanDots();
   startBlockStd();
   startSteppers();
   startPerkCaptions();

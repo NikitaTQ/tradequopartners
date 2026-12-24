@@ -360,7 +360,7 @@ html { scroll-snap-type: y proximity; }
   [data-how-steps] { grid-template-columns: 1fr !important; row-gap: 14px !important; }
   [data-how-arrow] { display: flex !important; }
   [data-how-line] { display: none !important; }
-  [data-fan-grid] { grid-template-columns: 1fr !important; }
+  [data-fan-grid] { grid-template-columns: minmax(0, 1fr) !important; }   /* minmax: the swiping row must not widen the column */
   [data-fan-head] { display: flex !important; flex-direction: column; align-items: flex-start; gap: 18px; order: 0; }
   [data-fan-cta] { order: 3; justify-self: start !important; margin-top: 4px; }   /* after the cards */
   [data-fan] { order: 2; }
@@ -391,6 +391,16 @@ html { scroll-snap-type: y proximity; }
   [data-flip-shade] { display: none !important; }
   [data-flip-back] { position: relative !important; inset: auto !important; transform: none !important; visibility: visible !important; opacity: 1 !important; clip-path: none !important; margin: 0; }
   [data-flip-panel] { height: auto !important; }
+  /* the six cards in one swiping row (owner, 24 Dec 2026: the block in one screen): snapping to each card, the next one
+     peeking at the edge; the tap-to-enlarge is off here */
+  [data-fan] [data-fan-stage] { display: flex !important; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 24px;
+    margin: 0 -20px; padding: 4px 24px 6px !important; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  [data-fan] [data-fan-stage]::-webkit-scrollbar { display: none; }
+  [data-fan] [data-fan-stage] > [data-fan-card][data-fan-card] { flex: 0 0 62%; min-height: 0; scroll-snap-align: start; }
+  [data-fan] [data-fan-stage] > [data-fan-card][data-fan-card][data-sel], [data-fan] [data-fan-stage] > [data-fan-card][data-fan-card]:hover { transform: none !important; }
+  [data-fan-grid] .tq-fan-dots { display: flex; order: 2; justify-content: center; gap: 8px; margin-top: -6px; }   /* after the row (it has order 2), before the button */
+  .tq-fan-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .25); transition: width .3s ease, background .3s ease; }
+  .tq-fan-dots i.is-on { width: 20px; border-radius: 4px; background: #e7131b; }
   [data-navlinks] { display: none !important; }
   [data-fab] { display: flex !important; }
 }
@@ -1703,6 +1713,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 @media (prefers-reduced-motion: reduce) { .tq-hs__run, .tq-hs__hl, .tq-hs__run::after, .tq-hs__hl::after, .tq-hs svg[data-hl="1"] { animation: none; } .tq-hs__hl, .tq-hs__big, .tq-hs svg[data-hl="1"] { color: #e7131b; } }   /* no motion: no line, the lit word and the figure red */
 
 /* ---- three "Become a partner" buttons from the owner's designs (24 Dec 2026), words live, centred under their block ---- */
+.tq-fan-dots { display: none; }
 .tq-cta-row { display: flex; justify-content: center; margin-top: clamp(26px, 3vw, 44px); }
 /* home, under the reviews: three red stars, the words underlined, the line running on up into an arrow */
 .tq-stars-cta { display: inline-flex; align-items: flex-end; gap: 18px; color: #0b0b0c; text-decoration: none; -webkit-tap-highlight-color: transparent; }
