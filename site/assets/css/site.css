@@ -844,6 +844,30 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
    The buttons as the film drew them: sizes off --e = 3% of the box's width (34-44px), dimmed to .55 until the film is
    hovered or paused; back / forward 1.5 s with their labels, pause / play in the middle (startFilm in landing.js). */
 [data-film-box] { container-type: inline-size; }
+/* "Become a partner" under the film (owner's design, 24 Dec 2026): a black card, the words white with an arrow, a thin
+   arc under them from a glossy red bead, red running into white and fading out; the arrow and the bead lift on hover */
+.tq-film-cta { position: relative; display: block; width: min(100%, 540px); height: 112px; margin: 14px auto 0; border-radius: 28px; overflow: hidden;
+  background: radial-gradient(60% 90% at 30% 100%, rgba(231, 19, 27, .14), rgba(231, 19, 27, 0) 70%), #050506; color: #fff; text-decoration: none;
+  box-shadow: 0 24px 40px -26px rgba(0, 0, 0, .55); -webkit-tap-highlight-color: transparent; }
+.tq-film-cta__t { position: absolute; left: 0; right: 0; top: 22px; display: flex; justify-content: center; align-items: center; gap: 12px;
+  font: 700 32px/1 'Inter', sans-serif; letter-spacing: -.015em; white-space: nowrap; }
+.tq-film-cta__t svg { width: 30px; height: 30px; flex: none; transition: transform .25s ease; }
+.tq-film-cta__arc { position: absolute; left: 8%; right: 6%; top: 58px; width: 86%; height: 40px; pointer-events: none; }
+.tq-film-cta__ball { position: absolute; left: calc(8% + 6px); top: 56px; width: 20px; height: 20px; border-radius: 50%; transform: translate(-50%, 0);
+  background: radial-gradient(circle at 35% 30%, #ffd0c8 0%, #ff4a3c 22%, #c8120f 58%, #5e0505 100%);
+  box-shadow: 0 0 14px 3px rgba(255, 40, 30, .55), 0 0 2px rgba(255, 120, 110, .9); transition: transform .25s ease, box-shadow .25s ease; }
+.tq-film-cta:hover .tq-film-cta__t svg, .tq-film-cta:focus-visible .tq-film-cta__t svg { transform: translate(3px, -3px); }
+.tq-film-cta:hover .tq-film-cta__ball { box-shadow: 0 0 20px 6px rgba(255, 40, 30, .7), 0 0 2px rgba(255, 120, 110, .9); }
+.tq-film-cta:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+[dir="rtl"] .tq-film-cta__t svg { transform: scaleX(-1); }
+[dir="rtl"] .tq-film-cta:hover .tq-film-cta__t svg { transform: scaleX(-1) translate(3px, -3px); }
+@media (max-width: 640px) {
+  .tq-film-cta { height: 92px; border-radius: 22px; margin-top: 12px; }
+  .tq-film-cta__t { top: 18px; font-size: 24px; gap: 9px; }
+  .tq-film-cta__t svg { width: 22px; height: 22px; }
+  .tq-film-cta__arc { top: 46px; height: 32px; }
+  .tq-film-cta__ball { top: 44px; width: 16px; height: 16px; }
+}
 /* the film's grain, drawn over the video (the video has none: animated noise is what compresses worst): the film's own
    noise tile, 256 film px, shifted 24 times a second, overlay at .07 (startFilm sets size, shift and strength) */
 .tq-film__grain { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; mix-blend-mode: overlay; background-repeat: repeat; will-change: transform; }
