@@ -971,3 +971,32 @@ footer { border-top-color: transparent !important; }
    other blocks: none above (the block over it keeps the gap), the gap under it (half on phones, as the trips block) ---- */
 .inf-faq.tp-sec { background: #f3f2f7; padding-top: 0; padding-bottom: var(--tq-gap); }
 @media (max-width: 640px) { .inf-faq.tp-sec { padding-bottom: var(--tq-half); } }
+
+/* ---- Phones: the long blocks fit one screen (owner, 24.12.2026: "просто уменьшить блок по размеру"). How it works: the
+   chat phone smaller, beside the four steps (stacked it was 1366 px); Incentive trips: tighter type, rows and picture ---- */
+@media (max-width: 640px) {
+  .inf-how { padding-bottom: var(--tq-half); }
+  .inf-how__h2 { margin-bottom: 18px; }
+  .dm { flex-direction: row; align-items: center; gap: 14px; }
+  .dm__ph-wrap { flex: none; }
+  .dm__ph { zoom: .47; }
+  .dm__right { flex: 1 1 0; width: auto; gap: 9px; }
+  .dm__sub { margin: 0 0 3px; font-size: 13.5px; line-height: 1.45; text-align: start; }
+  .dm-row { height: 60px; padding: 4px; }
+  .dm-row.is-act { transform: scale(1.03); }
+  .dm-row__in { gap: 1px 9px; padding: 0 12px; }
+  .dm-row__n { font-size: 19px; }
+  .dm-row__t { font-size: 13px; line-height: 1.15; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .dm-row__v .tq-h2 { font-size: 9px; letter-spacing: .12em; }
+  .dm-row__ck { display: none; }
+  .dm-row__gloss { left: 22px; right: 22px; }
+  .inf-how .inf-btn-wrap { margin-top: 22px; }
+
+  .inf-trip__text .inf-trip__eyebrow { margin-bottom: 14px; }
+  .inf-trip__p { margin-top: 14px; font-size: 13.5px; line-height: 1.55; letter-spacing: .01em; }
+  .inf-trip__rows { margin-top: 12px; }
+  .inf-trip__rows li { padding: 8px 0; }
+  .inf-trip__rows span, .inf-trip__rows b { font-size: 14px; }
+  .inf-trip .inf-belt { margin-top: 16px; }
+  .inf-trip__vis { width: 58%; margin: 0 auto; }
+}
