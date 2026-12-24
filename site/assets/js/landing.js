@@ -1375,16 +1375,19 @@
       done.forEach((e) => e.style.removeProperty('font-size'));
       done = [];
       if (!mq.matches) return;
+      /* all the reads first, then all the writes: one style pass instead of one per element (PageSpeed: forced reflow) */
+      const seen = new Set(), todo = [];
       FLOOR.forEach(([min, sel]) => $$(sel).forEach((e) => {
-        if (!e.closest('[data-screen-label]:not([data-hero]):not([data-fullsize])') || done.includes(e)) return;
+        if (seen.has(e) || !e.closest('[data-screen-label]:not([data-hero]):not([data-fullsize])')) return;
+        seen.add(e);
         const cb = e.closest('[data-cb]');
         const z = zoomAt(e, cb);
         const k = cb ? (parseFloat(cb.style.getPropertyValue('--cbk')) || 1) : 1;
         if (parseFloat(getComputedStyle(e).fontSize) * z * k >= min - .05) return;
         const px = (min / z).toFixed(2) + 'px';
-        e.style.setProperty('font-size', cb ? 'calc(' + px + ' / var(--cbk, 1))' : px, 'important');
-        done.push(e);
+        todo.push([e, cb ? 'calc(' + px + ' / var(--cbk, 1))' : px]);
       }));
+      todo.forEach(([e, v]) => { e.style.setProperty('font-size', v, 'important'); done.push(e); });
     };
     fix();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fix);
