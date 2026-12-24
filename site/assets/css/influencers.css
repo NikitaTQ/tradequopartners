@@ -191,6 +191,7 @@
     #17181c calc(var(--pt) * .64), #08080b calc(var(--pt) * .78), var(--night) calc(var(--pt) * .9),
     var(--night) calc(100% - var(--pb) * .9), #08080b calc(100% - var(--pb) * .78), #17181c calc(100% - var(--pb) * .64), #42444b calc(100% - var(--pb) * .5),
     #7b7e86 calc(100% - var(--pb) * .36), #b5b7bd calc(100% - var(--pb) * .22), #e3e4e8 calc(100% - var(--pb) * .1), #fff 100%); }
+.inf-star__sky--foot { display: none; }
 .inf-star__sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
   -webkit-mask-image: linear-gradient(180deg, transparent calc(var(--pt) * .3), #000 var(--pt), #000 calc(100% - var(--pb)), transparent calc(100% - var(--pb) * .3));
   mask-image: linear-gradient(180deg, transparent calc(var(--pt) * .3), #000 var(--pt), #000 calc(100% - var(--pb)), transparent calc(100% - var(--pb) * .3)); }
@@ -227,20 +228,24 @@ footer { border-top-color: transparent !important; }
    band). No band of night, no stars canvas round it: the picture's night is its own. */
 @media (min-width: 641px) {
   .inf-star { --sh: calc(100cqw / 1.9126); --sv: max(min(var(--sh), var(--cb-h, 893px)), var(--sh) * .85);
-    container-type: inline-size; padding: var(--fade) 0 var(--tq-half); background: linear-gradient(180deg, #f3f2f7, #fff);
-    --fade: clamp(220px, 24vw, 380px); }
+    container-type: inline-size; padding: var(--fade) 0; --fade: clamp(220px, 24vw, 380px);
+    /* the way out of the night, as the way in (owner, 24 Dec 2026: the foot was a hard grey band): night under the picture,
+       then an eased ramp to the page's white over --fade, a faint red glow where the night ends; stars over it (a second canvas) */
+    background: radial-gradient(30% calc(var(--fade) * .7) at 36% calc(100% - var(--fade)), rgba(231, 19, 27, .16), rgba(231, 19, 27, 0)),
+      linear-gradient(180deg, #f3f2f7 0, #f3f2f7 var(--fade), #020204 var(--fade), #020204 calc(100% - var(--fade) * 1.00), #040406 calc(100% - var(--fade) * 0.95), #08080a calc(100% - var(--fade) * 0.90), #101012 calc(100% - var(--fade) * 0.85), #1a1a1c calc(100% - var(--fade) * 0.80), #272729 calc(100% - var(--fade) * 0.75), #363638 calc(100% - var(--fade) * 0.70), #474749 calc(100% - var(--fade) * 0.65), #59595b calc(100% - var(--fade) * 0.60), #6d6d6e calc(100% - var(--fade) * 0.55), #808082 calc(100% - var(--fade) * 0.50), #949495 calc(100% - var(--fade) * 0.45), #a8a8a8 calc(100% - var(--fade) * 0.40), #bababa calc(100% - var(--fade) * 0.35), #cbcbcb calc(100% - var(--fade) * 0.30), #dadada calc(100% - var(--fade) * 0.25), #e7e7e7 calc(100% - var(--fade) * 0.20), #f1f1f1 calc(100% - var(--fade) * 0.15), #f9f9f9 calc(100% - var(--fade) * 0.10), #fdfdfd calc(100% - var(--fade) * 0.05), #ffffff calc(100% - var(--fade) * 0.00)); }
   /* the way into the night, as the home's way out of it (owner, 24 Dec 2026): the FAQ's light runs into the picture's
      night over --fade (an eased ramp), a red glow where the night begins, a few stars over it, grey on the light and
      white on the dark (orbit.js); the picture starts on full night, so there is no edge */
   .inf-star::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--fade) + 2px); pointer-events: none;
     background: linear-gradient(180deg, #f3f2f7 0.0%, #f2f1f6 5.0%, #edecf1 10.0%, #e6e5ea 15.0%, #dcdbe0 20.0%, #d0cfd3 25.0%, #c1c1c5 30.0%, #b1b0b5 35.0%, #a09fa3 40.0%, #8d8d91 45.0%, #7b7a7e 50.0%, #68676a 55.0%, #555558 60.0%, #444446 65.0%, #343336 70.0%, #252528 75.0%, #19191b 80.0%, #0f0f11 85.0%, #08080a 90.0%, #030305 95.0%, #020204 100.0%); }
   .inf-star__sky { display: block; z-index: 1; bottom: auto; height: var(--fade); -webkit-mask-image: none; mask-image: none; }
+  .inf-star__sky--foot { top: auto; bottom: 0; }
   /* the red glow where the night begins, a soft ellipse over both sides of that line (as the home's, there over its tail) */
   .inf-star::after { content: ''; position: absolute; z-index: 1; left: 62%; top: var(--fade); width: 60%; height: calc(var(--fade) * 1.5); transform: translate(-50%, -50%);
     border-radius: 50%; background: radial-gradient(closest-side, rgba(231, 19, 27, .2), rgba(231, 19, 27, 0)); pointer-events: none; }
   .inf-star__in { max-width: none; height: var(--sv); overflow: hidden;
-    -webkit-mask-image: linear-gradient(180deg, #000 93%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 93%, transparent 100%); }
+    -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 88%, transparent 100%); }   /* its cut foot fades into the night under it */
   .inf-star__win { margin-top: 0; }   /* a cut on the widest screens comes off the foot (empty night): the planet's top stays */
   .inf-star__kick { left: 10.626cqw; top: 10.524cqw; font-size: 1.052cqw; letter-spacing: .0588em; }
   .inf-star__big { left: 10.371cqw; top: 12.688cqw; font-size: 3.537cqw; letter-spacing: .0285em; }
