@@ -107,11 +107,16 @@
 .k{font:700 10px/1.25 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase}
 .n{margin-top:2px;font:700 15.5px/1.15 Inter,sans-serif;letter-spacing:-.01em}
 .s{margin-top:2px;font:400 11.5px/1.3 Inter,sans-serif;color:#4A4D55}
-.you .k,.you .n{color:#fff}.you .s{color:#C9CBD1}
+.you .k,.you .n{color:#fff}.you .s{color:#C9CBD1;transition:color .6s}
+/* your slab turns red once the money has reached you (as on desktop): the red slab over the black one */
+.r.you::after{content:'';position:absolute;inset:0;z-index:-1;border:17px solid transparent;border-image:var(--slr) 58 fill / 17px stretch;opacity:0;transition:opacity .8s ease}
+.r.you.hot::after{opacity:1}
+.you.hot .s{color:#FFE1E3}
 .pay{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .o{font:500 10.5px/1 Inter,sans-serif;color:#5F626A;white-space:nowrap}
-.amt{position:relative;z-index:2;font:700 13.5px/1 Inter,sans-serif;color:#fff;white-space:nowrap;padding:7px 11px;border-radius:99px;background:linear-gradient(180deg,#2E2F34,#1B1C20);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 6px 12px -6px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
-.you .amt{font-size:15px;padding:8px 12px;background:linear-gradient(180deg,#FF3B43,#C20F16);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px -6px rgba(231,19,27,.7)}
+.amt{position:relative;z-index:2;direction:ltr;unicode-bidi:isolate;font:700 13.5px/1 Inter,sans-serif;color:#fff;white-space:nowrap;padding:7px 11px;border-radius:99px;background:linear-gradient(180deg,#2E2F34,#1B1C20);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 6px 12px -6px rgba(0,0,0,.6);font-variant-numeric:tabular-nums}
+.you .amt{font-size:15px;padding:8px 12px;background:linear-gradient(180deg,#FF3B43,#C20F16);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 16px -6px rgba(231,19,27,.7);transition:background .6s,color .6s}
+.you.hot .amt{background:linear-gradient(180deg,#FFFFFF,#F1F1F3);color:#E7131B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 8px 18px -6px rgba(90,0,6,.55)}
 .cl{display:flex;flex-direction:column-reverse;align-items:stretch;padding:32px 14px 11px}
 .cl .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .cl .s{margin:0;text-align:end}
@@ -277,7 +282,7 @@ svg.mv{position:absolute;left:-40px;top:-40px;overflow:visible;pointer-events:no
     _mob(root) {
       this.style.height = ''; this._h = null; this.classList.remove('nar');
       const ord = tt('net.js.ch.orders', '{n} orders', { n: 3 });
-      const row = (cls, av, k, n, sub, pay) => `<div class="r ${cls}" style="--sl:url('${IMG('m-' + cls)}')"><div class="av">${av}</div><div class="t"><div class="k">${k}</div>${n ? `<div class="n">${n}</div>` : ''}<div class="s">${sub}</div></div><div class="pay">${pay}</div></div>`;
+      const row = (cls, av, k, n, sub, pay) => `<div class="r ${cls}" style="--sl:url('${IMG('m-' + cls)}')${cls === 'you' ? `;--slr:url('${IMG('m-you-red')}')` : ''}"><div class="av">${av}</div><div class="t"><div class="k">${k}</div>${n ? `<div class="n">${n}</div>` : ''}<div class="s">${sub}</div></div><div class="pay">${pay}</div></div>`;
       const ring = (img, big) => `<img class="ph" src="${img}" alt=""><img class="rg" src="${IMG(big ? 'ring-l2' : 'ring-c')}" alt="">`;
       root.innerHTML = `<style>${MCSS}</style><div class="m fade">`
         + row('you', `<img class="mk" src="${MARK}" alt=""><img class="rg" src="${IMG('ring-l2')}" alt="">`, tt('net.js.ch.youK', 'YOU · IB'), '', tt('net.js.ch.youS', 'earn on every level below'), '<span class="amt">+$3.60</span>')
@@ -314,7 +319,7 @@ svg.mv{position:absolute;left:-40px;top:-40px;overflow:visible;pointer-events:no
       const hit = (el, you) => el.animate([{ transform: `scale(${you ? 1.18 : 1.14})`, boxShadow: '0 0 0 4px rgba(231,19,27,.3),0 0 22px 6px rgba(231,19,27,.6)' }, { transform: 'scale(1)' }], { duration: 800, easing: 'ease-out' });
       const order = e => e.querySelector('.av').animate([{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 0 }], { duration: 1400, pseudoElement: '::after' });
       const run = (f, d) => fls.forEach(x => x.animate([{ offsetDistance: '100%', opacity: 1 }, { offsetDistance: '0%', opacity: 1 }], { duration: d * 1000, easing: 'linear' }));
-      const reset = () => { rows.forEach(r => r.classList.remove('in', 'paid')); cls.forEach(c => c.classList.remove('in')); tbs.forEach(t => t.classList.remove('in')); fan.classList.remove('in'); m.classList.remove('out'); };
+      const reset = () => { rows.forEach(r => r.classList.remove('in', 'paid', 'hot')); cls.forEach(c => c.classList.remove('in')); tbs.forEach(t => t.classList.remove('in')); fan.classList.remove('in'); m.classList.remove('out'); };
       const PLAN = [
         [0, () => { reset(); bar(0, 2.6); say(0, tt('net.js.ch.c1', 'You join as a partner and share your invite link')); }],
         [.3, () => rows[0].classList.add('in')],
@@ -330,7 +335,7 @@ svg.mv{position:absolute;left:-40px;top:-40px;overflow:visible;pointer-events:no
         [13.4, () => light(2, false, .6)],
         [14.0, () => { rows[2].classList.add('paid'); hit(amt[2]); light(1, false, .6); }],
         [14.6, () => { rows[1].classList.add('paid'); hit(amt[1]); light(0, false, .6); }],
-        [15.2, () => { rows[0].classList.add('paid'); hit(amt[0], true); say(4, tt('net.js.ch.c7', 'You earn <b>{amount}</b> from three orders two levels down', { amount: '+$3.60' })); }],
+        [15.2, () => { rows[0].classList.add('paid', 'hot'); hit(amt[0], true); say(4, tt('net.js.ch.c7', 'You earn <b>{amount}</b> from three orders two levels down', { amount: '+$3.60' })); }],
         [18.8, () => m.classList.add('out')],
         [19.5, () => go()]
       ];
@@ -339,7 +344,7 @@ svg.mv{position:absolute;left:-40px;top:-40px;overflow:visible;pointer-events:no
       const stop = () => { tms.forEach(clearTimeout); tms = []; };
       const go = () => { stop(); PLAN.forEach(([t, f]) => later(t, f)); };
       /* reduce motion: the last step, still */
-      const still = () => { stop(); rows.forEach(r => r.classList.add('in', 'paid')); cls.forEach(c => c.classList.add('in')); tbs.forEach(t => t.classList.add('in')); fan.classList.add('in');
+      const still = () => { stop(); rows.forEach(r => r.classList.add('in', 'paid')); rows[0].classList.add('hot'); cls.forEach(c => c.classList.add('in')); tbs.forEach(t => t.classList.add('in')); fan.classList.add('in');
         ck.textContent = '05 / 05'; cm.innerHTML = tt('net.js.ch.c7', 'You earn <b>{amount}</b> from three orders two levels down', { amount: '+$3.60' }); bars.forEach(b => { b.style.transform = 'scaleX(1)'; }); };
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { root.querySelectorAll('.r>.av,.r>.t,.c,.cl .hd,.pay,.tb,svg.fan path').forEach(e => { e.style.transition = 'none'; }); still(); this._stop = () => ro.disconnect(); return; }
       /* it plays only while on screen, and starts over there (as the desktop's) */
