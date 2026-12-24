@@ -241,7 +241,7 @@
         const dialH = (NARROW.y1 - NARROW.y0) * s;
         this.fit.style.height = (top + dialH + 62).toFixed(1) + 'px';
         this.stage.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (top - NARROW.y0 * s).toFixed(1) + 'px) scale(' + s.toFixed(5) + ')';
-        this.fades(NARROW.x0, NARROW.x1, NARROW.y0 - 30, SH, 30, 40, 0);
+        this.fades(NARROW.x0, NARROW.x1, NARROW.y0 - 30, SH, 30, 120, 150);   /* phones: longer fades top and foot (owner, 24 Dec 2026: the picture showed its edges) */
         Object.assign(this.foot.style, { left: '16px', right: '16px', top: 'auto', bottom: '8px', transform: 'none', width: 'auto' });
         this.narrowTop = top;
         this.placeNarrowCard();

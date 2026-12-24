@@ -95,6 +95,7 @@
 :host{display:block;position:relative;overflow:hidden;font-family:Inter,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 .fit{position:absolute;inset:0 0 76px 0;overflow:hidden}
 .stage,.capbox{position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform-origin:0 0}
+.stage{will-change:transform}
 .capbox{pointer-events:none}
 .bgw{position:absolute;left:0;top:0;width:${W}px;height:${H}px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30px,#000 ${W - 24}px,transparent ${W}px),linear-gradient(180deg,transparent 0,#000 26px,#000 ${H - 84}px,transparent ${H}px);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30px,#000 ${W - 24}px,transparent ${W}px),linear-gradient(180deg,transparent 0,#000 26px,#000 ${H - 84}px,transparent ${H}px);mask-composite:intersect}
 .pane{position:absolute;left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}
@@ -275,9 +276,17 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
         if (rvLock) return;
         for (const id in DV) { const pp = PS[paneOf(id)], n = N[id], v = !!pp && pp.r > Math.hypot(n.cx - pp.ox, n.cy - pp.oy) + 26; if (v !== !!RVS[id]) { RVS[id] = v; DV[id].el.classList.toggle('vis', v); } }
       };
+      const LITE = matchMedia('(max-width: 640px)').matches;   /* phones: a fade, not the growing round mask */
       const paint = () => {
         reveal();
         for (const id in PS) {
+          if (LITE) {
+            const q = PS[id], want = q.r >= 1 ? '1' : '0';
+            if (rvLock || q.el.style.opacity === want) continue;
+            q.el.style.webkitMaskImage = q.el.style.maskImage = 'none';
+            q.el.style.transition = want === '1' ? 'opacity .8s ease' : 'none'; q.el.style.opacity = want;
+            continue;
+          }
           const p = PS[id], k = p.r.toFixed(1) + '|' + p.ox + '|' + p.oy; if (k === p.k) continue; p.k = k;
           const m = p.r < 1 ? 'linear-gradient(transparent,transparent)' : `radial-gradient(circle at ${p.ox}px ${p.oy}px,#000 ${Math.max(0, p.r - 90).toFixed(1)}px,transparent ${(p.r + 90).toFixed(1)}px)`;
           p.el.style.webkitMaskImage = p.el.style.maskImage = m;
@@ -362,7 +371,7 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
       let ui = () => {};
       if (CTL) {
         const scEl = $('.scn'), tabs = [...root.querySelectorAll('.tab')], fills = tabs.map(x => x.querySelector('.bar b')), pp = $('.pp'), curL = $('.cur-l');
-        let curC = -1;
+        let curC = -1, ppWas = null;
         pp.addEventListener('click', () => { if (paused) { paused = false; holdAt = null; } else paused = true; });
         $('.nx').addEventListener('click', nextScene);
         let down = null, moved = false;
@@ -374,7 +383,7 @@ svg.wr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
           const c = sceneAt();
           if (c !== curC) { curC = c; curL.innerHTML = tabs[c].querySelector('.hd').innerHTML; }
           tabs.forEach((tb, i) => { const x = SC[i], f = !cur ? 1 : sat((t - x.a) / (x.b - x.a)); fills[i].style.width = (f * 100).toFixed(1) + '%'; tb.classList.toggle('cur', i === c); });
-          pp.classList.toggle('paused', paused); pp.setAttribute('aria-label', paused ? tt('net.js.ch.play', 'Play') : tt('net.js.ch.pause', 'Pause'));
+          if (paused !== ppWas) { ppWas = paused; pp.classList.toggle('paused', paused); pp.setAttribute('aria-label', paused ? tt('net.js.ch.play', 'Play') : tt('net.js.ch.pause', 'Pause')); }
         };
       }
 
