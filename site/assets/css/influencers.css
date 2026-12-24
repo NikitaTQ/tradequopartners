@@ -911,6 +911,14 @@ footer { border-top-color: transparent !important; }
   .asm-sub { display: inline; }
   .asm { display: flex; flex-direction: column; align-items: center; gap: 22px; color: #0e0e10; font-family: 'Inter', system-ui, sans-serif; }
   .inf-orbit .inf-btn-wrap { margin-top: 22px; }
+  /* the block 15% smaller (owner, 24.12.2026): the tabs, the card (orbit.js) and the button at 85% of the column */
+  .inf-orbit .asm { gap: 18px; }
+  .inf-orbit .asm__tabs { width: 85%; }
+  .inf-orbit .asm__card { margin: 0 auto; }
+  .inf-orbit .asm__tabs button { height: 40px; gap: 5px; font-size: 13px; }
+  .inf-orbit .asm__tabs svg { width: 17px; height: 17px; }
+  .inf-orbit .inf-btn--accept { width: 85%; }
+  .inf-orbit .inf-btn-wrap { margin-top: 18px; }
 }
 .asm[data-p="yt"] { --line: #ff3b44; --ring: #ff4a52; --glow: rgba(255,40,50,.5); --pill: linear-gradient(180deg, rgba(118,32,38,.82), rgba(62,22,26,.82)); --edge: rgba(255,90,96,.4); }
 .asm[data-p="tg"] { --line: #9ad4ff; --ring: #bfe4ff; --glow: rgba(120,190,255,.45); --pill: linear-gradient(180deg, rgba(72,110,148,.75), rgba(34,60,88,.75)); --edge: rgba(170,215,255,.38); }
