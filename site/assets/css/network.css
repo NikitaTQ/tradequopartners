@@ -9,7 +9,8 @@
    screen under the header (88px on desktops, 80px on phones). The design's type: the heading in the headings' face
    (its letters set as the design's, -0.01em), the rest Inter (the design's DM Sans); its dark button with the red tile */
 .nh { --hh: 88px; position: relative; height: calc(100vh - var(--hh)); min-height: 560px; overflow: hidden; color: #0e0e10; font-family: 'Inter', sans-serif;
-  background: radial-gradient(70% 80% at 70% 45%, #d9d9df 0%, rgba(217,217,223,0) 70%), linear-gradient(180deg, #f2f2f5 0%, #e9eaec 100%); }
+  box-shadow: 0 -40px #f2f2f5;   /* the gap under the header in the first screen's own top grey, not the page's white (owner, 25 Dec 2026) */
+  background: linear-gradient(180deg, #f2f2f5, rgba(242,242,245,0) 160px), radial-gradient(70% 80% at 70% 45%, #d9d9df 0%, rgba(217,217,223,0) 70%), linear-gradient(180deg, #f2f2f5 0%, #e9eaec 100%); }
 @supports (height: 100svh) { .nh { height: calc(100svh - var(--hh)); } }
 .nh__viz { position: absolute; inset: 0; display: block; }
 .nh__copy { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(24px, 6vw, 96px); pointer-events: none; }

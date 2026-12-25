@@ -148,7 +148,7 @@
       }).join('');
       R.innerHTML = '<style>' + CSS + '</style><div class="fit"><div class="stage">' +
         '<div class="pic"><img class="base" alt="" decoding="async"><div class="plane" style="transform:' + M + '"><div class="sw"><img alt="" decoding="async"><i class="bm"></i></div>' + pins + '</div><img class="hub" alt="" decoding="async"></div>' +
-        '<i class="fade fl"></i><i class="fade fr"></i><i class="fade ft"></i><i class="fade fb"></i>' + lines + dots + '<div class="pb"><i class="k tl"></i><i class="k tr"></i><i class="k bl"></i><i class="k br"></i></div>' + cards +
+        '<i class="fade fl"></i><i class="fade fr"></i><i class="fade ft"></i><i class="fade fb"></i><i class="fade fe"></i>' + lines + dots + '<div class="pb"><i class="k tl"></i><i class="k tr"></i><i class="k bl"></i><i class="k br"></i></div>' + cards +
         '</div><div class="foot"><span class="sc"><b></b>' + esc(this.getAttribute('data-scan') || 'SCANNING FOR PARTNERS') + '</span><span class="ct">' + esc(this.getAttribute('data-count') || 'PARTNERS FOUND') + ' <em>1 / 6</em></span></div></div>';
       const $ = (s) => R.querySelector(s), $$ = (s) => [...R.querySelectorAll(s)];
       this.fit = $('.fit'); this.stage = $('.stage'); this.pic = $('.pic'); this.foot = $('.foot'); this.num = $('.foot em');
@@ -229,6 +229,8 @@
         this.fit.style.setProperty('--tk', Math.min(1.3, Math.max(1, 0.75 / s)).toFixed(3));
         Object.assign(this.fit.style, { width: wv.toFixed(1) + 'px', margin: '0 auto', height: (ch * s).toFixed(1) + 'px' });   /* the box clips the picture */
         this.stage.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (-WIDE.y0 * s).toFixed(1) + 'px) scale(' + s.toFixed(5) + ')';
+        /* and an oval round the dial, so the box's corners do not show (owner, 25 Dec 2026) */
+        Object.assign(this._root.querySelector('.fe').style, { display: '', left: WIDE.x0 - 2 + 'px', top: '226px', width: WIDE.x1 - WIDE.x0 + 4 + 'px', height: WIDE.y1 - 224 + 'px', background: 'radial-gradient(closest-side,rgba(233,234,236,0) 84%,rgba(233,234,236,.35) 92%,#E9EAEC 103%)' });
         this.fades(WIDE.x0, WIDE.x1, 228, WIDE.y1, 110, 44, 30);   /* (the picture's own words end at 215: covered) */
         /* the foot: at the design's height, along the box's edges, on the stage's scale */
         Object.assign(this.foot.style, { left: (x + (WIDE.x0 + 26) * s).toFixed(1) + 'px', right: 'auto', top: ((1003 - WIDE.y0) * s).toFixed(1) + 'px', bottom: 'auto', transform: 'translateY(-50%) scale(' + s.toFixed(5) + ')', transformOrigin: '0 50%', width: (cw - 52) + 'px', padding: '0' });
@@ -241,6 +243,7 @@
         const dialH = (NARROW.y1 - NARROW.y0) * s;
         this.fit.style.height = (top + dialH + 62).toFixed(1) + 'px';
         this.stage.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (top - NARROW.y0 * s).toFixed(1) + 'px) scale(' + s.toFixed(5) + ')';
+        this._root.querySelector('.fe').style.display = 'none';
         this.fades(NARROW.x0, NARROW.x1, NARROW.y0 - 30, SH, 30, 120, 150);   /* phones: longer fades top and foot (owner, 24 Dec 2026: the picture showed its edges) */
         Object.assign(this.foot.style, { left: '16px', right: '16px', top: 'auto', bottom: '8px', transform: 'none', width: 'auto' });
         this.narrowTop = top;
