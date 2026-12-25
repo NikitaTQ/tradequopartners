@@ -479,7 +479,7 @@
       stop();
       if (reducedMotion()) { scrollTo(0, end()); done(); return; }
       holdEmbeds();
-      const y0 = scrollY, far = Math.abs(end() - y0), ms = far < 40 ? 0 : Math.min(2100, 850 + far * 0.24);
+      const y0 = scrollY, far = Math.abs(end() - y0), ms = far < 40 ? 0 : Math.min(1400, 800 + far * 0.13);
       const off = r && (r.top > innerHeight * 0.85 || r.bottom < innerHeight * 0.15);
       if (off && card.animate) {
         const rise = (el, dy, s, at, d) => el && el.animate([{ opacity: 0, transform: 'translateY(' + dy + 'px) scale(' + s + ')' }, { opacity: 1, transform: 'none' }],
@@ -642,7 +642,7 @@
       const ir = ifr.getBoundingClientRect(), iw = ifr.offsetWidth, br = back.getBoundingClientRect();
       if (r.bottom < -50 || r.top > vh + 50) { pS = -1; return; }
       const pT = clamp(-r.top / Math.max(1, r.height - vh));
-      pS = pS < 0 ? pT : pS + (pT - pS) * 0.06;
+      pS = pS < 0 ? pT : pS + (pT - pS) * (r.bottom < vh ? 0.3 : 0.06);   /* scrolled past in a fling: the panel is full before the dark tail shows under it */
       if (Math.abs(pT - pS) < 0.0004) pS = pT;
       const p = pS;
       const zoom = io3(p / 0.3);

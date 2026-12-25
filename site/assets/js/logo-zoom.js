@@ -332,6 +332,17 @@
             ctx.stroke(); ctx.setLineDash([]);
           }
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          /* a partner's own lines start under its name, not through it (owner, 25 Dec 2026) */
+          const lfs = Math.min(15, 0.42 * Z);
+          if (labA > 0.01 && lfs >= 8) {
+            ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000';
+            heroCell.nodes.forEach((n, i) => {
+              if (n.lv < 1 || !heroCell.nodes.some(q => q.p === i)) return;
+              ctx.globalAlpha = labA * clamp(nodeK(heroCell, n) * 1.5 - 0.3, 0, 1);
+              ctx.fillRect(ox + n.wx * Z - lfs * 3.4, oy + (n.wy + n.r) * Z, lfs * 6.8, lfs * 2.75);
+            });
+            ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+          }
 
           const rects = {};
           for (const c of vis) {
