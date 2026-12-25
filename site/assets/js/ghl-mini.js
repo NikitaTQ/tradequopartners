@@ -22,6 +22,8 @@
       for (const k in u) if (/^utm_[a-z]+$/.test(k) && u[k]) q.set(k, String(u[k]));
     } catch (e) { /* no cookie */ }
     new URLSearchParams(location.search).forEach((v, k) => { if (/^utm_[a-z]+$/.test(k) && v) q.set(k, v); });
+    /* which page the request came from: into the form's hidden field with the query key tq_page, if it has one (GHL) */
+    q.set('tq_page', location.pathname.split('/').filter(Boolean).pop() || 'home');
     return q.toString();
   };
 

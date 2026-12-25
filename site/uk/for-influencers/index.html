@@ -66,7 +66,7 @@ var where=function(el){var s=el.closest('header,footer,section[id],[id]');return
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;
 var h=a.getAttribute('href')||'',c=(a.className&&a.className.baseVal!==undefined?a.className.baseVal:a.className)||'';
 if(a.hasAttribute('hreflang')){gtag('event','language_switch',{language:a.getAttribute('hreflang')});return;}
-if(/#signup\b/.test(h)||/(^|\s|-|_)(cta|gbtn|glint|ncta|dock)/.test(c)||a.hasAttribute('data-fan-cta')){
+if(/#(signup|join|demo)\b/.test(h)||/(^|\s|-|_)(cta|gbtn|glint|ncta|dock)/.test(c)||a.hasAttribute('data-fan-cta')){
 gtag('event','cta_click',{cta_text:((a.innerText||a.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim()).slice(0,100),cta_location:where(a),link_url:h.slice(0,200)});}},true);
 var lead=function(){if(window.fbq){fbq('track','Lead');return;}var n=0,t=setInterval(function(){if(window.fbq){clearInterval(t);fbq('track','Lead');}else if(++n>=40)clearInterval(t);},250);};
 document.addEventListener('submit',function(e){if(e.target&&e.target.tagName==='FORM')lead();},true);
@@ -119,7 +119,7 @@ try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_mediu
 
         </span>
       <div class="tq-lang" data-lang><button type="button" class="tq-lang__btn" aria-haspopup="true" aria-expanded="false" aria-label="Меню · Мова: Українська"><svg class="tq-lang__burger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg><svg class="tq-lang__globe" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"></path></svg><span class="tq-lang__code">UK</span><svg class="tq-lang__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="tq-lang__menu" hidden><li class="tq-lang__page"><a href="../" data-page-link>Головна</a></li><li class="tq-lang__page"><a href="../programs/" data-page-link>Партнерські програми</a></li><li class="tq-lang__page"><a href="../partner-network/" data-page-link>Партнерська мережа</a></li><li class="tq-lang__page"><a href="#" aria-current="page" data-to-top>Інфлюенсери</a></li><li class="tq-lang__page"><a href="../partner-terms/" data-page-link>Умови партнерства</a></li><li class="tq-lang__page"><a href="../ib-tools/" data-page-link>Інструменти IB</a></li><li class="tq-lang__page tq-lang__label" aria-hidden="true">Мова</li><li><a href="../../for-influencers/" hreflang="en" lang="en">English</a></li><li><a href="../../ar/for-influencers/" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../zh-hans/for-influencers/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li><li><a href="../../zh-hant/for-influencers/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="../../fr/for-influencers/" hreflang="fr" lang="fr">Français</a></li><li><a href="../../de/for-influencers/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../../id/for-influencers/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="../../it/for-influencers/" hreflang="it" lang="it">Italiano</a></li><li><a href="../../ja/for-influencers/" hreflang="ja" lang="ja">日本語</a></li><li><a href="../../ko/for-influencers/" hreflang="ko" lang="ko">한국어</a></li><li><a href="../../pl/for-influencers/" hreflang="pl" lang="pl">Polski</a></li><li><a href="../../pt/for-influencers/" hreflang="pt" lang="pt">Português</a></li><li><a href="../../ro/for-influencers/" hreflang="ro" lang="ro">Română</a></li><li><a href="../../es/for-influencers/" hreflang="es" lang="es">Español</a></li><li><a href="../../th/for-influencers/" hreflang="th" lang="th">ไทย</a></li><li><a href="../../tr/for-influencers/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="../../uk/for-influencers/" hreflang="uk" lang="uk" aria-current="true">Українська</a></li><li><a href="../../vi/for-influencers/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li class="tq-lang__opt"><button type="button" role="switch" aria-checked="true" data-translate-toggle><span>Автопереклад</span><span class="tq-lang__switch" aria-hidden="true"></span></button></li></ul></div>
-      <a class="tq-head__cta" href="../#signup" data-page-link>Стати партнером</a>
+      <a class="tq-head__cta" href="#join">Стати партнером</a>
     </nav>
   </header>
   <script>/* the header's row of pages (six since 15 December 2026): where it does not fit beside the logo, the language
@@ -144,7 +144,7 @@ try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_mediu
       <li><a class="tq-mnav__a" href="../ib-tools/" data-page-link><span class="tq-mnav__n">06</span><span class="tq-mnav__t">Інструменти IB</span></a></li>
     </ol>
     <div class="tq-mnav__foot">
-      <a class="tq-mnav__cta" href="../#signup" data-page-link>Стати партнером</a>
+      <a class="tq-mnav__cta" href="#join">Стати партнером</a>
       <button type="button" class="tq-mnav__lang" data-lsheet-open aria-haspopup="dialog" aria-controls="tq-lsheet" aria-expanded="false" aria-label="Мова: Українська">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"></path></svg>
         <span>UK</span>
@@ -236,7 +236,7 @@ try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_mediu
         <div class="inf-hero__copy">
           <h1 class="inf-hero__h1 tq-h1" data-fitw>Ваша аудиторія.<br>Новий спосіб<br><span style="color: #e7131b;">заробляти.</span></h1>
           <p class="inf-hero__sub"><span class="tq-nph">Познайомте свою аудиторію з TradeQuo Partners. Отримуйте комісійні з відповідної активності клієнтів, а інструменти й підтримка допоможуть вам почати.</span><span class="tq-ph">Розкажіть аудиторії про TradeQuo Partners. Комісія з відповідної активності клієнтів.</span></p>
-          <a class="inf-btn inf-btn--key inf-hero__cta" href="../#signup" data-page-link>
+          <a class="inf-btn inf-btn--key inf-hero__cta" href="#join">
             <svg class="inf-btn__art" viewBox="0 0 450 112" aria-hidden="true"><ellipse cx="225" cy="107" rx="222" ry="6" fill="#000" opacity=".3" filter="url(#ibBlur2)"/><rect x="2" y="80" width="446" height="28" rx="10" fill="url(#ibKeyBase)"/><rect x="2" y="80" width="446" height="28" rx="10" fill="url(#ibKeySheen)"/><path d="M12 81.5H438" stroke="#fff" stroke-width="1.2"/><ellipse class="inf-btn__glow" cx="225" cy="101" rx="95" ry="8" fill="url(#ibKeyRed)"/></svg>
             <span class="inf-btn__cap">
               <svg class="inf-btn__art" viewBox="0 0 450 112" aria-hidden="true"><path d="M14 99Q4 99 4.6 89L11 38Q12 28 22 28L318 27Q327 27 327.5 18L328 12Q329 3 338 3L434 2Q442 2 443 10L446.6 89Q447 99 437 99Z" fill="url(#ibKeySkirt)"/><path d="M14 99Q4 99 4.6 89L11 38Q12 28 22 28L318 27Q327 27 327.5 18L328 12Q329 3 338 3L434 2Q442 2 443 10L446.6 89Q447 99 437 99Z" fill="url(#ibKeySide)"/><path d="M12 96.6H438" stroke="#fff" stroke-opacity=".1"/><path class="inf-btn__glow" d="M165 98.6H285" stroke="#ff4a55" stroke-width="1.3" filter="url(#ibBlur1)"/><path d="M28 30H322Q331 30 331 21V14Q331 6 339 6H423Q432 6 432 14V64Q432 74 422 74H28Q18 74 18 64V40Q18 30 28 30Z" fill="url(#ibKeyTop)" filter="url(#ibGrain)"/><path d="M28 30H322Q331 30 331 21V14Q331 6 339 6H423Q432 6 432 14V64Q432 74 422 74H28Q18 74 18 64V40Q18 30 28 30Z" fill="none" stroke="#fff" stroke-opacity=".17"/></svg>
@@ -436,7 +436,7 @@ try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_mediu
     </div>
     <!-- the block's button (owner's design, November 2026): the rose-quartz crystal of the design as a picture
          (tools/influencers/accept_btn.py cuts it out and wipes its words), the words real text over it («Buttons») -->
-    <div class="inf-btn-wrap"><a class="inf-btn inf-btn--accept" href="../#signup" data-page-link>
+    <div class="inf-btn-wrap"><a class="inf-btn inf-btn--accept" href="#join">
       <img class="inf-btn__img" src="../../assets/influencers/btn-accept-700.webp?v=3559306cd7" srcset="../../assets/influencers/btn-accept-700.webp?v=3559306cd7 700w, ../../assets/influencers/btn-accept-1270.webp?v=a9dc55efa0 1270w" sizes="(max-width: 520px) calc(100vw - 32px), 480px" width="1270" height="247" alt="" loading="lazy" decoding="async">
       <span class="inf-btn__shine" aria-hidden="true"></span>
       <span class="inf-btn__star" aria-hidden="true"></span>
@@ -591,7 +591,7 @@ try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_mediu
               </div>
             </div>
           </div>
-          <div class="inf-btn-wrap"><a class="inf-btn inf-btn--ruby" href="../#signup" data-page-link>
+          <div class="inf-btn-wrap"><a class="inf-btn inf-btn--ruby" href="#join">
             <svg class="inf-btn__art" viewBox="0 0 460 72" aria-hidden="true"><g stroke="#ffb3be" stroke-opacity=".38" stroke-width=".6" stroke-linejoin="round"><path d="M32 1H428L448 9L458 28V44L448 63L428 71H32L12 63L2 44V28L12 9Z" fill="#8d0a1c"/><path d="M52 13H408L430 24V48L408 59H52L30 48V24Z" fill="url(#ibRubyTable)"/><path d="M52 13H408L430 24V48L408 59H52L30 48V24Z" fill="url(#ibRubyGlow)" stroke="none"/><path d="M32 1H428L408 13H52Z" fill="url(#ibRubyTopB)"/><path d="M52 59H408L428 71H32Z" fill="url(#ibRubyBotB)"/><path d="M12 9L32 1L52 13L30 24Z" fill="#f0475e"/><path d="M2 28L12 9L30 24Z" fill="#ff93a2"/><path d="M2 28L30 24V48L2 44Z" fill="#b3112a"/><path d="M2 44L30 48L12 63Z" fill="#6c0514"/><path d="M12 63L30 48L52 59L32 71Z" fill="#d8284a"/><path d="M448 9L428 1L408 13L430 24Z" fill="#c41930"/><path d="M458 28L448 9L430 24Z" fill="#7a0817"/><path d="M458 28L430 24V48L458 44Z" fill="#e8364f"/><path d="M458 44L430 48L448 63Z" fill="#ff7d8e"/><path d="M448 63L430 48L408 59L428 71Z" fill="#9a0b21"/><path d="M120 1L148 13M246 1L226 13M338 1L312 13M136 71L164 59M300 71L276 59" fill="none" stroke="#fff" stroke-opacity=".28"/></g><path d="M32 1H428L448 9L458 28V44L448 63L428 71H32L12 63L2 44V28L12 9Z" fill="none" stroke="#fff" stroke-opacity=".5"/><ellipse cx="128" cy="3.6" rx="64" ry="1.5" fill="#fff" opacity=".9" filter="url(#ibBlur1)"/><ellipse cx="344" cy="3.2" rx="42" ry="1.2" fill="#fff" opacity=".7" filter="url(#ibBlur1)"/><ellipse cx="236" cy="68.4" rx="96" ry="1.6" fill="#ffd6dd" opacity=".7" filter="url(#ibBlur1)"/><circle cx="10" cy="21" r="1.8" fill="#fff" opacity=".9" filter="url(#ibBlur1)"/><circle cx="452" cy="47" r="1.5" fill="#fff" opacity=".8" filter="url(#ibBlur1)"/></svg>
             <span class="inf-btn__shine" aria-hidden="true"></span>
             <span class="inf-btn__t">Долучитися до програми</span>
@@ -693,7 +693,7 @@ try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_mediu
           </div>
           <svg class="dm__line" data-dm-svg aria-hidden="true"><defs><linearGradient id="dmLine" data-dm-grad gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0E0E10" stop-opacity=".25"/><stop offset="1" stop-color="#0E0E10" stop-opacity="1"/></linearGradient></defs><path data-dm-path pathLength="1" fill="none" stroke="url(#dmLine)" stroke-width="1.1" stroke-linecap="round"/><circle data-dm-a r="2.6" fill="#FFFFFF" stroke="#0E0E10" stroke-opacity=".45" stroke-width="1.2"/><circle data-dm-pulse r="2.2" fill="#0E0E10"/><circle data-dm-b r="3" fill="#0E0E10"/></svg>
         </div>
-        <div class="inf-btn-wrap"><a class="inf-btn inf-btn--spring" href="../#signup" data-page-link>
+        <div class="inf-btn-wrap"><a class="inf-btn inf-btn--spring" href="#join">
             <svg class="inf-btn__art" viewBox="0 0 446 74" aria-hidden="true"><ellipse cx="223" cy="72" rx="218" ry="3.5" fill="#000" opacity=".3" filter="url(#ibBlur2)"/><rect x="3" y="55" width="440" height="17" rx="5" fill="url(#ibSteelBase)"/><path d="M9 55.7H437" stroke="#e2e4e8" stroke-width=".9"/><rect x="8" y="38" width="430" height="19" rx="3" fill="#3a3b3f"/><rect x="8" y="38" width="430" height="8" fill="#0c0c0e" opacity=".7" filter="url(#ibBlur2)"/><g class="inf-btn__spr"><rect x="35" y="43" width="14" height="13" fill="#232427"/><g fill="none" stroke="url(#ibCoil)" stroke-width="1.5"><ellipse cx="42" cy="44.6" rx="19" ry="2.6"/><ellipse cx="42" cy="47.8" rx="19" ry="2.6"/><ellipse cx="42" cy="51" rx="19" ry="2.6"/><ellipse cx="42" cy="54.2" rx="19" ry="2.6"/></g></g><g class="inf-btn__spr"><rect x="397" y="43" width="14" height="13" fill="#232427"/><g fill="none" stroke="url(#ibCoil)" stroke-width="2.2"><ellipse cx="404" cy="44.6" rx="19" ry="2.6"/><ellipse cx="404" cy="47.8" rx="19" ry="2.6"/><ellipse cx="404" cy="51" rx="19" ry="2.6"/><ellipse cx="404" cy="54.2" rx="19" ry="2.6"/></g></g></svg>
             <span class="inf-btn__cap">
               <svg class="inf-btn__art" viewBox="0 0 446 74" aria-hidden="true"><rect x="0" y="4" width="446" height="41" rx="9" fill="url(#ibSteelEdge)"/><path d="M6 44.4H440" stroke="#fff" stroke-opacity=".3"/><rect x="0" y="0" width="446" height="37" rx="9" fill="url(#ibSteelTop)" filter="url(#ibBrush)"/><rect x=".5" y=".5" width="445" height="36" rx="8.5" fill="none" stroke="#fff" stroke-opacity=".8"/><path d="M375 9V29" stroke="#8e9096"/></svg>
@@ -728,7 +728,7 @@ try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_mediu
             <li><span>День на яхті та вечері</span><b>Оплачено</b></li>
             <li><span>Як потрапити</span><b class="inf-trip__red">Результати</b></li>
           </ul>
-          <a class="inf-belt" href="../#signup" data-page-link>
+          <a class="inf-belt" href="#join">
             <span class="inf-belt__strap">
               <span class="inf-belt__web">
                 <i class="inf-belt__st inf-belt__st--t"></i><i class="inf-belt__st inf-belt__st--b"></i><i class="inf-belt__st inf-belt__st--l"></i>
@@ -850,7 +850,7 @@ try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_mediu
         <h2 class="tp-final__title tq-h2" data-fitw>Приєднуйтеся до TradeQuo <span style="color: #e7131b;">Partners</span></h2>
         <p class="tp-final__sub">До 87% спреду з виплатами щодня. Заявки розглядаємо протягом 24 годин.</p>
         <div class="tp-final__actions">
-          <a class="tp-glint" href="../#signup" data-page-link>
+          <a class="tp-glint" href="#join">
             <span class="tp-glint__sweep" aria-hidden="true"></span>
             <span class="tp-glint__label">Стати партнером</span>
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -884,7 +884,7 @@ try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_mediu
             <source media="(max-width: 640px)" srcset="../../assets/influencers/star-footer-m-900.webp?v=f2aaa2dfaa 900w, ../../assets/influencers/star-footer-m-1400.webp?v=59503b8013 1400w" sizes="100vw" width="1400" height="1077">
             <img class="inf-star__img" src="../../assets/influencers/star-band-2000.webp?v=831f9083a7" srcset="../../assets/influencers/star-band-1400.webp?v=f71f60a7fe 1400w, ../../assets/influencers/star-band-2000.webp?v=831f9083a7 2000w, ../../assets/influencers/star-band-2900.webp?v=d2f1c6cf5c 2900w, ../../assets/influencers/star-band-4334.webp?v=6cd7a384b2 4334w" sizes="100vw" width="4334" height="2266" alt="" loading="lazy" decoding="async">
           </picture>
-          <div class="inf-star__cta"><a class="inf-btn inf-btn--launch" href="../#signup" data-page-link>
+          <div class="inf-star__cta"><a class="inf-btn inf-btn--launch" href="#join">
             <picture><source media="(min-width: 641px)" srcset="../../assets/influencers/star-scene-console-770.webp?v=77788fb719" width="770" height="484"><img class="inf-btn__img" src="../../assets/influencers/star-console-680.webp?v=df33207e3d" width="680" height="428" alt="" loading="lazy" decoding="async"></picture>
             <span class="inf-btn__glow" aria-hidden="true"></span>
             <span class="inf-btn__cap">
@@ -907,7 +907,7 @@ try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_mediu
 
 <script src="../../assets/js/transition.js?v=f60783e549" defer></script>
 <script src="../../assets/js/landing.min.js?v=0a36f7b2ce" defer></script>
-<script src="../../assets/js/ghl-mini.js?v=dcbf5dc6a4" defer></script>
+<script src="../../assets/js/ghl-mini.js?v=22d06ff89e" defer></script>
 <script src="../../assets/js/orbit.js?v=d33a76442b" defer></script>
 </body>
 </html>
