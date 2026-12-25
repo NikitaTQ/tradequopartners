@@ -142,7 +142,7 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
           <h2 class="tq-ibi__h2 tq-h2" data-fitw>{{ib.ins.h2}}</h2>
           <p class="tq-ibx__lead">{{ib.ins.lead}}</p>
           <div class="tq-ibx__ctas">
-            <a class="tq-pos" href="#network">
+            <a class="tq-pos" href="{{signupHref}}"{{signupNav}}>
               <span class="tq-pos__plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg></span>
               <span class="tq-pos__label" data-fitw>{{ib.ins.go}}</span>
               <svg class="tq-pos__chart" width="72" height="30" viewBox="0 0 72 30" fill="none" aria-hidden="true"><path d="M2 25 L12 21 L22 23 L32 15 L42 17 L52 9 L62 8 L70 3" stroke="rgba(255,255,255,0.35)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="tq-pos__line" d="M2 25 L12 21 L22 23 L32 15 L42 17 L52 9 L62 8 L70 3" pathLength="1" stroke="#E7131B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle class="tq-pos__pulse" cx="70" cy="3" r="6" fill="#E7131B" opacity="0.3"><animate attributeName="r" values="3;8;3" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.45;0;0.45" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="70" cy="3" r="3" fill="#E7131B"/></svg>
@@ -230,7 +230,7 @@ addEventListener('resize',load,{passive:true})})();</script>
               <p class="tq-ibcp__step" data-k="c1"><span>01</span><span>{{ib.cp.s1}}</span></p>
               <p class="tq-ibcp__step" data-k="c2"><span>02</span><span>{{ib.cp.s2}}</span></p>
             </div>
-            <a class="tq-copy tq-ibcp__cta" href="#outlooks"><span class="tq-copy__label">{{ib.cp.cta}}</span><span class="tq-copy__icon" aria-hidden="true"><span class="tq-copy__back"></span><span class="tq-copy__front"><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
+            <a class="tq-copy tq-ibcp__cta" href="{{signupHref}}"{{signupNav}}><span class="tq-copy__label">{{ib.cp.cta}}</span><span class="tq-copy__icon" aria-hidden="true"><span class="tq-copy__back"></span><span class="tq-copy__front"><svg width="10" height="10" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>
           </div>
           <div class="tq-ibcp__crop">{{> ib-copy}}</div>
         </div>
@@ -294,7 +294,7 @@ addEventListener('resize',load,{passive:true})})();</script>
             <li><img src="{{root}}assets/ib/ch-xmp.svg" width="26" height="26" alt="" decoding="async" loading="lazy">XMP Club</li>
           </ul>
         </div>
-        <a class="tq-cast tq-ibs__cast" href="#premium">
+        <a class="tq-cast tq-ibs__cast" href="{{signupHref}}"{{signupNav}}>
           <span class="tq-cast__label">{{ib.sig.cta}}</span>
           <span class="tq-cast__dot" aria-hidden="true"></span>
           <span class="tq-cast__icon" aria-hidden="true"><img src="{{root}}assets/ib/ch-telegram.webp" width="24" height="24" alt="" decoding="async" loading="lazy"></span>
@@ -361,7 +361,7 @@ addEventListener('resize',load,{passive:true})})();</script>
             <span class="tp-glint__label">{{nav.cta}}</span>
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </a>
-          <a class="tp-roll" href="{{home}}programs/" data-page-link aria-label="{{@ib.end.cta2}}">
+          <a class="tp-roll" href="{{signupHref}}"{{signupNav}} aria-label="{{@ib.end.cta2}}">
             <span class="tp-roll__window" aria-hidden="true">
               <span class="tp-roll__track">
                 <span class="tp-roll__a">{{ib.end.cta2}}</span>

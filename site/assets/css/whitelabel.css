@@ -6,9 +6,9 @@
 .wl-red { color: var(--red); }
 /* ---- 1. first screen: the owner's design (tools/whitelabel/hero-design.webp, 1834 x 858), laid out in its pixels
    (21 Dec 2026: without the ribbons, the card a fifth smaller, the owner's glass tag hung on its upper right corner):
-   --u is one design pixel. On computers (1100 px and wider) the whole design scales with the page: the copy on the left,
+   --u is one design pixel. On computers (1000 px and wider: tablets on their side too) the whole design scales with the page: the copy on the left,
    the glass card and pill (card.webp, cut out of the art by tools/whitelabel/card.py) with the client portal written over
-   it live, the tag (tag.webp, tools/whitelabel/tag.py) behind it. Below 1100 px: the text, the card, the tag. */
+   it live, the tag (tag.webp, tools/whitelabel/tag.py) behind it. Below 1000 px: the text, the card, the tag. */
 .wl-hero { container-type: inline-size; overflow: hidden; background: #fefefe; }
 .wl-hero__in { position: relative; }
 .wl-hero__h1 { margin: 0; padding-inline-start: 0; color: var(--ink); letter-spacing: .005em; line-height: .93; }
@@ -59,7 +59,7 @@
   border: 0; border-radius: 0; background: none; outline: none; color: var(--ink); caret-color: var(--ink);
   font: 700 max(16px, calc(var(--u) * 26.5))/1 'Inter', sans-serif; letter-spacing: -.01em; }
 
-@media (min-width: 1100px) {
+@media (min-width: 1000px) {
   /* up to 2200 px the design fills the page; wider, it sits in the middle */
   .wl-hero__in { --u: calc(min(100cqw, 2200px) / 1834); width: calc(var(--u) * 1834); height: calc(var(--u) * 832); margin: 0 auto; }   /* 23 Dec 2026: 40 less, the shelf raised by as much */
   /* centred (owner, 22 Dec 2026): the words to the tag's far end sit with equal room left and right; then raised by half
@@ -80,7 +80,7 @@
     display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 18); }
   .wl-shelf { width: 100%; }
 }
-@media (max-width: 1099.98px) {
+@media (max-width: 999.98px) {
   .wl-hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 720px; margin: 0 auto; padding: clamp(28px, 6vw, 56px) 16px 8px; }
   .wl-hero__h1 { --h2s: clamp(30px, 8.6vw, 60px); font-size: clamp(30px, 8.6vw, 60px); }
   .wl-hero__lead { font-size: clamp(16px, 2.6vw, 19px); line-height: 1.5; }
@@ -108,7 +108,7 @@
 /* ---- 2. what to launch: the owner's design (tools/whitelabel/launch-design.webp, 1751 x 898, its green turned to the
    site's red), laid out in its pixels like the first screen (--u = one design pixel). The glass slab is a picture
    (launch.webp, the design's x 760..1751, its face cleared); the chosen tab's screen is written on the face live, tilted
-   as in the design (skewY). Below 1100 px: the text, then the slab (the design's x 890..1570, y 140..790). ---- */
+   as in the design (skewY). Below 1000 px: the text, then the slab (the design's x 890..1570, y 140..790). ---- */
 .wl-launch { container-type: inline-size; overflow: hidden; background: #fefefe; }
 .wl-launch__in { position: relative; }
 .wl-launch__h { margin: 0; padding-inline-start: 0; color: #060606; letter-spacing: .005em; line-height: .97; }
@@ -192,7 +192,7 @@
 .wl-apps span { padding: calc(var(--u) * 6) calc(var(--u) * 13); border-radius: 99px; background: rgba(255, 255, 255, .8); font-size: calc(var(--u) * 14); font-weight: 600; color: #555; }
 .wl-apps span:first-child { background: #111; color: #fff; }
 
-@media (min-width: 1100px) {
+@media (min-width: 1000px) {
   .wl-launch__in { --u: calc(min(100cqw, 2200px) / 1751); width: calc(var(--u) * 1751); height: calc(var(--u) * 898); margin: 0 auto; }
   .wl-launch__copy { position: absolute; z-index: 1; left: calc(var(--u) * 77); top: calc(var(--u) * 134); width: calc(var(--u) * 724); }
   .wl-launch__h { --h2s: calc(var(--u) * 77); font-size: calc(var(--u) * 77); }
@@ -217,7 +217,7 @@
   .wl-launch__viz { -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 88%, transparent); -webkit-mask-composite: source-in;
     mask-image: linear-gradient(180deg, #000 88%, transparent), linear-gradient(90deg, transparent, #000 16%, #000 88%, transparent); mask-composite: intersect; }
 }
-@media (max-width: 1099.98px) {
+@media (max-width: 999.98px) {
   .wl-launch { padding-top: var(--tq-half, 56px); }
   .wl-launch__copy { max-width: 720px; margin: 0 auto; padding: 0 16px; }
   .wl-launch__h { --h2s: clamp(30px, 8.4vw, 58px); font-size: clamp(30px, 8.4vw, 58px); }
@@ -430,7 +430,7 @@
 .wl-demo__form.tq-mini { width: 100%; margin: 0; }
 
 /* ---- narrower screens ---- */
-@media (max-width: 1099.98px) {
+@media (max-width: 999.98px) {
 }
 @media (max-width: 899.98px) {
   .wl-int__l { font-size: 12px; letter-spacing: .18em; margin: 0 calc(6px - .18em) 0 6px; }
@@ -473,7 +473,7 @@
    first screen keeps half the gap between blocks (--tq-half) above and under its content, its content about as wide as
    IB Tools' (--sp-w x 1.06: 994-1054 px at 1440) and the block about as tall as its blocks (--cb-h, ~816 px at 1440);
    headings at the side-by-side size (--sp-h2), text at --sp-p. The owner's designs keep their look, scaled to that. ---- */
-@media (min-width: 1100px) {
+@media (min-width: 1000px) {
   /* "What do you want to launch?": the design scaled so its content (x 77..1700) is that wide; half the gap above the
      heading (design y 134) and under the slab's glow (y 790) */
   .wl-launch__in { --u: calc(var(--sp-w) * 1.06 / 1623); margin: calc(var(--tq-half) - var(--u) * 134) auto calc(var(--tq-half) - var(--u) * 108); }
@@ -559,6 +559,25 @@
 @media (max-width: 899.98px) {
   .wl-line::after { left: calc(var(--bd) / 2 - 1px); top: calc(var(--bd) / 2); width: 2px; height: calc((100% - var(--bd)) * var(--p, 0)); margin: 0;
     background: linear-gradient(180deg, #f0262e, #d10f17); transition: height .9s cubic-bezier(.45, 0, .25, 1), opacity .4s; }
+}
+
+/* tablets on their side: the desktop layout without the desktops' one-screen heights: its own room above and under */
+@media (min-width: 1000px) and (max-width: 1099.98px) { .wl-hero { padding: 40px 0 44px; } .wl-launch { padding-bottom: 52px; } }
+/* laptops with a low window (1366 x 768, 1280 x 720): Lite or Pro closer, so both cards and their buttons are on one screen */
+@media (min-width: 1000px) and (max-height: 820px) {
+  .wl-pack { padding-top: 40px; padding-bottom: 36px; }
+  .wl-pack__h { font-size: 44px; }
+  .wl-pack__sub { margin-top: 6px; font-size: 16px; }
+  .wl-plans { margin-top: 26px; }
+  .wl-plan { padding-top: 18px; padding-bottom: 18px; }
+  .wl-plan__head { padding-bottom: 8px; }
+  .wl-plan__n { font-size: 28px; }
+  .wl-plan__d { margin-top: 4px; }
+  .wl-plan__list li { padding: 3px 0; }
+  .wl-plan__v { margin-top: 0; font-size: 16px; line-height: 1.2; }
+  .wl-plan__k { font-size: 11.5px; }
+  .wl-plan__go { padding-top: 12px; }
+  .wl-both { margin-top: 28px; gap: 8px 12px; }
 }
 
 /* ---- Phones (owner, 24-25 Dec 2026; the main version since 25 Dec). The rule: one block, one screen. Every block is at least

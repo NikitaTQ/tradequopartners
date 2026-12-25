@@ -55,7 +55,7 @@
 .tp-hero .tp-stage::before { content: none; }
 .tp-programs { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; container-type: inline-size;
   --pu-w: calc((100cqw - 2 * (24px + clamp(0px, (100cqw - 1208px) / 2, 24px))) / 3 / 517); --pu-h: calc((100vh - 290px) / 771); }   /* the row of cards is the container (a card's own size containment would shrink its height to nothing) */
-@media (min-width: 641px) and (max-width: 960px) { .tp-programs { --pu-w: calc(100cqw / 517); --pu-h: 9px; } }   /* tablets: the cards one under another (max 560px wide), no first-screen cap */
+@media (min-width: 641px) and (max-width: 960px) { .tp-programs { --pu-w: calc(56cqw / 517); --pu-h: 9px; } }   /* tablets: the phones' swiper (below), a card 56% of the row (25 Dec 2026; stacked they were 2.6 screens) */
 .tp-pc__num, .tp-pc__big { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }   /* figures only: Inter's tnum also widens the hyphen */
 .tp-pc { --pu: min(var(--pu-w), var(--pu-h)); position: relative; isolation: isolate; display: flex; flex-direction: column;
   padding: 8.2% 7.5% 7%; color: #0b0b0d; }
@@ -118,8 +118,8 @@
   .tp-hero .tp-hero__lead { font-size: 15px; }
   .tp-hero .tp-stage { margin-top: 6px; padding-top: 8px; }
 }
-/* phones: one row that swipes sideways and snaps to a card; the next card peeks in at the edge */
-@media (max-width: 640px) {
+/* phones and tablets: one row that swipes sideways and snaps to a card; the next card peeks in at the edge */
+@media (max-width: 960px) {
   .tp-hero .tp-stage { margin-inline: calc(-1 * clamp(16px, 4vw, 56px)); padding: 6px 0 0; border-radius: 0; }   /* the panel edge to edge */
   .tp-stage > .tp-programs { display: flex; gap: 12px; max-width: none; margin: 0; padding: 4px 12px 64px; overflow-x: auto;   /* 64px: room for the cards' shadow to fade out on the white page */ overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; scroll-padding-inline: 12px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -132,6 +132,7 @@
   .tp-progdots button[aria-current="true"]::before { width: 24px; background: #e7131b; }
   .tp-progdots button:focus-visible { outline: 2px solid #e7131b; outline-offset: -4px; border-radius: 999px; }
 }
+@media (min-width: 641px) and (max-width: 960px) { .tp-pc { flex-basis: 56%; } .tp-stage > .tp-programs { padding-inline: 32px; scroll-padding-inline: 32px; gap: 20px; } }
 
 /* ---- why TradeQuo: trust dome (embeds/trust-dome.html, Trust_Dome_Partners design) ----
    The stats sit in the stage corners and the embed draws their leader lines; on phones they
@@ -815,7 +816,9 @@
 /* the picture has wide empty margins round the cards (x 75-1200, y 115-1035 of 1292x1217): it is drawn larger than its
    column, so that the cards fill the column's width, and its margins hang out (invisible: multiply on the same grey) */
 .tq-ibvs { --s: .55; --pw: 1292; position: relative; width: 115%; margin: -10.2% 0 calc(-18.17% + max(0px, (1024px - 100vw) * .012)) -6.7%; aspect-ratio: 1292 / 1217; }   /* the foot: to where the cards' soft lower edges fade, less the air above the next block's first line, so the gap under the hero is the site's (side by side, from 1100px: -17%) */
-@media (min-width: 1100px) { .tq-ibvs { margin-bottom: -17%; } }
+@media (min-width: 960px) { .tq-ibvs { margin-bottom: -17%; } }
+/* tablets on their side and small windows: the words beside the picture here too (they wrapped under each other: 1.5 screens) */
+@media (min-width: 960px) and (max-width: 1199px) { .tq-ibtp__wrap { flex-wrap: nowrap; gap: 36px; } .tq-ibtp__text { flex: 1 1 340px; } .tq-ibtp__vis { flex: 1 1 500px; } }
 /* the comparison is there from the first paint: a light copy of its picture inlined here (tools/ib-hero/inline-vs.py)
    lies in the picture's place until the full one is in (.is-in, the script in ibtools.html) */
 /*TQ-VS-LQ*/
