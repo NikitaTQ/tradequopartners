@@ -609,7 +609,7 @@
   .wl-m .wl-ticks li { padding-inline-start: 32px; font-size: 14.5px; line-height: 1.38; }
   .wl-m .wl-ticks li::before { width: 21px; height: 21px; }
   .wl-m .wl-panel__go { margin-top: 0; }
-  .wl-m .wl-launch .wl-gbtn--cap { display: block; width: min(72%, 270px); margin: 14px auto 0; }
+  .wl-m .wl-launch .wl-gbtn--cap { display: block; width: min(72%, 270px, calc(100vw - 164px)); margin: 14px auto 0; }
 
   /* 3. Lite or Pro: the switch, one card, a line for what both have */
   .wl-m .wl-pack__h { font-size: 42px; }
@@ -636,7 +636,7 @@
   .wl-m .wl-plan__go { padding-top: 12px; }
   .wl-m .wl-plan .wl-gbtn { width: 170px; }
   .wl-m .wl-both { gap: 3px 12px; margin-top: 12px; padding: 0 46px; }   /* clear of the language button */
-  .wl-m .wl-both__t { font-size: 11px; }
+  .wl-m .wl-both__t { font-size: 12px; }
   .wl-m .wl-both__list li { gap: 5px; padding: 0; background: none; box-shadow: none; }
   .wl-m .wl-both__k { display: none; }
   .wl-m .wl-both__v { font-size: 12px; font-weight: 600; letter-spacing: -.01em; }
@@ -653,16 +653,16 @@
   .wl-m .wl-acc__list { grid-area: 2 / 1 / 3 / 3; margin-top: 8px; border-top: 1px solid #d6d6d9; }
   .wl-m .wl-acc__h button { gap: 8px; min-height: 48px; padding: 6px 0; }
   .wl-m .wl-acc__t { font-size: 18px; }
-  .wl-m .wl-acc__k { gap: 5px; padding: 5px 9px 5px 8px; font-size: 10px; letter-spacing: .08em; }
+  .wl-m .wl-acc__k { gap: 5px; padding: 5px 9px 5px 8px; font-size: 11px; letter-spacing: .05em; }
   .wl-m .wl-acc__k--add { padding: 4px 8px 4px 7px; }
   .wl-m .wl-acc__k--add::before { font-size: 12px; }
   .wl-m .wl-acc__pm { margin-inline-start: 8px; }
   .wl-m .wl-acc__p p { padding: 0 0 12px; font-size: 14px; line-height: 1.42; }
   .wl-m .wl-int { grid-area: 3 / 1 / 4 / 3; margin-top: 14px; }
-  .wl-m .wl-int__l { font-size: 10.5px; }
+  .wl-m .wl-int__l { font-size: 11.5px; letter-spacing: .14em; }
   .wl-m .wl-int__list { grid-template-columns: repeat(3, auto); row-gap: 10px; margin-top: 12px; }
   .wl-m .wl-int__list li { gap: 5px; font-size: 12.5px; }
-  .wl-m .wl-gbtn--stack { grid-area: 4 / 1 / 5 / 3; justify-self: center; width: 230px; margin-top: 16px; }
+  .wl-m .wl-gbtn--stack { grid-area: 4 / 1 / 5 / 3; justify-self: center; width: min(230px, calc(100vw - 164px)); margin-top: 16px; }
 
   /* 5. the launch steps: tighter; who does what in two columns */
   .wl-m .wl-steps__h { font-size: clamp(20px, 6vw, 25px); }
@@ -677,9 +677,10 @@
   .wl-m .wl-who2 p { gap: 3px; font-size: 12.5px; line-height: 1.35; }
   .wl-m .wl-who2 b { font-size: 15px; }
   .wl-m .wl-steps__go { margin-top: 14px; }
-  .wl-m .wl-gbtn--plan { width: 230px; }
+  .wl-m .wl-gbtn--plan { width: min(230px, calc(100vw - 164px)); }
 
   /* 6. the questions: all six closed rows and one open answer */
+  .wl-m .wl > #questions { padding-bottom: 48px; }   /* the last question's arrow above the language button */
   .wl-m .tp-faq { gap: 14px; padding: 0; }
   .wl-m .tp-faq__side { gap: 6px; }
   .wl-m .tp-faq__side .tp-pill, .wl-m .tp-faq__side .tp-sub { display: none; }
@@ -697,6 +698,16 @@
   .wl-m .wl-demo__copy .tp-h2 { font-size: clamp(22px, 6.8vw, 29px); }
   .wl-m .wl-demo__copy .tp-sub { font-size: 14.5px; line-height: 1.4; }
   .wl-m .wl-demo .wl-ticks, .wl-m .wl-demo__tag { display: none; }
+}
+@media (max-width: 400px) {   /* narrow phones: the tabs in one row, the last line clear of the language button */
+  .wl-m .wl-tabs { gap: 2px; }
+  .wl-m .wl-tabs button { gap: 5px; padding: 0 2px 8px; font-size: 14px; }
+  .wl-m .wl-tabs button svg { width: 18px; height: 18px; }
+  .wl-m .wl-both { padding: 0 70px; }
+  .wl-m .wl-both__v { text-wrap: balance; }
+}
+@media (max-width: 640px) and (max-height: 700px) {   /* shorter screens: the product's screen gives its room to the words */
+  .wl-m .wl-launch__viz { --u: calc((84cqw - 28px) / 567); width: 84%; margin: 12px auto 0; }
 }
 @media (max-width: 640px) and (max-height: 600px) {
   .wl-m .wl-launch__viz { --u: calc((72cqw - 28px) / 567); width: 72%; margin: 12px auto 0; }   /* a short screen: the room goes to the words */
