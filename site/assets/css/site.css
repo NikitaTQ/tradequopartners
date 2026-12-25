@@ -854,12 +854,16 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
    The buttons as the film drew them: sizes off --e = 3% of the box's width (34-44px), dimmed to .55 until the film is
    hovered or paused; back / forward 1.5 s with their labels, pause / play in the middle (startFilm in landing.js). */
 [data-film-box] { container-type: inline-size; }
-/* "Become a partner" under the film (owner's design, 24 Dec 2026): a black card, the words white with an arrow, a thin
+/* "Become a partner" under the film (owner's design, 24 Dec 2026; in dark glass with a chrome rim since 25 Dec, the plate
+   cut by tools/film-cta/make.py, its ends unstretched): the words white with an arrow, a thin
    arc under them from a glossy red bead, red running into white and fading out; the arrow and the bead lift on hover */
-.tq-film-cta { position: relative; display: block; width: min(100%, 540px); height: 112px; margin: 14px auto 0; border-radius: 28px; overflow: hidden;
-  background: radial-gradient(60% 90% at 30% 100%, rgba(231, 19, 27, .14), rgba(231, 19, 27, 0) 70%), #050506; color: #fff; text-decoration: none;
-  box-shadow: 0 24px 40px -26px rgba(0, 0, 0, .55); -webkit-tap-highlight-color: transparent; }
-.tq-film-cta__t { position: absolute; left: 0; right: 0; top: 22px; display: flex; justify-content: center; align-items: center; gap: 12px;
+.tq-film-cta { --fh: 112px; position: relative; display: block; box-sizing: border-box; width: min(100%, 540px); height: var(--fh); margin: 14px auto 0; border-radius: calc(var(--fh) * .37);
+  border: 0 solid transparent; border-image: url(../film/cta-glass.webp) 0 180 fill / 0 calc(var(--fh) * .783) stretch; color: #fff; text-decoration: none;
+  box-shadow: 0 24px 36px -24px rgba(0, 0, 0, .6); -webkit-tap-highlight-color: transparent; }
+/* the bead's light inside the glass, and a soft sheen along its upper half */
+.tq-film-cta::before { content: ''; position: absolute; inset: calc(var(--fh) * .1); border-radius: calc(var(--fh) * .27); pointer-events: none;
+  background: radial-gradient(38% 95% at 8% 62%, rgba(255, 40, 30, .24), rgba(231, 19, 27, 0) 72%), linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0) 46%); }
+.tq-film-cta__t { position: absolute; left: 0; right: 0; top: 26px; display: flex; justify-content: center; align-items: center; gap: 12px;
   font: 700 32px/1 'Inter', sans-serif; letter-spacing: -.015em; white-space: nowrap; }
 .tq-film-cta__t svg { width: 30px; height: 30px; flex: none; transition: transform .25s ease; }
 .tq-film-cta__arc { position: absolute; left: 8%; right: 6%; top: 58px; width: 86%; height: 40px; pointer-events: none; }
@@ -872,8 +876,8 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 [dir="rtl"] .tq-film-cta__t svg { transform: scaleX(-1); }
 [dir="rtl"] .tq-film-cta:hover .tq-film-cta__t svg { transform: scaleX(-1) translate(3px, -3px); }
 @media (max-width: 640px) {
-  .tq-film-cta { height: 92px; border-radius: 22px; margin-top: 12px; }
-  .tq-film-cta__t { top: 18px; font-size: 24px; gap: 9px; }
+  .tq-film-cta { --fh: 92px; margin-top: 12px; }
+  .tq-film-cta__t { top: 20px; font-size: 24px; gap: 9px; }
   .tq-film-cta__t svg { width: 22px; height: 22px; }
   .tq-film-cta__arc { top: 46px; height: 32px; }
   .tq-film-cta__ball { top: 44px; width: 16px; height: 16px; }
