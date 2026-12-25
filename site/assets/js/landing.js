@@ -443,6 +443,63 @@
     update();
   }
 
+  /* ---- the way to the form (owner, 25 Dec 2026: "красиво идёт к форме, а не просто пшик") --------------
+   * Every button that leads to this page's form (#join, #demo, the home's #signup) glides there: a soft start, a long
+   * settling, longer for a longer way. The form comes to meet it: its heading, then its card rise into place as the page
+   * slows down, then a light runs over the glass and the card glows red once (.is-arrived, site.css). The end is
+   * measured anew in every frame, so blocks that change height on the way do not spoil it. The visitor's own wheel,
+   * touch or key takes over at once. Reduced motion: straight there. (The home's phones have their own glide to the
+   * card, in landing.html: it has taken the click by then.) */
+  function startFormGlide() {
+    let raf = 0;
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, stop, { passive: true }));
+    const ease = (t) => { const s = t * t * (3 - 2 * t); return 1 - Math.pow(1 - s, 1.9); };
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const a = e.target.closest && e.target.closest('a[href="#join"], a[href="#demo"], a[href="#signup"]');
+      const sec = a && document.getElementById(a.getAttribute('href').slice(1));
+      if (!sec) return;
+      e.preventDefault();
+      const home = sec.id === 'signup', head = $('header.tq-head');
+      const card = $('.tq-mini', sec) || $('form[data-agreement]', sec), h2 = home ? null : $('h2', sec), sub = h2 && h2.nextElementSibling;
+      /* where the heading starts in the section and how tall it is with the card: measured before they start to move */
+      const r = card && card.getBoundingClientRect(), st = sec.getBoundingClientRect().top;
+      const t0y = r ? Math.min(r.top, h2 ? h2.getBoundingClientRect().top : r.top) : st, from = t0y - st, tall = r ? r.bottom - t0y : 0;
+      const end = () => {
+        if (home) return 0;
+        const bar = head ? head.offsetHeight : 0;
+        const y = sec.getBoundingClientRect().top + from + scrollY - bar - Math.max(24, (innerHeight - bar - tall) / 2);   /* heading and card in the middle of the window; too tall: the heading under the header */
+        return Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
+      };
+      const done = () => {
+        history.replaceState(null, '', '#' + sec.id);
+        sec.setAttribute('tabindex', '-1'); sec.style.outline = 'none'; sec.focus({ preventScroll: true });
+      };
+      stop();
+      if (reducedMotion()) { scrollTo(0, end()); done(); return; }
+      holdEmbeds();
+      const y0 = scrollY, far = Math.abs(end() - y0), ms = far < 40 ? 0 : Math.min(2100, 850 + far * 0.24);
+      const off = r && (r.top > innerHeight * 0.85 || r.bottom < innerHeight * 0.15);
+      if (off && card.animate) {
+        const rise = (el, dy, s, at, d) => el && el.animate([{ opacity: 0, transform: 'translateY(' + dy + 'px) scale(' + s + ')' }, { opacity: 1, transform: 'none' }],
+          { duration: d, delay: ms * at, easing: 'cubic-bezier(.16, .84, .24, 1)', fill: 'backwards' });
+        rise(h2, 26, 1, 0.5, 800); rise(sub, 26, 1, 0.55, 800); rise(card, 64, 0.94, 0.58, 1100);
+      }
+      if (card && !home) {
+        card.classList.remove('is-arrived');
+        setTimeout(() => { card.classList.add('is-arrived'); setTimeout(() => card.classList.remove('is-arrived'), 1700); }, off ? ms * 0.58 + 620 : ms * 0.8);
+      }
+      const t0 = performance.now();
+      const step = (now) => {
+        const t = ms ? Math.min(1, Math.max(0, (now - t0) / ms)) : 1;
+        scrollTo(0, y0 + (end() - y0) * ease(t));
+        if (t < 1) raf = requestAnimationFrame(step); else { raf = 0; done(); }
+      };
+      raf = requestAnimationFrame(step);
+    });
+  }
+
   /* ---- this page's table of contents (the fan on desktop, the red menu on phones) --------------------
    * A link scrolls smoothly to its section (and the menu closes); while a menu is open, the section on screen
    * is marked (aria-current="location"). The header's link to the page you are on takes you back to its top. */
@@ -1470,6 +1527,7 @@
   startFanMenu();
   startFab();
   startToc();
+  startFormGlide();
   startStickyHead();
   startDock();
   startIframeFit();
