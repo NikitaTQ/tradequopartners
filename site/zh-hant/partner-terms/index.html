@@ -416,6 +416,25 @@ html:lang(ko) * { word-break: keep-all; }
       <div class="tq-cta-row"><a class="tq-dots-cta" href="#join"><span class="tq-dots-cta__t">成為合作夥伴<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 17.5L17.5 6.5M9 6.5h8.5V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tq-dots-cta__line" aria-hidden="true"><i class="tq-dots-cta__fill"></i><i class="tq-dots-cta__run"></i><i class="tq-dots-cta__b"></i><i class="tq-dots-cta__b"></i><i class="tq-dots-cta__b"></i><i class="tq-dots-cta__b"></i></span></a></div>
     </section>
 
+    <!-- Request (owner's wish 14 December 2026): a block of its own (Partner Terms: after the
+         daily payouts, before the comparison; Programs: right after "Who it's for", owner, 25 Dec 2026), the heading (its key word red) and
+         the line, then the mini request form (owner's GoHighLevel form "TQP-IB - Mini") on the site's glass card:
+         the CRM's own form in its iframe; requests go into the same funnel as the home page's form.
+         assets/js/ghl-mini.js puts it in early (the page idle, or the block 2500px away); site.css .tq-mini; the form's
+         own look: tools/ghl/mini-form.css (in the form's Custom CSS in GHL) -->
+    <section id="join" class="tp-sec tq-join-sec" data-screen-label="Become a partner — request">
+      <div class="tp-wrap">
+        <div class="tp-head">
+          <h2 class="tp-h2 tq-h2" data-fitw>成為我們的<span style="color: #e7131b;">合作夥伴</span></h2>
+          <p class="tp-sub">留下您的聯絡方式，專屬合作夥伴經理將協助您快速起步。點差分成高達87%，每日發放。</p>
+        </div>
+        <div class="tq-mini" data-ghl-mini="SWdgmgN5VI6OTZJv7JWT" data-ghl-name="TQP-IB  - Mini" data-ghl-height="845">
+          <div class="tq-mini__in"><div class="tq-mini__skel" aria-hidden="true"><b></b><b></b><b></b><em></em></div></div>
+        </div>
+      </div>
+    </section>
+
+
     <!-- Perks -->
     <section id="perks" class="tp-sec" data-screen-label="Partner perks">
       <div class="tp-wrap">
@@ -454,25 +473,6 @@ html:lang(ko) * { word-break: keep-all; }
 
       </div>
     </section>
-
-    <!-- Request (owner's wish 14 December 2026): a block of its own (Partner Terms: under the
-         comparison; Programs: right after "Who it's for", owner, 25 Dec 2026), the heading (its key word red) and
-         the line, then the mini request form (owner's GoHighLevel form "TQP-IB - Mini") on the site's glass card:
-         the CRM's own form in its iframe; requests go into the same funnel as the home page's form.
-         assets/js/ghl-mini.js puts it in early (the page idle, or the block 2500px away); site.css .tq-mini; the form's
-         own look: tools/ghl/mini-form.css (in the form's Custom CSS in GHL) -->
-    <section id="join" class="tp-sec tq-join-sec" data-screen-label="Become a partner — request">
-      <div class="tp-wrap">
-        <div class="tp-head">
-          <h2 class="tp-h2 tq-h2" data-fitw>成為我們的<span style="color: #e7131b;">合作夥伴</span></h2>
-          <p class="tp-sub">留下您的聯絡方式，專屬合作夥伴經理將協助您快速起步。點差分成高達87%，每日發放。</p>
-        </div>
-        <div class="tq-mini" data-ghl-mini="SWdgmgN5VI6OTZJv7JWT" data-ghl-name="TQP-IB  - Mini" data-ghl-height="845">
-          <div class="tq-mini__in"><div class="tq-mini__skel" aria-hidden="true"><b></b><b></b><b></b><em></em></div></div>
-        </div>
-      </div>
-    </section>
-
 
 <!-- How it works: sign-up to first payout in three steps (landing.js startHowLine drives the line).
      Shared by the landing, Partner Programs and Commission Plan: the button scrolls to the form on the
@@ -644,8 +644,8 @@ html:lang(ko) * { word-break: keep-all; }
       <a class="tq-fab-link" href="#earnings" data-toc-link style="--i: 0;">收益</a>
       <a class="tq-fab-link" href="#calculator" data-toc-link style="--i: 1;">收益試算</a>
       <a class="tq-fab-link" href="#payouts" data-toc-link style="--i: 2;">佣金發放</a>
-      <a class="tq-fab-link" href="#perks" data-toc-link style="--i: 3;">福利</a>
-      <a class="tq-fab-link" href="#join" data-toc-link style="--i: 4;">成為合作夥伴</a>
+      <a class="tq-fab-link" href="#join" data-toc-link style="--i: 3;">成為合作夥伴</a>
+      <a class="tq-fab-link" href="#perks" data-toc-link style="--i: 4;">福利</a>
       <a class="tq-fab-link" href="#how" data-toc-link style="--i: 5;">運作方式</a>
       <a class="tq-fab-link" href="#questions" data-toc-link style="--i: 6;">常見問題</a>
     </div>
@@ -692,23 +692,23 @@ html:lang(ko) * { word-break: keep-all; }
         </a>
       </div>
       <div class="tq-fan-item" style="--i: 3; --ri: 3;">
-        <a class="hv-fan-blade" href="#perks" data-toc-link style="position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; color: #0a0a0a; text-decoration: none; filter: drop-shadow(0 1px 1px rgba(10,10,10,.08)) drop-shadow(0 16px 16px rgba(10,10,10,.16)); transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .3s ease;">
+        <a class="hv-fan-blade" href="#join" data-toc-link style="position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; color: #0a0a0a; text-decoration: none; filter: drop-shadow(0 1px 1px rgba(10,10,10,.08)) drop-shadow(0 16px 16px rgba(10,10,10,.16)); transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .3s ease;">
           <span aria-hidden="true" style="position: absolute; inset: 0; clip-path: path('M26 0 L226 12 A14 14 0 0 1 226 40 L26 52 A26 26 0 0 1 26 0 Z'); background: conic-gradient(from 200deg, #ffffff 0deg, #d0d2d7 28deg, #f6f7f8 52deg, #aeb2b9 86deg, #eff0f2 118deg, #ffffff 150deg, #c4c7cd 190deg, #f3f4f6 228deg, #a3a7ae 262deg, #e6e8eb 300deg, #ffffff 330deg, #ffffff 360deg);"></span>
           <span aria-hidden="true" style="position: absolute; inset: 2.5px; clip-path: path('M23.5 0 L223.5 12 A11.5 11.5 0 0 1 223.5 35 L23.5 47 A23.5 23.5 0 0 1 23.5 0 Z'); background: linear-gradient(200deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 42%), linear-gradient(112deg, rgba(255,255,255,0) 58%, rgba(226,228,232,.5) 58.2%, rgba(238,240,243,.25) 74%, rgba(255,255,255,0) 74.2%), linear-gradient(180deg, #ffffff 0%, #f1f2f4 100%);"></span>
           <span style="position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding: 0 44px 0 6px;">
             <span class="tq-fan-num" style="display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(180deg, #1e1e21 0%, #0a0a0a 100%); color: #fff; font-family: 'Inter', sans-serif; font-size: 11.5px; letter-spacing: .06em; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 6px 14px -8px rgba(10,10,10,.6);">04</span>
-            <span data-fan-label style="min-width: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance;">福利</span>
+            <span data-fan-label style="min-width: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance;">成為合作夥伴</span>
           </span>
           <span aria-hidden="true" style="position: absolute; right: 16px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #e7131b;"></span>
         </a>
       </div>
       <div class="tq-fan-item" style="--i: 4; --ri: 2;">
-        <a class="hv-fan-blade" href="#join" data-toc-link style="position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; color: #0a0a0a; text-decoration: none; filter: drop-shadow(0 1px 1px rgba(10,10,10,.08)) drop-shadow(0 16px 16px rgba(10,10,10,.16)); transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .3s ease;">
+        <a class="hv-fan-blade" href="#perks" data-toc-link style="position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; color: #0a0a0a; text-decoration: none; filter: drop-shadow(0 1px 1px rgba(10,10,10,.08)) drop-shadow(0 16px 16px rgba(10,10,10,.16)); transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .3s ease;">
           <span aria-hidden="true" style="position: absolute; inset: 0; clip-path: path('M26 0 L226 12 A14 14 0 0 1 226 40 L26 52 A26 26 0 0 1 26 0 Z'); background: conic-gradient(from 200deg, #ffffff 0deg, #d0d2d7 28deg, #f6f7f8 52deg, #aeb2b9 86deg, #eff0f2 118deg, #ffffff 150deg, #c4c7cd 190deg, #f3f4f6 228deg, #a3a7ae 262deg, #e6e8eb 300deg, #ffffff 330deg, #ffffff 360deg);"></span>
           <span aria-hidden="true" style="position: absolute; inset: 2.5px; clip-path: path('M23.5 0 L223.5 12 A11.5 11.5 0 0 1 223.5 35 L23.5 47 A23.5 23.5 0 0 1 23.5 0 Z'); background: linear-gradient(200deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.7) 42%), linear-gradient(112deg, rgba(255,255,255,0) 58%, rgba(226,228,232,.5) 58.2%, rgba(238,240,243,.25) 74%, rgba(255,255,255,0) 74.2%), linear-gradient(180deg, #ffffff 0%, #f1f2f4 100%);"></span>
           <span style="position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding: 0 44px 0 6px;">
             <span class="tq-fan-num" style="display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(180deg, #1e1e21 0%, #0a0a0a 100%); color: #fff; font-family: 'Inter', sans-serif; font-size: 11.5px; letter-spacing: .06em; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 6px 14px -8px rgba(10,10,10,.6);">05</span>
-            <span data-fan-label style="min-width: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance;">成為合作夥伴</span>
+            <span data-fan-label style="min-width: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance;">福利</span>
           </span>
           <span aria-hidden="true" style="position: absolute; right: 16px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #e7131b;"></span>
         </a>

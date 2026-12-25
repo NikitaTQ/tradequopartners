@@ -60,7 +60,7 @@ NAV = [
 TOC = {
     'landing': [('signup', 'nav.cta'), ('reviews', 'toc.reviews'), ('calculator', 'nav.calc'), ('how', 'nav.how'), ('dashboard', 'nav.perks'), ('faq', 'nav.faq')],
     'programs': [('programs', 'pp.nav.programs'), ('who', 'toc.who'), ('benefits', 'pp.nav.benefits'), ('why', 'pp.nav.why'), ('how', 'nav.how'), ('questions', 'nav.faq')],
-    'commission': [('earnings', 'toc.earnings'), ('calculator', 'nav.calc'), ('payouts', 'cp.nav.payouts'), ('perks', 'nav.perks'), ('join', 'nav.cta'), ('how', 'nav.how'), ('questions', 'nav.faq')],
+    'commission': [('earnings', 'toc.earnings'), ('calculator', 'nav.calc'), ('payouts', 'cp.nav.payouts'), ('join', 'nav.cta'), ('perks', 'nav.perks'), ('how', 'nav.how'), ('questions', 'nav.faq')],
     # Partner Network (private): its blocks in order; labels net.toc.*
     'network': [('start', 'net.toc.start'), ('why', 'net.toc.why'), ('pays', 'net.toc.pays'), ('find', 'net.toc.find'), ('move', 'net.toc.move'), ('branches', 'net.toc.br'), ('how', 'nav.how'), ('questions', 'nav.faq')],
     # IB Tools (November 2026): its blocks in order (the closing call is not listed, as on the other pages); labels ib.toc.*
