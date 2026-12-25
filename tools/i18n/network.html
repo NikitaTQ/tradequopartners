@@ -79,6 +79,8 @@
       </div>
     </section>
 
+{{> join}}
+
     <!-- Where to find Sub-IBs (owner's design "partner radar", 14 December 2026; before it the "Sub-IB Compass"), fourth:
          the heading (its second line red) and the line, then the design's picture, the radar round YOU, its beam
          sweeping round; each partner it passes is found: its card opens, red corners close on it, the count at the foot
@@ -167,7 +169,7 @@
         <h2 class="tp-final__title tq-h2" data-fitw>{{net.end.title}}</h2>
         <p class="tp-final__sub">{{net.end.sub}}</p>
         <div class="tp-final__actions">
-          <a class="tp-glint" href="{{home}}#signup" data-page-link>
+          <a class="tp-glint" href="{{signupHref}}"{{signupNav}}>
             <span class="tp-glint__sweep" aria-hidden="true"></span>
             <span class="tp-glint__label">{{nav.cta}}</span>
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
@@ -202,6 +204,7 @@
 <script type="application/json" id="tq-t">{{json:net.js.}}</script>
 <script src="{{root}}assets/js/transition.js" defer></script>
 <script src="{{root}}assets/js/landing.min.js" defer></script>
+<script src="{{root}}assets/js/ghl-mini.js" defer></script>
 <script src="{{root}}assets/js/ib-insights.js" defer></script>
 <script src="{{root}}assets/js/logo-zoom.js" defer></script>
 <script src="{{root}}assets/js/net-chain.js" defer></script>

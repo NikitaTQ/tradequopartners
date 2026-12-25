@@ -388,6 +388,7 @@ for page in PAGES:
             preload += '\n<link rel="preload" href="%sassets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>' % root
         hreflang = '\n'.join('<link rel="alternate" hreflang="%s" href="%s">' % (t['hreflang'], url_of(t, slug)) for t in page['built'])
         hreflang += '\n<link rel="alternate" hreflang="x-default" href="%s">' % url_of(languages[0], slug)
+        own_form = next((h for h in ('#join', '#demo') if 'id="%s"' % h[1:] in template), '' if slug else '#signup')
         system = {
             'lang': lang.get('html', code), 'code': code, 'dir': lang.get('dir', 'ltr'), 'root': root, 'home': home or './',
             'canonical': url_of(lang, slug), 'hreflang': hreflang, 'ogLocale': lang['ogLocale'],
@@ -395,9 +396,10 @@ for page in PAGES:
             'mnavLinks': mnav_links(home, page['id'], s), 'lsheetItems': lang_sheet_items(lang, slug), 'langCount': str(len(languages)),
             'langCode': html.escape(SHORT.get(code, code.upper())), 'langName': html.escape(lang['name']),
             'embedQuery': '' if code == 'en' else '?lang=' + code,
-            # "become a partner" links in shared blocks: scroll to the form on the landing, go to it elsewhere
-            'signupHref': (home + '#signup') if slug else '#signup',
-            'signupNav': ' data-page-link' if slug else '',
+            # "become a partner" links: to this page's own form (the home's #signup, the mini form's #join, White Label's
+            # #demo; owner, 25 Dec 2026), from a page without one to the home's
+            'signupHref': own_form or home + '#signup',
+            'signupNav': '' if own_form else ' data-page-link',
             'pageCss': ''.join('\n<link rel="stylesheet" href="%sassets/css/%s.css" data-inline>' % (root, c)
                                for c in ([page['css']] if isinstance(page.get('css'), str) else page.get('css') or [])),
         }
