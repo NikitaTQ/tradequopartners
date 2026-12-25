@@ -193,7 +193,7 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
      ones only) at least 90% of the window under the 64 px header, at most 1000 px tall on screen, its content in the
      middle; a short block leaves only the top of the next one in view. Not the first screen, the scroll scenes or the
      closing blocks. The block is zoomed to .85 and so are viewport units, hence the / .85. */
-  [data-rhythm] [data-screen-label]:not([data-screen-label] [data-screen-label]):not([data-hero]):not([data-fullsize]):not(.tp-night-sec):not(#reach):not(#star) {
+  [data-rhythm] [data-screen-label]:not([data-screen-label] [data-screen-label]):not([data-hero]):not([data-fullsize]):not(.tp-night-sec):not(#reach):not(#star):not(#pf-who) {   /* #pf-who is a card, not a block: it keeps its own height */
     min-height: min(calc((100svh - 64px) * .9 / .85), calc(1000px / .85)); align-content: center; }
   /* For Influencers keeps all of its gap under each block (0 above, two halves below): split evenly, so the content sits in
      the middle of the screen (the same gap between blocks) */

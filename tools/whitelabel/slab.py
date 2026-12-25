@@ -11,22 +11,22 @@ im = np.asarray(Image.open(os.path.join(HERE, 'launch-2x.png')).convert('RGB')).
 H, W = im.shape[:2]
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float64)
 X, Y = xx / K + X0, yy / K
-top = lambda x: 190 - (x - 880) * (50.0 / 680)     # the slab's outer top edge, rising to the right
-# the slab's silhouette on the right: its top edge, the rounded corner of its thick side (radius 80), that side (x 1612)
-pts = [(1440, top(1440) + 1), (1532, top(1532) + 2)]
-for k in range(1, 19):
-    t = -np.pi / 2 + k * (np.pi / 2) / 18
-    pts.append((1532 + 80 * np.cos(t), top(1532) + 2 + 80 + 80 * np.sin(t)))
-pts += [(1612, 700), (1440, 700)]
-keep = np.zeros((H, W), np.uint8)
-cv2.fillPoly(keep, [np.array([[(x - X0) * K, y * K] for x, y in pts], np.int32)], 1)
-zone = ((X > 1440) & (Y < 690)).astype(np.float64)
-gone = zone * (1 - keep)
-w = cv2.GaussianBlur(gone, (0, 0), 3 * K)[..., None] * zone[..., None] + gone[..., None] * 0
-w = np.clip(cv2.GaussianBlur(gone, (0, 0), 2.5 * K) * 1.6 - 0.3, 0, 1)
-w = np.maximum(w, gone)[..., None] * (1 - keep[..., None] * 0.0)
-w = np.where(keep[..., None] > 0, np.clip(cv2.GaussianBlur(gone, (0, 0), 1.2 * K)[..., None] * 0.6, 0, 1), w)
-out = im * (1 - w) + BG * w
+# the slab's own outline on the right, read off the design (its x, y): the front's top edge, its rounded corner, then the
+# thick side's (25 Dec 2026: the earlier outline, a straight line and a circle, cut 7 px off the rim: a step in the top edge)
+pts = np.float64([(1470, 139.2), (1480, 138.4), (1490, 137.8), (1500, 137.9), (1510, 139.2), (1520, 142.2), (1530, 146.6), (1540, 151.6),
+    (1552, 154.0), (1564, 157.4), (1575, 162.4), (1585, 169.2), (1594, 178.2), (1602, 189.6), (1608, 202.0), (1612, 215.0), (1614.2, 230.0), (1615, 246.0), (1615, 700)])
+d = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]
+from scipy.interpolate import PchipInterpolator
+u = np.linspace(0, d[-1], 1500); line = np.c_[PchipInterpolator(d, pts[:, 0])(u), PchipInterpolator(d, pts[:, 1])(u)]
+S = 4                                                # drawn 4 times as large, for a smooth edge
+big = np.zeros((700 * S, 400 * S), np.uint8)          # the design's x 1400..1800, y 0..700
+poly = np.r_[line, [(1400, 700), (1400, 100)], [(1470, 100)]]
+cv2.fillPoly(big, [np.round((poly - (1400, 0)) * S).astype(np.int32)], 255)
+cv2.rectangle(big, (0, 0), (70 * S, 700 * S), 255, -1)   # left of x 1470 the picture stays as it is (no ribbon there)
+keep = np.asarray(Image.fromarray(big).resize((400 * K, 700 * K), Image.BOX)).astype(np.float64) / 255
+w = np.zeros((H, W)); x0 = (1400 - X0) * K; n = min(400 * K, W - x0)
+w[:690 * K, x0:x0 + n] = 1 - keep[:690 * K, :n]
+out = im * (1 - w[..., None]) + BG * w[..., None]
 Image.fromarray(np.clip(np.round(out), 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'launch.webp'), quality=84, method=6)
 Image.fromarray(np.clip(np.round(out), 0, 255).astype(np.uint8)).resize((W // 2, H // 2)).save(os.path.join(HERE, 'slab-check.png'))
 print('launch.webp', W, H, os.path.getsize(os.path.join(OUT, 'launch.webp')))
