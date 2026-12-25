@@ -198,7 +198,11 @@
     if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (conn && conn.saveData) || /[?&]shoot\b/.test(location.search)) { v.remove(); return; }
     var small = window.innerWidth <= 640, over = false;
     v.muted = true;
-    v.src = small ? v.getAttribute('data-src-square') : v.getAttribute('data-src');
+    /* the film (a megabyte) is asked for only when the block is a screen and a half away (PageSpeed, 25 Dec 2026) */
+    var near = function () {
+      try { var f = window.frameElement; if (f) { var r = f.getBoundingClientRect(), h = parent.innerHeight; return r.bottom > -1.5 * h && r.top < 2.5 * h; } } catch (e) {}
+      return true;
+    };
     var shown = function () {
       if (document.hidden) return false;
       if (window.__tqPaused !== undefined) return !window.__tqPaused;
@@ -207,6 +211,7 @@
     };
     var tick = function () {
       if (over) return;
+      if (!v.src) { if (!near()) return; v.src = small ? v.getAttribute('data-src-square') : v.getAttribute('data-src'); }
       if (shown()) { if (v.paused && !v.ended) { var p = v.play(); if (p) p.catch(function () {}); } }
       else if (!v.paused) v.pause();
     };
