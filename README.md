@@ -313,7 +313,7 @@ cd site && python3 -m http.server 8000
   - Файл с комментариями ~24 КБ — GHL такой объём не принимает. Вставляйте копию без комментариев и лишних пробелов (~18 КБ).
   - Шрифт кнопки и заголовков форм — Exo 2 700, заглавные: `https://tradequopartners.com/assets/fonts/ghl/exo2-caps.woff2`. Старый `syncopate-caps.woff2` оставлен, пока в GHL не вставлен новый CSS обеих форм; потом его можно удалить.
 - **`tools/ghl/mini-form.css` → форма «TQP-IB - Mini».**
-  - Стоит на Partner Terms и Programs (общий кусок `partials/join.html`, тексты `cp.join.*` в общих строках; на Programs — сразу после карточки «Who it's for», владелец 25.12.2026, кнопка карточки ведёт к ней, `#join`) и на White Label (`#demo`).
+  - Стоит на Partner Terms и Programs (общий кусок `partials/join.html`, тексты `cp.join.*` в общих строках; на Programs — сразу после карточки «Who it's for», владелец 25.12.2026, кнопка карточки ведёт к ней, `#join`) на For Influencers — сразу после калькулятора (владелец 25.12.2026: порядок теперь платформы → калькулятор → форма → «Three numbers»; кнопка калькулятора ведёт к форме), и на White Label (`#demo`).
   - С 25.12.2026 — в стиле формы на главной (владелец): светлая стеклянная карточка сайта (`.tq-mini`, `hero5/card.webp`), подписи над полями, иконки, флаг с кодом, красная кнопка `apply-545.webp`. Файл **собирается** из `tqp-ib.css`: `python3 tools/ghl/mini.py` (компактный размер, без комментариев, ~17,6 КБ — предел GHL ~18 КБ); руками его не править.
   - Подписи «Full name / Phone number / Email address» рисует CSS, если в GHL они выключены; если включены — берутся из GHL.
   - Ещё в GHL: Styles → Colors & Background — фон прозрачный; Advanced → Form — рамка, скругление, тень 0.
