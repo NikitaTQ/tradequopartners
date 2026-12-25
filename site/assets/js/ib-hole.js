@@ -2,7 +2,7 @@
  * obsidian black hole and fall in; a flash, and crystals stack into the volume-by-lot bars, gather into the client
  * groups (active, dormant risk, inactive), regroup into the Sub-IB tree and drain back into the hole; big captions over
  * the scene tell the story; the HUD under it follows the four steps (Pull, Every lot, Every client, Every tier).
- * The drawing is the design's, as it is (theme obsidian, liquid crystals); its type is Inter. The loop runs only while
+ * The drawing is the design's, as it is (theme obsidian, liquid crystals); its type is TQ Exo. The loop runs only while
  * the block is on screen and the tab is visible; with reduced motion it draws one still frame (the hole). */
 (function () {
   const root = document.querySelector('[data-ib-hole]');
@@ -15,7 +15,7 @@
      (the hidden .tq-ibb__font holds them in that face, so its subset has their letters and the browser loads it) */
   const lang = document.documentElement.lang || 'en', CASED = !/^(ar|th|ja|ko|zh)/.test(lang), RTL = document.documentElement.dir === 'rtl';
   const up = (t) => { if (!CASED) return t; try { return t.toLocaleUpperCase(lang); } catch (e) { return t.toUpperCase(); } };
-  const fontEl = root.querySelector('.tq-ibb__font'), HF = fontEl ? getComputedStyle(fontEl).fontFamily : 'Inter, sans-serif';
+  const fontEl = root.querySelector('.tq-ibb__font'), HF = fontEl ? getComputedStyle(fontEl).fontFamily : 'TQ Exo, sans-serif';
   const toks = (str) => {   /* "It is *all* over" -> [{t:'IT'}, {t:'IS', sp}, {t:'ALL', sp, red}, {t:'OVER', sp}] */
     const out = []; let cur = '', red = false, sp = false;
     const push = () => { if (cur) out.push({ t: up(cur), red, sp }); cur = ''; sp = false; };
@@ -243,7 +243,7 @@
       const a = c.a + u * c.w + ee * Math.PI * 1.1, r = c.ro * R * (1 - ee) + Rk * 0.85 * ee;
       return { c, x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r * 0.72 + Math.sin(u * 1.2 + c.bob) * 3 * (1 - ee), a, e: ee, raw: e, al: fi * (1 - cl((ee - 0.8) / 0.2)) };
     };
-    const CHIPF = '700 15.5px Inter, sans-serif';
+    const CHIPF = '700 15.5px TQ Exo, sans-serif';
     const chipSprite = (th, lb) => {
       let m = chipCache.get(th); if (!m) chipCache.set(th, m = {}); if (m[lb]) return m[lb];
       const c = document.createElement('canvas'); let g = c.getContext('2d'); g.font = CHIPF;

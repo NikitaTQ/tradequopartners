@@ -25,7 +25,7 @@
 .wl-nums { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1.5px solid #dadada; }
 .wl-nums li { display: flex; flex-direction: column; min-width: 0; }
 .wl-nums li + li { border-inline-start: 1.5px solid #d2d2d2; }
-.wl-nums b { font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; line-height: 1; color: var(--ink); white-space: nowrap; }
+.wl-nums b { display: block; font-family: 'TQ Exo', sans-serif; font-weight: 700; line-height: 1; color: var(--ink); white-space: nowrap; }
 .wl-nums b.wl-red { color: var(--red); }
 .wl-nums span { color: #333; line-height: 1.22; }
 .wl-hero__viz { position: relative; }
@@ -36,10 +36,10 @@
 .wl-shelf { position: relative; container-type: inline-size; }
 .wl-shelf__img { display: block; width: 100%; height: auto; }
 .wl-shelf__sign { position: absolute; left: 42.87%; top: calc(13.05% - .864em); transform: translateX(-50%) rotate(-3.26deg); transform-origin: 50% 86%;
-  font: 800 10.03cqw/1 'Inter', sans-serif; letter-spacing: -.02em; white-space: nowrap; color: transparent;
+  font: 800 10.03cqw/1 'TQ Exo', sans-serif; letter-spacing: -.02em; white-space: nowrap; color: transparent;
   background: linear-gradient(180deg, #5d5e64 0%, #232428 36%, #09090a 60%, #2a2b2f 100%); -webkit-background-clip: text; background-clip: text;
   filter: drop-shadow(0 1px 0 #2e2e32) drop-shadow(0 2px 0 #1e1e21) drop-shadow(0 3px 0 #141416) drop-shadow(0 7px 7px rgba(0, 0, 0, .28)); }
-.wl-shelf__by { position: absolute; left: 23.86%; font: 700 2.39cqw/1 'Inter', sans-serif; letter-spacing: -.005em; white-space: nowrap; color: #f0383e; }
+.wl-shelf__by { position: absolute; left: 23.86%; font: 700 2.39cqw/1 'TQ Exo', sans-serif; letter-spacing: -.005em; white-space: nowrap; color: #f0383e; }
 .wl-shelf__by--1 { top: calc(34.46% - .864em); }
 .wl-shelf__by--2 { top: calc(57.64% - .864em); color: #c8232a; }   /* the light plate */
 .wl-shelf__by--3 { top: calc(80.12% - .864em); }
@@ -57,7 +57,7 @@
 .wl-brand__pen { flex: none; width: calc(var(--u) * 26); height: calc(var(--u) * 26); color: #1a1a1a; }
 .wl-brand__in { flex: 1; min-width: 0; height: calc(var(--u) * 32); margin-inline-start: calc(var(--u) * 16); padding: 0 calc(var(--u) * 12) 0 0;
   border: 0; border-radius: 0; background: none; outline: none; color: var(--ink); caret-color: var(--ink);
-  font: 700 max(16px, calc(var(--u) * 26.5))/1 'Inter', sans-serif; letter-spacing: -.01em; }
+  font: 700 max(16px, calc(var(--u) * 26.5))/1 'TQ Exo', sans-serif; letter-spacing: -.01em; }
 
 @media (min-width: 1000px) {
   /* up to 2200 px the design fills the page; wider, it sits in the middle */
@@ -103,7 +103,7 @@
   .wl-hero .wl-gbtn--hero { width: 100%; }
   .wl-hero .wl-gbtn--see { width: 86.2%; margin: 10px 0 0 -12.6%; }
 }
-.wl-logo { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(180deg, #ff3e45, #b30b12); color: #fff; font: 800 16px/1 'Inter', sans-serif; }
+.wl-logo { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(180deg, #ff3e45, #b30b12); color: #fff; font: 800 16px/1 'TQ Exo', sans-serif; }
 
 /* ---- 2. what to launch: the owner's design (tools/whitelabel/launch-design.webp, 1751 x 898, its green turned to the
    site's red), laid out in its pixels like the first screen (--u = one design pixel). The glass slab is a picture
@@ -114,7 +114,7 @@
 .wl-launch__h { margin: 0; padding-inline-start: 0; color: #060606; letter-spacing: .005em; line-height: .97; }
 .wl-launch__sub { margin: 0; color: #1d1d1f; }
 .wl-tabs { display: flex; border-bottom: 2px solid #e6e6e6; }
-.wl-tabs button { position: relative; display: inline-flex; align-items: center; margin: 0; border: 0; background: none; color: #6a6a6e; font-family: 'Inter', sans-serif; font-weight: 600; cursor: pointer; white-space: nowrap; transition: color .35s; }
+.wl-tabs button { position: relative; display: inline-flex; align-items: center; margin: 0; border: 0; background: none; color: #6a6a6e; font-family: 'TQ Exo', sans-serif; font-weight: 600; cursor: pointer; white-space: nowrap; transition: color .35s; }
 .wl-tabs button svg { flex: none; }
 .wl button { -webkit-tap-highlight-color: transparent; }   /* no grey box under the finger */
 /* one line under the tabs, sliding to the chosen one (--tx, --tw in % of the row: the script at the foot) */
@@ -141,7 +141,7 @@
 .wl-launch__art { position: absolute; top: 0; left: 0; width: calc(var(--u) * 991); height: calc(var(--u) * 898); }
 /* the screen on the slab's face: the design's x 948..1515, y 230..682 at its left edge, rising 1.6 degrees */
 .wl-scr { position: absolute; left: calc(var(--u) * 188); top: calc(var(--u) * 230); width: calc(var(--u) * 567); height: calc(var(--u) * 452);
-  transform: skewY(-1.6deg); transform-origin: 0 0; opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility 0s .18s; color: #111; font-family: 'Inter', sans-serif; }
+  transform: skewY(-1.6deg); transform-origin: 0 0; opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility 0s .18s; color: #111; font-family: 'TQ Exo', sans-serif; }
 .wl-scr.is-on { opacity: 1; visibility: visible; transition: opacity .42s ease .14s; }   /* the old screen goes out first */
 .wl-scr__top { position: absolute; left: calc(var(--u) * 7); top: calc(var(--u) * 3); height: calc(var(--u) * 52); line-height: calc(var(--u) * 52); margin: 0; white-space: nowrap;
   font-size: calc(var(--u) * 24); color: #2a2a2c; }
@@ -267,7 +267,7 @@
   background: radial-gradient(70% 150px at 50% 0%, rgba(231, 19, 27, .55), rgba(231, 19, 27, 0) 100%), linear-gradient(180deg, #1b1b1e 0%, #0b0b0c 42%, #050506 100%);
   box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .2), inset 0 2px 0 rgba(255, 140, 140, .35), 0 34px 56px -26px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .5); }
 .wl-plan__head { padding-bottom: clamp(14px, 1.4vw, 18px); }
-.wl-plan__n { margin: 0; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-size: clamp(28px, 3vw, 40px); font-weight: 800; line-height: 1;
+.wl-plan__n { margin: 0; font-family: var(--h2f), var(--hfb), 'TQ Exo', sans-serif; font-size: clamp(28px, 3vw, 40px); font-weight: 800; line-height: 1;
   letter-spacing: .06em; text-transform: uppercase; }
 .wl-plan--pro .wl-plan__n { color: #fff; text-shadow: 0 0 22px rgba(231, 19, 27, .45); }
 .wl-plan__d { margin: 8px 0 0; font-size: 14px; line-height: 1.35; color: #5c5c61; }
@@ -313,7 +313,7 @@
 .wl-gbtn:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 .wl-gbtn--lite, .wl-gbtn--pro { position: relative; container-type: inline-size; width: min(100%, clamp(170px, 15vw, 216px)); }
 /* Lite / Pro: the words are live text over the glass (baked ones looked pixelated); places from the design (cap 70 of 976 px) */
-.wl-gbtn__t { position: absolute; top: calc(60.8% - .863em); font: 700 9.87cqw/1 'Inter', sans-serif; letter-spacing: -.01em; white-space: nowrap; pointer-events: none; }
+.wl-gbtn__t { position: absolute; top: calc(60.8% - .863em); font: 700 9.87cqw/1 'TQ Exo', sans-serif; letter-spacing: -.01em; white-space: nowrap; pointer-events: none; }
 .wl-gbtn--lite .wl-gbtn__t { left: 31.97%; color: #111113; }
 .wl-gbtn--pro .wl-gbtn__t { left: 37.67%; color: #f4f4f6; font-size: 9.3cqw; letter-spacing: -.02em; }   /* the design's "Discuss Pro" ends at 89% */
 /* the demo buttons (owner's designs, 22 Dec 2026; tools/whitelabel/demobtns.py): the first screen's dark one with a glass tag,
@@ -321,6 +321,14 @@
    steps, "Request my demo · 30 min" by the demo form */
 .wl-gbtn--see:hover { filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .16)); }
 .wl-gbtn--cap { width: min(100%, 330px); }
+/* the words of the picture buttons, live in every language (the pictures: tools/whitelabel/wordless.py), centred where the design had them;
+   a longer translation gets smaller to fit (data-wl-fit, the page's script) */
+.wl-gbtn--hero, .wl-gbtn--see, .wl-gbtn--cap, .wl-gbtn--plan { container-type: inline-size; }
+.wl-gbtn--see, .wl-gbtn--cap, .wl-gbtn--plan { position: relative; }
+.wl-gbtn--hero .wl-gbtn__t, .wl-gbtn--see .wl-gbtn__t, .wl-gbtn--cap .wl-gbtn__t, .wl-gbtn--plan .wl-gbtn__t { left: 54%; top: 52.3%; transform: translate(-50%, -50%); font-size: 4.75cqw; color: #fff; }
+.wl-gbtn--see .wl-gbtn__t { left: 53.2%; top: 49%; font-size: 4.2cqw; color: #0b0b0c; }
+.wl-gbtn--cap .wl-gbtn__t { left: 54.2%; top: 47.7%; font-size: 7.2cqw; }
+.wl-gbtn--plan .wl-gbtn__t { left: 40.8%; top: 49.4%; font-size: 6.6cqw; }
 .wl-steps__go { display: flex; justify-content: center; margin-top: clamp(26px, 3vw, 42px); }
 .wl-gbtn--plan { width: min(100%, 340px); }
 .wl-gbtn--hero:hover, .wl-gbtn--plan:hover { filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .22)); }
@@ -347,7 +355,7 @@
 .wl-acc__h button { display: flex; align-items: center; gap: 16px; width: 100%; padding: clamp(16px, 1.6vw, 22px) 0; border: 0; background: none; cursor: pointer;
   font: inherit; color: inherit; text-align: start; -webkit-tap-highlight-color: transparent; }
 .wl-acc__h button:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 4px; }
-.wl-acc__t { flex: 1; min-width: 0; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-size: clamp(21px, 2vw, 28px); font-weight: 700; line-height: 1.15; color: #0b0b0c; }
+.wl-acc__t { flex: 1; min-width: 0; font-family: 'TQ Exo', sans-serif; font-size: clamp(21px, 2vw, 28px); font-weight: 700; line-height: 1.15; color: #0b0b0c; }
 /* what each item is, at a glance (owner, 24 Dec 2026): included = a solid dark badge with a check (already in the box);
    Pro = red, with a diamond; add-on = a dashed outline with a plus (something you add) */
 .wl-acc__k { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 10px; border-radius: 999px;
@@ -384,7 +392,7 @@
   letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; color: #58585c; }
 .wl-int__list { display: flex; justify-content: space-between; align-items: center; margin: calc(var(--k) * 58) 0 0; padding: 0; list-style: none; }
 /* quiet, not an accent (owner, 23 Dec 2026): the marks at 60% of the design, the names smaller and softer */
-.wl-int__list li { display: flex; align-items: center; gap: calc(var(--k) * 12); font: 700 max(14px, calc(var(--k) * 27))/1 'Inter', sans-serif; letter-spacing: -.02em; color: #3a3a3e; }
+.wl-int__list li { display: flex; align-items: center; gap: calc(var(--k) * 12); font: 700 max(14px, calc(var(--k) * 27))/1 'TQ Exo', sans-serif; letter-spacing: -.02em; color: #3a3a3e; }
 .wl-int__list img { display: block; width: calc(var(--k) * var(--w) * .6); height: auto; opacity: .85; }
 
 /* ---- 5. the launch: the owner's design (21 Dec 2026). The heading on one line; five glass badges on a hairline (the
@@ -394,11 +402,11 @@
 .wl-steps__h { margin: 0; padding: 0; text-align: center; font-size: clamp(24px, 3vw, 44px); line-height: 1.1; letter-spacing: .03em; color: #0b0b0c; }
 .wl-line { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(36px, 4.4vw, 64px) 0 0; padding: 0; list-style: none; counter-reset: none; }
 /* the hairline through the badges' middles, from the first to the last */
-.wl-line::before { content: ''; position: absolute; left: 10%; right: 10%; top: calc(var(--bd) / 2); height: 2px; margin-top: -1px; background: linear-gradient(180deg, #d4d4d7, #ececee); }
+.wl-line::before { content: ''; position: absolute; inset-inline: 10%; top: calc(var(--bd) / 2); height: 2px; margin-top: -1px; background: linear-gradient(180deg, #d4d4d7, #ececee); }
 .wl-line { --bd: clamp(64px, 5.6vw, 82px); }
 .wl-line li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0 clamp(6px, 1vw, 16px); text-align: center; }
 .wl-line b { display: flex; align-items: center; justify-content: center; width: var(--bd); height: var(--bd); border-radius: 50%;
-  font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-size: calc(var(--bd) * .34); font-weight: 700; color: #1a1a1c;
+  font-family: var(--h2f), var(--hfb), 'TQ Exo', sans-serif; font-size: calc(var(--bd) * .34); font-weight: 700; color: #1a1a1c;
   background: radial-gradient(circle at 50% 30%, #ffffff 0%, #f6f6f8 45%, #dedee2 88%, #cfcfd4 100%);
   box-shadow: inset 0 calc(var(--bd) * .06) calc(var(--bd) * .08) rgba(255, 255, 255, .95), inset 0 calc(var(--bd) * -.07) calc(var(--bd) * .12) rgba(0, 0, 0, .1),
     0 0 0 calc(var(--bd) * .045) rgba(255, 255, 255, .85), 0 0 0 calc(var(--bd) * .055) rgba(0, 0, 0, .08), 0 calc(var(--bd) * .16) calc(var(--bd) * .2) calc(var(--bd) * -.1) rgba(0, 0, 0, .28); }
@@ -436,7 +444,7 @@
   .wl-int__l { font-size: 12px; letter-spacing: .18em; margin: 0 calc(6px - .18em) 0 6px; }
   /* the steps one under another: the badge on the left, the hairline down through the badges */
   .wl-line { grid-template-columns: 1fr; gap: 22px; --bd: 58px; }
-  .wl-line::before { left: calc(var(--bd) / 2 - 1px); right: auto; top: calc(var(--bd) / 2); bottom: calc(var(--bd) / 2); width: 2px; height: auto; margin: 0; }
+  .wl-line::before { inset-inline: calc(var(--bd) / 2 - 1px) auto; top: calc(var(--bd) / 2); bottom: calc(var(--bd) / 2); width: 2px; height: auto; margin: 0; }
   .wl-line li { display: grid; grid-template-columns: var(--bd) minmax(0, 1fr); column-gap: 18px; align-items: start; padding: 0; text-align: start; }
   .wl-line b { grid-row: span 2; }
   .wl-line h3 { margin: 10px 0 0; }
@@ -550,14 +558,14 @@
 .wl-line li h3 { transition: color .4s; }
 .wl-line.is-anim li.is-on h3 { color: #c40c13; }
 /* the red line running from badge to badge */
-.wl-line::after { content: ''; position: absolute; left: 10%; top: calc(var(--bd) / 2); width: calc(80% * var(--p, 0)); height: 2px; margin-top: -1px; border-radius: 2px;
+.wl-line::after { content: ''; position: absolute; inset-inline-start: 10%; top: calc(var(--bd) / 2); width: calc(80% * var(--p, 0)); height: 2px; margin-top: -1px; border-radius: 2px;
   background: linear-gradient(90deg, #f0262e, #d10f17); box-shadow: 0 0 8px rgba(231, 19, 27, .45); opacity: 0; transition: width .9s cubic-bezier(.45, 0, .25, 1), opacity .4s; }
 .wl-line.is-anim::after { opacity: 1; }
 .wl-line > li { z-index: 1; }   /* the badges over both lines */
 .wl-line::before, .wl-line::after { z-index: 0; }
 .wl-line.is-reset::after, .wl-line.is-reset li b, .wl-line.is-reset li b::before { transition: none; }
 @media (max-width: 899.98px) {
-  .wl-line::after { left: calc(var(--bd) / 2 - 1px); top: calc(var(--bd) / 2); width: 2px; height: calc((100% - var(--bd)) * var(--p, 0)); margin: 0;
+  .wl-line::after { inset-inline-start: calc(var(--bd) / 2 - 1px); top: calc(var(--bd) / 2); width: 2px; height: calc((100% - var(--bd)) * var(--p, 0)); margin: 0;
     background: linear-gradient(180deg, #f0262e, #d10f17); transition: height .9s cubic-bezier(.45, 0, .25, 1), opacity .4s; }
 }
 
@@ -641,6 +649,7 @@
   .wl .wl-ticks li { padding-inline-start: 32px; font-size: 14.5px; line-height: 1.38; }
   .wl .wl-ticks li::before { width: 21px; height: 21px; }
   .wl .wl-panel__go { display: contents; }
+  .wl .wl-launch .wl-gbtn--cap .wl-gbtn__t { top: calc(12px + (100% - 12px) * .477); }
   .wl .wl-launch .wl-gbtn--cap { display: block; width: min(72%, 270px, calc(100vw - 164px)); margin: auto auto 0; padding-top: 12px; }
 
   /* 3. Lite or Pro: the switch, one card, a line for what both have */
@@ -655,7 +664,7 @@
   .wl .wl-pt.is-pro::before, .wl .wl-pt.is-pro::after { transform: translateX(calc(100% + 4px)); }
   .wl .wl-pt.is-pro::before { opacity: 0; }
   .wl .wl-pt.is-pro::after { opacity: 1; }
-  .wl .wl-pt__b { height: 40px; border: 0; border-radius: 999px; background: transparent; font: 800 15px/1 'Exo 2', 'Inter', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #5a5a60; cursor: pointer; transition: color .35s ease; }
+  .wl .wl-pt__b { height: 40px; border: 0; border-radius: 999px; background: transparent; font: 800 15px/1 'Exo 2', 'TQ Exo', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #5a5a60; cursor: pointer; transition: color .35s ease; }
   .wl .wl-pt__b.is-on { color: #0b0b0c; }
   .wl .wl-pt.is-pro .wl-pt__b.is-on { color: #fff; }
   .wl .wl-pt__b:focus-visible { outline: 2px solid #e7131b; outline-offset: 2px; }
@@ -764,4 +773,9 @@
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
   .wl .wl-pt::before, .wl .wl-pt::after, .wl .wl-pt__b, .wl .wl-plans *, .wl .wl-plans *::before, .wl .wl-panel * { transition: none !important; }
 }
-}
+
+
+/* Arabic: the two-part button and the Lite/Pro switch keep the design's order; Japanese headings break only where marked (zero-width space) */
+[dir="rtl"] .wl-hero__ctas { direction: ltr; justify-content: flex-end; }
+[dir="rtl"] .wl-pt { direction: ltr; }
+:lang(ja) .wl .tq-h2 { word-break: keep-all; overflow-wrap: anywhere; }

@@ -27,7 +27,7 @@
   var TXT = { you: upper(attr('you', 'You')), total: attr('total', '{v} total'), net: upper(attr('net', 'Network net deposits')),
     comm: upper(attr('comm', 'Your commissions · {m}').replace('{m}', month)), top: upper(attr('top', 'By partner')),
     dormant: attr('dormant', 'Dormant risk') };
-  var F = 'Inter, system-ui, sans-serif';
+  var F = 'TQ Exo, system-ui, sans-serif';
   var coarse = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
 
   var NODES = [

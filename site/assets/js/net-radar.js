@@ -61,7 +61,7 @@
     case: '<rect x="3" y="7.2" width="18" height="12.3" rx="2.6"/><path d="M9 7.2V5.6c0-.9.6-1.5 1.5-1.5h3c.9 0 1.5.6 1.5 1.5v1.6"/><path d="M3 12.4h18"/>'
   };
 
-  const CSS = `:host{display:block;position:relative;font-family:'Inter',system-ui,sans-serif;color:#0B0B0D;-webkit-user-select:none;user-select:none}
+  const CSS = `:host{display:block;position:relative;font-family:'TQ Exo',system-ui,sans-serif;color:#0B0B0D;-webkit-user-select:none;user-select:none}
 .fit{position:relative;width:100%;overflow:hidden}
 .stage{position:absolute;left:0;top:0;width:${SW}px;height:${SH}px;transform-origin:0 0}
 .pic{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
