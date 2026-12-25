@@ -7,7 +7,7 @@
     tools/i18n/strings/<code>.json   landing copy + shared chrome (header, fan menu, footer); en.json is the master
     tools/i18n/strings/<page>/<code>.json   copy of the other pages (overrides/extends the above)
     tools/i18n/languages.json        URL path, hreflang, switcher name, direction, script
-    tools/i18n/font-files.json       font subsets for Arabic / Thai (Inter covers Latin, Cyrillic, Vietnamese)
+    tools/i18n/font-files.json       font subsets for Arabic / Thai (TQ Exo covers Latin, Cyrillic, Vietnamese)
 
 Writes site/[<lang>/][<slug>/]index.html for every page and language,
 site/embeds/i18n.js (captions for the 3D embeds) and site/sitemap.xml, then runs
@@ -42,8 +42,9 @@ PAGES = [
     # only for now, like the one above (README: Страница Partner Network). Its table of contents is TOC['network'].
     {'id': 'network', 'template': 'network.html', 'slug': 'partner-network', 'css': ['partner', 'network']},
     # White Label (21 December 2026): EnterTrade's white-label solutions (a brokerage, an academy, private communities),
-    # English only for now (strings/whitelabel/en.json), not in the header's menu yet. Its contents: TOC['whitelabel'].
-    {'id': 'whitelabel', 'template': 'whitelabel.html', 'slug': 'white-label', 'css': ['partner', 'whitelabel'], 'h2Preload': True},
+    # in every language since 25 December 2026 but not published yet (owner): 'private' keeps it out of the sitemap, the template
+    # carries noindex, no menu leads to it. To publish: drop 'private' here and the robots line in whitelabel.html, add the menu. Its contents: TOC['whitelabel'].
+    {'id': 'whitelabel', 'template': 'whitelabel.html', 'slug': 'white-label', 'private': True, 'css': ['partner', 'whitelabel'], 'h2Preload': True},
 ]
 # The site navigation in the header: the pages, in this order (Marketing Tools was removed in November 2026; Partner
 # Network and For Influencers added on 15 December 2026, after Partner Programs: they are programs) (page id, path under
@@ -157,21 +158,21 @@ def h1_preload(code, root, suffix=''):
 
 
 def font_css(script, root):
-    """Fonts and type rules for scripts Inter doesn't cover. Inter itself has Latin, Cyrillic and Vietnamese
-    (site.css); Arabic and Thai get IBM Plex Sans Arabic / Noto Sans Thai declared as 'Inter' for their unicode
-    ranges, so every rule that says Inter draws them; CJK uses the system's faces."""
+    """Fonts and type rules for scripts TQ Exo doesn't cover. TQ Exo itself has Latin, Cyrillic and Vietnamese
+    (site.css); Arabic and Thai get IBM Plex Sans Arabic / Noto Sans Thai declared as 'TQ Exo' for their unicode
+    ranges, so every rule that says TQ Exo draws them; CJK uses the system's faces."""
     rules, preload = [], []
     by = lambda font, subset=None: [f for f in fonts if f['font'] == font and (subset is None or f['subset'] == subset)]
     if script == 'cyrillic':
-        preload = ['inter-cyrillic.woff2']
+        preload = ['exo2-cyrillic.woff2']
     elif script == 'vietnamese':
-        preload = ['inter-vietnamese.woff2']
+        preload = ['exo2-vietnamese.woff2']
     elif script == 'arabic':
-        rules += [face('Inter', f, root) for f in by('IBM-Plex-Sans-Arabic')]
+        rules += [face('TQ Exo', f, root) for f in by('IBM-Plex-Sans-Arabic')]
         preload = ['intl/' + f['file'] for f in by('IBM-Plex-Sans-Arabic') if f['weight'] in ('400', '700')]
     elif script == 'thai':
         thai = by('Noto-Sans-Thai', 'thai')[0]
-        rules.append(face('Inter', thai, root))
+        rules.append(face('TQ Exo', thai, root))
         preload = ['intl/' + thai['file']]
     if script in ('arabic', 'thai', 'cjk'):
         # tracking breaks Arabic joining and crowds CJK/Thai; tight Latin leading clips their glyphs.
@@ -383,9 +384,9 @@ for page in PAGES:
         root = root_of(lang, slug)
         home = '../' if slug else ''
         faces, preload = font_css(lang.get('script'), root)
-        if code in ('tr', 'pl', 'ro'):   # their letters (ş ğ İ, ą ę ł, ă ș ț) are in Inter's Latin-extended file: fetched
+        if code in ('tr', 'pl', 'ro'):   # their letters (ş ğ İ, ą ę ł, ă ș ț) are in TQ Exo's Latin-extended file: fetched
             # with the page, so the first screen's lines are measured and broken with them (technical audit, December 2026)
-            preload += '\n<link rel="preload" href="%sassets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>' % root
+            preload += '\n<link rel="preload" href="%sassets/fonts/exo2-latin-ext.woff2" as="font" type="font/woff2" crossorigin>' % root
         hreflang = '\n'.join('<link rel="alternate" hreflang="%s" href="%s">' % (t['hreflang'], url_of(t, slug)) for t in page['built'])
         hreflang += '\n<link rel="alternate" hreflang="x-default" href="%s">' % url_of(languages[0], slug)
         own_form = next((h for h in ('#join', '#demo') if 'id="%s"' % h[1:] in template), '' if slug else '#signup')

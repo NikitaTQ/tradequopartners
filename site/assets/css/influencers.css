@@ -2,7 +2,7 @@
    Inlined into the page by tools/stamp-assets.py like the other page styles. */
 
 /* ---- Hero ------------------------------------------------------------------------------------------------- */
-.inf-hero { font-family: 'Inter', sans-serif; background: #f3f2f7; box-shadow: 0 -40px #f3f2f7; padding: clamp(40px, 5.4vw, 84px) 0 clamp(56px, 6.4vw, 104px); overflow: hidden; }
+.inf-hero { font-family: 'TQ Exo', sans-serif; background: #f3f2f7; box-shadow: 0 -40px #f3f2f7; padding: clamp(40px, 5.4vw, 84px) 0 clamp(56px, 6.4vw, 104px); overflow: hidden; }
 .inf-hero__in { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px); box-sizing: border-box;
   display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 .inf-hero__h1 { margin: 0; color: #0a0a0a; line-height: 1.14; text-align: start; white-space: nowrap; letter-spacing: .05em; padding-inline-start: 0; }   /* the design's tighter tracking; a line never breaks (data-fitw steps the size down where it would not fit) */
@@ -22,7 +22,7 @@
    seat belt: «Seat belt» below. */
 .inf-btn-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .inf-btn { --w: 450px; position: relative; display: block; width: min(100%, var(--w)); aspect-ratio: var(--ar); container-type: inline-size;
-  color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; font-weight: 800; text-transform: uppercase; white-space: nowrap; line-height: 1;
+  color: #fff; text-decoration: none; font-family: 'TQ Exo', sans-serif; font-weight: 800; text-transform: uppercase; white-space: nowrap; line-height: 1;
   -webkit-tap-highlight-color: transparent; outline: none; -webkit-user-select: none; user-select: none; }
 .inf-btn, .inf-btn:hover, .inf-btn:focus-visible, .inf-belt:hover, .inf-belt:focus-visible { color: var(--c, #fff); }   /* never the site's red link hover */
 .inf-btn__art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; pointer-events: none; }
@@ -149,7 +149,7 @@
    buckle gives, then the strap pulls tight (the folds go) and the arrow nudges on. The design's 400 x 62 px, scaled as
    one (cqw: 1px = .25cqw). */
 .inf-belt { position: relative; display: block; width: min(100%, 400px); aspect-ratio: 400 / 62; container-type: inline-size; margin-top: clamp(28px, 6cqw, 44px);
-  color: #fff; text-decoration: none; font-family: 'Inter', sans-serif; outline: none; -webkit-tap-highlight-color: transparent; }
+  color: #fff; text-decoration: none; font-family: 'TQ Exo', sans-serif; outline: none; -webkit-tap-highlight-color: transparent; }
 .inf-belt__strap { position: absolute; left: 0; top: 1.25cqw; bottom: 1.25cqw; width: 72cqw; transition: width .32s cubic-bezier(.5,0,.3,1.15); }
 .inf-belt__web { position: absolute; inset: 0; border-radius: 2cqw .5cqw .5cqw 2cqw; overflow: hidden; display: flex; align-items: center; justify-content: center;
   background: linear-gradient(180deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 30%, rgba(0,0,0,0) 68%, rgba(0,0,0,.35) 100%),
@@ -193,7 +193,7 @@
    into the footer's white below (long eased gradients), stars on a canvas (orbit.js) fading in and out with it; on it
    the words (red kicker, the design's silver), the planet's part of the picture (star-footer-m-*.webp) and the launch
    console (star-console-680.webp). From 641px, below. */
-.inf-star { --night: #020204; --pt: clamp(120px, 13vw, 220px); --pb: clamp(140px, 15vw, 240px); position: relative; overflow: hidden; padding: var(--pt) 0 var(--pb); font-family: 'Inter', sans-serif;
+.inf-star { --night: #020204; --pt: clamp(120px, 13vw, 220px); --pb: clamp(140px, 15vw, 240px); position: relative; overflow: hidden; padding: var(--pt) 0 var(--pb); font-family: 'TQ Exo', sans-serif;
   /* the light-to-night and night-to-white within the paddings, so the picture always sits on the full night */
   background: linear-gradient(180deg, #f3f2f7 0, #dcdde2 calc(var(--pt) * .1), #b5b7bd calc(var(--pt) * .22), #7b7e86 calc(var(--pt) * .36), #42444b calc(var(--pt) * .5),
     #17181c calc(var(--pt) * .64), #08080b calc(var(--pt) * .78), var(--night) calc(var(--pt) * .9),
@@ -268,7 +268,7 @@ footer { border-top-color: transparent !important; }
    tapped (orbit.js) or focused, a row grows (--rh, animated: a registered length), its figure with it, and its line of
    explanation slides in. */
 @property --rh { syntax: '<length>'; inherits: true; initial-value: 120px; }
-.inf-nums { background: #f3f2f7; padding: 0 0 var(--tq-gap); font-family: 'Inter', sans-serif; }
+.inf-nums { background: #f3f2f7; padding: 0 0 var(--tq-gap); font-family: 'TQ Exo', sans-serif; }
 .inf-nums__in { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px); box-sizing: border-box; }
 .inf-nums__card { margin: 0 auto; color: #0b0b0d; }   /* no card of its own (owner's wish): the rows on the page */
 .inf-nums__h2 { margin: 0 0 clamp(14px, 2vw, 26px); padding-inline-start: clamp(10px, 2vw, 28px); font-size: clamp(13px, 1.5vw, 20px); font-weight: 700; line-height: 1.35; }
@@ -336,7 +336,7 @@ footer { border-top-color: transparent !important; }
    on its lid plate. The plate is placed in % of the picture; inside it every size is in the design's px of the plate
    (1279 x 175: --u, a container unit), so it scales with the case. The case as wide as the cards round it, its glass body 15%
    taller than drawn (owner's wish; calc_case.py). Phones: the case's top, the plate as a card, the case's body. */
-.inf-gcalc { background: #f3f2f7; padding: 0 0 var(--tq-gap); font-family: 'Inter', sans-serif; color: #0b0b0d; }
+.inf-gcalc { background: #f3f2f7; padding: 0 0 var(--tq-gap); font-family: 'TQ Exo', sans-serif; color: #0b0b0d; }
 .inf-gcalc__in { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px); box-sizing: border-box; }
 .inf-gcalc__h2 { margin: 0 auto clamp(14px, 2vw, 28px); text-align: center; }
 .inf-gcalc__red { color: #b0101c; }
@@ -370,7 +370,7 @@ footer { border-top-color: transparent !important; }
   box-shadow: inset calc(3 * var(--u)) 0 0 #9a9ca2, inset calc(-3 * var(--u)) 0 0 #9a9ca2, inset 0 calc(-5 * var(--u)) calc(6 * var(--u)) rgba(231,19,27,.75), 0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(0,0,0,.6); }
 .inf-gcalc__drum::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.65) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 68%, rgba(0,0,0,.6) 100%); }
 .inf-gcalc__reel { display: flex; flex-direction: column; transition: transform .7s cubic-bezier(.3,1.25,.4,1); }
-.inf-gcalc__reel i { display: flex; align-items: center; justify-content: center; height: calc(88 * var(--u)); font: 700 calc(48 * var(--u))/1 'Inter', sans-serif; font-style: normal; color: #f1e2c2; text-shadow: 0 0 calc(6 * var(--u)) rgba(255,230,190,.35); }
+.inf-gcalc__reel i { display: flex; align-items: center; justify-content: center; height: calc(88 * var(--u)); font: 700 calc(48 * var(--u))/1 'TQ Exo', sans-serif; font-style: normal; color: #f1e2c2; text-shadow: 0 0 calc(6 * var(--u)) rgba(255,230,190,.35); }
 /* the slider: a recessed track, its filled part red; a knurled silver knob with a red jewel */
 .inf-gcalc__track { left: calc(56 * var(--u)); top: calc(109 * var(--u)); width: calc(654 * var(--u)); height: calc(28 * var(--u)); border-radius: 999px;
   background: linear-gradient(90deg, #d0101c, #ff3a44) 0 0 / var(--p, 18%) 100% no-repeat, linear-gradient(180deg, #0a0a0b, #1c1c1e);
@@ -385,7 +385,7 @@ footer { border-top-color: transparent !important; }
 .inf-gcalc__range::-moz-range-thumb { width: calc(54 * var(--u)); height: calc(54 * var(--u)); border-radius: 50%; border: 0;
   background: radial-gradient(circle, #ff3a44 0 17%, #8a0710 21%, rgba(0,0,0,0) 24%), repeating-conic-gradient(#f2f3f5 0 6deg, #9fa1a7 6deg 12deg), #d9dade;
   box-shadow: 0 0 0 calc(2 * var(--u)) #6c6e73, 0 calc(4 * var(--u)) calc(8 * var(--u)) rgba(0,0,0,.6); }
-.inf-gcalc__min, .inf-gcalc__max { top: calc(145 * var(--u)); font: 600 calc(22 * var(--u))/1 'Inter', sans-serif; color: #c9cacf; letter-spacing: .04em; }
+.inf-gcalc__min, .inf-gcalc__max { top: calc(145 * var(--u)); font: 600 calc(22 * var(--u))/1 'TQ Exo', sans-serif; color: #c9cacf; letter-spacing: .04em; }
 .inf-gcalc__min { left: calc(74 * var(--u)); }
 .inf-gcalc__max { left: calc(630 * var(--u)); }
 .inf-gcalc__div { left: calc(758 * var(--u)); top: calc(16 * var(--u)); width: calc(2 * var(--u)); height: calc(142 * var(--u)); background: linear-gradient(180deg, rgba(255,255,255,0), rgba(220,222,228,.7) 20%, rgba(220,222,228,.7) 80%, rgba(255,255,255,0)); }
@@ -393,12 +393,12 @@ footer { border-top-color: transparent !important; }
 .inf-gcalc__out { left: calc(788 * var(--u)); top: calc(16 * var(--u)); width: calc(461 * var(--u)); height: calc(102 * var(--u)); box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: calc(12 * var(--u));
   border-radius: calc(16 * var(--u)); background: radial-gradient(80% 120% at 50% 50%, #3a0a10 0%, #14060a 70%), #14060a;
   box-shadow: inset 0 0 0 calc(2 * var(--u)) rgba(255,70,80,.75), inset 0 0 calc(26 * var(--u)) rgba(231,19,27,.55), 0 0 calc(18 * var(--u)) rgba(231,19,27,.45); white-space: nowrap; }
-.inf-gcalc__approx { font: 600 calc(40 * var(--u))/1 'Inter', sans-serif; color: #fff; }
-.inf-gcalc__out b { font: 800 calc(var(--sf, 64) * var(--u))/1 'Inter', sans-serif; letter-spacing: -.01em; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 calc(14 * var(--u)) rgba(255,120,130,.55); }
-.inf-gcalc__per { font: 600 calc(26 * var(--u))/1 'Inter', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+.inf-gcalc__approx { font: 600 calc(40 * var(--u))/1 'TQ Exo', sans-serif; color: #fff; }
+.inf-gcalc__out b { font: 800 calc(var(--sf, 64) * var(--u))/1 'TQ Exo', sans-serif; letter-spacing: -.01em; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 calc(14 * var(--u)) rgba(255,120,130,.55); }
+.inf-gcalc__per { font: 600 calc(26 * var(--u))/1 'TQ Exo', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #fff; }
 .inf-gcalc__tabs { left: calc(788 * var(--u)); top: calc(128 * var(--u)); width: calc(461 * var(--u)); display: flex; justify-content: space-around; }
 .inf-gcalc__tabs button { position: relative; padding: calc(4 * var(--u)) calc(10 * var(--u)) calc(8 * var(--u)); border: 0; background: none; cursor: pointer;
-  font: 700 calc(24 * var(--u))/1 'Inter', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #c9cacf; transition: color .25s ease; }
+  font: 700 calc(24 * var(--u))/1 'TQ Exo', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #c9cacf; transition: color .25s ease; }
 .inf-gcalc__tabs button::after { content: ''; position: absolute; left: calc(6 * var(--u)); right: calc(6 * var(--u)); bottom: 0; height: calc(3 * var(--u)); border-radius: 2px; background: #3fe3d2; box-shadow: 0 0 calc(8 * var(--u)) rgba(63,227,210,.8); opacity: 0; transition: opacity .25s ease; }
 .inf-gcalc__tabs button[aria-selected="true"] { color: #5ff0df; text-shadow: 0 0 calc(10 * var(--u)) rgba(63,227,210,.6); }
 .inf-gcalc__tabs button[aria-selected="true"]::after { opacity: 1; }
@@ -456,7 +456,7 @@ footer { border-top-color: transparent !important; }
    screen: the case's height is the screen's 80% less its heading. Phones: the case full width, the controls a
    brushed-silver card under it. */
 @property --kg { syntax: '<number>'; inherits: true; initial-value: .6; }
-.inf-calc { background: #f3f2f7; padding: 0 0 var(--tq-gap); font-family: 'Inter', sans-serif; color: #0b0b0d; }
+.inf-calc { background: #f3f2f7; padding: 0 0 var(--tq-gap); font-family: 'TQ Exo', sans-serif; color: #0b0b0d; }
 .inf-calc__in { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px); box-sizing: border-box; }
 .inf-calc__h2 { margin: 0 auto clamp(14px, 2vw, 28px); text-align: center; }
 .inf-calc__red { color: #b0101c; }
@@ -492,8 +492,8 @@ footer { border-top-color: transparent !important; }
 /* the controls on the front face */
 .inf-calc__plate { --u: calc(100cqw / 1118); position: absolute; left: 7.727%; top: 70.021%; width: 83.061%; height: 15.466%; container-type: inline-size; z-index: 32; color: #2b2c31; }
 .inf-calc__plate > * { position: absolute; }
-.inf-calc__l { left: calc(13 * var(--u)); top: calc(27 * var(--u)); width: calc(290 * var(--u)); padding: 0; font: 700 calc(29 * var(--u))/1.04 'Inter', sans-serif; letter-spacing: .05em; text-transform: uppercase; text-align: center; text-wrap: balance;
-  background: linear-gradient(180deg, #4a4b51 0%, #26272b 60%, #3c3d42 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: calc(1.3 * var(--u)) #2b2c31; filter: drop-shadow(0 1px 0 rgba(255,255,255,.7)); }   /* bolder than Inter's 700 (owner's wish): a thin stroke of the same dark */
+.inf-calc__l { left: calc(13 * var(--u)); top: calc(27 * var(--u)); width: calc(290 * var(--u)); padding: 0; font: 700 calc(29 * var(--u))/1.04 'TQ Exo', sans-serif; letter-spacing: .05em; text-transform: uppercase; text-align: center; text-wrap: balance;
+  background: linear-gradient(180deg, #4a4b51 0%, #26272b 60%, #3c3d42 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-stroke: calc(1.3 * var(--u)) #2b2c31; filter: drop-shadow(0 1px 0 rgba(255,255,255,.7)); }   /* bolder than TQ Exo's 700 (owner's wish): a thin stroke of the same dark */
 /* the counter: four drums, each a reel of 0-9 that rolls to its digit, in a silver bezel */
 .inf-calc__odo { left: calc(318 * var(--u)); top: calc(17 * var(--u)); display: flex; gap: calc(4 * var(--u)); padding: calc(3 * var(--u)); border-radius: calc(9 * var(--u));
   background: linear-gradient(180deg, #8e9096, #e4e5e9 50%, #7d7f85); box-shadow: inset 0 0 0 1px rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.8); }
@@ -502,7 +502,7 @@ footer { border-top-color: transparent !important; }
   box-shadow: inset calc(3 * var(--u)) 0 0 #9a9ca2, inset calc(-3 * var(--u)) 0 0 #9a9ca2, inset 0 calc(-5 * var(--u)) calc(6 * var(--u)) rgba(231,19,27,.75), 0 calc(2 * var(--u)) calc(4 * var(--u)) rgba(0,0,0,.6); }
 .inf-calc__drum::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.65) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 68%, rgba(0,0,0,.6) 100%); }
 .inf-calc__reel { display: flex; flex-direction: column; transition: transform .7s cubic-bezier(.3,1.25,.4,1); }
-.inf-calc__reel i { display: flex; align-items: center; justify-content: center; height: calc(68 * var(--u)); font: 700 calc(40 * var(--u))/1 'Inter', sans-serif; font-style: normal; color: #f1e2c2; text-shadow: 0 0 calc(6 * var(--u)) rgba(255,230,190,.35); }
+.inf-calc__reel i { display: flex; align-items: center; justify-content: center; height: calc(68 * var(--u)); font: 700 calc(40 * var(--u))/1 'TQ Exo', sans-serif; font-style: normal; color: #f1e2c2; text-shadow: 0 0 calc(6 * var(--u)) rgba(255,230,190,.35); }
 /* the slider: a recessed track, its filled part red; a knurled silver knob with a red jewel, glowing red, pulsing */
 .inf-calc__track { left: calc(34 * var(--u)); top: calc(104 * var(--u)); width: calc(574 * var(--u)); height: calc(18 * var(--u)); border-radius: 999px;
   background: linear-gradient(90deg, #d0101c, #ff3a44) 0 0 / var(--p, 18%) 100% no-repeat, linear-gradient(180deg, #0a0a0b, #1c1c1e);
@@ -519,7 +519,7 @@ footer { border-top-color: transparent !important; }
 .inf-calc__range::-moz-range-thumb { width: var(--kr); height: var(--kr); border-radius: 50%; border: 0;
   background: radial-gradient(circle, #ff7a80 0 6%, #ff2a36 15%, #8a0710 21%, rgba(0,0,0,0) 24%), repeating-conic-gradient(#f2f3f5 0 6deg, #9fa1a7 6deg 12deg), #d9dade;
   box-shadow: 0 0 0 calc(var(--kr) / 21) #6c6e73, 0 calc(var(--kr) / 11) calc(var(--kr) / 6) rgba(0,0,0,.5), 0 0 calc(var(--kr) * .55 * var(--kg)) calc(var(--kr) * .14 * var(--kg)) rgba(255,32,44,.72); }
-.inf-calc__min, .inf-calc__max { top: calc(131 * var(--u)); font: 700 calc(21 * var(--u))/1 'Inter', sans-serif; color: #2b2c31; letter-spacing: .04em; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+.inf-calc__min, .inf-calc__max { top: calc(131 * var(--u)); font: 700 calc(21 * var(--u))/1 'TQ Exo', sans-serif; color: #2b2c31; letter-spacing: .04em; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
 .inf-calc__min { left: calc(30 * var(--u)); }
 .inf-calc__max { left: calc(548 * var(--u)); }
 .inf-calc__div { left: calc(643 * var(--u)); top: calc(3 * var(--u)); width: calc(2 * var(--u)); height: calc(125 * var(--u)); background: linear-gradient(90deg, #3b3c41 50%, rgba(255,255,255,.75) 50%); }
@@ -527,13 +527,13 @@ footer { border-top-color: transparent !important; }
 .inf-calc__out { left: calc(675 * var(--u)); top: calc(8 * var(--u)); width: calc(430 * var(--u)); height: calc(70 * var(--u)); box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: calc(10 * var(--u)); white-space: nowrap;
   border-radius: calc(12 * var(--u)); background: radial-gradient(90% 140% at 50% 50%, #5a0c12 0%, #25070b 75%), #25070b;
   box-shadow: inset 0 0 0 calc(2 * var(--u)) rgba(255,70,80,.6), inset 0 0 calc(22 * var(--u)) rgba(231,19,27,.6), 0 0 0 calc(3 * var(--u)) #8a8c92, 0 0 calc(16 * var(--u)) rgba(231,19,27,.45); }
-.inf-calc__approx { font: 600 calc(32 * var(--u))/1 'Inter', sans-serif; color: #f6dcc4; }
-.inf-calc__out b { font: 800 calc(var(--sf, 64) * var(--u) * .74)/1 'Inter', sans-serif; letter-spacing: -.01em; color: #fbe6cf; font-variant-numeric: tabular-nums; text-shadow: 0 0 calc(14 * var(--u)) rgba(255,120,130,.55); }
-.inf-calc__per { font: 600 calc(21 * var(--u))/1 'Inter', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #f6dcc4; }
+.inf-calc__approx { font: 600 calc(32 * var(--u))/1 'TQ Exo', sans-serif; color: #f6dcc4; }
+.inf-calc__out b { font: 800 calc(var(--sf, 64) * var(--u) * .74)/1 'TQ Exo', sans-serif; letter-spacing: -.01em; color: #fbe6cf; font-variant-numeric: tabular-nums; text-shadow: 0 0 calc(14 * var(--u)) rgba(255,120,130,.55); }
+.inf-calc__per { font: 600 calc(21 * var(--u))/1 'TQ Exo', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #f6dcc4; }
 /* Day / Month / Year: silver keys, the chosen one teal */
 .inf-calc__tabs { left: calc(678 * var(--u)); top: calc(83 * var(--u)); width: calc(424 * var(--u)); display: flex; justify-content: space-between; gap: calc(8 * var(--u)); }
 .inf-calc__tabs button { position: relative; flex: 1 1 0; height: calc(38 * var(--u)); padding: 0; border: 0; border-radius: calc(5 * var(--u)); cursor: pointer;
-  font: 700 calc(19 * var(--u))/1 'Inter', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #2b2c31; transition: color .25s ease;
+  font: 700 calc(19 * var(--u))/1 'TQ Exo', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #2b2c31; transition: color .25s ease;
   background: linear-gradient(180deg, #f4f5f7 0%, #c9cbd0 55%, #b2b4ba 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 calc(2 * var(--u)) #7f8187, 0 calc(2 * var(--u)) calc(3 * var(--u)) rgba(0,0,0,.35); }
 .inf-calc__tabs button::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: calc(-6 * var(--u)); height: calc(3 * var(--u)); border-radius: 2px; background: #3fe3d2; box-shadow: 0 0 calc(8 * var(--u)) rgba(63,227,210,.8); opacity: 0; transition: opacity .25s ease; }
 .inf-calc__tabs button[aria-selected="true"] { color: #0e9f93; text-shadow: 0 0 calc(8 * var(--u)) rgba(63,227,210,.55); }
@@ -573,7 +573,7 @@ footer { border-top-color: transparent !important; }
    the column and to the screen. Its state lives in classes orbit.js sets: on a capsule .is-act / .is-done / .is-dim and
    .is-tick, on a card .is-act / .is-done (its chip then says the "done" words), and the bars and fills get their width.
    Phones: the phone, then the capsules, no line. Reduced motion: no motion, the chat finished. */
-.inf-how { background: #f3f2f7; padding: 0 0 var(--tq-gap); font-family: 'Inter', sans-serif; color: #0e0e10; }
+.inf-how { background: #f3f2f7; padding: 0 0 var(--tq-gap); font-family: 'TQ Exo', sans-serif; color: #0e0e10; }
 .inf-how__in { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px); box-sizing: border-box; }
 .inf-how__kick { margin: 0 0 clamp(8px, 1vw, 14px); text-align: center; font-size: clamp(11px, 1.15vw, 15px); letter-spacing: .38em; color: #e7131b; padding: 0; }
 .inf-how__h2 { margin: 0 auto clamp(22px, 3vw, 44px); text-align: center; }
@@ -599,7 +599,7 @@ footer { border-top-color: transparent !important; }
 .dm__who b { font-size: 14px; font-weight: 700; }
 .dm__who i { font-style: normal; font-size: 11.5px; font-weight: 500; color: #178043; }
 .dm__who i.is-typing { color: #8a8a92; }
-.dm__step { margin-left: auto; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #696971; }
+.dm__step { margin-left: auto; font-family: var(--h2f), var(--hfb), 'TQ Exo', sans-serif; font-weight: 700; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #696971; }
 .dm__chat { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 14px 14px 0; font-size: 13.5px; line-height: 1.4; overflow: hidden; }
 .dm-me, .dm-them { flex: none; padding: 9px 14px; animation: dmIn .45s cubic-bezier(.2,.8,.2,1) both; }
 .dm-me { align-self: flex-end; max-width: 84%; border-radius: 20px 20px 6px 20px; background: linear-gradient(135deg, #a033ff 0%, #5b5bff 60%, #0080ff 100%); color: #fff; font-weight: 500; }
@@ -692,10 +692,10 @@ footer { border-top-color: transparent !important; }
 /* ---- Incentive trips (owner's second design, November 2026): the text and the trip stories in glass phones ---------------
    No card: the page's light background, the text on the left, the design's picture of the phones on the right
    (tools/influencers/trips.py, its background made the page's; its edges fade here). The block keeps the column of the
-   cards above it. Its headline is the headings' Exo 2 (tq-h2), the rest Inter. The only motion: the water in "ON US."
+   cards above it. Its headline is the headings' Exo 2 (tq-h2), the rest TQ Exo. The only motion: the water in "ON US."
    drifting (22s there and back; from the first design, owner's wish), running only while the block is on screen
    (orbit.js sets .is-on) and never under reduced motion. Phones: the text, then the picture full width. */
-.inf-trip { background: #f3f2f7; padding: 0 0 var(--tq-gap); font-family: 'Inter', sans-serif; color: #0b0b0d; }
+.inf-trip { background: #f3f2f7; padding: 0 0 var(--tq-gap); font-family: 'TQ Exo', sans-serif; color: #0b0b0d; }
 .inf-trip__in { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 72px); box-sizing: border-box;
   display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(16px, 2.4vw, 40px); align-items: center; }
 .inf-trip__text { container-type: inline-size; display: flex; flex-direction: column; min-width: 0; }
@@ -751,7 +751,7 @@ footer { border-top-color: transparent !important; }
 @property --bl { syntax: '<color>'; inherits: true; initial-value: #3b2522; }
 @property --bc { syntax: '<color>'; inherits: true; initial-value: #6a413f; }
 @property --br { syntax: '<color>'; inherits: true; initial-value: #3a1d28; }
-.inf-orbit { position: relative; background: #f3f2f7; padding: var(--tq-half) 0 var(--tq-gap); overflow: hidden; font-family: 'Inter', sans-serif;
+.inf-orbit { position: relative; background: #f3f2f7; padding: var(--tq-half) 0 var(--tq-gap); overflow: hidden; font-family: 'TQ Exo', sans-serif;
   --tl: #2f1b20; --tc: #26141a; --tr: #2f1722; --bl: #3b2522; --bc: #6a413f; --br: #3a1d28;
   transition: --tl 1.8s cubic-bezier(.6,.02,.22,1), --tc 1.8s cubic-bezier(.6,.02,.22,1), --tr 1.8s cubic-bezier(.6,.02,.22,1),
     --bl 1.8s cubic-bezier(.6,.02,.22,1), --bc 1.8s cubic-bezier(.6,.02,.22,1), --br 1.8s cubic-bezier(.6,.02,.22,1); }
@@ -767,7 +767,7 @@ footer { border-top-color: transparent !important; }
 .inf-orbit__card { position: relative; isolation: isolate; border-radius: clamp(14px, 2.1vw, 30px); }
 .inf-orbit__clip { position: relative; overflow: hidden; border-radius: inherit; isolation: isolate; background: #24121a; box-shadow: 0 40px 80px -40px rgba(14,14,16,.45); }
 .inf-orbit__spacer { aspect-ratio: 1774 / 88; }
-.inf-orbit__stage { position: relative; width: 100%; aspect-ratio: 1774 / 887; isolation: isolate; font-family: 'Inter', sans-serif; }
+.inf-orbit__stage { position: relative; width: 100%; aspect-ratio: 1774 / 887; isolation: isolate; font-family: 'TQ Exo', sans-serif; }
 
 /* a platform's layers: the picture (and its sky, icon, title and planet copies, 90.974% of the group's height) and the
    strip under it (the remaining 9.026%); the group reaches down over the strip (109.921% of the scene's height) */
@@ -841,7 +841,7 @@ footer { border-top-color: transparent !important; }
   box-shadow: inset 2px 2px 1px -1px #fff, inset -1.5px -1.5px 1px -.5px rgba(150,140,170,.35), inset 0 0 0 1px rgba(255,255,255,.6), 0 6px 14px -6px rgba(10,6,14,.45); }
 .inf-orbit__lens .inf-orbit__lens-shine { inset: 1px 30% auto 12%; height: 36%; background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,0)); filter: blur(1px); }
 .inf-orbit__bar button { height: clamp(22px, 1.8vw, 28px); padding: 0 clamp(9px, .95vw, 15px); border: 0; border-radius: 999px; cursor: pointer; background: transparent;
-  font: 700 clamp(9px, .72vw, 12px) 'Inter', sans-serif; white-space: nowrap; color: #fff; text-shadow: 0 1px 2px rgba(10,6,14,.35);
+  font: 700 clamp(9px, .72vw, 12px) 'TQ Exo', sans-serif; white-space: nowrap; color: #fff; text-shadow: 0 1px 2px rgba(10,6,14,.35);
   transition: color .35s, text-shadow .35s; -webkit-tap-highlight-color: transparent; }
 .inf-orbit__bar button[aria-selected="true"] { color: #1a1420; text-shadow: none; }
 .inf-orbit__bar button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
@@ -898,7 +898,7 @@ footer { border-top-color: transparent !important; }
 
 /* ---- Audience on phones (owner's design Audience_Space_Mobile, 29 November 2026): "Wherever your audience is" up to
    640px is the design's tabs and card (the scene's card is hidden there; from 641px the scene, this hidden). The
-   design's sizes, in its px (the card 358 x 530, zoomed to the column by orbit.js); its DM Sans is Inter here, its
+   design's sizes, in its px (the card 358 x 530, zoomed to the column by orbit.js); its DM Sans is TQ Exo here, its
    Exo 2 the headings' face. data-p on .asm is the platform: yt, tg, ig; its colours below, the layers of the
    others at opacity 0 (fading .5 s, as the design's). ---- */
 .asm, .asm-sub { display: none; }
@@ -909,7 +909,7 @@ footer { border-top-color: transparent !important; }
   .inf-orbit__sub { font-size: 15px; line-height: 1.45; color: #4a4a52; white-space: normal; text-wrap: pretty; }
   .inf-orbit__sub .tq-ph, .inf-orbit__sub .tq-nph { display: none; }
   .asm-sub { display: inline; }
-  .asm { display: flex; flex-direction: column; align-items: center; gap: 22px; color: #0e0e10; font-family: 'Inter', system-ui, sans-serif; }
+  .asm { display: flex; flex-direction: column; align-items: center; gap: 22px; color: #0e0e10; font-family: 'TQ Exo', system-ui, sans-serif; }
   .inf-orbit .inf-btn-wrap { margin-top: 22px; }
   /* the block 15% smaller (owner, 24.12.2026): the tabs, the card (orbit.js) and the button at 85% of the column */
   .inf-orbit .asm { gap: 18px; }
@@ -928,7 +928,7 @@ footer { border-top-color: transparent !important; }
 /* the tabs */
 .asm__tabs { width: 100%; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 999px; background: #e3e3e9; box-shadow: inset 0 1px 2px rgba(14,14,16,.08); }
 .asm__tabs button { display: flex; align-items: center; justify-content: center; gap: 7px; height: 46px; min-width: 0; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
-  font: 600 14px/1 'Inter', system-ui, sans-serif; color: #0e0e10; background: rgba(255,255,255,0); box-shadow: none; transition: background .3s, box-shadow .3s; -webkit-tap-highlight-color: transparent; }
+  font: 600 14px/1 'TQ Exo', system-ui, sans-serif; color: #0e0e10; background: rgba(255,255,255,0); box-shadow: none; transition: background .3s, box-shadow .3s; -webkit-tap-highlight-color: transparent; }
 .asm__tabs button:focus-visible { outline: 2px solid #e7131b; outline-offset: 2px; }
 .asm__tabs svg { flex: none; }
 .asm__yr { fill: none; stroke: #2a2a30; } .asm__yg { fill: #2a2a30; } .asm__ts, .asm__is { stroke: #2a2a30; } .asm__if { fill: #2a2a30; }

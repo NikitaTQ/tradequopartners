@@ -5,8 +5,8 @@
    "ANY BROKER"; a cursor draws a box round all of it ("WHOLE NETWORK · ALL LEVELS"), drags it over and drops it on
    TradeQuo; the card's clock (TRANSFER TIME, [data-nm-clock] / [data-nm-sub]) counts 0:00 to 1:58 and turns red,
    "DONE · LIVE ON TRADEQUO". Changes from the design: three.js is the site's own copy (vendor/three@0.184.0, no CDN);
-   the logos are files (assets/network/move/); the design's DM Sans and Fragment Mono are Inter (the site's faces are
-   Inter and Exo 2 only); the animation starts from its beginning each time (the design kept its place in the
+   the logos are files (assets/network/move/); the design's DM Sans and Fragment Mono are TQ Exo (the site's faces are
+   TQ Exo and Exo 2 only); the animation starts from its beginning each time (the design kept its place in the
    browser); with "reduce motion" one still frame (the network landed); touch screens draw at no more than 1.5x pixels
    and with lighter shadows. It draws only while on screen (and frees its WebGL context 1.2 s after leaving). */
 (() => {
@@ -34,8 +34,8 @@
   const CSS = `:host{display:block;position:relative;width:100%;height:100%;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(transparent,#000 16px,#000 calc(100% - 40px),transparent),linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 16px,#000 calc(100% - 40px),transparent),linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-composite:intersect}
 .fit{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.stage{position:absolute;left:0;top:0;width:1280px;height:680px;transform-origin:0 0;font-family:Inter,system-ui,sans-serif;color:#0A0A0A}
-.ab{position:absolute}.mono{font-family:Inter,sans-serif;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage{position:absolute;left:0;top:0;width:1280px;height:680px;transform-origin:0 0;font-family:TQ Exo,system-ui,sans-serif;color:#0A0A0A}
+.ab{position:absolute}.mono{font-family:TQ Exo,sans-serif;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hd{position:absolute;width:9px;height:9px;box-sizing:border-box;background:#fff;border:1.5px solid ${RED}}`;
   const HUD = `<div class="ab mq" style="left:0;top:0;width:0;height:0;box-sizing:border-box;border:1.5px solid ${RED};background:rgba(231,19,27,.035);opacity:0">
 <span class="hd" style="left:-5px;top:-5px"></span><span class="hd" style="right:-5px;top:-5px"></span><span class="hd" style="left:-5px;bottom:-5px"></span><span class="hd" style="right:-5px;bottom:-5px"></span>
@@ -190,8 +190,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-ma
         if (TREE) {
           TTOP = nets[0].top + .3; TZF = 1.8 * nets[0].zs * .55 + .5;
           const lw = document.createElement('div'); lw.className = 'ab'; lw.style.cssText = 'left:0;top:0;width:0;height:0'; stage.prepend(lw);
-          YOU = document.createElement('span'); YOU.className = 'ab'; YOU.style.cssText = "left:0;top:0;font-family:var(--h2f),var(--hfb),Inter,sans-serif;font-weight:700;color:#fff;line-height:1;white-space:nowrap"; YOU.textContent = 'YOU'; lw.appendChild(YOU);
-          TLB = nets[0].N.map((n, k) => { if (!k) return null; const el = document.createElement('div'); el.className = 'ab'; el._d = n.d; el.style.cssText = "left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;line-height:1.15;font-family:Inter,sans-serif"; el.innerHTML = '<span style="font-weight:700;color:#111114">' + n.name + '</span><span style="font-weight:500;color:' + (k === 1 ? RED : '#8A8D94') + '">Sub-IB · L' + n.d + '</span>'; lw.appendChild(el); return el; });
+          YOU = document.createElement('span'); YOU.className = 'ab'; YOU.style.cssText = "left:0;top:0;font-family:var(--h2f),var(--hfb),TQ Exo,sans-serif;font-weight:700;color:#fff;line-height:1;white-space:nowrap"; YOU.textContent = 'YOU'; lw.appendChild(YOU);
+          TLB = nets[0].N.map((n, k) => { if (!k) return null; const el = document.createElement('div'); el.className = 'ab'; el._d = n.d; el.style.cssText = "left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;line-height:1.15;font-family:TQ Exo,sans-serif"; el.innerHTML = '<span style="font-weight:700;color:#111114">' + n.name + '</span><span style="font-weight:500;color:' + (k === 1 ? RED : '#8A8D94') + '">Sub-IB · L' + n.d + '</span>'; lw.appendChild(el); return el; });
         }
         const treeDraw = t => {
           const P = nt.P, px = 1 / ppu, grab = 1 + .06 * eo(seg(t, TGR, TL)) * (1 - eo(seg(t, TR, TD)));

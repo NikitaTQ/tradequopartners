@@ -7,8 +7,8 @@
 
 /* the first screen: the owner's logo zoom-out hero (29 November 2026; assets/js/logo-zoom.js draws the scene). One
    screen under the header (88px on desktops, 80px on phones). The design's type: the heading in the headings' face
-   (its letters set as the design's, -0.01em), the rest Inter (the design's DM Sans); its dark button with the red tile */
-.nh { --hh: 88px; position: relative; height: calc(100vh - var(--hh)); min-height: 560px; overflow: hidden; color: #0e0e10; font-family: 'Inter', sans-serif;
+   (its letters set as the design's, -0.01em), the rest TQ Exo (the design's DM Sans); its dark button with the red tile */
+.nh { --hh: 88px; position: relative; height: calc(100vh - var(--hh)); min-height: 560px; overflow: hidden; color: #0e0e10; font-family: 'TQ Exo', sans-serif;
   box-shadow: 0 -40px #f2f2f5;   /* the gap under the header in the first screen's own top grey, not the page's white (owner, 25 Dec 2026) */
   background: linear-gradient(180deg, #f2f2f5, rgba(242,242,245,0) 160px), radial-gradient(70% 80% at 70% 45%, #d9d9df 0%, rgba(217,217,223,0) 70%), linear-gradient(180deg, #f2f2f5 0%, #e9eaec 100%); }
 @supports (height: 100svh) { .nh { height: calc(100svh - var(--hh)); } }
@@ -52,7 +52,7 @@
 }
 
 /* How a network pays: the heading and the line under it, then the glass of the chain (below) */
-.net-pay { position: relative; overflow: hidden; padding: var(--tq-half) clamp(16px, 4vw, 56px); color: #0a0a0a; font-family: 'Inter', sans-serif;
+.net-pay { position: relative; overflow: hidden; padding: var(--tq-half) clamp(16px, 4vw, 56px); color: #0a0a0a; font-family: 'TQ Exo', sans-serif;
   background: radial-gradient(38% 60% at 22% 70%, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 70%), radial-gradient(34% 55% at 80% 40%, rgba(255,255,255,.7) 0%, rgba(255,255,255,0) 70%), #e9eaec; }
 .net-pay__in { position: relative; max-width: 1120px; margin: 0 auto; }
 .net-pay__head { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: clamp(30px, 4vw, 52px); text-align: center; }
@@ -87,11 +87,11 @@
    nearest sides so it fades out before any edge) stays under the scene. From 1000px the design's wide layout (half the
    screen's height, at least 440px): the words and the clock on the left, the scene on the right (1 : 1.6); narrower
    the design's narrow layout (72% of the screen's height, 540-680px, at most 560px wide): the words, the scene, the
-   clock under a hairline. The design's DM Sans and Fragment Mono are Inter. */
+   clock under a hairline. The design's DM Sans and Fragment Mono are TQ Exo. */
 /* Find partners (owner's design "partner radar", 14 December 2026): the heading and the line centred, then the
    design's picture (net-radar.js), as wide as the design's 1499px at most, its edges fading into the grey the sections
    round it share */
-.nc { position: relative; padding: var(--tq-half) 0 0; background: #E9EAEC; color: #0A0A0A; font-family: 'Inter', sans-serif; }
+.nc { position: relative; padding: var(--tq-half) 0 0; background: #E9EAEC; color: #0A0A0A; font-family: 'TQ Exo', sans-serif; }
 .nc__head { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 clamp(16px, 4vw, 56px); text-align: center; }
 .nc__h2 { margin: 0; }
 .nc__red { color: #E7131B; }
@@ -101,7 +101,7 @@
 .nm-sec { padding: var(--tq-half) clamp(16px, 4vw, 56px); background: #E9EAEC; }
 .nm { position: relative; isolation: isolate; width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); grid-template-rows: auto auto 1fr; grid-template-areas: "top viz" "clock viz" "go viz";   /* the words, the clock, the button (owner, 22 Dec 2026) */
-  height: 50vh; min-height: 440px; font-family: 'Inter', sans-serif; color: #0A0A0A; }
+  height: 50vh; min-height: 440px; font-family: 'TQ Exo', sans-serif; color: #0A0A0A; }
 @supports (height: 100svh) { .nm { height: 50svh; } }
 .nm::before { content: ""; position: absolute; z-index: -1; inset: -64px -48px; pointer-events: none;
   background: radial-gradient(closest-side at 64% 56%, #FFFFFF 0%, rgba(255,255,255,.82) 38%, rgba(255,255,255,0) 100%); }
@@ -138,7 +138,7 @@
    the design's picture without its words as a three-slice background (its ends kept, the middle stretched to the words,
    which the page writes in each language). --s: display px per picture px (the pictures are half the design's size). */
 .pn-cta { --s: .4; display: inline-flex; align-items: center; box-sizing: border-box; max-width: 100%; white-space: nowrap; text-decoration: none; color: #0b0b0c;
-  font-family: 'Inter', sans-serif; letter-spacing: -.012em; border: 0 solid transparent; border-image-repeat: stretch; transition: transform .25s ease, filter .25s ease; -webkit-tap-highlight-color: transparent; }
+  font-family: 'TQ Exo', sans-serif; letter-spacing: -.012em; border: 0 solid transparent; border-image-repeat: stretch; transition: transform .25s ease, filter .25s ease; -webkit-tap-highlight-color: transparent; }
 .pn-cta b { font-weight: 700; }
 .pn-cta__more { font-weight: 400; color: #2b2b2e; }
 /* the dot between the two parts, spaced as in the designs (earn: a grey middle dot, .36em each side; move: a black bullet) */

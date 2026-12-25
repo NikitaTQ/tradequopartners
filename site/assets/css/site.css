@@ -1,96 +1,108 @@
 /* TradeQuo Partner Program — ported from the Claude Design handoff (Partner Program v2). */
 
 /* Self-hosted Google Fonts: no render-blocking third-party CSS. */
-/* Inter cyrillic-ext (variable 300–700) */
+/* Exo 2 for all text (owner, 25 Dec 2026; before it Inter). It is 4-5% narrower than Inter: size-adjust and the line-box
+   overrides give it Inter's width and line height, so the blocks keep the sizes they were drawn at */
+/* TQ Exo cyrillic-ext (variable 300–700) */
 @font-face {
-  font-family: 'Inter';
+  font-family: 'TQ Exo';
   font-style: normal;
   font-weight: 300 700;
   font-display: swap;
-  src: url(../fonts/inter-cyrillic-ext.woff2) format('woff2');
+  size-adjust: 104.5%; ascent-override: 92.7%; descent-override: 23.1%; line-gap-override: 0%;
+  src: url(../fonts/exo2-cyrillic-ext.woff2) format('woff2');
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
-/* Inter cyrillic (variable 300–700) */
+/* TQ Exo cyrillic (variable 300–700) */
 @font-face {
-  font-family: 'Inter';
+  font-family: 'TQ Exo';
   font-style: normal;
   font-weight: 300 700;
   font-display: swap;
-  src: url(../fonts/inter-cyrillic.woff2) format('woff2');
+  size-adjust: 104.5%; ascent-override: 92.7%; descent-override: 23.1%; line-gap-override: 0%;
+  src: url(../fonts/exo2-cyrillic.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
-/* Inter vietnamese (variable 300–700) */
+/* TQ Exo vietnamese (variable 300–700) */
 @font-face {
-  font-family: 'Inter';
+  font-family: 'TQ Exo';
   font-style: normal;
   font-weight: 300 700;
   font-display: swap;
-  src: url(../fonts/inter-vietnamese.woff2) format('woff2');
+  size-adjust: 104.5%; ascent-override: 92.7%; descent-override: 23.1%; line-gap-override: 0%;
+  src: url(../fonts/exo2-vietnamese.woff2) format('woff2');
   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
-/* Inter latin-ext (variable 300–700) */
+/* TQ Exo latin-ext (variable 300–700) */
 @font-face {
-  font-family: 'Inter';
+  font-family: 'TQ Exo';
   font-style: normal;
   font-weight: 300 700;
   font-display: swap;
-  src: url(../fonts/inter-latin-ext.woff2) format('woff2');
+  size-adjust: 104.5%; ascent-override: 92.7%; descent-override: 23.1%; line-gap-override: 0%;
+  src: url(../fonts/exo2-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-/* Inter latin (variable 300–700) */
+/* TQ Exo latin (variable 300–700) */
 @font-face {
-  font-family: 'Inter';
+  font-family: 'TQ Exo';
   font-style: normal;
   font-weight: 300 700;
   font-display: swap;
-  src: url(../fonts/inter-latin.woff2) format('woff2');
+  size-adjust: 104.5%; ascent-override: 92.7%; descent-override: 23.1%; line-gap-override: 0%;
+  src: url(../fonts/exo2-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* the same Inter files under their own name at weight 800 (the files carry 100-900): only the home's desktop steps use it,
-   so text elsewhere asking for 800 keeps drawing at Inter's declared 700, as before */
+/* the same TQ Exo files under their own name at weight 800 (the files carry 100-900): only the home's desktop steps use it,
+   so text elsewhere asking for 800 keeps drawing at TQ Exo's declared 700, as before */
 @font-face {
-  font-family: 'TQ Inter 800';
+  font-family: 'TQ Exo 800';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(../fonts/inter-cyrillic-ext.woff2) format('woff2');
+  size-adjust: 104.5%; ascent-override: 92.7%; descent-override: 23.1%; line-gap-override: 0%;
+  src: url(../fonts/exo2-cyrillic-ext.woff2) format('woff2');
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
 @font-face {
-  font-family: 'TQ Inter 800';
+  font-family: 'TQ Exo 800';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(../fonts/inter-cyrillic.woff2) format('woff2');
+  size-adjust: 104.5%; ascent-override: 92.7%; descent-override: 23.1%; line-gap-override: 0%;
+  src: url(../fonts/exo2-cyrillic.woff2) format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 @font-face {
-  font-family: 'TQ Inter 800';
+  font-family: 'TQ Exo 800';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(../fonts/inter-vietnamese.woff2) format('woff2');
+  size-adjust: 104.5%; ascent-override: 92.7%; descent-override: 23.1%; line-gap-override: 0%;
+  src: url(../fonts/exo2-vietnamese.woff2) format('woff2');
   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
 }
 @font-face {
-  font-family: 'TQ Inter 800';
+  font-family: 'TQ Exo 800';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(../fonts/inter-latin-ext.woff2) format('woff2');
+  size-adjust: 104.5%; ascent-override: 92.7%; descent-override: 23.1%; line-gap-override: 0%;
+  src: url(../fonts/exo2-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'TQ Inter 800';
+  font-family: 'TQ Exo 800';
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(../fonts/inter-latin.woff2) format('woff2');
+  size-adjust: 104.5%; ascent-override: 92.7%; descent-override: 23.1%; line-gap-override: 0%;
+  src: url(../fonts/exo2-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* ---- the H1 on every page and the section headings (H2): Exo 2 (owner, 22 Dec 2026, in place of Syncopate and
-   Unbounded), the H1s 800, the rest 700, in capitals with tracking (the site's display scheme; all other text is Inter).
+   Unbounded), the H1s 800, the rest 700, in capitals with tracking (the site's display scheme; all other text is TQ Exo).
    Exo 2 has Latin, Cyrillic and Vietnamese letters (one file for the Latin languages, another for Ukrainian, Vietnamese
    and Romanian); other scripts get a display face of their own: Reem Kufi (Arabic), Prompt (Thai), Dela Gothic One
    (Japanese), Black Han Sans (Korean), ZCOOL QingKe HuangYou (Simplified Chinese), Noto Sans TC Black (Traditional:
@@ -124,24 +136,24 @@ html:lang(ko) { --h1f: 'TQ H1 Black Han Sans'; --h2f: 'TQ H2 Black Han Sans'; }
 html:lang(zh-Hans) { --h1f: 'TQ H1 ZCOOL SC'; --h2f: 'TQ H2 ZCOOL SC'; }
 html:lang(zh-Hant) { --h1f: 'TQ H1 Noto TC'; --h2f: 'TQ H2 Noto TC'; }
 /* Stand-ins while a heading's face is on its way (technical audit, December 2026). The page is laid out before the
-   face has arrived (inline or not, it decodes a moment after the first paint), and the next font in the list, Inter, is
+   face has arrived (inline or not, it decodes a moment after the first paint), and the next font in the list, TQ Exo, is
    about a quarter narrower: a heading that ends up on two lines first stood on one and, when its face came, pushed
    everything under it down (home page, a layout shift of up to 0.1 in English, German, Turkish, Ukrainian, Vietnamese).
    The stand-in is the system's Arial in bold (or a metric twin: Liberation Sans, Arimo; Helvetica on older Macs), scaled
    to its face's width, measured on the headings of each language: Exo 2 0.92 x Arial in Latin and Vietnamese, 0.945 x
    in Cyrillic. So the heading wraps as it will in its face. It never shows: the faces are
-   font-display: block, and without such a system font the list goes on to Inter as before. Other scripts keep Inter. */
+   font-display: block, and without such a system font the list goes on to TQ Exo as before. Other scripts keep TQ Exo. */
 @font-face { font-family: 'TQ Head Stand-in'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 92%; }
 @font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 92%; unicode-range: U+0000-03FF, U+1E00-1FFF, U+2000-2BFF; }
 @font-face { font-family: 'TQ Head Stand-in U'; font-style: normal; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Arimo Bold'), local('Arimo-Bold'), local('Helvetica Bold'), local('Helvetica-Bold'); size-adjust: 94.5%; unicode-range: U+0400-052F; }
 html { --hfb: 'TQ Head Stand-in'; }
 html:lang(uk), html:lang(vi), html:lang(ro) { --hfb: 'TQ Head Stand-in U'; }
-html:lang(ar), html:lang(th), html:lang(ja), html:lang(ko), html:lang(zh) { --hfb: 'Inter'; }
-.tq-h1 { --h1s: clamp(22px, 3.1vw, 44px); max-width: 100%; padding-inline-start: .15em; font-family: var(--h1f), var(--hfb), 'Inter', sans-serif; font-size: calc(var(--h1s) * var(--h1k, 1));
+html:lang(ar), html:lang(th), html:lang(ja), html:lang(ko), html:lang(zh) { --hfb: 'TQ Exo'; }
+.tq-h1 { --h1s: clamp(22px, 3.1vw, 44px); max-width: 100%; padding-inline-start: .15em; font-family: var(--h1f), var(--hfb), 'TQ Exo', sans-serif; font-size: calc(var(--h1s) * var(--h1k, 1));
   font-weight: 700; font-synthesis: none; line-height: 1.12; letter-spacing: .15em; text-transform: uppercase; text-wrap: balance; }   /* the padding balances the tracking after the last letter */
 :lang(ar) .tq-h1, :lang(th) .tq-h1, :lang(ja) .tq-h1, :lang(ko) .tq-h1, :lang(zh) .tq-h1 { --h1k: 1.45; padding-inline-start: 0; text-transform: none; }   /* no capitals or tracking: a size up to stand as large */
 /* a section heading: the same face, smaller (the old heading classes keep only their layout and colour) */
-.tq-h2 { --h2s: clamp(20px, 2.1vw, 30px); max-width: 100%; padding-inline-start: .15em; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-size: calc(var(--h2s) * var(--h2k, 1));
+.tq-h2 { --h2s: clamp(20px, 2.1vw, 30px); max-width: 100%; padding-inline-start: .15em; font-family: var(--h2f), var(--hfb), 'TQ Exo', sans-serif; font-size: calc(var(--h2s) * var(--h2k, 1));
   font-weight: 700; font-synthesis: none; line-height: 1.2; letter-spacing: .15em; text-transform: uppercase; text-wrap: balance; }
 :lang(ar) .tq-h2, :lang(th) .tq-h2, :lang(ja) .tq-h2, :lang(ko) .tq-h2, :lang(zh) .tq-h2 { --h2k: 1.3; padding-inline-start: 0; text-transform: none; }
 
@@ -219,7 +231,7 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
 @property --tqx { syntax: '<length>'; inherits: true; initial-value: 0px; }
 @property --tqy { syntax: '<length>'; inherits: true; initial-value: 0px; }
 @keyframes tq-breathe { 0%, 100% { --tqo: -1; } 50% { --tqo: 1; } }
-.tq-dock { display: inline-flex; border: 0; padding: 0; margin: 0; background: none; text-decoration: none; color: #fff; font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; border-radius: 999px; -webkit-tap-highlight-color: transparent; animation: tq-breathe 2.86s ease-in-out infinite; transition: --tqh .5s cubic-bezier(.55,0,.25,1), --tqx .45s cubic-bezier(.2,.9,.25,1), --tqy .45s cubic-bezier(.2,.9,.25,1), --tqd .14s ease-out; }
+.tq-dock { display: inline-flex; border: 0; padding: 0; margin: 0; background: none; text-decoration: none; color: #fff; font-family: 'TQ Exo', system-ui, sans-serif; font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; border-radius: 999px; -webkit-tap-highlight-color: transparent; animation: tq-breathe 2.86s ease-in-out infinite; transition: --tqh .5s cubic-bezier(.55,0,.25,1), --tqx .45s cubic-bezier(.2,.9,.25,1), --tqy .45s cubic-bezier(.2,.9,.25,1), --tqd .14s ease-out; }
 .tq-dock:hover, .tq-dock:focus-visible { --tqh: 1; }
 .tq-dock:active { --tqd: 1; }
 .tq-dock:focus-visible { outline: 2px solid #e7131b; outline-offset: 6px; }
@@ -244,7 +256,7 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
   perspective: 480px;
   text-decoration: none;
   color: #FFFFFF;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'TQ Exo', system-ui, sans-serif;
   font-weight: 700;
   font-size: 16px;
   line-height: 1;
@@ -299,7 +311,7 @@ html { overflow-x: hidden; overscroll-behavior-x: none; }
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.6), 0 6px 14px rgba(0,0,0,.45);
 }
 .tq-launch__label {
-  font-family: 'Inter', sans-serif;
+  font-family: 'TQ Exo', sans-serif;
   font-weight: 400;
   font-size: 9px;
   letter-spacing: .2em;
@@ -446,7 +458,7 @@ html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
 @keyframes tqFanVeil { from { opacity: 0; } to { opacity: 1; } }
 
 @keyframes tq-logo-idle { from { --tqo: -1; } to { --tqo: 1; } }
-.tq-logo { position: relative; display: inline-flex; align-items: center; gap: 18px; height: 64px; box-sizing: border-box; padding: 0 4px 0 28px; border-radius: 999px; background: linear-gradient(180deg, #1A1A1D 0%, #0D0D0F 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), inset 0 1px 0 rgba(255,255,255,.08); color: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transform: translate(var(--tqx), var(--tqy)) scale(calc(1 - var(--tqd) * 0.04)); animation: tq-logo-idle 1.46s ease-in-out infinite alternate; transition: --tqh .7s cubic-bezier(.3, 1.3, .5, 1), --tqx .45s cubic-bezier(.2, .9, .25, 1), --tqy .45s cubic-bezier(.2, .9, .25, 1), --tqd .14s ease-out; }
+.tq-logo { position: relative; display: inline-flex; align-items: center; gap: 18px; height: 64px; box-sizing: border-box; padding: 0 4px 0 28px; border-radius: 999px; background: linear-gradient(180deg, #1A1A1D 0%, #0D0D0F 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), inset 0 1px 0 rgba(255,255,255,.08); color: #FFFFFF; font-family: 'TQ Exo', system-ui, sans-serif; font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transform: translate(var(--tqx), var(--tqy)) scale(calc(1 - var(--tqd) * 0.04)); animation: tq-logo-idle 1.46s ease-in-out infinite alternate; transition: --tqh .7s cubic-bezier(.3, 1.3, .5, 1), --tqx .45s cubic-bezier(.2, .9, .25, 1), --tqy .45s cubic-bezier(.2, .9, .25, 1), --tqd .14s ease-out; }
 .tq-logo:hover, .tq-logo:focus-visible { --tqh: 1; animation: none; color: #FFFFFF; }
 .tq-logo:active { --tqd: 1; }
 .tq-logo:focus-visible { outline: 2px solid #0A0A0A; outline-offset: 6px; }
@@ -498,7 +510,7 @@ html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
 .tq-rv-stars { white-space: nowrap; font-size: calc(18 * var(--d)); line-height: 1; letter-spacing: calc(-0.8 * var(--d)); color: #e7131b; }
 .tq-rv-off { color: #b3b8c0; }
 .tq-rv-half { color: transparent; background: linear-gradient(90deg, #e7131b 50%, #b3b8c0 50%); -webkit-background-clip: text; background-clip: text; }
-.tq-rv-pill { box-sizing: border-box; display: inline-flex; align-items: center; height: calc(25 * var(--d)); white-space: nowrap; font-family: 'Inter', sans-serif; font-size: calc(11 * var(--d)); font-weight: 600;
+.tq-rv-pill { box-sizing: border-box; display: inline-flex; align-items: center; height: calc(25 * var(--d)); white-space: nowrap; font-family: 'TQ Exo', sans-serif; font-size: calc(11 * var(--d)); font-weight: 600;
   letter-spacing: 0.1em; color: #e7131b; padding: 0 calc(10 * var(--d)); border-radius: 999px; border: calc(1.4 * var(--d)) solid rgba(231,19,27,.85); background: rgba(255,255,255,.85); }
 .tq-rv-by { margin-top: auto; display: flex; align-items: center; gap: calc(13 * var(--d)); padding-top: calc(17 * var(--d)); border-top: 1px solid rgba(110,118,130,.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.85); }
 .tq-rv-av { flex: none; width: calc(44 * var(--d)); height: calc(44 * var(--d)); border-radius: 50%; display: grid; place-items: center; font-size: calc(15 * var(--d)); font-weight: 700; color: #0a0a0a;
@@ -515,7 +527,7 @@ html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
 .tq-num__grid { list-style: none; margin: clamp(22px, 3.1vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tq-num__hex { position: relative; aspect-ratio: 428 / 385; container-type: inline-size; }
 .tq-num__hex > img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.tq-num__t { position: absolute; left: 0; right: 0; top: 23.5cqw; margin: 0; padding-left: 1.4cqw; display: flex; flex-direction: column; align-items: center; text-align: center; color: #060606; font-family: 'Inter', system-ui, sans-serif; font-weight: 700; }
+.tq-num__t { position: absolute; left: 0; right: 0; top: 23.5cqw; margin: 0; padding-left: 1.4cqw; display: flex; flex-direction: column; align-items: center; text-align: center; color: #060606; font-family: 'TQ Exo', system-ui, sans-serif; font-weight: 700; }
 .tq-num__n { font-size: 22cqw; line-height: 1; letter-spacing: -0.04em !important; white-space: nowrap; }   /* !important: the CJK/Thai/Arabic pages zero all tracking; these are Latin figures */
 .tq-num__n > b { font-weight: inherit; color: #BC161E; letter-spacing: inherit !important; }
 .tq-num__l { width: 74cqw; font-size: 6.2cqw; line-height: 1.2; letter-spacing: .065em; text-transform: uppercase; overflow-wrap: normal; }
@@ -534,7 +546,7 @@ html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
 .tq-ncta { --u: clamp(0.5px, 100cqw / 1284, 0.67px); position: relative; display: inline-flex; align-items: flex-start; box-sizing: border-box; height: calc(167 * var(--u)); max-width: 100%;
   border-style: solid; border-color: transparent; border-width: 0 calc(173 * var(--u)) 0 calc(62 * var(--u));
   border-image: url(../numbers/cta.webp) 0 259 0 93 fill / 0 calc(173 * var(--u)) 0 calc(62 * var(--u)) stretch;
-  padding: calc(49.4 * var(--u)) calc(11 * var(--u)) 0 0; color: #fff; text-shadow: 0 1px 1px rgba(90, 0, 6, .35); font-family: 'Inter', system-ui, sans-serif; font-weight: 700;
+  padding: calc(49.4 * var(--u)) calc(11 * var(--u)) 0 0; color: #fff; text-shadow: 0 1px 1px rgba(90, 0, 6, .35); font-family: 'TQ Exo', system-ui, sans-serif; font-weight: 700;
   font-size: calc(33.7 * var(--u)); line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; -webkit-tap-highlight-color: transparent;
   transition: transform .35s cubic-bezier(.2, .9, .25, 1), filter .35s ease; }
 .tq-ncta:hover { transform: translateY(-2px); filter: drop-shadow(0 6px 12px rgba(231, 19, 27, .18)); color: #fff; }
@@ -555,7 +567,7 @@ html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
 @media (max-width: 640px) { .tq-ncta { --u: 0.4375px; } }   /* phones: 12.5% smaller, with the hexagons */
 
 @keyframes tq-crys-idle { from { --tqo: -1; } to { --tqo: 1; } }
-.tq-crys { position: relative; display: inline-flex; align-items: center; color: #0A0A0A; font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; border-radius: 999px; -webkit-tap-highlight-color: transparent; transform: translate(var(--tqx), var(--tqy)) scale(calc(1 - var(--tqd) * 0.03)); animation: tq-crys-idle 2.25s ease-in-out infinite alternate; transition: --tqh .65s cubic-bezier(.3, 1.3, .5, 1), --tqx .45s cubic-bezier(.2, .9, .25, 1), --tqy .45s cubic-bezier(.2, .9, .25, 1), --tqd .14s ease-out; }
+.tq-crys { position: relative; display: inline-flex; align-items: center; color: #0A0A0A; font-family: 'TQ Exo', system-ui, sans-serif; font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; cursor: pointer; border-radius: 999px; -webkit-tap-highlight-color: transparent; transform: translate(var(--tqx), var(--tqy)) scale(calc(1 - var(--tqd) * 0.03)); animation: tq-crys-idle 2.25s ease-in-out infinite alternate; transition: --tqh .65s cubic-bezier(.3, 1.3, .5, 1), --tqx .45s cubic-bezier(.2, .9, .25, 1), --tqy .45s cubic-bezier(.2, .9, .25, 1), --tqd .14s ease-out; }
 .tq-crys:hover, .tq-crys:focus-visible { --tqh: 1; animation: none; color: #0A0A0A; }
 .tq-crys:active { --tqd: 1; }
 .tq-crys:focus-visible { outline: 2px solid #E7131B; outline-offset: 6px; }
@@ -653,7 +665,7 @@ html.tq-locked { overflow: hidden; }   /* the page under an open menu or languag
 .tq-gbtn { --h: 56px; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--h) * .5);
   height: var(--h); min-width: calc(var(--h) * 4.4); box-sizing: border-box; padding: 0; padding-inline: calc(var(--h) * .95) calc(var(--h) * .72);
   border: 0 solid transparent; border-image: url(../cta/glass-dark.webp) 219 380 fill / 50% calc(var(--h) * .868) stretch;
-  color: #fff; font: 700 calc(var(--h) * .33)/1 'Inter', system-ui, sans-serif; letter-spacing: -.012em; white-space: nowrap; text-decoration: none;
+  color: #fff; font: 700 calc(var(--h) * .33)/1 'TQ Exo', system-ui, sans-serif; letter-spacing: -.012em; white-space: nowrap; text-decoration: none;
   transition: transform .25s cubic-bezier(.2,.8,.2,1), filter .25s ease; -webkit-tap-highlight-color: transparent; }
 .tq-gbtn--light { border-image-source: url(../cta/glass-light.webp); color: #0a0a0a; }
 /* /programs/: until the dark glass is in (its preload in programs.html sets .tq-gb1), a plain dark button, so the white
@@ -702,7 +714,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #e7131b; outline-offs
 .tq-lang__btn {
   display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px;
   border: 1px solid #e4e4e6; border-radius: 999px; background: #fff; color: #2b2d31;
-  font: 600 14px/1 'Inter', sans-serif; letter-spacing: .02em; cursor: pointer;
+  font: 600 14px/1 'TQ Exo', sans-serif; letter-spacing: .02em; cursor: pointer;
   transition: border-color .2s ease, color .2s ease;
 }
 .tq-lang__btn:hover, .tq-lang__btn[aria-expanded="true"] { border-color: #0a0a0a; color: #0a0a0a; }
@@ -717,7 +729,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #e7131b; outline-offs
 }
 .tq-lang__menu[hidden] { display: none; }
 .tq-lang__menu a {
-  display: block; padding: 10px 26px; color: #fff; font: 700 15px/1.3 'Inter', system-ui, sans-serif;
+  display: block; padding: 10px 26px; color: #fff; font: 700 15px/1.3 'TQ Exo', system-ui, sans-serif;
   letter-spacing: -.005em; text-decoration: none; white-space: nowrap;
 }
 .tq-lang__menu a:hover, .tq-lang__menu a:focus-visible { color: #fff; background: rgba(255,255,255,.07); outline: none; }
@@ -727,12 +739,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid #e7131b; outline-offs
 .tq-lang__page a { font-size: 16.5px; padding-block: 11px; }
 .tq-lang__page a[aria-current="page"] { color: #e7131b; }
 .tq-lang__page a[aria-current="page"]::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-inline-start: 9px; vertical-align: middle; border-radius: 50%; background: #e7131b; }
-.tq-lang__menu .tq-lang__label { margin: 8px 0 4px; padding: 14px 26px 4px; border-top: 1px solid rgba(255,255,255,.1); color: #8a8d94; font: 600 11px/1 'Inter', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.tq-lang__menu .tq-lang__label { margin: 8px 0 4px; padding: 14px 26px 4px; border-top: 1px solid rgba(255,255,255,.1); color: #8a8d94; font: 600 11px/1 'TQ Exo', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
 /* "Auto-translate" switch at the foot of the menu (landing.js startLang) */
 .tq-lang__opt { margin: 8px 0 -4px; padding: 8px 0 0; border-top: 1px solid rgba(255,255,255,.1); }
 .tq-lang__opt button {
   display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; padding: 10px 26px;
-  border: 0; background: transparent; color: #a7a9ae; font: 600 13.5px/1.3 'Inter', system-ui, sans-serif; text-align: start; cursor: pointer;
+  border: 0; background: transparent; color: #a7a9ae; font: 600 13.5px/1.3 'TQ Exo', system-ui, sans-serif; text-align: start; cursor: pointer;
 }
 .tq-lang__opt button:hover, .tq-lang__opt button:focus-visible { color: #fff; background: rgba(255,255,255,.07); outline: none; }
 .tq-lang__switch { position: relative; flex-shrink: 0; width: 34px; height: 20px; border-radius: 999px; background: rgba(255,255,255,.18); transition: background .2s ease; }
@@ -864,7 +876,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 .tq-film-cta::before { content: ''; position: absolute; inset: calc(var(--fh) * .1); border-radius: calc(var(--fh) * .27); pointer-events: none;
   background: radial-gradient(38% 95% at 8% 62%, rgba(255, 40, 30, .24), rgba(231, 19, 27, 0) 72%), linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, 0) 46%); }
 .tq-film-cta__t { position: absolute; left: 0; right: 0; top: 26px; display: flex; justify-content: center; align-items: center; gap: 12px;
-  font: 700 32px/1 'Inter', sans-serif; letter-spacing: -.015em; white-space: nowrap; }
+  font: 700 32px/1 'TQ Exo', sans-serif; letter-spacing: -.015em; white-space: nowrap; }
 .tq-film-cta__t svg { width: 30px; height: 30px; flex: none; transition: transform .25s ease; }
 .tq-film-cta__arc { position: absolute; left: 8%; right: 6%; top: 58px; width: 86%; height: 40px; pointer-events: none; }
 .tq-film-cta__ball { position: absolute; left: calc(8% + 6px); top: 56px; width: 20px; height: 20px; border-radius: 50%; transform: translate(-50%, 0);
@@ -900,7 +912,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 .tq-film__b:focus-visible { outline: 2px solid #E7131B; outline-offset: 3px; }
 .tq-film__play, .tq-film__ctl.is-paused .tq-film__pause { display: none !important; }
 .tq-film__ctl.is-paused .tq-film__play { display: block !important; }
-.tq-film__l { font: 600 calc(var(--e) * .25) / 1 'Inter', sans-serif; letter-spacing: .04em; color: #fff; padding: 3px 7px; border-radius: 999px;
+.tq-film__l { font: 600 calc(var(--e) * .25) / 1 'TQ Exo', sans-serif; letter-spacing: .04em; color: #fff; padding: 3px 7px; border-radius: 999px;
   background: rgba(12,12,14,.42); border: 1px solid rgba(255,255,255,.24); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .tq-film__ctl, .tq-film__b { transition: none; } }
 
@@ -950,7 +962,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 .tq-head .tq-nav-link[aria-current="page"]::after { bottom: -11px; width: 66%; height: 2.5px; margin-left: -33%; border-radius: 2px; background: #d9161d; box-shadow: 0 0 8px rgba(231,19,27,.55); }
 .tq-head .tq-lang { margin-inline-start: 12px; }
 .tq-head .tq-lang__btn { position: relative; box-sizing: border-box; height: 36px; gap: 7px; padding: 0 14px 0 13px; padding-inline: 13px 14px; border-radius: 999px; border: 0 solid transparent;
-  border-image: url(../head/lang.webp) 0 36 fill / 0 18.25px stretch; background: #1c1c1f;   /* its dark glass's colour under it: there from the first paint */ color: #c9c9ce; font: 600 14px/1 'Inter', sans-serif; letter-spacing: .01em; transition: filter .2s ease, color .2s ease, height .3s ease, border-image-width .3s ease; }
+  border-image: url(../head/lang.webp) 0 36 fill / 0 18.25px stretch; background: #1c1c1f;   /* its dark glass's colour under it: there from the first paint */ color: #c9c9ce; font: 600 14px/1 'TQ Exo', sans-serif; letter-spacing: .01em; transition: filter .2s ease, color .2s ease, height .3s ease, border-image-width .3s ease; }
 .tq-head .tq-lang__btn:hover, .tq-head .tq-lang__btn[aria-expanded="true"] { color: #fff; filter: brightness(1.3); }
 .tq-head .tq-lang__globe { width: 16px; height: 16px; }
 .tq-head .tq-lang__chev { width: 11px; height: 11px; stroke-width: 2.6; }
@@ -1012,7 +1024,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
     background: radial-gradient(75% 34% at 96% 24%, rgba(140,12,18,.34) 0%, rgba(140,12,18,0) 100%), #090808; color: #f4f4f6; opacity: 0; transition: opacity .25s ease; }
   .tq-mnav[hidden] { display: none; }
   .tq-mnav.is-open { opacity: 1; }
-  .tq-mnav__label { margin: 0 0 12px; padding-inline: 10px; color: #8a8d94; font: 600 11px/1 'Inter', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+  .tq-mnav__label { margin: 0 0 12px; padding-inline: 10px; color: #8a8d94; font: 600 11px/1 'TQ Exo', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
   .tq-mnav__list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(255,255,255,.08); }
   .tq-mnav__list li { border-top: 1px solid rgba(255,255,255,.08); opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
   .tq-mnav.is-open .tq-mnav__list li { opacity: 1; transform: none; }
@@ -1022,19 +1034,19 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-mnav__a { display: flex; align-items: center; gap: 18px; min-height: 62px; padding: 8px 10px; box-sizing: border-box; color: #bebec3; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color .2s ease; }
   .tq-mnav__a:hover, .tq-mnav__a:active { color: #fff; }
   .tq-mnav__a:focus-visible { outline: 2px solid #e7131b; outline-offset: -2px; border-radius: 10px; }
-  .tq-mnav__n { flex: none; min-width: 20px; color: #6f7178; font: 500 12px/1 'Inter', sans-serif; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
-  .tq-mnav__t { flex: 1; min-width: 0; font: 600 21px/1.2 'Inter', system-ui, sans-serif; letter-spacing: -.01em; }
+  .tq-mnav__n { flex: none; min-width: 20px; color: #6f7178; font: 500 12px/1 'TQ Exo', sans-serif; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+  .tq-mnav__t { flex: 1; min-width: 0; font: 600 21px/1.2 'TQ Exo', system-ui, sans-serif; letter-spacing: -.01em; }
   .tq-mnav__a[aria-current="page"] { color: #f4f4f6; }
   .tq-mnav__a[aria-current="page"] .tq-mnav__n { color: #e7131b; }
   .tq-mnav__a[aria-current="page"]::after { content: ''; flex: none; width: 7px; height: 7px; margin-inline-end: 4px; border-radius: 50%; background: #e7131b; box-shadow: 0 0 10px rgba(231,19,27,.85); }
   .tq-mnav__foot { display: flex; gap: 10px; margin-top: auto; padding-top: 24px; }
   .tq-mnav__cta { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 54px; padding: 0 20px;
-    border: 0 solid transparent; border-radius: 999px; border-image: url(../head/cta.webp) 0 37 fill / 0 27.4px stretch; color: #f6e6e6; font: 600 16px/1.2 'Inter', sans-serif;
+    border: 0 solid transparent; border-radius: 999px; border-image: url(../head/cta.webp) 0 37 fill / 0 27.4px stretch; color: #f6e6e6; font: 600 16px/1.2 'TQ Exo', sans-serif;
     letter-spacing: -.005em; text-align: center; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: filter .2s ease, color .2s ease; }
   .tq-mnav__cta:hover, .tq-mnav__cta:active { color: #fff; filter: brightness(1.12); }
   .tq-mnav__lang { flex: none; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 54px; padding: 0 18px;
     border: 0 solid transparent; border-radius: 999px; border-image: url(../head/lang.webp) 0 36 fill / 0 27.4px stretch; background: none; color: #d6d6da;
-    font: 600 14px/1 'Inter', sans-serif; letter-spacing: .04em; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: filter .2s ease, color .2s ease; }
+    font: 600 14px/1 'TQ Exo', sans-serif; letter-spacing: .04em; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: filter .2s ease, color .2s ease; }
   .tq-mnav__lang:hover, .tq-mnav__lang:active { color: #fff; filter: brightness(1.3); }
   .tq-mnav__cta:focus-visible, .tq-mnav__lang:focus-visible { outline: 2px solid #e7131b; outline-offset: 3px; }
 
@@ -1052,7 +1064,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   [dir="rtl"] .tq-lfab { right: auto; left: 16px; }   /* right-to-left pages: in the bottom left, clear of their buttons, which start on the right */
   .tq-lfab:focus-visible { outline: 2px solid #e7131b; outline-offset: 3px; }
   .tq-lfab__code { position: absolute; top: -4px; right: -7px; min-width: 24px; height: 21px; box-sizing: border-box; padding: 0 6px; border: 2px solid #fff; border-radius: 999px;
-    background: #e7131b; color: #fff; font: 700 10px/17px 'Inter', sans-serif; letter-spacing: .03em; text-align: center; white-space: nowrap; box-shadow: 0 4px 10px -3px rgba(231,19,27,.6); }
+    background: #e7131b; color: #fff; font: 700 10px/17px 'TQ Exo', sans-serif; letter-spacing: .03em; text-align: center; white-space: nowrap; box-shadow: 0 4px 10px -3px rgba(231,19,27,.6); }
   html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8); }
 
   .tq-lsheet { position: fixed; inset: 0; z-index: 95; display: block; }
@@ -1077,11 +1089,11 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
     background: rgba(255,255,255,.52); border: 1.5px solid rgba(255,255,255,.95); box-shadow: inset 0 1px 3px rgba(18,22,30,.08), 0 8px 18px -14px rgba(18,22,30,.35); transition: box-shadow .2s ease; }
   .tq-lsheet__search:focus-within { box-shadow: 0 0 0 3px rgba(231,19,27,.14), 0 8px 18px -14px rgba(18,22,30,.35); }
   .tq-lsheet__search svg { flex: none; }
-  .tq-lsheet__search input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; outline: none; color: #0a0a0a; font: 400 16px/1 'Inter', sans-serif; -webkit-appearance: none; appearance: none; }
+  .tq-lsheet__search input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; outline: none; color: #0a0a0a; font: 400 16px/1 'TQ Exo', sans-serif; -webkit-appearance: none; appearance: none; }
   .tq-lsheet__search input::placeholder { color: #8b8c91; opacity: 1; }
   .tq-lsheet__search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
   .tq-lsheet__scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px calc(20px + env(safe-area-inset-bottom)); }
-  .tq-lsheet__all { margin: 22px 10px 12px; color: #55575c; font: 600 11px/1 'Inter', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+  .tq-lsheet__all { margin: 22px 10px 12px; color: #55575c; font: 600 11px/1 'TQ Exo', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
   .tq-lsheet__list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
   .tq-lsheet__list li[hidden] { display: none; }
   .tq-lsheet__l { display: flex; align-items: center; gap: 10px; box-sizing: border-box; height: 58px; padding-inline: 5px 10px; border-radius: 999px; color: #0a0a0a; text-decoration: none;
@@ -1095,10 +1107,10 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
     box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -8px 14px -8px rgba(80,0,0,.45), 0 14px 24px -12px rgba(231,19,27,.75); }
   .tq-lsheet__f { flex: none; width: 46px; height: 46px; border-radius: 50%; background: url(../lang/flags.webp) calc(var(--f) * 100% / 17) 0 / 1800% 100% no-repeat;
     box-shadow: 0 0 0 2px #fff, 0 3px 8px -2px rgba(10,10,12,.35); }
-  .tq-lsheet__n { min-width: 0; font: 700 15px/1.15 'Inter', system-ui, sans-serif; letter-spacing: -.01em; overflow-wrap: anywhere; }
-  .tq-lsheet__none { margin: 6px 10px 0; color: #6c6d71; font: 500 14px/1.4 'Inter', sans-serif; }
+  .tq-lsheet__n { min-width: 0; font: 700 15px/1.15 'TQ Exo', system-ui, sans-serif; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .tq-lsheet__none { margin: 6px 10px 0; color: #6c6d71; font: 500 14px/1.4 'TQ Exo', sans-serif; }
   .tq-lsheet__opt { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; margin: 18px 0 0; padding: 14px 10px 4px; border: 0; border-top: 1px solid rgba(10,10,12,.08);
-    background: none; color: #55575c; font: 600 13.5px/1.3 'Inter', sans-serif; text-align: start; cursor: pointer; }
+    background: none; color: #55575c; font: 600 13.5px/1.3 'TQ Exo', sans-serif; text-align: start; cursor: pointer; }
   .tq-lsheet__opt .tq-lang__switch { background: rgba(10,10,12,.18); }
   .tq-lsheet__opt[aria-checked="true"] .tq-lang__switch { background: #e7131b; }
   .tq-lsheet__opt[aria-checked="true"] .tq-lang__switch::after { transform: translateX(14px); }
@@ -1163,7 +1175,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   box-shadow: 0 calc(2 * var(--kt)) calc(6 * var(--kt)) rgba(0,0,0,.35); transform: translateX(calc(var(--i) * 100%)); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 [dir="rtl"] .tq-pc__per [data-inv-per-thumb] { left: auto; right: calc(6 * var(--kt)); transform: translateX(calc(var(--i) * -100%)); }
 .tq-pc__per button { position: relative; height: 100%; min-width: 0; padding: 0 calc(6 * var(--kt)); border: 0; border-radius: 999px; background: transparent; color: #e6e6e8;
-  font: 600 calc(27 * var(--kt))/1 'Inter', sans-serif; cursor: pointer; transition: color .25s; }
+  font: 600 calc(27 * var(--kt))/1 'TQ Exo', sans-serif; cursor: pointer; transition: color .25s; }
 .tq-pc__per button:hover { color: #fff; }
 .tq-pc__per button[aria-pressed="true"] { color: #0a0a0a; font-weight: 700; }
 .tq-pc__per button:focus-visible { outline: 2px solid #e7131b; outline-offset: 2px; }
@@ -1181,19 +1193,19 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 .tq-pc__meta, .tq-pc__total, .tq-pc__row--first { position: relative; }
 .tq-pc__meta::before, .tq-pc__total::before, .tq-pc__row--first::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: max(1px, calc(1.5 * var(--kt)));
   background: repeating-linear-gradient(90deg, #8a8682 0 calc(6.5 * var(--kr)), transparent calc(6.5 * var(--kr)) calc(10.2 * var(--kr))); }
-.tq-pc__meta { display: grid; grid-template-columns: calc(248 * var(--kr)) calc(229 * var(--kr)) minmax(0, 1fr); padding: calc(14 * var(--kr)) 0 calc(16 * var(--kr)); font-family: 'Inter', sans-serif; }
+.tq-pc__meta { display: grid; grid-template-columns: calc(248 * var(--kr)) calc(229 * var(--kr)) minmax(0, 1fr); padding: calc(14 * var(--kr)) 0 calc(16 * var(--kr)); font-family: 'TQ Exo', sans-serif; }
 .tq-pc__meta div { display: flex; flex-direction: column; gap: calc(10 * var(--kr)); min-width: 0; }
 .tq-pc__meta div > span:first-child { font-size: max(8px, calc(14.4 * var(--kr))); font-weight: 600; letter-spacing: .16em; line-height: 1.1; color: #5b5a56; }
 .tq-pc__meta div > span:last-child { font-size: max(11px, calc(20.6 * var(--kr))); font-weight: 500; line-height: 1.1; white-space: nowrap; }
 .tq-pc__total { display: flex; flex-direction: column; align-items: center; gap: calc(10 * var(--kr)); padding: calc(14 * var(--kr)) 0 calc(14.5 * var(--kr)); min-width: 0; text-align: center; }
-.tq-pc__total [data-inv-cap] { font-family: 'Inter', sans-serif; font-size: calc(26.3 * var(--kr)); font-weight: 700; letter-spacing: 0.21em; line-height: 1.1; color: #0a0a0a; }
+.tq-pc__total [data-inv-cap] { font-family: 'TQ Exo', sans-serif; font-size: calc(26.3 * var(--kr)); font-weight: 700; letter-spacing: 0.21em; line-height: 1.1; color: #0a0a0a; }
 .tq-pc__total [data-inv-total] { font-weight: 700; font-size: calc(112 * var(--kr)); letter-spacing: 0.055em; line-height: .9; white-space: nowrap; color: #0a0a0a; font-variant-numeric: tabular-nums; transition: color .3s; }   /* startCalculator steps a long figure down to fit */
 .tq-pc__row { display: flex; justify-content: space-between; align-items: flex-start; gap: calc(18 * var(--kr)); padding: calc(15 * var(--kr)) 0 0; }
 .tq-pc__row--first { padding-top: calc(18 * var(--kr)); }
 .tq-pc__row > div { display: flex; flex-direction: column; gap: calc(3 * var(--kr)); min-width: 0; }
 .tq-pc__row > div > span:first-child { font-weight: 600; font-size: calc(28 * var(--kr)); line-height: 1.15; letter-spacing: .02em; }
-.tq-pc__row > div > span:last-child { font-family: 'Inter', sans-serif; font-size: max(11px, calc(20.6 * var(--kr))); line-height: 1.2; color: #57544f; }
-.tq-pc__row > span { font-family: 'Inter', sans-serif; font-weight: 600; font-size: calc(28 * var(--kr)); line-height: 1.15; letter-spacing: .02em; white-space: nowrap; }
+.tq-pc__row > div > span:last-child { font-family: 'TQ Exo', sans-serif; font-size: max(11px, calc(20.6 * var(--kr))); line-height: 1.2; color: #57544f; }
+.tq-pc__row > span { font-family: 'TQ Exo', sans-serif; font-weight: 600; font-size: calc(28 * var(--kr)); line-height: 1.15; letter-spacing: .02em; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .tq-pc__per [data-inv-per-thumb], .tq-pc__knob, .tq-pc__total [data-inv-total] { transition: none; } }
 /* tablets and phones: the receipt over the terminal (the total stays in view while the sliders move), each as wide as
    the column, sized to it */
@@ -1221,10 +1233,10 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 /* ---- landing: partner events (Partner_Event_Toasts) ---------------------------------------------------
    Glass pills that slide up from the bottom-left corner while the first screen is in view (desktops from
    1280px, where the corner left of the form is free): three at a time, the newest at the bottom, the oldest
-   fading out (1.5x the design's size: 18px text). A red dot marks money; amounts from $7,000 get the dark pill. Inter, like all new type. Under
+   fading out (1.5x the design's size: 18px text). A red dot marks money; amounts from $7,000 get the dark pill. TQ Exo, like all new type. Under
    the stack a small caption: the lines are examples. startToasts in landing.js places and replaces them. */
 .tq-toasts { position: fixed; left: 16px; bottom: 16px; z-index: 50; width: min(640px, calc(50vw - 290px)); display: none; flex-direction: column; align-items: flex-start;
-  font-family: 'Inter', system-ui, sans-serif; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+  font-family: 'TQ Exo', system-ui, sans-serif; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
 @media (min-width: 1280px) { .tq-toasts { display: flex; } }
 .tq-toasts[hidden] { display: none !important; }   /* the feed is off for now (landing.html) */
 .tq-toasts.is-on { opacity: 1; visibility: visible; transition: opacity .45s ease; }
@@ -1273,18 +1285,18 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   border: 0 solid transparent; border-image: url(../compare/card.webp) 110 100 110 100 fill / calc(110px * var(--k)) calc(100px * var(--k)) stretch;
   filter: drop-shadow(0 26px 30px rgba(40,30,60,.14)) drop-shadow(0 3px 6px rgba(40,30,60,.06)); }   /* the design's own card (tools/compare/make.py): chrome rim, chamfers, red glints */
 .tq-cmp__oh { grid-column: 3; grid-row: 1; display: flex; flex-direction: column; gap: 6px; align-self: end; padding-bottom: 18px; }
-.tq-cmp__oh b { font: 700 clamp(14px, 1.2vw, 18px)/1.1 var(--h2f), var(--hfb), 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.tq-cmp__oh b { font: 700 clamp(14px, 1.2vw, 18px)/1.1 var(--h2f), var(--hfb), 'TQ Exo', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .tq-cmp__oh span { font-size: clamp(13px, 1.05vw, 16px); color: #3a3a3e; }
 .tq-cmp__th { grid-column: 4; grid-row: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; align-self: end; padding: 0 40px 18px 56px; }
 .tq-cmp__th img { display: block; width: auto; height: clamp(18px, 1.6vw, 24px); }
-.tq-cmp__th span { font: 700 clamp(9px, .75vw, 11px)/1 var(--h2f), var(--hfb), 'Inter', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #0a0a0a; padding-left: 2px; }
-.tq-cmp__n { grid-column: 1; font: 700 var(--fs)/1 'Inter', sans-serif; color: #e7131b; font-variant-numeric: tabular-nums; }
-.tq-cmp__l { grid-column: 2; padding-right: 20px; font: 700 var(--fs)/1.2 'Inter', sans-serif; letter-spacing: -.01em; }
-.tq-cmp__o { grid-column: 3; padding-right: 24px; font: 400 var(--fs)/1.3 'Inter', sans-serif; color: #1c1c1f; }
+.tq-cmp__th span { font: 700 clamp(9px, .75vw, 11px)/1 var(--h2f), var(--hfb), 'TQ Exo', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #0a0a0a; padding-left: 2px; }
+.tq-cmp__n { grid-column: 1; font: 700 var(--fs)/1 'TQ Exo', sans-serif; color: #e7131b; font-variant-numeric: tabular-nums; }
+.tq-cmp__l { grid-column: 2; padding-right: 20px; font: 700 var(--fs)/1.2 'TQ Exo', sans-serif; letter-spacing: -.01em; }
+.tq-cmp__o { grid-column: 3; padding-right: 24px; font: 400 var(--fs)/1.3 'TQ Exo', sans-serif; color: #1c1c1f; }
 .tq-cmp__t { grid-column: 4; display: flex; align-items: center; gap: 18px; padding: 0 32px 0 50px; min-width: 0; }
 .tq-cmp__t img { flex: none; width: clamp(40px, 3.4vw, 50px); height: auto; mix-blend-mode: multiply; }
 .tq-cmp__t > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.tq-cmp__t b { font: 700 var(--fs)/1.15 'Inter', sans-serif; letter-spacing: -.01em; }
+.tq-cmp__t b { font: 700 var(--fs)/1.15 'TQ Exo', sans-serif; letter-spacing: -.01em; }
 .tq-cmp__t small { font-size: calc(var(--fs) * .8); line-height: 1.25; color: #1c1c1f; }
 .tq-cmp__k { display: none; }   /* the row's name, a small heading over the value on phones only (wide screens have the table's names) */
 .tq-cmp__go { grid-column: 4; grid-row: 8; display: flex; align-items: center; gap: 16px; height: 58px; margin: 22px 40px 0 50px; padding: 0 20px 0 10px; box-sizing: border-box;
@@ -1294,7 +1306,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 .tq-cmp__go:focus-visible { outline: 2px solid #e7131b; outline-offset: 3px; }
 .tq-cmp__plus { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; background: linear-gradient(155deg, #f2333b 0%, #d8141e 50%, #b80c15 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
 .tq-cmp__plus svg { width: 15px; height: 15px; }
-.tq-cmp__go-l { flex: 1; min-width: 0; font: 600 clamp(16px, 1.35vw, 20px)/1 'Inter', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tq-cmp__go-l { flex: 1; min-width: 0; font: 600 clamp(16px, 1.35vw, 20px)/1 'TQ Exo', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tq-cmp__chev { flex: none; width: 9px; height: 16px; }
 [dir="rtl"] .tq-cmp__chev { transform: scaleX(-1); }
 [dir="rtl"] .tq-cmp__l, [dir="rtl"] .tq-cmp__o { padding-right: 0; padding-left: 20px; }
@@ -1311,7 +1323,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-cmp__t { gap: 14px; padding: 0 22px 0 26px; }
   .tq-cmp__t img { width: 38px; }
   .tq-cmp__t small { font-size: 14px; }
-  .tq-cmp__k { display: block; margin-bottom: 1px; font: 600 10px/1.3 'Inter', sans-serif; font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: #6c6d74; }   /* owner's wish: on its own the card did not say what each line is */
+  .tq-cmp__k { display: block; margin-bottom: 1px; font: 600 10px/1.3 'TQ Exo', sans-serif; font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: #6c6d74; }   /* owner's wish: on its own the card did not say what each line is */
   :lang(ar) .tq-cmp__k, :lang(th) .tq-cmp__k, :lang(ja) .tq-cmp__k, :lang(ko) .tq-cmp__k, :lang(zh) .tq-cmp__k { letter-spacing: .02em; font-size: 11px; }
   .tq-cmp__go { margin: 10px 22px 26px; height: 54px; }
   [dir="rtl"] .tq-cmp__t { padding: 0 26px 0 22px; }
@@ -1426,16 +1438,16 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 
 #signup [data-hero-stage] { width: 100% !important; transform: none !important; }
 .tq-hw__label { display: flex; align-items: center; gap: calc(var(--u) * 20); margin: 0 0 calc(var(--u) * 89); color: #0b0b0c;
-  font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--u) * 21); line-height: 1.2; letter-spacing: .24em; text-transform: uppercase; }
+  font-family: var(--h2f), var(--hfb), 'TQ Exo', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--u) * 21); line-height: 1.2; letter-spacing: .24em; text-transform: uppercase; }
 .tq-hw__label span { flex: none; width: calc(var(--u) * 61); height: max(2px, calc(var(--u) * 3)); background: #e7131b; }
 :lang(ar) .tq-hw__label, :lang(th) .tq-hw__label, :lang(ja) .tq-hw__label, :lang(ko) .tq-hw__label, :lang(zh) .tq-hw__label { letter-spacing: .08em; text-transform: none; }
 .tq-hw__h1 { font-size: calc(var(--u) * 24 * var(--h1hk, 1)); letter-spacing: .2em; }   /* the label, a size up: the page's H1 */
 .tq-hw__h1 span { align-self: center; }
-/* the three steps: Inter 800 capitals 48u (u = the design's px), their numbers in the heading face, red */
+/* the three steps: TQ Exo 800 capitals 48u (u = the design's px), their numbers in the heading face, red */
 .tq-hs__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 82); }
 .tq-hs__step { display: grid; grid-template-columns: calc(var(--u) * 68) minmax(0, 1fr); align-items: start; }
-.tq-hs__n { margin-top: calc(var(--u) * -8); color: #e7131b; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--u) * 23); line-height: 1; letter-spacing: .02em; }
-.tq-hs__t { margin: 0; color: #0b0b0c; font-family: 'TQ Inter 800', 'Inter', sans-serif; font-weight: 800; font-size: calc(var(--u) * 48); line-height: 1.2; letter-spacing: -.015em; text-transform: uppercase; }
+.tq-hs__n { margin-top: calc(var(--u) * -8); color: #e7131b; font-family: var(--h2f), var(--hfb), 'TQ Exo', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--u) * 23); line-height: 1; letter-spacing: .02em; }
+.tq-hs__t { margin: 0; color: #0b0b0c; font-family: 'TQ Exo 800', 'TQ Exo', sans-serif; font-weight: 800; font-size: calc(var(--u) * 48); line-height: 1.2; letter-spacing: -.015em; text-transform: uppercase; }
 :lang(ar) .tq-hs__t, :lang(th) .tq-hs__t, :lang(ja) .tq-hs__t, :lang(ko) .tq-hs__t, :lang(zh) .tq-hs__t { font-weight: 700; }
 .tq-hs__t--1 { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: calc(var(--u) * 22); row-gap: calc(var(--u) * 10); }
 .tq-hs__l { display: block; }
@@ -1443,7 +1455,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 .tq-hs__big { display: inline-block; margin: 0 .06em 0 .02em; font-size: 2.04em; line-height: .9; letter-spacing: -.02em; vertical-align: -.02em; }
 /* the three steps in the headings' face (owner, 19 Dec 2026; Exo 2 since 22 Dec), the lines broken as before:
    in the Latin languages, each language's own display face otherwise (site.css --h2f, its H2 file holds these words) */
-.tq-hs__t { font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; letter-spacing: 0; font-size: calc(var(--u) * 48 * var(--hsk, .74)); }
+.tq-hs__t { font-family: var(--h2f), var(--hfb), 'TQ Exo', sans-serif; font-weight: 700; font-synthesis: none; letter-spacing: 0; font-size: calc(var(--u) * 48 * var(--hsk, .74)); }
 .tq-hs__t .tq-hs__pill { font-size: calc(var(--u) * 40 * var(--hsk, .74)); }
 /* the size: English keeps its lines as before (INVITE CLIENTS + the pill / THEY ENGAGE WITH THE MARKETS / EARN UP TO 87%
    OF THE SPREAD. / GET PAID DAILY.), measured at 1440 px with ~2% to spare; longer languages a little smaller, so that
@@ -1486,7 +1498,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 /* at the card's foot (the card is the design's card's size): a short promise instead of the logo (owner, 19 Dec 2026),
    a clock with a red hand and the time in red */
 #signup .tq-gcard__note[data-glass] { display: flex; align-items: center; justify-content: center; gap: 8px; order: 4; margin: auto 0 0; padding-top: 10px;
-  color: #2a2a2e; font: 500 15px/1.35 'Inter', system-ui, sans-serif; letter-spacing: -.005em; text-align: center; text-wrap: balance; }
+  color: #2a2a2e; font: 500 15px/1.35 'TQ Exo', system-ui, sans-serif; letter-spacing: -.005em; text-align: center; text-wrap: balance; }
 #signup .tq-gcard__note svg { flex: 0 0 auto; color: #2a2a2e; }
 #signup .tq-gcard__note span > span { font-weight: 600; }
 #signup [data-ghl-box] iframe { mix-blend-mode: normal !important; border-radius: 0 !important; }   /* the form is see-through on the glass */
@@ -1504,11 +1516,11 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 #signup .tq-ghl-skel { z-index: 0; gap: 0; padding: 0; }
 #signup .tq-ghl-skel i, #signup .tq-ghl-skel b { animation: none; }
 #signup .tq-ghl-skel i { visibility: visible; width: auto; height: 20px; margin: 0 0 10px; border-radius: 0; background: none; color: #0b0b0c;
-  font: normal 700 16px/20px 'Inter', system-ui, sans-serif; letter-spacing: -.01em; }
+  font: normal 700 16px/20px 'TQ Exo', system-ui, sans-serif; letter-spacing: -.01em; }
 #signup .tq-ghl-skel i::before { content: attr(data-t); }
 #signup .tq-ghl-skel b { position: relative; height: 54px; margin-bottom: 22px; box-sizing: border-box; border: 1px solid #c3c3c6; border-bottom-color: #a6a6aa; border-radius: 12px;
   background: #f5f5f7 no-repeat 17px 50% / 20px 20px; box-shadow: inset 0 1px 0 #fff, inset 1px 0 0 rgba(255, 255, 255, .8), 0 1px 1px rgba(18, 22, 30, .06), 0 6px 12px -8px rgba(18, 22, 30, .22); }
-#signup .tq-ghl-skel b::after { content: attr(data-t); position: absolute; left: 49px; top: 50%; transform: translateY(-50%); color: #2a2b2f; font: 400 16.5px/1 'Inter', system-ui, sans-serif; white-space: nowrap; }
+#signup .tq-ghl-skel b::after { content: attr(data-t); position: absolute; left: 49px; top: 50%; transform: translateY(-50%); color: #2a2b2f; font: 400 16.5px/1 'TQ Exo', system-ui, sans-serif; white-space: nowrap; }
 #signup .tq-ghl-skel b[data-i="name"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5'/%3E%3C/svg%3E"); }
 #signup .tq-ghl-skel b[data-i="mail"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1d22' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2.5'/%3E%3Cpath d='m3.8 6.5 8.2 6.2 8.2-6.2'/%3E%3C/svg%3E"); }
 /* the phone row without a country: the form shows its country only once it knows the visitor's own (tools/ghl/tqp-ib.css) */
@@ -1516,7 +1528,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 #signup .tq-ghl-skel b[data-i="tel"]::before, #signup .tq-ghl-skel b[data-i="tel"]::after { content: none; }
 #signup .tq-ghl-skel u { display: flex; align-items: center; justify-content: center; gap: 16px; height: 65px; margin-top: 10px; border-radius: 0; box-shadow: none; text-decoration: none;
   background: none; border: 0 solid transparent; border-image: url(../ghl/apply-545.webp) 0 48 0 48 fill / 0 19.5px 0 19.5px / 9.75px 0 13.8px 0 stretch;
-  color: #fff; font: 700 17px/1 'TQ H2 Exo', 'Inter', sans-serif; letter-spacing: .07em; text-transform: uppercase; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); }
+  color: #fff; font: 700 17px/1 'TQ H2 Exo', 'TQ Exo', sans-serif; letter-spacing: .07em; text-transform: uppercase; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); }
 #signup .tq-ghl-skel u::before { content: attr(data-t); }
 #signup .tq-ghl-skel u::after { content: ''; flex: none; width: 20px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") center / contain no-repeat; }
 
@@ -1588,7 +1600,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
    steps; owner's phone design, 23 Dec 2026, tools/hero6m/design.webp). d = one of the design's px (874 across the block):
    set for phones and tablets below, for desktops in their block. Phones list the steps; desktops set them side by side. ---- */
   /* "/// CLIENT REFERRAL PROGRAM" */
-  .tq-hm__label { display: flex; align-items: center; gap: calc(var(--d) * 24); margin: auto 0 0; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none;
+  .tq-hm__label { display: flex; align-items: center; gap: calc(var(--d) * 24); margin: auto 0 0; font-family: var(--h2f), var(--hfb), 'TQ Exo', sans-serif; font-weight: 700; font-synthesis: none;
     font-size: calc(var(--d) * 34.3 * var(--lk, 1)); line-height: 1; letter-spacing: .03em; text-transform: uppercase; }
   .tq-hm__label span { flex: none; width: calc(var(--d) * 64); height: calc(var(--d) * 26); margin-inline-start: calc(var(--d) * 4); transform: skewX(-24deg);
     background: repeating-linear-gradient(90deg, #e7131b 0 calc(var(--d) * 14), transparent calc(var(--d) * 14) calc(var(--d) * 25)); }
@@ -1597,7 +1609,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
      "EARN UP TO", the red crystal 87% on its own line (cut from the design: tools/hero6m/cut87.py, its reflection under it),
      "OF THE SPREAD." with its stop red; the words as tall as the design's (cap .69 of Exo 2's size) */
   .tq-hm__h1 { position: relative; margin: calc(var(--d) * 62) 0 0; padding: calc(var(--d) * 3) 0 calc(var(--d) * 17.7); text-align: center;
-    font-family: var(--h1f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; line-height: 1; letter-spacing: .04em; text-transform: uppercase; color: #0b0b0c;
+    font-family: var(--h1f), var(--hfb), 'TQ Exo', sans-serif; font-weight: 700; font-synthesis: none; line-height: 1; letter-spacing: .04em; text-transform: uppercase; color: #0b0b0c;
     --fa: calc(var(--d) * 34); --ft: max(2px, calc(var(--d) * 4.8)); --fc: linear-gradient(#e7131b, #e7131b);
     background: var(--fc) left top / var(--fa) var(--ft), var(--fc) left top / var(--ft) var(--fa), var(--fc) right top / var(--fa) var(--ft), var(--fc) right top / var(--ft) var(--fa),
       var(--fc) left bottom / var(--fa) var(--ft), var(--fc) left bottom / var(--ft) var(--fa), var(--fc) right bottom / var(--fa) var(--ft), var(--fc) right bottom / var(--ft) var(--fa);
@@ -1614,8 +1626,8 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-hm__step { position: relative; display: grid; grid-template-columns: calc(var(--d) * 121) minmax(0, 1fr); align-items: start; padding: 0 0 calc(var(--d) * 37.2); }
   .tq-hm__step + .tq-hm__step { padding-top: calc(var(--d) * 27.3); }
   .tq-hm__step:last-child { padding-top: calc(var(--d) * 32.6); padding-bottom: calc(var(--d) * 46.8); }
-  .tq-hm__n { margin-top: calc(var(--d) * 10.3); color: #e7131b; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--d) * 38); line-height: 1; }
-  .tq-hm__t { margin: 0; font-family: var(--h2f), var(--hfb), 'Inter', sans-serif; font-weight: 700; font-synthesis: none; font-size: 0; text-transform: uppercase; }   /* size 0: its own line (a fixed 16 px in the script's face) never makes a step taller than its words */
+  .tq-hm__n { margin-top: calc(var(--d) * 10.3); color: #e7131b; font-family: var(--h2f), var(--hfb), 'TQ Exo', sans-serif; font-weight: 700; font-synthesis: none; font-size: calc(var(--d) * 38); line-height: 1; }
+  .tq-hm__t { margin: 0; font-family: var(--h2f), var(--hfb), 'TQ Exo', sans-serif; font-weight: 700; font-synthesis: none; font-size: 0; text-transform: uppercase; }   /* size 0: its own line (a fixed 16 px in the script's face) never makes a step taller than its words */
   .tq-hm__tt { display: inline-block; vertical-align: top; font-size: calc(var(--d) * 50 * var(--tk, 1)); line-height: 1.12; color: #0b0b0c; }   /* as wide as its words: the light runs through them, not through empty room */
   .tq-hm__ts { display: block; margin-top: calc(var(--d) * -1.3); font-size: calc(var(--d) * 41 * var(--tk, 1)); line-height: 1.15; color: #2d2e31; }
   /* step 01's "via your link": the red link icon and the words (owner's design, 23 Dec 2026), the icon glowing with the step */
@@ -1661,7 +1673,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   /* the button: the form's red glass (apply-545.webp), Exo 2, the arrow; the design's size (152 x 874 of its px) */
   #signup .tq-hs__cta { display: flex; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; width: 100%; max-width: 560px; height: calc(var(--d) * 152); margin: auto auto 0; padding: 0 22px;
     border: 0 solid transparent; border-image: url(../ghl/apply-545.webp) 0 48 0 48 fill / 0 19px 0 19px / 9.5px 0 13.4px 0 stretch;
-    color: #fff; font: 700 calc(var(--d) * 38)/1.15 var(--h2f), var(--hfb), 'Inter', sans-serif; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; text-align: center; text-decoration: none; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); -webkit-tap-highlight-color: transparent; }
+    color: #fff; font: 700 calc(var(--d) * 38)/1.15 var(--h2f), var(--hfb), 'TQ Exo', sans-serif; letter-spacing: .07em; white-space: nowrap; text-transform: uppercase; text-align: center; text-decoration: none; text-shadow: 0 1px 2px rgba(80, 0, 0, .35); -webkit-tap-highlight-color: transparent; }
   #signup .tq-hs__cta::after { content: ''; flex: none; width: 18px; height: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 7h17M12.5 1.5 18 7l-5.5 5.5'/%3E%3C/svg%3E") no-repeat center / contain; }
   [dir="rtl"] #signup .tq-hs__cta::after { transform: scaleX(-1); }
   #signup .tq-hs__cta:active { transform: translateY(1px); }
@@ -1672,13 +1684,13 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
     padding-inline: calc(var(--d) * 60) calc(var(--d) * 140); gap: 0; border: 0; border-image: none !important; border-radius: 999px;
     background: radial-gradient(120% 150% at 45% 0%, #29292b 0%, #131314 42%, #050506 100%);
     box-shadow: 0 0 0 1.5px #d9472f, 0 0 12px 1px rgba(217, 71, 47, .36), 0 14px 24px -12px rgba(20, 20, 24, .55), inset 0 1px 0 rgba(255, 255, 255, .08);
-    color: #f7f7f7; font: 800 calc(var(--d) * 33)/1 'Inter', system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; text-shadow: none; }
+    color: #f7f7f7; font: 800 calc(var(--d) * 33)/1 'TQ Exo', system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; text-shadow: none; }
   #signup .tq-hm__cta::after { position: absolute; top: 50%; right: calc(var(--d) * 18); width: calc(var(--d) * 106); height: calc(var(--d) * 106); transform: translateY(-50%); border-radius: 50%;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 7h15M11.5 1.8 17 7l-5.5 5.2'/%3E%3C/svg%3E") no-repeat center / 36% auto,
       radial-gradient(circle at 36% 28%, #e35b44 0%, #d0402c 46%, #a8291b 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 2px 6px rgba(110, 20, 10, .35); }
   [dir="rtl"] #signup .tq-hm__cta::after { right: auto; left: calc(var(--d) * 18); transform: translateY(-50%) scaleX(-1); }
-  :lang(ar) #signup .tq-hm__cta, :lang(th) #signup .tq-hm__cta, :lang(ja) #signup .tq-hm__cta, :lang(ko) #signup .tq-hm__cta, :lang(zh) #signup .tq-hm__cta { font-family: var(--h2f), 'Inter', sans-serif; font-weight: 700; font-size: calc(var(--d) * 38); letter-spacing: .03em; text-transform: none; }
+  :lang(ar) #signup .tq-hm__cta, :lang(th) #signup .tq-hm__cta, :lang(ja) #signup .tq-hm__cta, :lang(ko) #signup .tq-hm__cta, :lang(zh) #signup .tq-hm__cta { font-family: var(--h2f), 'TQ Exo', sans-serif; font-weight: 700; font-size: calc(var(--d) * 38); letter-spacing: .03em; text-transform: none; }
   #signup .tq-hm__cta:active { transform: translateY(1px); }
   #signup .tq-hm__cta::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
     background: linear-gradient(105deg, rgba(231, 19, 27, 0) 36%, rgba(231, 19, 27, .32) 50%, rgba(231, 19, 27, 0) 64%) 100% 0 / 300% 100% no-repeat; animation: tqHmShine 9s ease-in-out infinite; }   /* a dim red light, about 2 s across (owner, 22 Dec 2026) */
@@ -1719,14 +1731,14 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 /* home, under the reviews: three red stars, the words underlined, the line running on up into an arrow */
 .tq-stars-cta { display: inline-flex; align-items: flex-end; gap: 18px; color: #0b0b0c; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .tq-stars-cta img { width: 120px; height: auto; margin-bottom: 6px; transition: transform .3s ease; }
-.tq-stars-cta__t { padding: 0 8px 5px 0; border-bottom: 2.4px solid currentColor; font: 800 38px/1 'Inter', sans-serif; letter-spacing: -.025em; white-space: nowrap; }
+.tq-stars-cta__t { padding: 0 8px 5px 0; border-bottom: 2.4px solid currentColor; font: 800 38px/1 'TQ Exo', sans-serif; letter-spacing: -.025em; white-space: nowrap; }
 .tq-stars-cta__ar { width: 36px; height: 36px; margin: 0 0 -1.2px -19px; flex: none; transition: transform .25s ease; }   /* -gap: the underline runs straight on into it */
 .tq-stars-cta:hover img { transform: translateY(-3px) rotate(-3deg); }
 .tq-stars-cta:hover .tq-stars-cta__ar, .tq-stars-cta:focus-visible .tq-stars-cta__ar { transform: translate(3px, -3px); }
 /* Partner Network, under the radar: the dark glass pill (its dial drawn here: rings, two blips, a red sweep turning) */
 .tq-radar-cta { position: relative; display: block; width: min(100%, 360px); container-type: inline-size; line-height: 0; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .25s ease, filter .25s ease; }
 .tq-radar-cta img { display: block; width: 100%; height: auto; }
-.tq-radar-cta__t { position: absolute; left: 29.6%; top: calc(43% - .5em); font: 700 7.1cqw/1 'Inter', sans-serif; letter-spacing: -.015em; color: #fff; white-space: nowrap; pointer-events: none; }
+.tq-radar-cta__t { position: absolute; left: 29.6%; top: calc(43% - .5em); font: 700 7.1cqw/1 'TQ Exo', sans-serif; letter-spacing: -.015em; color: #fff; white-space: nowrap; pointer-events: none; }
 .tq-radar-cta__dial { position: absolute; left: 2.4%; top: 6.6%; width: 20.4%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; pointer-events: none;
   background: radial-gradient(circle at 50% 50%, #ff5a46 0 3.2%, #7a0d0a 4.2%, transparent 5%),
     radial-gradient(circle at 29% 30%, #fff 0 2.4%, transparent 3.4%), radial-gradient(circle at 69% 69%, #fff 0 2.4%, transparent 3.4%),
@@ -1740,7 +1752,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 /* Partner Terms, under the daily payouts: the words, and a line of four glass beads under them; a red spark runs from the
    first to the last, each bead turns red as it is reached and stays red, then all go back and it runs again */
 .tq-dots-cta { display: inline-grid; justify-items: stretch; gap: 14px; color: #0b0b0c; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-.tq-dots-cta__t { display: inline-flex; align-items: center; gap: 12px; font: 800 38px/1 'Inter', sans-serif; letter-spacing: -.025em; white-space: nowrap; }
+.tq-dots-cta__t { display: inline-flex; align-items: center; gap: 12px; font: 800 38px/1 'TQ Exo', sans-serif; letter-spacing: -.025em; white-space: nowrap; }
 .tq-dots-cta__t svg { width: 32px; height: 32px; flex: none; transition: transform .25s ease; }
 .tq-dots-cta:hover .tq-dots-cta__t svg, .tq-dots-cta:focus-visible .tq-dots-cta__t svg { transform: translate(3px, -3px); }
 .tq-dots-cta__line { position: relative; display: flex; justify-content: space-between; align-items: center; height: 24px; }
@@ -1792,3 +1804,16 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 /* words for screen readers and search engines only */
 .tq-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tq-rv-row:focus-visible { outline: 2px solid #e7131b; outline-offset: 4px; border-radius: 12px; }
+
+/* ---- phones: the tall blocks compact, one block on one screen (owner, 25 Dec 2026; the rest of the fitting: startPhoneFit
+   in landing.js). The questions as on White Label: no pill, no line under the heading, no logo picture on the home page */
+@media (max-width: 640px) {
+  .tp-faq, #faq [data-faq-grid] { gap: 14px !important; }
+  .tp-faq .tp-pill, .tp-faq .tp-sub, #faq [data-faq-side] > div, #faq [data-sub2] { display: none !important; }
+  .tp-faq .tp-h2, #faq [data-faq-side] h2 { --h2s: clamp(19px, 5.6vw, 24px); }
+  .tp-faq__list, #faq [data-faq-side] + div { gap: 8px !important; }
+  main:not(.wl) [data-faq-toggle] { grid-template-columns: 28px minmax(0, 1fr) 18px !important; gap: 12px !important; min-height: 52px; padding: 7px 14px !important; }
+  main:not(.wl) [data-faq-toggle] > span:first-child { width: 28px !important; height: 28px !important; font-size: 11px !important; }
+  main:not(.wl) [data-faq-toggle] > span:nth-child(2) { font-size: 15px !important; letter-spacing: -.01em !important; }
+  main:not(.wl) [data-faq-panel] p, #faq [data-faq-panel] p[style] { padding: 0 14px 12px !important; padding-inline-start: 54px !important; font-size: 13.5px !important; line-height: 1.42 !important; }
+}

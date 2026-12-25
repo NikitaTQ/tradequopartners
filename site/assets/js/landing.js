@@ -1456,6 +1456,35 @@
     addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fix, 150); });
   }
 
+  /* ---- phones: one block, one screen (owner, 25 Dec 2026) --------------------------------------------------------------
+   * The trust panel, the calculators, How a network pays and the questions stood taller than a phone's screen. site.css
+   * makes them compact there; what is still taller is zoomed to 86% of the room under the header (its button stands above
+   * the language button; the questions 88%, for a longer answer), never under .76. Measured by the section, which is not zoomed (older Safari gives a zoomed element's
+   * own size unzoomed). White Label has its own, stricter one (whitelabel.html). */
+  function startPhoneFit() {
+    const els = $$('.tp-dome-panel, #calculator > :first-child, .net-pay__in, .tp-faq, #faq [data-faq-grid]').filter((e) => !e.closest('.wl'));
+    if (!els.length) return;
+    const ph = matchMedia('(max-width: 640px)'), probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;top:0;width:0;height:100svh;visibility:hidden';
+    document.body.appendChild(probe);
+    const fit = () => els.forEach((el) => {
+      const was = el.hasAttribute('data-phz');
+      el.toggleAttribute('data-phz', ph.matches);
+      if (!ph.matches) { if (was) el.style.zoom = ''; return; }
+      const sec = el.closest('section'), h = () => sec.getBoundingClientRect().height;
+      const want = (probe.offsetHeight - 48) * (el.matches('.tp-faq, [data-faq-grid]') ? 0.88 : 0.86);
+      el.style.zoom = '';
+      const rest = h() - el.offsetHeight, tall = (z) => { el.style.zoom = z; return h() - rest > want; };
+      if (!tall(1)) { el.style.zoom = ''; return; }
+      let lo = 0.76, hi = 1;
+      for (let k = 0; k < 6; k++) { const m = (lo + hi) / 2; if (tall(m)) hi = m; else lo = m; }
+      el.style.zoom = lo.toFixed(3);
+    });
+    fit(); afterFonts(fit); addEventListener('load', fit);
+    let w = innerWidth;   /* the address bar coming and going is no reason to measure again */
+    addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; fit(); } });
+  }
+
   /* ---- the block standard for a heading + picture block (owner's wish, November 2026) --------------------------------
    * From 901px (two-column layouts; tablets and phones keep theirs) such a block is about as tall as the black hole of /ib-tools/ (site.css --cb-h, half the site's gap above
    * and under it included): its picture ([data-cb], the part that scales; the value is how small it may get, so the type
@@ -1476,6 +1505,7 @@
     };
     const fit = () => els.forEach((el) => {
       const sec = el.closest('section');
+      if (el.hasAttribute('data-phz')) return;   /* a phone: startPhoneFit has it */
       set(el, 1); el.style.width = '';
       if (!mq.matches || !sec || !el.offsetParent || !probe.offsetHeight) return;
       /* measured without the one-block-one-screen minimum (data-rhythm), so the content keeps the standard's size */
@@ -1547,6 +1577,7 @@
   startFitWide();
   startNumbersCta();
   startTextFloor();   /* before the block standard: the words first, then the pictures fitted round them */
+  startPhoneFit();
   startBlockStd();
   /* SVG pulses (<animate>, the IB Tools button's chart) only while on screen: off it they still restyled the page every
      frame (24.12.2026, the Partner Network chain block's smoothness on phones) */
