@@ -1,7 +1,8 @@
 """Run: python3 tools/ghl/wl.py  -> tools/ghl/wl-form.css
 The look of the GoHighLevel form "TQ Partners" (White Label's demo request): the mini form's (mini-form.css, made by mini.py)
 and what that form does not have: a dropdown, a template's picture over the fields and a coloured background
-(both taken off). Paste all of it into GHL: the form -> Advanced -> Custom CSS -> Save. Only the look; under GHL's limit."""
+(both taken off). Paste all of it into GHL: the form -> Advanced -> Custom CSS -> Save. The list opens down over the button, never up,
+and is as high as the room the form's frame has there (three options; more of them scroll). Only the look; under GHL's limit."""
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 s = open(os.path.join(HERE, 'mini-form.css'), encoding='utf-8').read().strip()
@@ -40,8 +41,8 @@ body,body div:not(.iti__flag){{background-image:none!important}}
 {F}#_builder-form .multiselect__input:focus{{box-shadow:none!important}}
 {F} .multiselect__select{{right:4px!important;height:47px!important;background:none!important}}
 {F} .multiselect__select::before{{border-color:#0b0b0c transparent transparent!important}}
-{F} .multiselect__content-wrapper{{z-index:9!important;max-height:190px!important;background:#fff!important;border:1px solid #d3d6dc!important;border-radius:10.5px!important;box-shadow:0 16px 32px -12px rgba(18,22,30,.25)!important}}
-{F} .multiselect__option{{min-height:0!important;padding:12px 14px!important;color:#0b0b0c!important;font-size:15px!important;white-space:normal!important}}
+{F} .multiselect__content-wrapper{{z-index:9!important;top:100%!important;bottom:auto!important;margin-top:1px!important;max-height:101px!important;background:rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border:1px solid #d3d6dc!important;border-radius:10.5px!important;box-shadow:0 16px 32px -12px rgba(18,22,30,.25)!important}}
+{F} .multiselect__option{{min-height:0!important;padding:0 14px!important;color:#0b0b0c!important;font-size:15px!important;line-height:33px!important;white-space:normal!important}}
 {F} .multiselect__option--highlight,{F} .multiselect__option:hover{{background:#e7131b!important;color:#fff!important}}
 {F} .multiselect__option::after{{display:none!important}}
 ''')
