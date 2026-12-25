@@ -526,7 +526,14 @@
 /* the same glass tag beside the demo form (owner, 21 Dec 2026), swaying about its loop like the one in the first screen */
 .wl-demo__tag { position: absolute; z-index: 2; top: -64px; right: -34px; width: clamp(120px, 13vw, 170px); height: auto; pointer-events: none; user-select: none;
   rotate: 14deg; transform-origin: 84% 26%; animation: wlSway 3.8s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .wl-demo__tag { animation: none; } }
+/* desktop (owner, 25 Dec 2026): the tag larger, over the heading on the left; its picture's clear margins are taken back */
+.wl-demo__sign { display: none; }
+@media (min-width: 900px) {
+  .wl-demo__tag { display: none; }
+  .wl-demo__sign { --w: clamp(220px, 21vw, 300px); display: block; width: var(--w); height: var(--w); margin: calc(var(--w) * -.25) 0 calc(var(--w) * -.33) calc(var(--w) * -.02); pointer-events: none; user-select: none;
+    rotate: 14deg; transform-origin: 84% 26%; animation: wlSway 3.8s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) { .wl-demo__tag, .wl-demo__sign { animation: none; } }
 /* one column: smaller, at the right under the demo button, so the form does not move far down */
 @media (max-width: 899.98px) { .wl-demo__tag { top: -54px; right: -8px; width: 112px; } .wl-demo__in { gap: 56px; } }   /* phones: the tag over the form's corner */
 
