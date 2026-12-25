@@ -24,7 +24,7 @@
 <!-- the site's name and logo for search results (Google shows the site name above the title; audit, 24.12.2026) -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tradequopartners.com/#org","name":"TradeQuo Partners","url":"https://tradequopartners.com/","logo":"https://tradequopartners.com/assets/logo-partners-dark.png"},{"@type":"WebSite","@id":"https://tradequopartners.com/#site","name":"TradeQuo Partners","url":"https://tradequopartners.com/","publisher":{"@id":"https://tradequopartners.com/#org"},"inLanguage":"{{lang}}"}]}</script>
 {{> head}}
-<link rel="preload" as="image" href="{{root}}assets/influencers/hero-1331.webp" imagesrcset="{{root}}assets/influencers/hero-666.webp 666w, {{root}}assets/influencers/hero-998.webp 998w, {{root}}assets/influencers/hero-1331.webp 1331w" imagesizes="(max-width: 900px) min(100vw - 32px, 540px), min(46vw, 560px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="{{root}}assets/influencers/hero-1331.avif" imagesrcset="{{root}}assets/influencers/hero-666.avif 666w, {{root}}assets/influencers/hero-998.avif 998w, {{root}}assets/influencers/hero-1331.avif 1331w" imagesizes="(max-width: 900px) min(100vw - 32px, 540px), min(46vw, 560px)" fetchpriority="high">
 </head>
 <body>
 <div class="tp">
@@ -86,6 +86,7 @@
                YouTube posts in bright glass wired to the commissions; tools/influencers/hero_v2.py, its wall made the
                hero's background), on every screen; 1331px = the design's own pixels -->
           <picture>
+            <source type="image/avif" srcset="{{root}}assets/influencers/hero-666.avif 666w, {{root}}assets/influencers/hero-998.avif 998w, {{root}}assets/influencers/hero-1331.avif 1331w" sizes="(max-width: 900px) min(100vw - 32px, 540px), min(46vw, 560px)">
             <img class="inf-hero__img" src="{{root}}assets/influencers/hero-1331.webp"
                  srcset="{{root}}assets/influencers/hero-666.webp 666w, {{root}}assets/influencers/hero-998.webp 998w, {{root}}assets/influencers/hero-1331.webp 1331w"
                  sizes="(max-width: 900px) min(100vw - 32px, 540px), min(46vw, 560px)" width="1331" height="1052" alt="{{@inf.hero.alt}}" fetchpriority="high">

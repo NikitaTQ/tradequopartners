@@ -58,7 +58,7 @@ def stamp(page):
         for c in m.group(2).split(','):
             c = c.strip()
             url, _, desc = c.partition(' ')
-            if re.search(r'\.(?:png|webp|svg|jpg)(?:\?|$)', url):
+            if re.search(r'\.(?:png|webp|avif|svg|jpg)(?:\?|$)', url):
                 url = repl(re.match(r'()(.*)()$', url))
             cands.append((url + ' ' + desc).strip())
         return m.group(1) + ', '.join(cands) + m.group(3)

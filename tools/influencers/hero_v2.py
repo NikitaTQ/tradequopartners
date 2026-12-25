@@ -49,4 +49,5 @@ for w in (666, 998, full.width):
     p = full if w == full.width else full.resize((w, round(full.height * w / full.width)), Image.LANCZOS)
     fn = os.path.join(OUT, 'hero-%d.webp' % w)
     p.save(fn, quality=93, method=6)
+    p.save(fn[:-4] + 'avif', quality=66, speed=3, subsampling='4:4:4')   # half the weight, what the page asks for first
     print(os.path.basename(fn), p.size, os.path.getsize(fn) // 1024, 'KB')
