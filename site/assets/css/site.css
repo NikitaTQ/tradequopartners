@@ -990,8 +990,8 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 
 /* ---- phones: the header's ☰, the menu, the language button and the language sheet (partials/mnav.html, landing.js
    startPhoneNav) ------------------------------------------------------------------------------------------------------
-   The bar: the ☰ at the start (the round dark glass pill, as the menu button was), the logo in the very middle, the
-   language (globe and code) at the end; no "Become a partner" there (owner, 25 Dec 2026). The ☰ opens the menu over the
+   The bar: the language (globe and code) at the start, the logo in the very middle, the ☰ at the end (a round dark
+   glass pill); no "Become a partner" there (owner, 25 Dec 2026). The ☰ opens the menu over the
    page under the bar (the bar stays, its ☰ a ×): "Menu", the pages numbered (the one you are on white, its number red, a
    red dot at the end), at the foot the button. The language button opens the language sheet from the bottom: the title, ×, a search, every language as a
    glass pill with its round flag (assets/lang/flags.webp, flag-icons, MIT), the one you read red; auto-translate at the
@@ -1018,11 +1018,12 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-head.is-stuck .tq-head__burger { width: 34px; height: 34px; border-image-width: 0 17px; }
   .tq-head .tq-head__home { flex: 1 1 0; min-width: 0; justify-content: center; }
   .tq-head .tq-lang, .tq-head .tq-head__cta, [data-fab] { display: none !important; }
-  /* the bar in three: the ☰, the logo larger in the very middle, the language at the end (owner, 25 Dec 2026: the button
+  /* the bar in three: the language, the logo larger in the very middle, the ☰ at the end, under the thumb (owner, 25 Dec 2026: the button
      "Become a partner" is in every block and in the menu, the bar goes without it; before, the language floated bottom right) */
   .tq-head { display: grid; grid-template-columns: 1fr auto 1fr; }
-  .tq-head__home { justify-self: center; }
-  .tq-head .tq-head__nav { justify-self: end; }
+  .tq-head .tq-head__nav { order: 1; justify-self: start; }
+  .tq-head__home { order: 2; justify-self: center; }
+  .tq-head .tq-head__burger { order: 3; justify-self: end; }
   .tq-head .tq-head__logo { height: clamp(25px, 9.4vw, 40px) !important; transition: height .3s ease; }
   .tq-head.is-stuck .tq-head__logo { height: clamp(24px, 8.4vw, 36px) !important; }
   .tq-head__lang { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; height: 38px; padding: 0 11px;
