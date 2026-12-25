@@ -457,19 +457,20 @@
     const ease = (t) => { const s = t * t * (3 - 2 * t); return 1 - Math.pow(1 - s, 1.9); };
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      const a = e.target.closest && e.target.closest('a[href="#join"], a[href="#demo"], a[href="#signup"]');
+      const a = e.target.closest && e.target.closest('a[href="#join"], a[href="#demo"], a[href="#signup"], a[href="#calculator"]');
       const sec = a && document.getElementById(a.getAttribute('href').slice(1));
       if (!sec) return;
       e.preventDefault();
       const home = sec.id === 'signup', head = $('header.tq-head');
-      const card = $('.tq-mini', sec) || $('form[data-agreement]', sec), h2 = home ? null : $('h2', sec), sub = h2 && h2.nextElementSibling;
+      const card = $('.tq-mini', sec) || $('form[data-agreement]', sec) || (sec.id === 'calculator' && sec.firstElementChild);
+      const h2 = home || sec.id === 'calculator' ? null : $('h2', sec), sub = h2 && h2.nextElementSibling;
       /* where the heading starts in the section and how tall it is with the card: measured before they start to move */
       const r = card && card.getBoundingClientRect(), st = sec.getBoundingClientRect().top;
       const t0y = r ? Math.min(r.top, h2 ? h2.getBoundingClientRect().top : r.top) : st, from = t0y - st, tall = r ? r.bottom - t0y : 0;
       const end = () => {
         if (home) return 0;
         const bar = head ? head.offsetHeight : 0;
-        const y = sec.getBoundingClientRect().top + from + scrollY - bar - Math.max(24, (innerHeight - bar - tall) / 2);   /* heading and card in the middle of the window; too tall: the heading under the header */
+        const y = sec.getBoundingClientRect().top + from + scrollY - bar - Math.max(sec.id === 'calculator' ? 8 : 24, (innerHeight - bar - tall) / 2);   /* heading and card in the middle of the window; too tall: the heading under the header */
         return Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
       };
       const done = () => {
@@ -1153,6 +1154,9 @@
       els.forEach((el) => fitOne(el, rem));
     };
     fit();
+    /* again as the text's own face arrives, before it is painted: waiting for every face, the caption stood on three lines
+       for a moment and moved the page (Programs, a shift of 0.069; audit, 25 Dec 2026) */
+    if (document.fonts && document.fonts.load) document.fonts.load("16px 'TQ Exo'", els.map((e) => e.textContent).join('')).then(fit, () => {});
     afterFonts(fit);
     let t = 0;
     addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
