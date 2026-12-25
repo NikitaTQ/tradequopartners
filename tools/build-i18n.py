@@ -425,9 +425,9 @@ for page in PAGES:
         out = re.sub(r'<title>(.*?)</title>', lambda m: '<title>' + m.group(1).replace('\u2060', '') + '</title>', out, count=1, flags=re.S)
         assert '{{' not in out, out[out.index('{{'):][:80]
         # every button inside a page's blocks leads to that page's own form (owner, 25 Dec 2026); the home's "Estimate your
-        # earnings" leads to its calculator, as it says (owner, the same day)
+        # earnings" leads to its calculator, as it says, and the one on Programs to the home's too (owner, the same day)
         body = out[out.index('<main'):out.index('</main>')] if '<main' in out else ''
-        stray = [h for h in re.findall(r'<a\b[^>]*?\shref="([^"]*)"', body) if h not in (own_form, '#apply') and not (slug == '' and h == '#calculator')]
+        stray = [h for h in re.findall(r'<a\b[^>]*?\shref="([^"]*)"', body) if h not in (own_form, '#apply') and not (slug in ('', 'programs') and h == (home if slug else '') + '#calculator')]
         assert not stray, (page['id'], code, stray)
         out_dir = os.path.join(SITE, lang['path'], slug)
         os.makedirs(out_dir, exist_ok=True)

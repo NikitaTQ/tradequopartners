@@ -1814,3 +1814,6 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   main:not(.wl) [data-faq-toggle] > span:nth-child(2) { font-size: 15px !important; letter-spacing: -.01em !important; }
   main:not(.wl) [data-faq-panel] p, #faq [data-faq-panel] p[style] { padding: 0 14px 12px !important; padding-inline-start: 54px !important; font-size: 13.5px !important; line-height: 1.42 !important; }
 }
+
+/* phones: a link from another page (Programs) puts the calculator on the screen whole, not cut at the foot */
+@media (max-width: 640px) { #calculator { scroll-margin-top: -20px; } }
