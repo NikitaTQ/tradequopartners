@@ -37,6 +37,8 @@ for name, (y0, y1) in words.items():
     print(name, 'brand from %.2f%%, baseline %.2f%%, plate ends %.2f%% (x %d)' % (288 / W * 100, y1 / H * 100, x / W * 100, x))
 Image.fromarray(np.clip(im, 0, 255).astype(np.uint8)).save(os.path.join(OUT, 'shelf.webp'), quality=88, method=6)
 Image.fromarray(np.clip(im, 0, 255).astype(np.uint8)).save(os.path.join(HERE, 'shelf-check.png'))
+half = Image.fromarray(np.clip(im, 0, 255).astype(np.uint8))   # phones: 700 px wide
+half.resize((700, round(half.height * 700 / half.width)), Image.LANCZOS).save(os.path.join(OUT, 'shelf-700.webp'), quality=86, method=6)
 print('sign: letters were x 300..735, cap top y 100, base y 188 -> centre %.2f%%, base %.2f%%, cap %.2f%% of width'
       % (517.5 / W * 100, 188 / H * 100, 88 / W * 100))
 print('saved', os.path.getsize(os.path.join(OUT, 'shelf.webp')))
