@@ -74,7 +74,7 @@
     }
   };
 
-  if (!('IntersectionObserver' in window)) { boxes.forEach((b) => { put(b); b.classList.add('is-seen'); }); return; }
+  if (!('IntersectionObserver' in window)) { boxes.forEach(put); return; }
   /* early, so the CRM's form is drawn before it is reached: once the page has loaded and is idle (3 s at the latest),
      or as soon as the block is 2500px away */
   const early = () => boxes.forEach(put);
@@ -83,7 +83,5 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { io.unobserve(e.target); put(e.target); }
   }), { rootMargin: '2500px 0px' });
-  /* the card's light band sweeps only while the card is on screen */
-  const seen = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-seen', e.isIntersecting)));
-  boxes.forEach((b) => { io.observe(b); seen.observe(b); });
+  boxes.forEach((b) => io.observe(b));
 })();
