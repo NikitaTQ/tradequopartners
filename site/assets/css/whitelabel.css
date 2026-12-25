@@ -387,6 +387,50 @@
 [dir="rtl"] .wl-add__go svg { transform: scaleX(-1); }
 .wl-add__go:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; border-radius: 14px; }
 @media (hover: hover) { .wl-add__go:hover { transform: translateY(-2px); filter: brightness(1.12); } }
+
+/* ---- 5. the launch: the owner's design (21 Dec 2026). The heading on one line; five glass badges on a hairline (the
+   last one red glass), each step's title and line centred under it; who does what on one glass panel. ---- */
+.wl-steps { padding: clamp(56px, 6vw, 88px) 16px clamp(64px, 6vw, 96px); background: radial-gradient(80% 70% at 50% 40%, #fdfbfb 0%, #f7f3f3 100%); }
+.wl-steps__in { max-width: 1400px; margin: 0 auto; }
+.wl-steps__h { margin: 0; padding: 0; text-align: center; font-size: clamp(24px, 3vw, 44px); line-height: 1.1; letter-spacing: .03em; color: #0b0b0c; }
+.wl-line { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(36px, 4.4vw, 64px) 0 0; padding: 0; list-style: none; counter-reset: none; }
+/* the hairline through the badges' middles, from the first to the last */
+.wl-line::before { content: ''; position: absolute; inset-inline: 10%; top: calc(var(--bd) / 2); height: 2px; margin-top: -1px; background: linear-gradient(180deg, #d4d4d7, #ececee); }
+.wl-line { --bd: clamp(64px, 5.6vw, 82px); }
+.wl-line li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0 clamp(6px, 1vw, 16px); text-align: center; }
+.wl-line b { display: flex; align-items: center; justify-content: center; width: var(--bd); height: var(--bd); border-radius: 50%;
+  font-family: var(--h2f), var(--hfb), 'TQ Exo', sans-serif; font-size: calc(var(--bd) * .34); font-weight: 700; color: #1a1a1c;
+  background: radial-gradient(circle at 50% 30%, #ffffff 0%, #f6f6f8 45%, #dedee2 88%, #cfcfd4 100%);
+  box-shadow: inset 0 calc(var(--bd) * .06) calc(var(--bd) * .08) rgba(255, 255, 255, .95), inset 0 calc(var(--bd) * -.07) calc(var(--bd) * .12) rgba(0, 0, 0, .1),
+    0 0 0 calc(var(--bd) * .045) rgba(255, 255, 255, .85), 0 0 0 calc(var(--bd) * .055) rgba(0, 0, 0, .08), 0 calc(var(--bd) * .16) calc(var(--bd) * .2) calc(var(--bd) * -.1) rgba(0, 0, 0, .28); }
+.wl-line li:last-child b { color: #fff; text-shadow: 0 1px 2px rgba(90, 0, 4, .45);
+  background: radial-gradient(circle at 45% 28%, #ff7a7f 0%, #f0262e 32%, #d10f17 62%, #8f070c 100%);
+  box-shadow: inset 0 calc(var(--bd) * .06) calc(var(--bd) * .08) rgba(255, 200, 200, .55), inset 0 calc(var(--bd) * -.08) calc(var(--bd) * .12) rgba(70, 0, 3, .4),
+    0 0 0 calc(var(--bd) * .045) rgba(255, 255, 255, .7), 0 0 0 calc(var(--bd) * .055) rgba(160, 10, 15, .25), 0 calc(var(--bd) * .16) calc(var(--bd) * .26) calc(var(--bd) * -.08) rgba(200, 10, 18, .5); }
+.wl-line h3 { margin: clamp(18px, 2vw, 28px) 0 0; font-size: clamp(18px, 1.8vw, 26px); font-weight: 800; line-height: 1.15; color: #0b0b0c; }
+.wl-line p { margin: 10px 0 0; font-size: clamp(14px, 1.3vw, 19px); line-height: 1.38; color: #2a2a2c; text-wrap: balance; }
+.wl-who2 { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(36px, 4.4vw, 64px); padding: clamp(18px, 2vw, 28px) 0; border-radius: clamp(20px, 2.2vw, 32px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(244, 244, 246, .7)); border: 1px solid rgba(0, 0, 0, .07);
+  box-shadow: inset 0 1px 0 #fff, 0 18px 40px -30px rgba(20, 20, 24, .35); }
+.wl-who2__i { display: flex; align-items: flex-start; gap: clamp(16px, 2.4vw, 36px); padding: 0 clamp(20px, 3.4vw, 52px); }
+.wl-who2__i + .wl-who2__i { border-inline-start: 1px solid rgba(0, 0, 0, .1); }
+.wl-who2 svg { flex: none; width: clamp(36px, 3.4vw, 50px); height: auto; margin-top: 6px; color: #1a1a1c; }
+.wl-who2 p { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: clamp(15px, 1.35vw, 19px); line-height: 1.4; color: #2a2a2c; }
+.wl-who2 b { font-size: clamp(19px, 1.85vw, 26px); font-weight: 800; color: #0b0b0c; }
+
+/* ---- 7. the demo request ---- */
+/* one light panel: the words left, the form right, a faint red glow behind the form */
+.wl-demo__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center;
+  padding: clamp(24px, 4vw, 56px); border-radius: 32px; border: 1px solid #e9e9ec;
+  background: radial-gradient(45% 70% at 78% 60%, rgba(231, 19, 27, .07), rgba(231, 19, 27, 0) 70%), linear-gradient(150deg, #ffffff 0%, #f3f3f5 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 46px 80px -56px rgba(20, 20, 24, .45); }
+.wl-demo__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.wl-demo__copy .tp-h2 { text-wrap: balance; }
+.wl-demo__side { position: relative; }
+.wl-demo__copy .tp-h2 { padding-inline-start: 0; }
+.wl-demo__form.tq-mini { width: 100%; margin: 0; }
+.wl-demo__form .tq-mini__in { height: 464px; }   /* the room held while the form loads: its own form has a list and an agree line more than the mini one */
+
 /* ---- narrower screens ---- */
 @media (max-width: 999.98px) {
 }
