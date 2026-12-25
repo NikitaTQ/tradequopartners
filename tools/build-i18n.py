@@ -423,6 +423,10 @@ for page in PAGES:
         # the tab title: no Thai word joiners there (they keep Thai words whole when lines wrap; a title does not wrap)
         out = re.sub(r'<title>(.*?)</title>', lambda m: '<title>' + m.group(1).replace('\u2060', '') + '</title>', out, count=1, flags=re.S)
         assert '{{' not in out, out[out.index('{{'):][:80]
+        # every button inside a page's blocks leads to that page's own form (owner, 25 Dec 2026)
+        body = out[out.index('<main'):out.index('</main>')] if '<main' in out else ''
+        stray = [h for h in re.findall(r'<a\b[^>]*?\shref="([^"]*)"', body) if h not in (own_form, '#apply')]
+        assert not stray, (page['id'], code, stray)
         out_dir = os.path.join(SITE, lang['path'], slug)
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
