@@ -418,6 +418,50 @@
       </div>
     </section>
 
+    <!-- Incentive trips (owner's second design, November 2026; its picture since 16 December 2026: tools/influencers/trips-design-2.webp): on the page's light
+         background, the text on the left ("Incentive trips", "THE TRIP IS ON US.", a line, three rows: flights and stay,
+         the yacht day and dinners covered, how you qualify: results), on the right three stories of a partner trip to
+         Dubai in glass phones, the design's own picture (tools/influencers/trips.py). "ON US." is filled with water that
+         drifts slowly (from the first design, owner's wish): the block's only animation, running only while the block is
+         on screen (orbit.js). Phones: the text, then the picture. -->
+    <section id="trips" class="inf-trip" data-trip data-screen-label="Incentive trips">
+      <div class="inf-trip__in">
+        <div class="inf-trip__text">
+          <p class="inf-trip__eyebrow tq-h2">{{inf.trip.eyebrow}}</p>
+          <h2 class="inf-trip__h2">
+            <span class="inf-trip__l1 tq-h2">{{inf.trip.h2a}}</span>
+            <span class="inf-trip__big" data-fitw>
+              <span class="inf-trip__depth tq-h2" aria-hidden="true">{{inf.trip.h2b}}</span>
+              <span class="inf-trip__water tq-h2">{{inf.trip.h2b}}</span>
+              <span class="inf-trip__gloss tq-h2" aria-hidden="true">{{inf.trip.h2b}}</span>
+            </span>
+          </h2>
+          <p class="inf-trip__p">{{inf.trip.p}}</p>
+          <ul class="inf-trip__rows">
+            <li><span>{{inf.trip.r1}}</span><b>{{inf.trip.covered}}</b></li>
+            <li><span>{{inf.trip.r2}}</span><b>{{inf.trip.covered}}</b></li>
+            <li><span>{{inf.trip.r3}}</span><b class="inf-trip__red">{{inf.trip.results}}</b></li>
+          </ul>
+          <a class="inf-belt" href="{{signupHref}}"{{signupNav}}>
+            <span class="inf-belt__strap">
+              <span class="inf-belt__web">
+                <i class="inf-belt__st inf-belt__st--t"></i><i class="inf-belt__st inf-belt__st--b"></i><i class="inf-belt__st inf-belt__st--l"></i>
+                <i class="inf-belt__fold inf-belt__fold--1"></i><i class="inf-belt__fold inf-belt__fold--2"></i>
+                <span class="inf-belt__t">{{inf.btn.trips}}</span>
+              </span>
+              <span class="inf-belt__tongue"><i></i></span>
+            </span>
+            <span class="inf-belt__buckle"><span class="inf-belt__lid"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#c8151d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </div>
+        <div class="inf-trip__vis">
+          <img class="inf-trip__img" src="{{root}}assets/influencers/trips-1040.webp"
+               srcset="{{root}}assets/influencers/trips-520.webp 520w, {{root}}assets/influencers/trips-780.webp 780w, {{root}}assets/influencers/trips-1040.webp 1040w"
+               sizes="(max-width: 900px) calc(100vw - 32px), 52vw" width="1040" height="858" alt="{{@inf.trip.alt}}" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
     <!-- How it works (owner's design "How It Works · DM v2", November 2026; it replaced the first DM block): "HOW IT
          WORKS / SO SIMPLE IT FITS IN A DM." A phone with a DM from TradeQuo Partners and four glass capsules. The chat
          plays the steps one by one (orbit.js, a 3.6 s step): a typing bubble, then the step's card comes in, its chip
@@ -518,50 +562,6 @@
               <svg class="inf-btn__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15.5M13.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </a></div>
-      </div>
-    </section>
-
-    <!-- Incentive trips (owner's second design, November 2026; its picture since 16 December 2026: tools/influencers/trips-design-2.webp): on the page's light
-         background, the text on the left ("Incentive trips", "THE TRIP IS ON US.", a line, three rows: flights and stay,
-         the yacht day and dinners covered, how you qualify: results), on the right three stories of a partner trip to
-         Dubai in glass phones, the design's own picture (tools/influencers/trips.py). "ON US." is filled with water that
-         drifts slowly (from the first design, owner's wish): the block's only animation, running only while the block is
-         on screen (orbit.js). Phones: the text, then the picture. -->
-    <section id="trips" class="inf-trip" data-trip data-screen-label="Incentive trips">
-      <div class="inf-trip__in">
-        <div class="inf-trip__text">
-          <p class="inf-trip__eyebrow tq-h2">{{inf.trip.eyebrow}}</p>
-          <h2 class="inf-trip__h2">
-            <span class="inf-trip__l1 tq-h2">{{inf.trip.h2a}}</span>
-            <span class="inf-trip__big" data-fitw>
-              <span class="inf-trip__depth tq-h2" aria-hidden="true">{{inf.trip.h2b}}</span>
-              <span class="inf-trip__water tq-h2">{{inf.trip.h2b}}</span>
-              <span class="inf-trip__gloss tq-h2" aria-hidden="true">{{inf.trip.h2b}}</span>
-            </span>
-          </h2>
-          <p class="inf-trip__p">{{inf.trip.p}}</p>
-          <ul class="inf-trip__rows">
-            <li><span>{{inf.trip.r1}}</span><b>{{inf.trip.covered}}</b></li>
-            <li><span>{{inf.trip.r2}}</span><b>{{inf.trip.covered}}</b></li>
-            <li><span>{{inf.trip.r3}}</span><b class="inf-trip__red">{{inf.trip.results}}</b></li>
-          </ul>
-          <a class="inf-belt" href="{{signupHref}}"{{signupNav}}>
-            <span class="inf-belt__strap">
-              <span class="inf-belt__web">
-                <i class="inf-belt__st inf-belt__st--t"></i><i class="inf-belt__st inf-belt__st--b"></i><i class="inf-belt__st inf-belt__st--l"></i>
-                <i class="inf-belt__fold inf-belt__fold--1"></i><i class="inf-belt__fold inf-belt__fold--2"></i>
-                <span class="inf-belt__t">{{inf.btn.trips}}</span>
-              </span>
-              <span class="inf-belt__tongue"><i></i></span>
-            </span>
-            <span class="inf-belt__buckle"><span class="inf-belt__lid"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#c8151d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-          </a>
-        </div>
-        <div class="inf-trip__vis">
-          <img class="inf-trip__img" src="{{root}}assets/influencers/trips-1040.webp"
-               srcset="{{root}}assets/influencers/trips-520.webp 520w, {{root}}assets/influencers/trips-780.webp 780w, {{root}}assets/influencers/trips-1040.webp 1040w"
-               sizes="(max-width: 900px) calc(100vw - 32px), 52vw" width="1040" height="858" alt="{{@inf.trip.alt}}" loading="lazy" decoding="async">
-        </div>
       </div>
     </section>
 

@@ -112,8 +112,23 @@ if(need>room+.5){sec.style.setProperty('--pk',Math.max(.85,1-(need-room)/pv.offs
 fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script>
     </section>
 
+    <!-- Black hole (IB_Tools_Black_Hole design, Nov 2026 version), second on the page, under the hero (owner, 25 Dec 2026: the problem first, its answer after it): assets/js/ib-hole.js draws it on the canvas. Event chips
+         fall into an obsidian black hole, crystals stack into volume-by-lot bars, gather into the client groups (active,
+         dormant risk, inactive), regroup into the Sub-IB tree and drain back; big captions over the scene tell the story
+         (data-c1..c5, *word* in red), under it the event-horizon "Become a partner" (the strip of the four steps that followed the scene was taken out in November 2026, owner's wish; the steps stay in the block's label). The chips and the figures on the canvas are product
+         UI, English; the captions, the group names and the steps are the page's text. .tq-ibb__font is not seen: it holds
+         the captions and group names in the heading face, so that face's subset has their letters and the browser loads
+         it before the canvas draws with it. -->
+    <section id="flow" class="tq-ibb" data-ib-hole aria-label="{{@ib.hole.s1}} · {{@ib.hole.s2}} · {{@ib.hole.sc}} · {{@ib.hole.s3}}" data-c1="{{@ib.hole.c1}}" data-c2="{{@ib.hole.c2}}" data-c3="{{@ib.hole.c3}}" data-c4="{{@ib.hole.c4}}" data-c5="{{@ib.hole.c5}}" data-act="{{@ib.hole.act}}" data-dor="{{@ib.hole.dor}}" data-ina="{{@ib.hole.ina}}" data-screen-label="IB Tools · Black hole">
+      <span class="tq-ibb__font tq-h2" aria-hidden="true">{{ib.hole.c1}} {{ib.hole.c2}} {{ib.hole.c3}} {{ib.hole.c4}} {{ib.hole.c5}} {{ib.hole.act}} {{ib.hole.dor}} {{ib.hole.ina}}</span>
+      <canvas class="tq-ibb__cv" dir="ltr" aria-hidden="true"></canvas>
+      <div class="tq-ibb__hud">
+        <a class="tq-horizon" href="{{signupHref}}"{{signupNav}}><span>{{nav.cta}}</span><span class="tq-horizon__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </section>
+
     <!-- Network + clients (IB_Network_Block design: "IB Network + Clients", in place of the Network insights, Clients &
-         earnings and Ask AI blocks), second on the page (since 25 Dec 2026), under the hero: the pitch and its button (to the next block); right
+         earnings and Ask AI blocks), after the black hole: the pitch and its button (to the next block); right
          the views to pick (Network, Performance, Earnings) on a red glass pill that slides over them (the design's "pill"
          selector), the picked view's line under it, and a canvas: the partner tree in glass (You at the top, Sub-IBs level by
          level, pulses running up the links, the strongest branch red), which turns into a bar chart of the same partners by
@@ -127,7 +142,7 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
           <h2 class="tq-ibi__h2 tq-h2" data-fitw>{{ib.ins.h2}}</h2>
           <p class="tq-ibx__lead">{{ib.ins.lead}}</p>
           <div class="tq-ibx__ctas">
-            <a class="tq-pos" href="#flow">
+            <a class="tq-pos" href="#network">
               <span class="tq-pos__plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg></span>
               <span class="tq-pos__label" data-fitw>{{ib.ins.go}}</span>
               <svg class="tq-pos__chart" width="72" height="30" viewBox="0 0 72 30" fill="none" aria-hidden="true"><path d="M2 25 L12 21 L22 23 L32 15 L42 17 L52 9 L62 8 L70 3" stroke="rgba(255,255,255,0.35)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="tq-pos__line" d="M2 25 L12 21 L22 23 L32 15 L42 17 L52 9 L62 8 L70 3" pathLength="1" stroke="#E7131B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle class="tq-pos__pulse" cx="70" cy="3" r="6" fill="#E7131B" opacity="0.3"><animate attributeName="r" values="3;8;3" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.45;0;0.45" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="70" cy="3" r="3" fill="#E7131B"/></svg>
@@ -146,21 +161,6 @@ fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener
           </div>
           <div class="tq-ibi__stage" dir="ltr" aria-hidden="true"><canvas data-you="{{@ib.ins.you}}" data-total="{{@ib.ins.total}}" data-net="{{@ib.ins.net}}" data-comm="{{@ib.ins.comm}}" data-top="{{@ib.ins.top}}" data-dormant="{{@ib.ins.dormant}}"></canvas></div>
         </div>
-      </div>
-    </section>
-
-    <!-- Black hole (IB_Tools_Black_Hole design, Nov 2026 version), after Network + clients: assets/js/ib-hole.js draws it on the canvas. Event chips
-         fall into an obsidian black hole, crystals stack into volume-by-lot bars, gather into the client groups (active,
-         dormant risk, inactive), regroup into the Sub-IB tree and drain back; big captions over the scene tell the story
-         (data-c1..c5, *word* in red), under it the event-horizon "Become a partner" (the strip of the four steps that followed the scene was taken out in November 2026, owner's wish; the steps stay in the block's label). The chips and the figures on the canvas are product
-         UI, English; the captions, the group names and the steps are the page's text. .tq-ibb__font is not seen: it holds
-         the captions and group names in the heading face, so that face's subset has their letters and the browser loads
-         it before the canvas draws with it. -->
-    <section id="flow" class="tq-ibb" data-ib-hole aria-label="{{@ib.hole.s1}} · {{@ib.hole.s2}} · {{@ib.hole.sc}} · {{@ib.hole.s3}}" data-c1="{{@ib.hole.c1}}" data-c2="{{@ib.hole.c2}}" data-c3="{{@ib.hole.c3}}" data-c4="{{@ib.hole.c4}}" data-c5="{{@ib.hole.c5}}" data-act="{{@ib.hole.act}}" data-dor="{{@ib.hole.dor}}" data-ina="{{@ib.hole.ina}}" data-screen-label="IB Tools · Black hole">
-      <span class="tq-ibb__font tq-h2" aria-hidden="true">{{ib.hole.c1}} {{ib.hole.c2}} {{ib.hole.c3}} {{ib.hole.c4}} {{ib.hole.c5}} {{ib.hole.act}} {{ib.hole.dor}} {{ib.hole.ina}}</span>
-      <canvas class="tq-ibb__cv" dir="ltr" aria-hidden="true"></canvas>
-      <div class="tq-ibb__hud">
-        <a class="tq-horizon" href="{{signupHref}}"{{signupNav}}><span>{{nav.cta}}</span><span class="tq-horizon__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
       </div>
     </section>
 
