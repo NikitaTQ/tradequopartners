@@ -125,7 +125,7 @@
               <div class="pf-dr__meta">{{pp.dr.with}} · <span data-dr-num>01</span>/05</div>
               <div class="pf-dr__gains"><p class="pf-dr__gain" data-dr-gain>{{pp.dr.1.gain}}</p><p class="pf-dr__gain" data-dr-gain hidden>{{pp.dr.2.gain}}</p><p class="pf-dr__gain" data-dr-gain hidden>{{pp.dr.3.gain}}</p><p class="pf-dr__gain" data-dr-gain hidden>{{pp.dr.4.gain}}</p><p class="pf-dr__gain" data-dr-gain hidden>{{pp.dr.5.gain}}</p></div>
             </div>
-            <a class="pf-dr__go" href="{{signupHref}}"{{signupNav}}>
+            <a class="pf-dr__go" href="#join">
               <span class="pf-dr__plus" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2.2v15.6M2.2 10h15.6" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/></svg></span>
               <span class="pf-dr__go-l" data-fitw>{{pp.cta.apply}}</span>
               <svg class="pf-dr__chev" width="12" height="21" viewBox="0 0 12 21" fill="none" aria-hidden="true"><path d="M2 2l8 8.5L2 19" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -133,6 +133,7 @@
           </div>
         </section>
       </div>
+{{> join}}
       <!-- Why partners choose TradeQuo: the comparison (November 2026; was a dark block with six cards dealt in a fan) -->
       <section class="tp-sec tq-cmp-sec" id="benefits" data-screen-label="Why partners choose">
         <div class="tp-wrap">
@@ -232,5 +233,6 @@
 
 <script src="{{root}}assets/js/transition.js" defer></script>
 <script src="{{root}}assets/js/landing.min.js" defer></script>
+<script src="{{root}}assets/js/ghl-mini.js" defer></script>
 </body>
 </html>
