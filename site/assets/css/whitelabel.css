@@ -344,18 +344,41 @@
 /* the owner's choice of four (25 Dec 2026): four cards, all in sight; what comes with the product has the red line, the
    rest are grey. The pictures lie on the cards by multiply (their ground is pure white, tools/whitelabel/cut.py) */
 .wl-cs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
-.wl-c { display: flex; flex-direction: column; padding: 22px 22px 26px; border-radius: 24px; background: #f4f4f6; }
-.wl-c--inc { background: #fff; box-shadow: inset 0 0 0 1.5px var(--red); }
+/* clear glass (owner, 25 Dec 2026: "a little more glassy"): a light body, a chrome rim (::before), a glint across it
+   (--glint, under the picture), a soft shadow; the one that is included has the rim and the glow at the foot in red */
+.wl-c { --glint: linear-gradient(118deg, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, .95) 60%, rgba(255, 255, 255, .25) 66%, rgba(255, 255, 255, .7) 70%, rgba(255, 255, 255, 0) 75%); --rim: linear-gradient(140deg, #fff 0%, #b4b8c3 16%, #fff 34%, #d3d6de 54%, #fff 70%, #9da2af 88%, #eceef2 100%); position: relative; display: flex; flex-direction: column; padding: 22px 22px 26px; border-radius: 26px;
+  background: var(--glint), radial-gradient(90% 60% at 82% 4%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 70%), linear-gradient(165deg, #fbfbfd 0%, #eff0f4 48%, #f9f9fb 78%, #e7e9ee 100%);
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .5), inset 0 -18px 26px -20px rgba(96, 104, 122, .38), 0 22px 34px -24px rgba(22, 26, 38, .34), 0 3px 8px -4px rgba(22, 26, 38, .1); }
+.wl-c--inc { --rim: linear-gradient(140deg, #ff6f73 0%, #d3141b 18%, #ffb9ba 36%, #e7131b 58%, #ff8f92 72%, #a30a10 90%, #ff5a60 100%);
+  background: var(--glint), radial-gradient(90% 60% at 82% 4%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 70%), radial-gradient(110% 46% at 50% 108%, rgba(231, 19, 27, .2), rgba(231, 19, 27, 0) 72%), linear-gradient(165deg, #fff 0%, #f7f7fa 60%, #fff 100%);
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .55), 0 22px 34px -24px rgba(150, 10, 16, .42), 0 3px 8px -4px rgba(22, 26, 38, .1); }
+.wl-c::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.8px; background: var(--rim); pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.wl-c__s { display: none; }   /* the short line, for phones */
 .wl-c__k { font-size: 13px; font-weight: 600; line-height: 1.1; color: #6d6e75; }
 .wl-c--inc .wl-c__k { color: #c4161c; }
 .wl-c img { display: block; width: 100%; height: 178px; margin: 12px 0 16px; object-fit: contain; mix-blend-mode: multiply; }
 .wl-c__t { margin: 0; font-family: 'TQ Exo', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.15; color: #0b0b0c; }
 .wl-c__p { margin: 9px 0 0; font-size: 15.5px; line-height: 1.45; color: #55565c; }
 .wl-add__foot { display: flex; align-items: center; justify-content: space-between; gap: 20px 30px; margin-top: 30px; }
-.wl-int__l { display: block; font-size: 14px; font-weight: 600; line-height: 1.2; color: #6d6e75; }
-.wl-int__list { display: flex; flex-wrap: wrap; gap: 12px 26px; margin: 13px 0 0; padding: 0; list-style: none; }
-.wl-int__list li { display: flex; align-items: center; gap: 7px; font: 600 15px/1 'TQ Exo', sans-serif; color: #4a4b51; }
-.wl-int__list img { display: block; width: auto; height: 16px; opacity: .75; }
+/* what is connected: a glass pill; its list opens in a sheet of frosted glass, under it (on phones over it) */
+.wl-int { position: relative; }
+.wl-int__b { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 50px; padding: 6px 7px 6px 20px; border: 0; border-radius: 999px; color: #1b1c20; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(180deg, #fff 0%, #f0f1f5 60%, #e4e6ec 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 1px rgba(120, 126, 142, .32), inset 0 -8px 12px -8px rgba(96, 104, 122, .35), 0 12px 20px -14px rgba(22, 26, 38, .4); transition: box-shadow .25s ease; }
+[dir="rtl"] .wl-int__b { padding: 6px 20px 6px 7px; }
+.wl-int__b:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.wl-int__l { font: 600 15px/1.2 'TQ Exo', sans-serif; text-align: start; }
+.wl-int__v { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 36% 24%, #ff6a6d 0%, #e7131b 40%, #8f0a0f 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .55), inset 0 -3px 5px rgba(70, 0, 0, .4), 0 5px 10px -4px rgba(160, 10, 16, .6); transition: transform .4s cubic-bezier(.3, 1.3, .5, 1); }
+.wl-int__v svg { width: 12px; transform: translateY(1px); }
+.wl-int.is-open .wl-int__v { transform: rotate(180deg); }
+.wl-int__list { position: absolute; z-index: 5; top: calc(100% + 10px); inset-inline-start: 0; display: grid; grid-template-columns: repeat(3, auto); gap: 18px 30px; margin: 0; padding: 22px 26px; list-style: none; border-radius: 22px;
+  background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); box-shadow: inset 0 0 0 1px #fff, 0 0 0 1px rgba(120, 126, 142, .24), 0 26px 44px -20px rgba(22, 26, 38, .4);
+  opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.98); transform-origin: 0 0; transition: opacity .24s ease, transform .32s cubic-bezier(.2, .8, .3, 1), visibility 0s .32s; }
+.wl-int.is-open .wl-int__list { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.wl-int__list li { display: flex; align-items: center; gap: 9px; font: 600 15px/1 'TQ Exo', sans-serif; white-space: nowrap; color: #2b2c31; }
+.wl-int__list img { display: block; width: 24px; height: 17px; object-fit: contain; opacity: .85; }
+@media (prefers-reduced-motion: reduce) { .wl-int__list, .wl-int__v { transition: none; } }
 /* the button in the request form's red glass */
 .wl-add__go { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; min-height: 56px; padding: 0 34px; color: #fff; text-decoration: none;
   font: 700 15px/1.1 'TQ Exo', sans-serif; letter-spacing: .03em; text-transform: uppercase; border: 0 solid transparent;
@@ -632,14 +655,17 @@
   .wl .wl-cs { gap: 10px; margin-top: 13px; }
   .wl .wl-c { padding: 11px 12px 11px; border-radius: 18px; }
   .wl .wl-c__k { font-size: 12px; }
-  .wl .wl-c img { height: 66px; margin: -3px 0 6px; }
+  .wl .wl-c img { height: 82px; margin: 0 0 8px; }
   .wl .wl-c__t { font-size: 16px; }
-  .wl .wl-c__p { margin-top: 5px; font-size: 13px; line-height: 1.36; }
+  .wl .wl-c__p { margin-top: 5px; font-size: 14px; line-height: 1.34; }
   .wl .wl-add__foot { flex-direction: column; align-items: stretch; gap: 14px; margin-top: 14px; }
-  .wl .wl-int__l { font-size: 12.5px; }
-  .wl .wl-int__list { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 9px 8px; margin-top: 9px; }
-  .wl .wl-int__list li { gap: 5px; font-size: 12.5px; }
-  .wl .wl-int__list img { height: 13px; }
+  .wl .wl-c__l { display: none; }
+  .wl .wl-c__s { display: inline; }
+  .wl .wl-int__b { width: 100%; min-height: 46px; }
+  .wl .wl-int__v { width: 32px; height: 32px; }
+  .wl .wl-int__list { top: auto; bottom: calc(100% + 8px); inset-inline: 0; justify-content: space-between; gap: 16px 8px; padding: 18px 16px; transform: translateY(8px) scale(.98); transform-origin: 50% 100%; }
+  .wl .wl-int.is-open .wl-int__list { transform: none; }
+  .wl .wl-int__list li { gap: 6px; font-size: 14px; }
   .wl .wl-add__go { min-height: 50px; font-size: 14px; }
 
   /* 5. the launch steps: tighter; who does what in two columns */
