@@ -1463,11 +1463,23 @@
    * own size unzoomed). White Label has its own, stricter one (whitelabel.html). */
   function startPhoneFit() {
     const els = $$('.tp-dome-panel, #calculator > :first-child, .net-pay__in, .tp-faq, #faq [data-faq-grid]').filter((e) => !e.closest('.wl'));
-    if (!els.length) return;
+    const strip = $('.tq-earn__grid'), under = $('.tq-earn__ctas');
+    if (!els.length && !strip) return;
     const ph = matchMedia('(max-width: 640px)'), probe = document.createElement('div');
     probe.style.cssText = 'position:absolute;top:0;width:0;height:100svh;visibility:hidden';
     document.body.appendChild(probe);
-    const fit = () => els.forEach((el) => {
+    /* Partner Terms' first screen: its cards smaller, just enough for the button under them to stand on the screen whole */
+    const fitStrip = () => {
+      if (!strip || !under) return;
+      strip.style.zoom = '';
+      if (!ph.matches) return;
+      const over = (z) => { strip.style.zoom = z; return under.getBoundingClientRect().bottom + scrollY > probe.offsetHeight - 14; };
+      if (!over(1)) { strip.style.zoom = ''; return; }
+      let lo = 0.76, hi = 1;
+      for (let k = 0; k < 6; k++) { const m = (lo + hi) / 2; if (over(m)) hi = m; else lo = m; }
+      strip.style.zoom = lo.toFixed(3);
+    };
+    const fit = () => { fitStrip(); els.forEach((el) => {
       const was = el.hasAttribute('data-phz');
       el.toggleAttribute('data-phz', ph.matches);
       if (!ph.matches) { if (was) el.style.zoom = ''; return; }
@@ -1479,7 +1491,7 @@
       let lo = 0.76, hi = 1;
       for (let k = 0; k < 6; k++) { const m = (lo + hi) / 2; if (tall(m)) hi = m; else lo = m; }
       el.style.zoom = lo.toFixed(3);
-    });
+    }); };
     fit(); afterFonts(fit); addEventListener('load', fit);
     let w = innerWidth;   /* the address bar coming and going is no reason to measure again */
     addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; fit(); } });
