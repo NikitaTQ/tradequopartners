@@ -33,7 +33,7 @@ C = F + ' .form-field-wrapper:has(input[type="checkbox"])'
 s += re.sub(r'\s*\n\s*', '', f'''
 #_builder-form .image-container,#_builder-form img,{F} .form-field-wrapper:not(:has(input,select,textarea,button,.button-element,.multiselect,iframe)){{display:none!important}}
 body,body div:not(.iti__flag){{background-image:none!important}}
-{F} input{{font-family:'TQ Inter',sans-serif!important}}
+{F} input::placeholder{{font-family:inherit!important}}
 {F} .multiselect{{min-height:0!important;background:none!important;margin:0 0 15px!important;color:#0b0b0c!important}}
 {F} .multiselect .multiselect__tags{{box-sizing:border-box!important;height:47px!important;min-height:0!important;padding:0 40px 0 14px!important;border:1px solid #c3c3c6!important;border-bottom-color:#a6a6aa!important;border-radius:10.5px!important;background:#f5f5f7!important;box-shadow:inset 0 1px 0 #fff,0 6px 12px -8px rgba(18,22,30,.22)!important}}
 {F} .multiselect--active .multiselect__tags{{border-color:#e7131b!important}}
