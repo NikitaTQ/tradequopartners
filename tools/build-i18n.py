@@ -62,10 +62,10 @@ TOC = {
     'programs': [('programs', 'pp.nav.programs'), ('who', 'toc.who'), ('benefits', 'pp.nav.benefits'), ('why', 'pp.nav.why'), ('how', 'nav.how'), ('questions', 'nav.faq')],
     'commission': [('earnings', 'toc.earnings'), ('calculator', 'nav.calc'), ('payouts', 'cp.nav.payouts'), ('join', 'nav.cta'), ('perks', 'nav.perks'), ('how', 'nav.how'), ('questions', 'nav.faq')],
     # Partner Network (private): its blocks in order; labels net.toc.*
-    'network': [('start', 'net.toc.start'), ('why', 'net.toc.why'), ('pays', 'net.toc.pays'), ('find', 'net.toc.find'), ('move', 'net.toc.move'), ('branches', 'net.toc.br'), ('how', 'nav.how'), ('questions', 'nav.faq')],
+    'network': [('start', 'net.toc.start'), ('pays', 'net.toc.pays'), ('why', 'net.toc.why'), ('find', 'net.toc.find'), ('move', 'net.toc.move'), ('branches', 'net.toc.br'), ('how', 'nav.how'), ('questions', 'nav.faq')],
     # IB Tools (November 2026): its blocks in order (the closing call is not listed, as on the other pages); labels ib.toc.*
     'whitelabel': [('start', 'wl.toc.start'), ('launch', 'wl.toc.launch'), ('packages', 'wl.toc.pack'), ('addons', 'wl.toc.add'), ('steps', 'wl.toc.steps'), ('questions', 'nav.faq'), ('demo', 'wl.toc.demo')],
-    'ibtools': [('desk', 'ib.toc.desk'), ('insights', 'ib.toc.ins'), ('flow', 'ib.toc.act'), ('network', 'ib.toc.net'), ('copy', 'ib.toc.cp'), ('outlooks', 'ib.toc.sig'), ('premium', 'ib.toc.tv'), ('questions', 'nav.faq')],
+    'ibtools': [('desk', 'ib.toc.desk'), ('flow', 'ib.toc.act'), ('insights', 'ib.toc.ins'), ('network', 'ib.toc.net'), ('copy', 'ib.toc.cp'), ('outlooks', 'ib.toc.sig'), ('premium', 'ib.toc.tv'), ('questions', 'nav.faq')],
 }
 languages = json.load(open(os.path.join(I18N, 'languages.json'), encoding='utf-8'))
 fonts = json.load(open(os.path.join(I18N, 'font-files.json'), encoding='utf-8'))

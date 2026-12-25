@@ -56,17 +56,8 @@
       </div>
     </section>
 
-    <!-- Why TradeQuo: the comparison (partials/compare.html, as on /programs/ and /partner-terms/), second, right under
-         the hero (owner's order, 7 December 2026); network.css fades the hero's grey into its white -->
-    <section id="why" class="tp-sec tq-cmp-sec" data-screen-label="Partner Network · Why TradeQuo">
-      <div class="tp-wrap">
-        <div class="tp-head"><h2 class="tp-h2 tq-h2" data-fitw>{{net.why.title}}</h2></div>
-{{> compare}}
-      </div>
-    </section>
-
-    <!-- How a network pays (owner's design "TradeQuo Partner Network 31a", 6 December 2026), third, under the
-         comparison: the heading and the line, then the four glass slabs of the design's picture where the chain is built and
+    <!-- How a network pays (owner's design "TradeQuo Partner Network 31a", 6 December 2026), second, under
+         the hero (since 25 Dec 2026): the heading and the line, then the four glass slabs of the design's picture where the chain is built and
          the money runs up it (assets/js/net-chain.js, its five scenes under it). network.css .net-pay--flow -->
     <section id="pays" class="net-pay net-pay--flow" data-screen-label="Partner Network · How it pays">
       <div class="net-pay__in">
@@ -76,6 +67,15 @@
         </div>
         <net-chain class="net-chain" controls data-cb="0.6"></net-chain>
         <div class="pn-cta-row"><a class="pn-cta pn-cta--earn" href="{{signupHref}}"{{signupNav}}><b>{{net.pay.cta1}}</b><span class="pn-cta__dot" aria-hidden="true">·</span><span class="pn-cta__more">{{net.pay.cta2}}</span></a></div>
+      </div>
+    </section>
+
+    <!-- Why TradeQuo: the comparison (partials/compare.html, as on /programs/ and /partner-terms/), third, under
+         How it pays (since 25 Dec 2026); network.css fades the greys above and under into its white -->
+    <section id="why" class="tp-sec tq-cmp-sec" data-screen-label="Partner Network · Why TradeQuo">
+      <div class="tp-wrap">
+        <div class="tp-head"><h2 class="tp-h2 tq-h2" data-fitw>{{net.why.title}}</h2></div>
+{{> compare}}
       </div>
     </section>
 
