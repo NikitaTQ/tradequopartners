@@ -976,34 +976,27 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-head { gap: 8px !important; padding: 0 12px 0 14px !important; padding-inline: 14px 12px !important; }
   .tq-head:not(.is-stuck) { height: 56px; border-image-width: 0 94.9px; }   /* the bar 8px lower than on wider screens, so the first screen holds more */
   .tq-head.is-stuck { margin-bottom: 32px; }   /* 80px in the flow either way */
-  .tq-head .tq-head__logo { height: clamp(24px, 7.62vw, 32px) !important; }
   .tq-head .tq-head__nav { gap: 8px !important; }
   .tq-head .tq-lang { margin-inline-start: 0; }
   .tq-head .tq-lang__btn { width: 38px; height: 38px; padding: 0; justify-content: center; border-image-width: 0 19px; }
   .tq-head .tq-lang__btn::before { content: ''; position: absolute; inset: -3px; }
   .tq-head.is-stuck .tq-lang__btn { width: 34px; height: 34px; border-image-width: 0 17px; }
-  .tq-head.is-stuck .tq-head__cta { height: 32px; border-image-width: 0 13.2px; }
-  .tq-head .tq-head__cta { height: 36px; border-image-width: 0 14.9px; margin-inline-start: 0; padding: 0 clamp(12px, 3.6vw, 16px) !important; font-size: clamp(13px, 3.6vw, 14px) !important; letter-spacing: -.01em !important; }
 }
 /* the narrowest phones (320px): every language's button still in the bar */
 @media (max-width: 359px) {
   .tq-head { gap: 6px !important; padding: 0 8px 0 10px !important; padding-inline: 10px 8px !important; }
-  .tq-head .tq-head__logo { height: 21.5px !important; }
   .tq-head .tq-head__nav { gap: 6px !important; }
-  .tq-head .tq-head__cta { padding: 0 10px !important; font-size: 13px !important; }
 }
 
 /* ---- phones: the header's ☰, the menu, the language button and the language sheet (partials/mnav.html, landing.js
    startPhoneNav) ------------------------------------------------------------------------------------------------------
-   The bar: the ☰ at the start (the round dark glass pill, as the menu button was), the logo in the middle of the room
-   between it and the red button, the red button at the end. The ☰ opens the menu over the page under the bar (the bar
-   stays, its ☰ a ×): "Menu", the five pages numbered (the one you are on white, its number red, a red dot at the end),
-   at the foot the red button and the language button (globe, code, chevron), in the bar's own glass. The language has a
-   round glass button bottom right (in place of the red table-of-contents button, which phones no longer show): it and
-   the menu's language button open the language sheet from the bottom: the title, ×, a search, every language as a
+   The bar: the ☰ at the start (the round dark glass pill, as the menu button was), the logo in the very middle, the
+   language (globe and code) at the end; no "Become a partner" there (owner, 25 Dec 2026). The ☰ opens the menu over the
+   page under the bar (the bar stays, its ☰ a ×): "Menu", the pages numbered (the one you are on white, its number red, a
+   red dot at the end), at the foot the button. The language button opens the language sheet from the bottom: the title, ×, a search, every language as a
    glass pill with its round flag (assets/lang/flags.webp, flag-icons, MIT), the one you read red; auto-translate at the
    foot. Wider screens keep the header's menu (the language button's list). */
-.tq-head__burger, .tq-mnav, .tq-lfab, .tq-lsheet { display: none; }
+.tq-head__burger, .tq-head__lang, .tq-mnav, .tq-lsheet { display: none; }
 @media (max-width: 640px) {
   .tq-head__burger { position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box; width: 38px; height: 38px; padding: 0;
     border: 0 solid transparent; border-radius: 999px; border-image: url(../head/lang.webp) 0 36 fill / 0 19px stretch; background: none; color: #c9c9ce; cursor: pointer;
@@ -1015,16 +1008,30 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
     filter: drop-shadow(0 0 3px rgba(255,255,255,.35)); }
   .tq-head .tq-head__burger { color: #fff; }
-  /* phones: the white button nearer the logo's silver and its words lighter, so it does not outshine the logo (owner, 25 Dec 2026) */
-  .tq-head .tq-head__cta, .tq-mnav .tq-mnav__cta { filter: brightness(.86); font-weight: 600; }
-  .tq-head .tq-head__cta:active, .tq-mnav .tq-mnav__cta:active { filter: brightness(.95); }
+  /* the menu's white button nearer the logo's silver, its words lighter (owner, 25 Dec 2026) */
+  .tq-mnav .tq-mnav__cta { filter: brightness(.86); font-weight: 600; }
+  .tq-mnav .tq-mnav__cta:active { filter: brightness(.95); }
   .tq-head__burger:hover, .tq-head__burger[aria-expanded="true"] { color: #fff; filter: brightness(1.3); }
   .tq-head__burger:focus-visible { outline: 2px solid #e7131b; outline-offset: 2px; }
   .tq-head__bx, .tq-head__burger[aria-expanded="true"] .tq-head__bi { display: none; }
   .tq-head__burger[aria-expanded="true"] .tq-head__bx { display: block; }
   .tq-head.is-stuck .tq-head__burger { width: 34px; height: 34px; border-image-width: 0 17px; }
   .tq-head .tq-head__home { flex: 1 1 0; min-width: 0; justify-content: center; }
-  .tq-head .tq-lang, [data-fab] { display: none !important; }
+  .tq-head .tq-lang, .tq-head .tq-head__cta, [data-fab] { display: none !important; }
+  /* the bar in three: the ☰, the logo larger in the very middle, the language at the end (owner, 25 Dec 2026: the button
+     "Become a partner" is in every block and in the menu, the bar goes without it; before, the language floated bottom right) */
+  .tq-head { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .tq-head__home { justify-self: center; }
+  .tq-head .tq-head__nav { justify-self: end; }
+  .tq-head .tq-head__logo { height: clamp(25px, 9.4vw, 40px) !important; transition: height .3s ease; }
+  .tq-head.is-stuck .tq-head__logo { height: clamp(24px, 8.4vw, 36px) !important; }
+  .tq-head__lang { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; height: 38px; padding: 0 11px;
+    border: 1.5px solid rgba(255,255,255,.62); border-radius: 999px; background: linear-gradient(180deg, #24252a, #0d0d10); color: #fff; font: 600 13px/1 'TQ Exo', sans-serif; letter-spacing: .03em; white-space: nowrap; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: filter .2s ease, height .3s ease; }
+  .tq-head__lang::before { content: ''; position: absolute; inset: -5px; }   /* a tap area of 46 px */
+  .tq-head__lang:active, .tq-head__lang[aria-expanded="true"] { filter: brightness(1.35); }
+  .tq-head__lang:focus-visible { outline: 2px solid #e7131b; outline-offset: 2px; }
+  .tq-head.is-stuck .tq-head__lang { height: 34px; }
 
   html.tq-locked { overflow: hidden; }
   html.tq-mnav-on .tq-head { transform: none !important; }
@@ -1053,28 +1060,8 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
     border: 0 solid transparent; border-radius: 22px; border-image: url(../head/cta.webp) 0 62 fill / 0 22.3px stretch; color: #0b0b0c; font: 700 16px/1.2 'TQ Exo', sans-serif;
     letter-spacing: -.005em; text-align: center; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: filter .2s ease, color .2s ease; }
   .tq-mnav__cta:hover, .tq-mnav__cta:active { color: #0b0b0c; filter: brightness(1.07); }
-  .tq-mnav__lang { flex: none; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 54px; padding: 0 18px;
-    border: 0 solid transparent; border-radius: 999px; border-image: url(../head/lang.webp) 0 36 fill / 0 27.4px stretch; background: none; color: #d6d6da;
-    font: 600 14px/1 'TQ Exo', sans-serif; letter-spacing: .04em; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: filter .2s ease, color .2s ease; }
-  .tq-mnav__lang:hover, .tq-mnav__lang:active { color: #fff; filter: brightness(1.3); }
-  .tq-mnav__cta:focus-visible, .tq-mnav__lang:focus-visible { outline: 2px solid #e7131b; outline-offset: 3px; }
+  .tq-mnav__cta:focus-visible { outline: 2px solid #e7131b; outline-offset: 3px; }
 
-  .tq-lfab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; justify-content: center;
-    width: 58px; height: 58px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; isolation: isolate; -webkit-tap-highlight-color: transparent;
-    background: linear-gradient(200deg, #fff 0%, rgba(255,255,255,.7) 45%), linear-gradient(180deg, #fff 0%, #eceef1 100%);
-    box-shadow: 0 1px 2px rgba(10,10,10,.08), 0 18px 30px -16px rgba(10,10,10,.45), 0 16px 32px -8px rgba(231,19,27,.3);
-    transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .25s ease; }
-  .tq-lfab::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 3px; pointer-events: none;
-    background: conic-gradient(from 200deg, #fff 0deg, #d0d2d7 28deg, #f6f7f8 52deg, #aeb2b9 86deg, #eff0f2 118deg, #fff 150deg, #c4c7cd 190deg, #f3f4f6 228deg, #a3a7ae 262deg, #e6e8eb 300deg, #fff 330deg, #fff 360deg);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-  .tq-lfab::after { content: ''; position: absolute; inset: 3px; z-index: -1; border-radius: 50%; pointer-events: none;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.95), 0 0 0 1px rgba(110,116,124,.3), inset 0 -10px 16px -12px rgba(10,10,10,.2); }
-  .tq-lfab:active { transform: scale(.94); }
-  [dir="rtl"] .tq-lfab { right: auto; left: 16px; }   /* right-to-left pages: in the bottom left, clear of their buttons, which start on the right */
-  .tq-lfab:focus-visible { outline: 2px solid #e7131b; outline-offset: 3px; }
-  .tq-lfab__code { position: absolute; top: -4px; right: -7px; min-width: 24px; height: 21px; box-sizing: border-box; padding: 0 6px; border: 2px solid #fff; border-radius: 999px;
-    background: #e7131b; color: #fff; font: 700 10px/17px 'TQ Exo', sans-serif; letter-spacing: .03em; text-align: center; white-space: nowrap; box-shadow: 0 4px 10px -3px rgba(231,19,27,.6); }
-  html.tq-mnav-on .tq-lfab { opacity: 0; pointer-events: none; transform: scale(.8); }
 
   .tq-lsheet { position: fixed; inset: 0; z-index: 95; display: block; }
   .tq-lsheet[hidden] { display: none; }
@@ -1126,7 +1113,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   [dir="rtl"] .tq-lsheet__opt[aria-checked="true"] .tq-lang__switch::after { transform: translateX(-14px); }
 }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-  .tq-mnav, .tq-mnav__list li, .tq-lsheet__veil, .tq-lsheet__box, .tq-lfab { transition: none; }
+  .tq-mnav, .tq-mnav__list li, .tq-lsheet__veil, .tq-lsheet__box { transition: none; }
 }
 
 /* ---- Phones: the first CTA of /programs/ and /partner-terms/ in the first screen -------------------------
@@ -1710,7 +1697,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 @keyframes tqHmGlint { 0%, 3% { background-position: 100% 0; } 12%, 100% { background-position: 0 0; } }
 @keyframes tqHmShine { 0%, 57% { background-position: 100% 0; } 79%, 100% { background-position: 0 0; } }
 @media (max-width: 640px) {
-  #signup { --tq-hh: 56px; --tq-fab: calc(86px + env(safe-area-inset-bottom)); --pbk: 0; }   /* the button's foot at least 8 px over the top of the round language button (fixed, bottom right, 58 px, 16 px from the edge, its badge 4 px over it; owner, 23 Dec 2026: never on it, not by one pixel) */
+  #signup { --tq-hh: 56px; --tq-fab: calc(26px + env(safe-area-inset-bottom)); --pbk: 0; }   /* the room under the button (it was 86 px while the language button floated there) */
   /* phones: the room left over in three equal parts - over the label, between the corners and the steps, under the button
      (owner, 23 Dec 2026: the whole block a little higher; tablets keep it together in the middle) */
   .tq-hm__steps { margin-top: auto; }
