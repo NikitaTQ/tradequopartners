@@ -33,7 +33,7 @@
       <div class="wl-hero__in">
         <div class="wl-hero__copy">
           <h1 class="wl-hero__h1 tq-h2">{{wl.hero.t1}}<br><span class="wl-red">{{wl.hero.t2}}</span></h1>
-          <p class="wl-hero__lead">{{wl.hero.lead}}</p>
+          <p class="wl-hero__lead">{{wl.hero.lead}}<span class="wl-more"> {{wl.hero.lead2}}</span></p>
           <div class="wl-hero__ctas">
             <a class="wl-gbtn wl-gbtn--hero" href="#demo"><img src="{{root}}assets/whitelabel/btn-pair-demo.webp" width="592" height="132" alt="{{@wl.hero.cta}}" decoding="async"></a>
             <a class="wl-gbtn wl-gbtn--see" href="#launch"><img src="{{root}}assets/whitelabel/btn-pair-see.webp" width="511" height="120" alt="{{@wl.hero.cta2}}" decoding="async"></a>
@@ -184,7 +184,7 @@
         <div class="wl-add__head">
           <div class="wl-add__copy">
             <h2 class="wl-add__h tq-h2">{{wl.add.h}}</h2>
-            <p class="wl-add__sub">{{wl.add.sub}}</p>
+            <p class="wl-add__sub">{{wl.add.sub}}<span class="wl-more"> {{wl.add.sub2}}</span></p>
           </div>
           <a class="wl-gbtn wl-gbtn--stack" href="#demo"><img src="{{root}}assets/whitelabel/btn-stack.webp" srcset="{{root}}assets/whitelabel/btn-stack-1x.webp 1x, {{root}}assets/whitelabel/btn-stack.webp 2x" width="977" height="249" alt="" loading="lazy" decoding="async"><span class="wl-gbtn__t">{{wl.add.cta}}</span></a>
         </div>
@@ -342,5 +342,14 @@ var bar=document.createElement('div');bar.className='wl-pt';bar.setAttribute('ro
 var pick=function(i){cards.forEach(function(c,j){c.classList.toggle('is-off',j!==i)});[].forEach.call(bar.children,function(b,j){b.classList.toggle('is-on',j===i);b.setAttribute('aria-selected',String(j===i))})};
 cards.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.className='wl-pt__b';b.setAttribute('role','tab');b.textContent=c.querySelector('.wl-plan__n').textContent;b.addEventListener('click',function(){pick(i)});bar.appendChild(b)});
 w.parentNode.insertBefore(bar,w);pick(1)})();</script>
+<script>/* the test phone version: one block, one screen (owner, 25 Dec 2026). The blocks are drawn for a 390 x 664 screen; on a
+   shorter one the block's content is zoomed down to the room under the header (not below .72; the CRM's form keeps its size) */
+(function(){if(!document.documentElement.classList.contains('wl-m')||!matchMedia('(max-width: 640px)').matches)return;
+var pr=document.createElement('div');pr.style.cssText='position:absolute;top:0;width:0;height:100svh;visibility:hidden';document.body.appendChild(pr);
+var fit=function(){var hero=document.getElementById('start');hero.style.setProperty('--wl-top',Math.round(hero.getBoundingClientRect().top+scrollY)+'px');document.querySelectorAll('.wl > section:not([data-hero]):not(#demo) > div').forEach(function(d){d.style.zoom='';
+var room=pr.offsetHeight-48-(d.parentNode.id==='questions'?52:16);   /* the questions: room for a longer answer */
+var h=d.getBoundingClientRect().height,z=1;for(var k=0;k<3&&h>room;k++){z=Math.max(.72,z*room/h);d.style.zoom=z.toFixed(3);h=d.getBoundingClientRect().height;}});};
+var w=innerWidth;fit();addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;fit();}});})();</script>
 </body>
 </html>
