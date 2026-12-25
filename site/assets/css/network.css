@@ -36,6 +36,16 @@
 @media (max-width: 819px) {
   .nh__copy { justify-content: flex-end; padding-bottom: 40px; }
 }
+/* an upright tablet (owner, 25 Dec 2026: beside the words the scene was small, with room left over and under it): the words
+   on top, the scene large in the middle (logo-zoom.js takes the free room), the button at the foot */
+@media (min-width: 641px) and (max-width: 1099.98px) and (orientation: portrait) {
+  .nh__copy { justify-content: stretch; padding: clamp(36px, 4vh, 60px) 6vw clamp(40px, 5vh, 72px); }
+  .nh__col { height: 100%; max-width: none; gap: 18px; }
+  .nh__h1 { font-size: clamp(56px, 8.4vw, 88px); }
+  .nh__p { max-width: 560px; font-size: clamp(18px, 2.3vw, 22px); }
+  .nh__cta { align-self: center; margin-top: auto; justify-content: center; min-width: 380px; }
+  .nh__add { margin-inline-start: auto; } .nh__cta-t { margin-inline-start: auto; }
+}
 /* phones (owner's wish): the heading, the scene, the button, on one screen; no line */
 @media (max-width: 640px) {
   .nh { --hh: 80px; min-height: 480px; }

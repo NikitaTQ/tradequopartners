@@ -208,7 +208,7 @@
         dpr = Math.min(window.devicePixelRatio || 1, COARSE ? 1.25 : 1.5);
         cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
         let x0, x1, y0, y1;
-        const wide = w >= 820;
+        const wide = w >= 820 && !matchMedia('(max-width: 1099.98px) and (orientation: portrait)').matches;   /* an upright tablet: the scene between the words and the button (network.css) */
         if (wide) { const tr = textRight() || (Math.min(96, w * 0.06) + 520); x0 = tr + 48; x1 = w - 48; y0 = h * 0.12; y1 = h * 0.86; }
         else {
           /* the largest band of the block free of its words (phones: between the heading and the button) */
@@ -218,7 +218,7 @@
           let best = [0, h * 0.5], at = 0;
           const gap = (a, b) => { if (b - a > best[1] - best[0]) best = [a, b]; };
           iv.forEach(([t, b]) => { gap(at, t); at = Math.max(at, b); }); gap(at, h);
-          x0 = 24; x1 = w - 24;
+          x0 = w > 640 ? w * 0.05 : 24; x1 = w - x0;
           y0 = best[0] > 0 ? best[0] + 18 : h * 0.06; y1 = best[1] < h ? best[1] - 18 : h * 0.94;
         }
         const rw = Math.max(200, x1 - x0), rh = Math.max(200, y1 - y0);

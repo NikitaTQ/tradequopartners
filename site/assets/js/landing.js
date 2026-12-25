@@ -1479,20 +1479,28 @@
       for (let k = 0; k < 6; k++) { const m = (lo + hi) / 2; if (over(m)) hi = m; else lo = m; }
       strip.style.zoom = lo.toFixed(3);
     };
-    const fit = () => { fitStrip(); els.forEach((el) => {
-      const was = el.hasAttribute('data-phz');
+    /* one block, once, as it comes near (PageSpeed, 25 Dec 2026: all of them at the load, with a dozen tries each, held a
+       phone's processor for 0.25 s): the zoom is guessed from the height, then set right by it, three measurements */
+    const one = (el) => {
       el.toggleAttribute('data-phz', ph.matches);
-      if (!ph.matches) { if (was) el.style.zoom = ''; return; }
-      const sec = el.closest('section'), h = () => sec.getBoundingClientRect().height;
-      const want = (probe.offsetHeight - 48) * (el.matches('.tp-faq, [data-faq-grid]') ? 0.88 : 0.86);
       el.style.zoom = '';
-      const rest = h() - el.offsetHeight, tall = (z) => { el.style.zoom = z; return h() - rest > want; };
-      if (!tall(1)) { el.style.zoom = ''; return; }
-      let lo = 0.76, hi = 1;
-      for (let k = 0; k < 6; k++) { const m = (lo + hi) / 2; if (tall(m)) hi = m; else lo = m; }
-      el.style.zoom = lo.toFixed(3);
-    }); };
-    fit(); afterFonts(fit); addEventListener('load', fit);
+      if (!ph.matches) return;
+      const sec = el.closest('section'), tall = sec.getBoundingClientRect().height, own = el.offsetHeight, rest = tall - own;
+      const want = (probe.offsetHeight - 48) * (el.matches('.tp-faq, [data-faq-grid]') ? 0.88 : 0.86);
+      if (own <= want) return;
+      let z = Math.max(0.76, want / own);
+      for (let k = 0; k < 2; k++) {
+        el.style.zoom = z.toFixed(3);
+        if (z <= 0.76 && k) break;
+        const now = sec.getBoundingClientRect().height - rest;
+        z = Math.min(1, Math.max(0.76, z * Math.sqrt(want / now)));   /* narrower words take fewer lines: half the way each time */
+        if (now > want) z = Math.min(z, z * (want / now) + 0.004);
+      }
+      el.style.zoom = z.toFixed(3);
+    };
+    const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { near.unobserve(e.target); one(e.target); } }), { rootMargin: '120% 0px' });
+    const fit = () => { fitStrip(); els.forEach((el) => { if (ph.matches) { near.unobserve(el); near.observe(el); } else if (el.hasAttribute('data-phz')) one(el); }); };
+    fit(); afterFonts(fitStrip);
     let w = innerWidth;   /* the address bar coming and going is no reason to measure again */
     addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; fit(); } });
   }
