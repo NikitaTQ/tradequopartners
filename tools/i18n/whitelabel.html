@@ -8,7 +8,6 @@
 <link rel="canonical" href="{{canonical}}">
 {{hreflang}}
 <meta name="theme-color" content="#ffffff">
-<script>/* the phone version under review (owner, 24.12.2026): ?mtest in the address turns it on (whitelabel.css «test phone version») */if(/[?&]mtest(=|&|$)/.test(location.search))document.documentElement.classList.add('wl-m')</script>
 {{> head}}
 </head>
 <body>
@@ -309,9 +308,11 @@ document.querySelectorAll('[data-wl-ini]').forEach(function(e){e.textContent=v.c
 var fit=function(){document.querySelectorAll('[data-wl-fit]').forEach(function(e){e.style.fontSize='';var box=e.parentElement.clientWidth;if(!box)return;var max=parseFloat(e.getAttribute('data-wl-fit'))/100*box,w=e.scrollWidth;if(w>max)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*max/w).toFixed(2)+'px';});};
 if(inp){inp.addEventListener('input',function(){put();fit();});put();}fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 var tabs=[].slice.call(document.querySelectorAll('.wl-tabs [role="tab"]'));
+var row=document.querySelector('.wl-tabs'),line=function(){var b=row.querySelector('.is-on').getBoundingClientRect(),r=row.getBoundingClientRect();if(!r.width)return;row.style.setProperty('--tx',((b.left-r.left)/r.width*100).toFixed(2)+'%');row.style.setProperty('--tw',(b.width/r.width*100).toFixed(2)+'%');};
+line();addEventListener('load',line);addEventListener('resize',line);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(line);
 var pick=function(t,focus){tabs.forEach(function(b){var on=b===t;b.classList.toggle('is-on',on);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;
 var id=b.getAttribute('aria-controls'),p=document.getElementById(id);if(p){p.hidden=!on;p.classList.toggle('is-on',on);}
-var sc=document.querySelector('.wl-scr[data-scr="'+id+'"]');if(sc)sc.classList.toggle('is-on',on);});if(focus)t.focus();};
+var sc=document.querySelector('.wl-scr[data-scr="'+id+'"]');if(sc)sc.classList.toggle('is-on',on);});line();if(focus)t.focus();};
 tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b);});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
 if(document.dir==='rtl')d=-d;if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true);}});});})();</script>
 <script>/* add-ons (owner, 23 Dec 2026): one item open at a time; the picture on the left is the open item's (closing it keeps the picture) */
@@ -335,21 +336,22 @@ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting
 <script src="{{root}}assets/js/transition.js" defer></script>
 <script src="{{root}}assets/js/landing.min.js" defer></script>
 <script src="{{root}}assets/js/ghl-mini.js" defer></script>
-<script>/* the test phone version: Lite or Pro, one card at a time behind a two-way switch (wl-pt, wl-pt__b, is-on, is-off) */
-(function(){if(!document.documentElement.classList.contains('wl-m'))return;var w=document.querySelector('.wl-plans');if(!w)return;
+<script>/* phones: Lite or Pro, one card at a time behind a two-way switch (wl-pt, wl-pt__b, is-on, is-off, is-pro); wider screens
+   show both cards and no switch (whitelabel.css) */
+(function(){var w=document.querySelector('.wl-plans');if(!w)return;
 var cards=[].slice.call(w.querySelectorAll('.wl-plan'));if(cards.length<2)return;
-var bar=document.createElement('div');bar.className='wl-pt';bar.setAttribute('role','tablist');
-var pick=function(i){cards.forEach(function(c,j){c.classList.toggle('is-off',j!==i)});[].forEach.call(bar.children,function(b,j){b.classList.toggle('is-on',j===i);b.setAttribute('aria-selected',String(j===i))})};
-cards.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.className='wl-pt__b';b.setAttribute('role','tab');b.textContent=c.querySelector('.wl-plan__n').textContent;b.addEventListener('click',function(){pick(i)});bar.appendChild(b)});
-w.parentNode.insertBefore(bar,w);pick(1)})();</script>
-<script>/* the test phone version: one block, one screen (owner, 25 Dec 2026). Each block's content is zoomed to about 92% of the
+var bar=document.createElement('div');bar.className='wl-pt';bar.setAttribute('role','group');
+var pick=function(i){bar.classList.toggle('is-pro',i===1);cards.forEach(function(c,j){c.classList.toggle('is-off',j!==i)});[].forEach.call(bar.children,function(b,j){b.classList.toggle('is-on',j===i);b.setAttribute('aria-pressed',String(j===i))})};
+cards.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.className='wl-pt__b';b.textContent=c.querySelector('.wl-plan__n').textContent;b.addEventListener('click',function(){pick(i)});bar.appendChild(b)});
+pick(1);w.parentNode.insertBefore(bar,w)})();</script>
+<script>/* phones: one block, one screen (owner, 25 Dec 2026). Each block's content is zoomed to about 92% of the
    room under the header on the phone at hand: up to 1.15 on large phones (never narrower than 343 px of layout), down to .72
    on short ones. Measured on the section, which is not zoomed (older Safari gives a zoomed element's own size unzoomed).
    The CRM's form keeps its size; the first screen fits by itself. */
-(function(){if(!document.documentElement.classList.contains('wl-m')||!matchMedia('(max-width: 640px)').matches)return;
+(function(){var ph=matchMedia('(max-width: 640px)');
 var pr=document.createElement('div');pr.style.cssText='position:absolute;top:0;width:0;height:100svh;visibility:hidden';document.body.appendChild(pr);
 var hero=document.getElementById('start'),secs=[].slice.call(document.querySelectorAll('.wl > section:not([data-hero]):not(#demo)'));
-var fit=function(){hero.style.setProperty('--wl-top',Math.round(hero.getBoundingClientRect().top+scrollY)+'px');
+var fit=function(){if(!ph.matches){secs.forEach(function(s){s.firstElementChild.style.zoom='';});return;}hero.style.setProperty('--wl-top',Math.round(hero.getBoundingClientRect().top+scrollY)+'px');
 var room=pr.offsetHeight-48,top=Math.max(1,Math.min(1.15,innerWidth/375));
 secs.forEach(function(s){var d=s.firstElementChild,want=room*(s.id==='questions'?.88:.92),lo=.72,hi=top;s.style.minHeight='0';   /* the questions: room for a longer answer */
 var h=function(z){d.style.zoom=z;return s.getBoundingClientRect().height-16;};
