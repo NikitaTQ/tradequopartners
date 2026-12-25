@@ -201,31 +201,31 @@
             <span class="wl-c__k">{{wl.add.1k}}</span>
             <img src="{{root}}assets/whitelabel/add-1.webp" width="640" height="500" alt="" loading="lazy" decoding="async">
             <h3 class="wl-c__t">{{wl.add.1t}}</h3>
-            <p class="wl-c__p">{{wl.add.1p}}</p>
+            <p class="wl-c__p"><span class="wl-c__l">{{wl.add.1p}}</span><span class="wl-c__s">{{wl.add.1ps}}</span></p>
           </li>
           <li class="wl-c">
             <span class="wl-c__k">{{wl.add.2k}}</span>
             <img src="{{root}}assets/whitelabel/add-2.webp" width="640" height="500" alt="" loading="lazy" decoding="async">
             <h3 class="wl-c__t">{{wl.add.2t}}</h3>
-            <p class="wl-c__p">{{wl.add.2p}}</p>
+            <p class="wl-c__p"><span class="wl-c__l">{{wl.add.2p}}</span><span class="wl-c__s">{{wl.add.2ps}}</span></p>
           </li>
           <li class="wl-c">
             <span class="wl-c__k">{{wl.add.3k}}</span>
             <img src="{{root}}assets/whitelabel/add-3.webp" width="640" height="500" alt="" loading="lazy" decoding="async">
             <h3 class="wl-c__t">{{wl.add.3t}}</h3>
-            <p class="wl-c__p">{{wl.add.3p}}</p>
+            <p class="wl-c__p"><span class="wl-c__l">{{wl.add.3p}}</span><span class="wl-c__s">{{wl.add.3ps}}</span></p>
           </li>
           <li class="wl-c">
             <span class="wl-c__k">{{wl.add.4k}}</span>
             <img src="{{root}}assets/whitelabel/add-4.webp" width="640" height="500" alt="" loading="lazy" decoding="async">
             <h3 class="wl-c__t">{{wl.add.4t}}</h3>
-            <p class="wl-c__p">{{wl.add.4p}}</p>
+            <p class="wl-c__p"><span class="wl-c__l">{{wl.add.4p}}</span><span class="wl-c__s">{{wl.add.4ps}}</span></p>
           </li>
         </ul>
         <div class="wl-add__foot">
-          <div class="wl-int">
-            <span class="wl-int__l">{{wl.add.int}}</span>
-            <ul class="wl-int__list" role="list">
+          <div class="wl-int" data-wl-int>
+            <button class="wl-int__b" type="button" aria-expanded="false" aria-controls="wl-int-list"><span class="wl-int__l">{{wl.add.int}}</span><i class="wl-int__v" aria-hidden="true"><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 1.5 4.5 4.5 4.5-4.5"/></svg></i></button>
+            <ul class="wl-int__list" id="wl-int-list" role="list">
             <li><img src="{{root}}assets/whitelabel/int-tv.webp" width="144" height="84" alt="" loading="lazy" decoding="async"><span>TradingView</span></li>
             <li><img src="{{root}}assets/whitelabel/int-sumsub.webp" width="142" height="108" alt="" loading="lazy" decoding="async"><span>Sumsub</span></li>
             <li><img src="{{root}}assets/whitelabel/int-coinsbuy.webp" width="114" height="104" alt="" loading="lazy" decoding="async"><span>CoinsBuy</span></li>
@@ -328,6 +328,12 @@ var id=b.getAttribute('aria-controls'),p=document.getElementById(id);if(p){p.hid
 var sc=document.querySelector('.wl-scr[data-scr="'+id+'"]');if(sc)sc.classList.toggle('is-on',on);});line();fit();if(focus)t.focus();};
 tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(b);});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
 if(document.dir==='rtl')d=-d;if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true);}});});})();</script>
+<script>/* "Connected out of the box" opens its list of services (owner, 25 Dec 2026); a tap elsewhere or Esc closes it */
+(function(){var w=document.querySelector('[data-wl-int]');if(!w)return;var b=w.querySelector('button');
+var set=function(on){w.classList.toggle('is-open',on);b.setAttribute('aria-expanded',on?'true':'false');};
+b.addEventListener('click',function(){set(!w.classList.contains('is-open'));});
+document.addEventListener('click',function(e){if(!w.contains(e.target))set(false);});
+w.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.focus();}});})();</script>
 <script>/* the launch steps, one by one (owner, 21 Dec 2026): the red line runs to the next badge, the badge lights up red and
    the one before keeps a red number; after 05 a pause, then all over again. Only while the block is on screen; with reduced
    motion the drawing stays as it is (05 red). whitelabel.css has the looks. */
