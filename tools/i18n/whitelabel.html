@@ -342,13 +342,18 @@ var bar=document.createElement('div');bar.className='wl-pt';bar.setAttribute('ro
 var pick=function(i){cards.forEach(function(c,j){c.classList.toggle('is-off',j!==i)});[].forEach.call(bar.children,function(b,j){b.classList.toggle('is-on',j===i);b.setAttribute('aria-selected',String(j===i))})};
 cards.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.className='wl-pt__b';b.setAttribute('role','tab');b.textContent=c.querySelector('.wl-plan__n').textContent;b.addEventListener('click',function(){pick(i)});bar.appendChild(b)});
 w.parentNode.insertBefore(bar,w);pick(1)})();</script>
-<script>/* the test phone version: one block, one screen (owner, 25 Dec 2026). The blocks are drawn for a 390 x 664 screen; on a
-   shorter one the block's content is zoomed down to the room under the header (not below .72; the CRM's form keeps its size) */
+<script>/* the test phone version: one block, one screen (owner, 25 Dec 2026). Each block's content is zoomed to about 92% of the
+   room under the header on the phone at hand: up to 1.15 on large phones (never narrower than 343 px of layout), down to .72
+   on short ones. Measured on the section, which is not zoomed (older Safari gives a zoomed element's own size unzoomed).
+   The CRM's form keeps its size; the first screen fits by itself. */
 (function(){if(!document.documentElement.classList.contains('wl-m')||!matchMedia('(max-width: 640px)').matches)return;
 var pr=document.createElement('div');pr.style.cssText='position:absolute;top:0;width:0;height:100svh;visibility:hidden';document.body.appendChild(pr);
-var fit=function(){var hero=document.getElementById('start');hero.style.setProperty('--wl-top',Math.round(hero.getBoundingClientRect().top+scrollY)+'px');document.querySelectorAll('.wl > section:not([data-hero]):not(#demo) > div').forEach(function(d){d.style.zoom='';
-var room=pr.offsetHeight-48-(d.parentNode.id==='questions'?52:16);   /* the questions: room for a longer answer */
-var h=d.getBoundingClientRect().height,z=1;for(var k=0;k<3&&h>room;k++){z=Math.max(.72,z*room/h);d.style.zoom=z.toFixed(3);h=d.getBoundingClientRect().height;}});};
+var hero=document.getElementById('start'),secs=[].slice.call(document.querySelectorAll('.wl > section:not([data-hero]):not(#demo)'));
+var fit=function(){hero.style.setProperty('--wl-top',Math.round(hero.getBoundingClientRect().top+scrollY)+'px');
+var room=pr.offsetHeight-48,top=Math.max(1,Math.min(1.15,innerWidth/375));
+secs.forEach(function(s){var d=s.firstElementChild,want=room*(s.id==='questions'?.88:.92),lo=.72,hi=top;s.style.minHeight='0';   /* the questions: room for a longer answer */
+var h=function(z){d.style.zoom=z;return s.getBoundingClientRect().height-16;};
+if(h(hi)>want){for(var k=0;k<6;k++){var m=(lo+hi)/2;if(h(m)>want)hi=m;else lo=m;}h(lo.toFixed(3));}s.style.minHeight='';});};
 var w=innerWidth;fit();addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 addEventListener('resize',function(){if(innerWidth!==w){w=innerWidth;fit();}});})();</script>
 </body>
