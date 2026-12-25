@@ -921,7 +921,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
    on it taken off), laid as a border image across the whole width: its two ends (200 image px each, where the red light
    is) keep their shape, the middle stretches. 64px high; the four pages 15px. On it: the logo «TRADEQUO PARTNERS»
    (head/logo-partners*.webp), the pages light grey, the one you are on white and semibold with a short red line under it; the
-   language button a dark glass pill (head/lang.webp) and the red button a glossy red one (head/cta.webp), both stretched
+   language button a dark glass pill (head/lang.webp) and the button a white glass one (head/cta.webp), both stretched
    the same way round their words. Under the bar the black runs on into the page over 52px (::after, an eased
    fade): the page's top shows through it, nothing moves (the header keeps its 88px in the flow: the bar and 24px under
    it). Scrolled, the bar stays on top, a little slimmer, with a short fade under it (below); it steps aside for a
@@ -942,7 +942,7 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 .tq-head.is-stuck::after { height: 18px; }
 .tq-head.is-stuck .tq-head__logo { height: 23px; }
 .tq-head.is-stuck .tq-lang__btn { height: 32px; border-image-width: 0 16.2px; }
-.tq-head.is-stuck .tq-head__cta { height: 34px; border-image-width: 0 17.3px; }
+.tq-head.is-stuck .tq-head__cta { height: 34px; border-image-width: 0 14.1px; }
 .tq-head.is-stuck .tq-nav-link[aria-current="page"]::after { bottom: -8px; }
 @media (prefers-reduced-motion: reduce) { .tq-head, .tq-head::after { transition: none; } }
 /* on desktops the shadow under the bar is 60 % lighter (owner, 19 Dec 2026: too heavy over the light first screen);
@@ -968,9 +968,9 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 .tq-head .tq-lang__chev { width: 11px; height: 11px; stroke-width: 2.6; }
 .tq-head .tq-lang__burger { width: 18px; height: 18px; }
 .tq-head__cta { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box; height: 38px; padding: 0 22px; margin-inline-start: -4px;
-  border-radius: 999px; border: 0 solid transparent; border-image: url(../head/cta.webp) 0 37 fill / 0 19.3px stretch; background-color: #a30c13;   /* its red under its picture: red from the first paint */
-  color: #f0dcdc; font-size: 14.5px; font-weight: 500; letter-spacing: -.005em; white-space: nowrap; text-decoration: none; transition: filter .2s ease, color .2s ease, height .3s ease, border-image-width .3s ease; }
-.tq-head__cta:hover, .tq-head__cta:focus-visible { color: #fff; filter: brightness(1.12); }
+  border-radius: 16px; border: 0 solid transparent; border-image: url(../head/cta.webp) 0 62 fill / 0 15.7px stretch; background-color: #e4e5e8;   /* its grey under its picture: light from the first paint; white glass, tools/head-logo/cta_white.py */
+  color: #0b0b0c; font-size: 14.5px; font-weight: 700; letter-spacing: -.005em; white-space: nowrap; text-decoration: none; transition: filter .2s ease, color .2s ease, height .3s ease, border-image-width .3s ease; }
+.tq-head__cta:hover, .tq-head__cta:focus-visible { color: #0b0b0c; filter: brightness(1.07); }
 /* phones: the logo smaller, the menu button a round glass pill (its tap area 44px), the red button a little tighter */
 @media (max-width: 640px) {
   .tq-head { gap: 8px !important; padding: 0 12px 0 14px !important; padding-inline: 14px 12px !important; }
@@ -982,8 +982,8 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-head .tq-lang__btn { width: 38px; height: 38px; padding: 0; justify-content: center; border-image-width: 0 19px; }
   .tq-head .tq-lang__btn::before { content: ''; position: absolute; inset: -3px; }
   .tq-head.is-stuck .tq-lang__btn { width: 34px; height: 34px; border-image-width: 0 17px; }
-  .tq-head.is-stuck .tq-head__cta { height: 32px; border-image-width: 0 16.3px; }
-  .tq-head .tq-head__cta { height: 36px; border-image-width: 0 18.3px; margin-inline-start: 0; padding: 0 clamp(12px, 3.6vw, 16px) !important; font-size: clamp(13px, 3.6vw, 14px) !important; letter-spacing: -.01em !important; }
+  .tq-head.is-stuck .tq-head__cta { height: 32px; border-image-width: 0 13.2px; }
+  .tq-head .tq-head__cta { height: 36px; border-image-width: 0 14.9px; margin-inline-start: 0; padding: 0 clamp(12px, 3.6vw, 16px) !important; font-size: clamp(13px, 3.6vw, 14px) !important; letter-spacing: -.01em !important; }
 }
 /* the narrowest phones (320px): every language's button still in the bar */
 @media (max-width: 359px) {
@@ -1047,9 +1047,9 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-mnav__a[aria-current="page"]::after { content: ''; flex: none; width: 7px; height: 7px; margin-inline-end: 4px; border-radius: 50%; background: #e7131b; box-shadow: 0 0 10px rgba(231,19,27,.85); }
   .tq-mnav__foot { display: flex; gap: 10px; margin-top: auto; padding-top: 24px; }
   .tq-mnav__cta { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 54px; padding: 0 20px;
-    border: 0 solid transparent; border-radius: 999px; border-image: url(../head/cta.webp) 0 37 fill / 0 27.4px stretch; color: #f6e6e6; font: 600 16px/1.2 'TQ Exo', sans-serif;
+    border: 0 solid transparent; border-radius: 22px; border-image: url(../head/cta.webp) 0 62 fill / 0 22.3px stretch; color: #0b0b0c; font: 700 16px/1.2 'TQ Exo', sans-serif;
     letter-spacing: -.005em; text-align: center; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: filter .2s ease, color .2s ease; }
-  .tq-mnav__cta:hover, .tq-mnav__cta:active { color: #fff; filter: brightness(1.12); }
+  .tq-mnav__cta:hover, .tq-mnav__cta:active { color: #0b0b0c; filter: brightness(1.07); }
   .tq-mnav__lang { flex: none; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 54px; padding: 0 18px;
     border: 0 solid transparent; border-radius: 999px; border-image: url(../head/lang.webp) 0 36 fill / 0 27.4px stretch; background: none; color: #d6d6da;
     font: 600 14px/1 'TQ Exo', sans-serif; letter-spacing: .04em; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: filter .2s ease, color .2s ease; }
