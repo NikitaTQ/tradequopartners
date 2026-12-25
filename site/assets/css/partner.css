@@ -885,6 +885,8 @@
 /* IB Tools: the FAQ (the shared .tp-faq), last on the page: on the grey of the black hole above it, turning white at its
    foot, above the footer */
 .tq-ibq { background: linear-gradient(180deg, #e9eaec 0, #e9eaec calc(100% - 110px), #fff 100%); }
+.tq-ibpage #join { background: #e9eaec; }   /* the mini request form (partials/join.html) on the page's grey */
+@media (min-width: 641px) and (max-width: 1199px) { .tq-ibpage #join { padding-bottom: calc(var(--tq-half) + 64px); } }   /* the copy scene after it starts higher there (its negative margin) */
 .tq-ibpage .tp-night-sec { background: #fff; }   /* the closing block (Partner Terms' own) on white, as there: the FAQ above turns white at its foot, the footer below is white */
 .tq-ibpage { background: #e9eaec; }   /* IB Tools: every block meets the next on this grey, so a margin between two (the copy scene keeps its own) shows the same grey, no white band */
 .tq-ibb { position: relative; overflow: hidden; height: calc(clamp(520px, min(100vh, 112vw), 920px) + 44px + var(--tq-half)); height: calc(clamp(520px, min(100svh, 112vw), 920px) + 44px + var(--tq-half)); color: #0a0a0a;   /* the scene about as tall as wide (phones 520px), not a whole screen of grey; plus the button under the steps and half the site's gap under it (its captions keep the other half above them: ib-hole.js) */
@@ -1116,7 +1118,7 @@
 @media (max-width: 640px) {
   .tq-ibi { padding-top: var(--tq-half); padding-bottom: var(--tq-half); }
   .tq-ibn__wrap { padding-block: var(--tq-half); }
-  .tq-ibtp + .tq-ibn .tq-ibn__wrap { padding-top: calc(var(--tq-gap) - 24px); }
+  .tq-ibtp + .tq-ibi { padding-top: calc(var(--tq-gap) - 24px); }
   .tq-ibs { padding-top: var(--tq-half) !important; padding-bottom: var(--tq-half) !important; }
 }
 /* the copy scene in its column layout (phones and tablets): its words start right under the header (76px in) and its

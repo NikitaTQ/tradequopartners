@@ -112,7 +112,59 @@ if(need>room+.5){sec.style.setProperty('--pk',Math.max(.85,1-(need-room)/pv.offs
 fit();if(window.ResizeObserver)new ResizeObserver(f).observe(v);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();</script>
     </section>
 
-    <!-- Sub-IB network (Sub-IB_Network_Silver design), second on the page, under the hero: the pitch for moving a whole network over, and the 3D glass
+    <!-- Network + clients (IB_Network_Block design: "IB Network + Clients", in place of the Network insights, Clients &
+         earnings and Ask AI blocks), second on the page (since 25 Dec 2026), under the hero: the pitch and its button (to the next block); right
+         the views to pick (Network, Performance, Earnings) on a red glass pill that slides over them (the design's "pill"
+         selector), the picked view's line under it, and a canvas: the partner tree in glass (You at the top, Sub-IBs level by
+         level, pulses running up the links, the strongest branch red), which turns into a bar chart of the same partners by
+         net deposits, then into a row per partner with a glass bar of what their clients earned you this month (the rows add
+         up to the month's total) and their top client under the name, and round again (4 s each, held while the mouse is over it; a click on a view picks it, the turns go on 8 s later). Phones: the pill
+         across the width, the button last. assets/js/ib-insights.js draws it; its words come from data-* on the canvas.
+         Names and figures are demo data. -->
+    <section id="insights" class="tq-ibi" data-ib-ins data-screen-label="IB Tools · Network insights">
+      <div class="tq-ibi__wrap">
+        <div class="tq-ibi__text">
+          <h2 class="tq-ibi__h2 tq-h2" data-fitw>{{ib.ins.h2}}</h2>
+          <p class="tq-ibx__lead">{{ib.ins.lead}}</p>
+          <div class="tq-ibx__ctas">
+            <a class="tq-pos" href="#flow">
+              <span class="tq-pos__plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+              <span class="tq-pos__label" data-fitw>{{ib.ins.go}}</span>
+              <svg class="tq-pos__chart" width="72" height="30" viewBox="0 0 72 30" fill="none" aria-hidden="true"><path d="M2 25 L12 21 L22 23 L32 15 L42 17 L52 9 L62 8 L70 3" stroke="rgba(255,255,255,0.35)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="tq-pos__line" d="M2 25 L12 21 L22 23 L32 15 L42 17 L52 9 L62 8 L70 3" pathLength="1" stroke="#E7131B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle class="tq-pos__pulse" cx="70" cy="3" r="6" fill="#E7131B" opacity="0.3"><animate attributeName="r" values="3;8;3" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.45;0;0.45" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="70" cy="3" r="3" fill="#E7131B"/></svg>
+              <svg class="tq-pos__chev" width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5" stroke="#8A8B90" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="tq-ibi__fig">
+          <span class="tq-ibi__blob tq-ibi__blob--d" aria-hidden="true"></span><span class="tq-ibi__blob tq-ibi__blob--w" aria-hidden="true"></span>
+          <div class="tq-ibi__pick">
+            <div class="tq-ibi__sel" role="group" aria-label="{{@ib.ins.v1}} / {{@ib.ins.v2}} / {{@ib.ins.v3}}" style="--v:0" data-dir="f">
+              <span class="tq-ibi__pill" aria-hidden="true"><i></i></span>
+              <button type="button" class="tq-ibi__b is-act" aria-pressed="true">{{ib.ins.v1}}</button><button type="button" class="tq-ibi__b" aria-pressed="false">{{ib.ins.v2}}</button><button type="button" class="tq-ibi__b" aria-pressed="false">{{ib.ins.v3}}</button>
+            </div>
+            <p class="tq-ibi__cur" aria-live="polite"><span class="is-act">{{ib.ins.v1t}}</span><span>{{ib.ins.v2t}}</span><span>{{ib.ins.v3t}}</span></p>
+          </div>
+          <div class="tq-ibi__stage" dir="ltr" aria-hidden="true"><canvas data-you="{{@ib.ins.you}}" data-total="{{@ib.ins.total}}" data-net="{{@ib.ins.net}}" data-comm="{{@ib.ins.comm}}" data-top="{{@ib.ins.top}}" data-dormant="{{@ib.ins.dormant}}"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Black hole (IB_Tools_Black_Hole design, Nov 2026 version), after Network + clients: assets/js/ib-hole.js draws it on the canvas. Event chips
+         fall into an obsidian black hole, crystals stack into volume-by-lot bars, gather into the client groups (active,
+         dormant risk, inactive), regroup into the Sub-IB tree and drain back; big captions over the scene tell the story
+         (data-c1..c5, *word* in red), under it the event-horizon "Become a partner" (the strip of the four steps that followed the scene was taken out in November 2026, owner's wish; the steps stay in the block's label). The chips and the figures on the canvas are product
+         UI, English; the captions, the group names and the steps are the page's text. .tq-ibb__font is not seen: it holds
+         the captions and group names in the heading face, so that face's subset has their letters and the browser loads
+         it before the canvas draws with it. -->
+    <section id="flow" class="tq-ibb" data-ib-hole aria-label="{{@ib.hole.s1}} · {{@ib.hole.s2}} · {{@ib.hole.sc}} · {{@ib.hole.s3}}" data-c1="{{@ib.hole.c1}}" data-c2="{{@ib.hole.c2}}" data-c3="{{@ib.hole.c3}}" data-c4="{{@ib.hole.c4}}" data-c5="{{@ib.hole.c5}}" data-act="{{@ib.hole.act}}" data-dor="{{@ib.hole.dor}}" data-ina="{{@ib.hole.ina}}" data-screen-label="IB Tools · Black hole">
+      <span class="tq-ibb__font tq-h2" aria-hidden="true">{{ib.hole.c1}} {{ib.hole.c2}} {{ib.hole.c3}} {{ib.hole.c4}} {{ib.hole.c5}} {{ib.hole.act}} {{ib.hole.dor}} {{ib.hole.ina}}</span>
+      <canvas class="tq-ibb__cv" dir="ltr" aria-hidden="true"></canvas>
+      <div class="tq-ibb__hud">
+        <a class="tq-horizon" href="{{signupHref}}"{{signupNav}}><span>{{nav.cta}}</span><span class="tq-horizon__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </section>
+
+    <!-- Sub-IB network (Sub-IB_Network_Silver design), fourth on the page (owner, 25 Dec 2026: changed places with Network + clients), the request form after it: the pitch for moving a whole network over, and the 3D glass
          diagram of a Main IB, five Sub-IBs with their clients and a tier-2 Sub-IB (static SVG, partials/ib-net-svg.html,
          generated by tools/build-ib-net.mjs). Hovering a group lights it red and dims the rest (the script below sets
          data-hl / data-act; partner.css draws it); by default Sub-IB 01 is lit. Under it three cards. -->
@@ -155,59 +207,9 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e)
 addEventListener('resize',load,{passive:true})})();</script>
     </section>
 
-    <!-- Black hole (IB_Tools_Black_Hole design, Nov 2026 version), after the Sub-IB network: assets/js/ib-hole.js draws it on the canvas. Event chips
-         fall into an obsidian black hole, crystals stack into volume-by-lot bars, gather into the client groups (active,
-         dormant risk, inactive), regroup into the Sub-IB tree and drain back; big captions over the scene tell the story
-         (data-c1..c5, *word* in red), under it the event-horizon "Become a partner" (the strip of the four steps that followed the scene was taken out in November 2026, owner's wish; the steps stay in the block's label). The chips and the figures on the canvas are product
-         UI, English; the captions, the group names and the steps are the page's text. .tq-ibb__font is not seen: it holds
-         the captions and group names in the heading face, so that face's subset has their letters and the browser loads
-         it before the canvas draws with it. -->
-    <section id="flow" class="tq-ibb" data-ib-hole aria-label="{{@ib.hole.s1}} · {{@ib.hole.s2}} · {{@ib.hole.sc}} · {{@ib.hole.s3}}" data-c1="{{@ib.hole.c1}}" data-c2="{{@ib.hole.c2}}" data-c3="{{@ib.hole.c3}}" data-c4="{{@ib.hole.c4}}" data-c5="{{@ib.hole.c5}}" data-act="{{@ib.hole.act}}" data-dor="{{@ib.hole.dor}}" data-ina="{{@ib.hole.ina}}" data-screen-label="IB Tools · Black hole">
-      <span class="tq-ibb__font tq-h2" aria-hidden="true">{{ib.hole.c1}} {{ib.hole.c2}} {{ib.hole.c3}} {{ib.hole.c4}} {{ib.hole.c5}} {{ib.hole.act}} {{ib.hole.dor}} {{ib.hole.ina}}</span>
-      <canvas class="tq-ibb__cv" dir="ltr" aria-hidden="true"></canvas>
-      <div class="tq-ibb__hud">
-        <a class="tq-horizon" href="{{signupHref}}"{{signupNav}}><span>{{nav.cta}}</span><span class="tq-horizon__arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      </div>
-    </section>
+{{> join}}
 
-    <!-- Network + clients (IB_Network_Block design: "IB Network + Clients", in place of the Network insights, Clients &
-         earnings and Ask AI blocks), after the black hole: the pitch and its button (to the copy strategies block); right
-         the views to pick (Network, Performance, Earnings) on a red glass pill that slides over them (the design's "pill"
-         selector), the picked view's line under it, and a canvas: the partner tree in glass (You at the top, Sub-IBs level by
-         level, pulses running up the links, the strongest branch red), which turns into a bar chart of the same partners by
-         net deposits, then into a row per partner with a glass bar of what their clients earned you this month (the rows add
-         up to the month's total) and their top client under the name, and round again (4 s each, held while the mouse is over it; a click on a view picks it, the turns go on 8 s later). Phones: the pill
-         across the width, the button last. assets/js/ib-insights.js draws it; its words come from data-* on the canvas.
-         Names and figures are demo data. -->
-    <section id="insights" class="tq-ibi" data-ib-ins data-screen-label="IB Tools · Network insights">
-      <div class="tq-ibi__wrap">
-        <div class="tq-ibi__text">
-          <h2 class="tq-ibi__h2 tq-h2" data-fitw>{{ib.ins.h2}}</h2>
-          <p class="tq-ibx__lead">{{ib.ins.lead}}</p>
-          <div class="tq-ibx__ctas">
-            <a class="tq-pos" href="#copy">
-              <span class="tq-pos__plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-              <span class="tq-pos__label" data-fitw>{{ib.ins.go}}</span>
-              <svg class="tq-pos__chart" width="72" height="30" viewBox="0 0 72 30" fill="none" aria-hidden="true"><path d="M2 25 L12 21 L22 23 L32 15 L42 17 L52 9 L62 8 L70 3" stroke="rgba(255,255,255,0.35)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path class="tq-pos__line" d="M2 25 L12 21 L22 23 L32 15 L42 17 L52 9 L62 8 L70 3" pathLength="1" stroke="#E7131B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle class="tq-pos__pulse" cx="70" cy="3" r="6" fill="#E7131B" opacity="0.3"><animate attributeName="r" values="3;8;3" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.45;0;0.45" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="70" cy="3" r="3" fill="#E7131B"/></svg>
-              <svg class="tq-pos__chev" width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5" stroke="#8A8B90" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="tq-ibi__fig">
-          <span class="tq-ibi__blob tq-ibi__blob--d" aria-hidden="true"></span><span class="tq-ibi__blob tq-ibi__blob--w" aria-hidden="true"></span>
-          <div class="tq-ibi__pick">
-            <div class="tq-ibi__sel" role="group" aria-label="{{@ib.ins.v1}} / {{@ib.ins.v2}} / {{@ib.ins.v3}}" style="--v:0" data-dir="f">
-              <span class="tq-ibi__pill" aria-hidden="true"><i></i></span>
-              <button type="button" class="tq-ibi__b is-act" aria-pressed="true">{{ib.ins.v1}}</button><button type="button" class="tq-ibi__b" aria-pressed="false">{{ib.ins.v2}}</button><button type="button" class="tq-ibi__b" aria-pressed="false">{{ib.ins.v3}}</button>
-            </div>
-            <p class="tq-ibi__cur" aria-live="polite"><span class="is-act">{{ib.ins.v1t}}</span><span>{{ib.ins.v2t}}</span><span>{{ib.ins.v3t}}</span></p>
-          </div>
-          <div class="tq-ibi__stage" dir="ltr" aria-hidden="true"><canvas data-you="{{@ib.ins.you}}" data-total="{{@ib.ins.total}}" data-net="{{@ib.ins.net}}" data-comm="{{@ib.ins.comm}}" data-top="{{@ib.ins.top}}" data-dormant="{{@ib.ins.dormant}}"></canvas></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Copy strategies hand-off (Liquid_Glass_Hand-off design, variant 4a "Smoky + clear glass"), after Network + clients: left
+    <!-- Copy strategies hand-off (Liquid_Glass_Hand-off design, variant 4a "Smoky + clear glass"), after the request form: left
          the pitch (an eyebrow, the heading, two steps that take turns, a red button to the next block); right two
          glass hands with phones — the provider's (its strategy, "Meridian Core") and the follower's (copying it); the strategy
          card gathers into a drop of liquid silver (WebGL) that leaves the provider's
@@ -387,6 +389,7 @@ addEventListener('resize',load,{passive:true})})();</script>
 
 <script src="{{root}}assets/js/transition.js" defer></script>
 <script src="{{root}}assets/js/landing.min.js" defer></script>
+<script src="{{root}}assets/js/ghl-mini.js" defer></script>
 <script src="{{root}}assets/js/ib-copy.js" defer></script>
 <script src="{{root}}assets/js/ib-insights.js" defer></script>
 <script src="{{root}}assets/js/ib-hole.js" defer></script>
