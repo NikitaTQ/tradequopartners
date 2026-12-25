@@ -1,6 +1,4 @@
 """White Label glass buttons (owner's designs, 22 Dec 2026; the page is English only, so the words stay in the pictures):
-- stack-design.webp (on transparency): "Build your stack / toolkit included · add the rest" for the add-ons block, cropped
-  and halved -> site/assets/whitelabel/btn-stack.webp
 - discuss-design.webp (two pills on black): "Discuss Lite" (light glass) and "Discuss Pro" (dark glass, a glass stack and a
   line under the words, their teal made the site's red like the page's other designs). Each pill is cut off the black:
   inside its outline it is kept solid; on the light one the black seen through the glass rim becomes a light grey, as
@@ -17,17 +15,6 @@ def save(img, name):
     half.save(os.path.join(OUT, name), quality=90, method=6)
     print(name, half.size, os.path.getsize(os.path.join(OUT, name)))
     return half
-
-st = Image.open(os.path.join(HERE, 'stack-design.webp')).convert('RGBA').crop((24, 108, 1978, 606))
-# 23 Dec 2026: both lines of words erased (filled row by row from the face either side); "Build your stack" is live text
-sa = np.asarray(st).astype(np.float64)
-t = np.linspace(0, 1, 1480 - 400)[:, None]
-for y in range(96, 306):
-    l, r = sa[y, 396:400].mean(0), sa[y, 1480:1484].mean(0)
-    sa[y, 400:1480] = l * (1 - t) + r * t
-st = Image.fromarray(np.clip(sa, 0, 255).astype(np.uint8), 'RGBA')
-save(st, 'btn-stack.webp')
-q = st.resize((st.width // 4, round(st.height / 4)), Image.LANCZOS); q.save(os.path.join(OUT, 'btn-stack-1x.webp'), quality=90, method=6)
 
 rgb = np.asarray(Image.open(os.path.join(HERE, 'discuss-design.webp')).convert('RGB'))
 hsv = cv2.cvtColor(np.ascontiguousarray(rgb), cv2.COLOR_RGB2HSV_FULL).astype(np.float64)

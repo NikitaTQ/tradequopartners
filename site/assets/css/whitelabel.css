@@ -339,110 +339,35 @@
    connected out of the box under a second rule. The page is the design's white (#fdfdfd, the pictures' own). ---- */
 .wl-add { padding: clamp(56px, 6vw, 88px) 16px clamp(48px, 5vw, 72px); background: #fdfdfd; }
 .wl-add__in { max-width: 1320px; margin: 0 auto; }
-.wl-add__head { container-type: inline-size; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-bottom: clamp(20px, 2vw, 28px); border-bottom: 1px solid #d6d6d9; }
-.wl-add__copy { min-width: 0; }
-.wl-add__h { white-space: nowrap; }
-.wl-add__sub { margin: .45em 0 0; font-size: clamp(16px, 1.55vw, 20px); line-height: 1.45; color: #2a2a2d; }
-.wl-gbtn--stack { position: relative; container-type: inline-size; flex: none; width: min(100%, 290px); }
-.wl-gbtn--stack .wl-gbtn__t { left: 22%; top: calc(46.2% - .4995em); font-size: 6.8cqw; letter-spacing: -.01em; color: #0b0b0c; }
-/* the picture of the open item (they cross-fade), the accordion beside it */
-.wl-acc { display: grid; grid-template-columns: 46fr 51fr; align-items: center; column-gap: 3.5%; margin-top: clamp(14px, 1.6vw, 24px); }
-.wl-acc__viz { position: relative; aspect-ratio: 840 / 668; }
-.wl-acc__viz img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(.97); transition: opacity .45s ease, transform .6s ease; }
-.wl-acc__viz img.is-on { opacity: 1; transform: none; }
-.wl-acc__i + .wl-acc__i { border-top: 1px solid #d6d6d9; }
-.wl-acc__h { margin: 0; }
-.wl-acc__h button { display: flex; align-items: center; gap: 16px; width: 100%; padding: clamp(16px, 1.6vw, 22px) 0; border: 0; background: none; cursor: pointer;
-  font: inherit; color: inherit; text-align: start; -webkit-tap-highlight-color: transparent; }
-.wl-acc__h button:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 4px; }
-.wl-acc__t { flex: 1; min-width: 0; font-family: 'TQ Exo', sans-serif; font-size: clamp(21px, 2vw, 28px); font-weight: 700; line-height: 1.15; color: #0b0b0c; }
-/* what each item is, at a glance (owner, 24 Dec 2026): included = a solid dark badge with a check (already in the box);
-   Pro = red, with a diamond; add-on = a dashed outline with a plus (something you add) */
-.wl-acc__k { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 10px; border-radius: 999px;
-  font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
-.wl-acc__k::before { content: ''; flex: none; }
-.wl-acc__k--inc { background: #111113; color: #fff; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .55); }
-.wl-acc__k--inc::before { width: 4px; height: 8px; margin: -2px 2px 0 2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.wl-acc__k--pro { background: rgba(231, 19, 27, .07); color: #c4161c; box-shadow: inset 0 0 0 1px rgba(196, 22, 28, .4); }
-.wl-acc__k--pro::before { width: 6px; height: 6px; background: currentColor; transform: rotate(45deg); }
-.wl-acc__k--add { color: #4a4a4f; border: 1px dashed #aeaeb4; padding: 5px 11px 5px 9px; }
-.wl-acc__k--add::before { content: '+'; font-size: 15px; font-weight: 700; letter-spacing: 0; margin-top: -1px; }
-.wl-acc__pm { position: relative; flex: none; width: 20px; height: 20px; margin-inline-start: clamp(16px, 2.6vw, 40px); color: #111; transition: color .25s; }
-.wl-acc__pm::before, .wl-acc__pm::after { content: ''; position: absolute; left: 0; top: 9px; width: 20px; height: 2px; border-radius: 1px; background: currentColor; }
-.wl-acc__pm::after { transform: rotate(90deg); transition: transform .3s ease; }
-.is-open .wl-acc__pm { color: #c4161c; }
-.is-open .wl-acc__pm::after { transform: rotate(0deg); }
-.wl-acc__p { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
-.is-open .wl-acc__p { grid-template-rows: 1fr; }
-.wl-acc__p > div { overflow: hidden; }
-.wl-acc__i:not(.is-open) .wl-acc__p > div { visibility: hidden; transition: visibility 0s .35s; }
-.wl-acc__p p { margin: 0; padding: 0 clamp(0px, 6vw, 90px) clamp(18px, 1.8vw, 26px) 0; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; color: #1f1f21; }
-@media (prefers-reduced-motion: reduce) { .wl-acc__viz img, .wl-acc__p, .wl-acc__pm::after { transition: none; } }
-.wl-add__h { margin: 0; padding: 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.02; letter-spacing: .07em; color: #0b0b0c; }
-/* connected out of the box, the owner's design (23 Dec 2026): a grey line, a red bead, the words spaced wide, a bead, a
-   line; under them the six services, each mark (cut from the design, int-*.webp) and its name, spread across the row.
-   Sizes in the design's pixels (--k: the row is its 1669 px) */
-.wl-int { --k: calc(100cqw / 1669); container-type: inline-size; margin-top: clamp(30px, 3vw, 44px); }
-.wl-int__head { display: flex; align-items: center; gap: calc(var(--k) * 17); }
-.wl-int__head::before, .wl-int__head::after { content: ''; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(190, 190, 195, .2), #c2c2c7 22%); }
-.wl-int__head::after { background: linear-gradient(270deg, rgba(190, 190, 195, .2), #c2c2c7 22%); }
-.wl-ball { flex: none; width: max(9px, calc(var(--k) * 20)); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, #ffc0b6 0%, #f2392f 24%, #c8130f 56%, #6e0707 100%); box-shadow: 0 1px 2px rgba(110, 0, 0, .35); }
-.wl-int__l { margin: 0 calc(var(--k) * 20 - .3em) 0 calc(var(--k) * 20); font-size: max(12px, calc(var(--k) * 29)); font-weight: 600; line-height: 1;
-  letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; color: #58585c; }
-.wl-int__list { display: flex; justify-content: space-between; align-items: center; margin: calc(var(--k) * 58) 0 0; padding: 0; list-style: none; }
-/* quiet, not an accent (owner, 23 Dec 2026): the marks at 60% of the design, the names smaller and softer */
-.wl-int__list li { display: flex; align-items: center; gap: calc(var(--k) * 12); font: 700 max(14px, calc(var(--k) * 27))/1 'TQ Exo', sans-serif; letter-spacing: -.02em; color: #3a3a3e; }
-.wl-int__list img { display: block; width: calc(var(--k) * var(--w) * .6); height: auto; opacity: .85; }
-
-/* ---- 5. the launch: the owner's design (21 Dec 2026). The heading on one line; five glass badges on a hairline (the
-   last one red glass), each step's title and line centred under it; who does what on one glass panel. ---- */
-.wl-steps { padding: clamp(56px, 6vw, 88px) 16px clamp(64px, 6vw, 96px); background: radial-gradient(80% 70% at 50% 40%, #fdfbfb 0%, #f7f3f3 100%); }
-.wl-steps__in { max-width: 1400px; margin: 0 auto; }
-.wl-steps__h { margin: 0; padding: 0; text-align: center; font-size: clamp(24px, 3vw, 44px); line-height: 1.1; letter-spacing: .03em; color: #0b0b0c; }
-.wl-line { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(36px, 4.4vw, 64px) 0 0; padding: 0; list-style: none; counter-reset: none; }
-/* the hairline through the badges' middles, from the first to the last */
-.wl-line::before { content: ''; position: absolute; inset-inline: 10%; top: calc(var(--bd) / 2); height: 2px; margin-top: -1px; background: linear-gradient(180deg, #d4d4d7, #ececee); }
-.wl-line { --bd: clamp(64px, 5.6vw, 82px); }
-.wl-line li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0 clamp(6px, 1vw, 16px); text-align: center; }
-.wl-line b { display: flex; align-items: center; justify-content: center; width: var(--bd); height: var(--bd); border-radius: 50%;
-  font-family: var(--h2f), var(--hfb), 'TQ Exo', sans-serif; font-size: calc(var(--bd) * .34); font-weight: 700; color: #1a1a1c;
-  background: radial-gradient(circle at 50% 30%, #ffffff 0%, #f6f6f8 45%, #dedee2 88%, #cfcfd4 100%);
-  box-shadow: inset 0 calc(var(--bd) * .06) calc(var(--bd) * .08) rgba(255, 255, 255, .95), inset 0 calc(var(--bd) * -.07) calc(var(--bd) * .12) rgba(0, 0, 0, .1),
-    0 0 0 calc(var(--bd) * .045) rgba(255, 255, 255, .85), 0 0 0 calc(var(--bd) * .055) rgba(0, 0, 0, .08), 0 calc(var(--bd) * .16) calc(var(--bd) * .2) calc(var(--bd) * -.1) rgba(0, 0, 0, .28); }
-.wl-line li:last-child b { color: #fff; text-shadow: 0 1px 2px rgba(90, 0, 4, .45);
-  background: radial-gradient(circle at 45% 28%, #ff7a7f 0%, #f0262e 32%, #d10f17 62%, #8f070c 100%);
-  box-shadow: inset 0 calc(var(--bd) * .06) calc(var(--bd) * .08) rgba(255, 200, 200, .55), inset 0 calc(var(--bd) * -.08) calc(var(--bd) * .12) rgba(70, 0, 3, .4),
-    0 0 0 calc(var(--bd) * .045) rgba(255, 255, 255, .7), 0 0 0 calc(var(--bd) * .055) rgba(160, 10, 15, .25), 0 calc(var(--bd) * .16) calc(var(--bd) * .26) calc(var(--bd) * -.08) rgba(200, 10, 18, .5); }
-.wl-line h3 { margin: clamp(18px, 2vw, 28px) 0 0; font-size: clamp(18px, 1.8vw, 26px); font-weight: 800; line-height: 1.15; color: #0b0b0c; }
-.wl-line p { margin: 10px 0 0; font-size: clamp(14px, 1.3vw, 19px); line-height: 1.38; color: #2a2a2c; text-wrap: balance; }
-.wl-who2 { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(36px, 4.4vw, 64px); padding: clamp(18px, 2vw, 28px) 0; border-radius: clamp(20px, 2.2vw, 32px);
-  background: linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(244, 244, 246, .7)); border: 1px solid rgba(0, 0, 0, .07);
-  box-shadow: inset 0 1px 0 #fff, 0 18px 40px -30px rgba(20, 20, 24, .35); }
-.wl-who2__i { display: flex; align-items: flex-start; gap: clamp(16px, 2.4vw, 36px); padding: 0 clamp(20px, 3.4vw, 52px); }
-.wl-who2__i + .wl-who2__i { border-inline-start: 1px solid rgba(0, 0, 0, .1); }
-.wl-who2 svg { flex: none; width: clamp(36px, 3.4vw, 50px); height: auto; margin-top: 6px; color: #1a1a1c; }
-.wl-who2 p { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: clamp(15px, 1.35vw, 19px); line-height: 1.4; color: #2a2a2c; }
-.wl-who2 b { font-size: clamp(19px, 1.85vw, 26px); font-weight: 800; color: #0b0b0c; }
-
-/* ---- 7. the demo request ---- */
-/* one light panel: the words left, the form right, a faint red glow behind the form */
-.wl-demo__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center;
-  padding: clamp(24px, 4vw, 56px); border-radius: 32px; border: 1px solid #e9e9ec;
-  background: radial-gradient(45% 70% at 78% 60%, rgba(231, 19, 27, .07), rgba(231, 19, 27, 0) 70%), linear-gradient(150deg, #ffffff 0%, #f3f3f5 100%);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 46px 80px -56px rgba(20, 20, 24, .45); }
-.wl-demo__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-.wl-demo__copy .tp-h2 { text-wrap: balance; }
-.wl-demo__side { position: relative; }
-.wl-demo__copy .tp-h2 { padding-inline-start: 0; }
-.wl-demo__form.tq-mini { width: 100%; margin: 0; }
-.wl-demo__form .tq-mini__in { height: 464px; }   /* the room held while the form loads: its own form has a list and an agree line more than the mini one */
-
+.wl-add__h { margin: 0; padding: 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.06; letter-spacing: .07em; color: #0b0b0c; }
+.wl-add__sub { margin: .55em 0 0; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.45; color: #55565c; }
+/* the owner's choice of four (25 Dec 2026): four cards, all in sight; what comes with the product has the red line, the
+   rest are grey. The pictures lie on the cards by multiply (their ground is pure white, tools/whitelabel/cut.py) */
+.wl-cs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
+.wl-c { display: flex; flex-direction: column; padding: 22px 22px 26px; border-radius: 24px; background: #f4f4f6; }
+.wl-c--inc { background: #fff; box-shadow: inset 0 0 0 1.5px var(--red); }
+.wl-c__k { font-size: 13px; font-weight: 600; line-height: 1.1; color: #6d6e75; }
+.wl-c--inc .wl-c__k { color: #c4161c; }
+.wl-c img { display: block; width: 100%; height: 178px; margin: 12px 0 16px; object-fit: contain; mix-blend-mode: multiply; }
+.wl-c__t { margin: 0; font-family: 'TQ Exo', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.15; color: #0b0b0c; }
+.wl-c__p { margin: 9px 0 0; font-size: 15.5px; line-height: 1.45; color: #55565c; }
+.wl-add__foot { display: flex; align-items: center; justify-content: space-between; gap: 20px 30px; margin-top: 30px; }
+.wl-int__l { display: block; font-size: 14px; font-weight: 600; line-height: 1.2; color: #6d6e75; }
+.wl-int__list { display: flex; flex-wrap: wrap; gap: 12px 26px; margin: 13px 0 0; padding: 0; list-style: none; }
+.wl-int__list li { display: flex; align-items: center; gap: 7px; font: 600 15px/1 'TQ Exo', sans-serif; color: #4a4b51; }
+.wl-int__list img { display: block; width: auto; height: 16px; opacity: .75; }
+/* the button in the request form's red glass */
+.wl-add__go { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; min-height: 56px; padding: 0 34px; color: #fff; text-decoration: none;
+  font: 700 15px/1.1 'TQ Exo', sans-serif; letter-spacing: .03em; text-transform: uppercase; border: 0 solid transparent;
+  border-image: url(../ghl/apply-545.webp) 0 48 0 48 fill / 0 17px 0 17px / 8.5px 0 12px 0 stretch; transition: transform .25s ease, filter .25s ease; }
+.wl-add__go svg { flex: none; width: 20px; }
+[dir="rtl"] .wl-add__go svg { transform: scaleX(-1); }
+.wl-add__go:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; border-radius: 14px; }
+@media (hover: hover) { .wl-add__go:hover { transform: translateY(-2px); filter: brightness(1.12); } }
 /* ---- narrower screens ---- */
 @media (max-width: 999.98px) {
 }
 @media (max-width: 899.98px) {
-  .wl-int__l { font-size: 12px; letter-spacing: .18em; margin: 0 calc(6px - .18em) 0 6px; }
   /* the steps one under another: the badge on the left, the hairline down through the badges */
   .wl-line { grid-template-columns: 1fr; gap: 22px; --bd: 58px; }
   .wl-line::before { inset-inline: calc(var(--bd) / 2 - 1px) auto; top: calc(var(--bd) / 2); bottom: calc(var(--bd) / 2); width: 2px; height: auto; margin: 0; }
@@ -457,16 +382,11 @@
 @media (max-width: 899.98px) {
   .wl-demo__in { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 900px) {
-  .wl-add__head { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .wl-add__h { white-space: normal; }
-  .wl-acc { grid-template-columns: 1fr; row-gap: 6px; }
-  .wl-acc__viz { width: min(100%, 420px); margin: 0 auto; }
-  .wl-int { --k: .5px; }
-  .wl-int__list { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; row-gap: 18px; margin-top: 24px; }
+@media (min-width: 1000px) and (max-width: 1199.98px) { .wl-c { padding: 18px 18px 22px; } .wl-c img { height: 132px; } }
+@media (max-width: 999.98px) {
+  .wl-cs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
-  .wl-int__list { grid-template-columns: repeat(2, auto); }   /* phones: two across */
   /* Lite or Pro: the cards one under the other, each its own grid */
   .wl-plans { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 30px; }
   .wl-plan { grid-row: auto; display: block; padding: 22px 20px 24px; }
@@ -500,10 +420,7 @@
   .wl-pack__h { font-size: clamp(42px, 3.9vw, 56px); }
   .wl-pack__sub { max-width: 640px; margin-top: 12px; font-size: max(16px, calc(var(--sp-p) * 1.15)); line-height: 1.45; }
   .wl-plan__list li { padding: 8px 0; }
-  /* everything your brand runs on */
-  /* one line beside the stack button: no larger than the room left (the line is 19.3 times its font size) */
-  .wl-add__h { --h2s: min(var(--sp-h2), calc((100cqw - 330px) / 19.3)); font-size: var(--h2s); }
-  .wl-int { margin-top: 34px; }
+  .wl-add__h { --h2s: var(--sp-h2); font-size: var(--h2s); }
   /* the launch steps */
   .wl-steps__h { font-size: clamp(24px, 2.3vw, 34px); }
   .wl-line { --bd: 64px; margin-top: 44px; }
@@ -709,26 +626,21 @@
   .wl .wl-both .wl-ic { width: 16px; height: 16px; }
   .wl .wl-both .wl-ic::after { left: 5.5px; top: 2.5px; width: 3.5px; height: 7px; }
 
-  /* 4. what the brand runs on: the open item's picture beside the heading, the list, the services, the button */
-  .wl .wl-add__in { display: grid; grid-template-columns: minmax(0, 1fr) 140px; column-gap: 8px; align-items: center; }
-  .wl .wl-add__head, .wl .wl-acc { display: contents; }
-  .wl .wl-add__copy { grid-area: 1 / 1; }
+  /* 4. what the brand runs on: the cards two by two, the services three across, the button */
   .wl .wl-add__h { --h2s: clamp(21px, 6.2vw, 27px); font-size: clamp(21px, 6.2vw, 27px); letter-spacing: .03em; }
-  .wl .wl-add__sub { margin-top: 8px; font-size: 13.5px; line-height: 1.38; }
-  .wl .wl-acc__viz { grid-area: 1 / 2; width: 100%; margin: 0; }
-  .wl .wl-acc__list { grid-area: 2 / 1 / 3 / 3; margin-top: 8px; border-top: 1px solid #d6d6d9; }
-  .wl .wl-acc__h button { gap: 8px; min-height: 48px; padding: 6px 0; }
-  .wl .wl-acc__t { font-size: 18px; }
-  .wl .wl-acc__k { gap: 5px; padding: 5px 9px 5px 8px; font-size: 11px; letter-spacing: .05em; }
-  .wl .wl-acc__k--add { padding: 4px 8px 4px 7px; }
-  .wl .wl-acc__k--add::before { font-size: 12px; }
-  .wl .wl-acc__pm { margin-inline-start: 8px; }
-  .wl .wl-acc__p p { padding: 0 0 12px; font-size: 14px; line-height: 1.42; }
-  .wl .wl-int { grid-area: 3 / 1 / 4 / 3; margin-top: 14px; }
-  .wl .wl-int__l { font-size: 11.5px; letter-spacing: .14em; }
-  .wl .wl-int__list { grid-template-columns: repeat(3, auto); row-gap: 10px; margin-top: 12px; }
+  .wl .wl-add__sub { margin-top: 7px; font-size: 14px; line-height: 1.38; }
+  .wl .wl-cs { gap: 10px; margin-top: 13px; }
+  .wl .wl-c { padding: 11px 12px 11px; border-radius: 18px; }
+  .wl .wl-c__k { font-size: 12px; }
+  .wl .wl-c img { height: 66px; margin: -3px 0 6px; }
+  .wl .wl-c__t { font-size: 16px; }
+  .wl .wl-c__p { margin-top: 5px; font-size: 13px; line-height: 1.36; }
+  .wl .wl-add__foot { flex-direction: column; align-items: stretch; gap: 14px; margin-top: 14px; }
+  .wl .wl-int__l { font-size: 12.5px; }
+  .wl .wl-int__list { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 9px 8px; margin-top: 9px; }
   .wl .wl-int__list li { gap: 5px; font-size: 12.5px; }
-  .wl .wl-gbtn--stack { grid-area: 4 / 1 / 5 / 3; justify-self: center; width: min(230px, calc(100vw - 164px)); margin-top: 16px; }
+  .wl .wl-int__list img { height: 13px; }
+  .wl .wl-add__go { min-height: 50px; font-size: 14px; }
 
   /* 5. the launch steps: tighter; who does what in two columns */
   .wl .wl-steps__h { font-size: clamp(20px, 6vw, 25px); }
