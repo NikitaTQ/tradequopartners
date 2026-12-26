@@ -216,12 +216,7 @@ SHORT = {'zh-hans': '简体', 'zh-hant': '繁體'}
 
 
 def switcher(cur, s, slug='', page_id='landing', home=''):
-    # below 1140px the site navigation lives here: the programs, the other pages, then "Language" and the languages
-    items = ['<li class="tq-lang__page tq-lang__label tq-lang__label--first" aria-hidden="true">%s</li>' % html.escape(s('menu.programs'))]
-    for n, (pid, path, key) in enumerate([p[:3] for p in PROGRAMS] + [COMPARE] + NAV):
-        cls = 'tq-lang__page' + (' tq-lang__page--sep' if n == len(PROGRAMS) + 1 else '')
-        items.append('<li class="%s"><a %s>%s</a></li>' % (cls, nav_attrs(home, page_id, pid, path), html.escape(s(key))))
-    items.append('<li class="tq-lang__page tq-lang__label" aria-hidden="true">%s</li>' % html.escape(s('lang.label')))
+    items = []
     for t in languages:
         current = ' aria-current="true"' if t['code'] == cur['code'] else ''
         items.append('<li><a href="%s" hreflang="%s" lang="%s"%s>%s</a></li>'
@@ -232,15 +227,14 @@ def switcher(cur, s, slug='', page_id='landing', home=''):
                  % html.escape(s('lang.translate'), quote=False))
     code = SHORT.get(cur['code'], cur['code'].upper())
     return ('<div class="tq-lang" data-lang>'
-            '<button type="button" class="tq-lang__btn" aria-haspopup="true" aria-expanded="false" aria-label="%s · %s: %s">'
-            '<svg class="tq-lang__burger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>'
+            '<button type="button" class="tq-lang__btn" aria-haspopup="true" aria-expanded="false" aria-label="%s: %s">'
             '<svg class="tq-lang__globe" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">'
             '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"></path></svg>'
             '<span class="tq-lang__code">%s</span>'
             '<svg class="tq-lang__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>'
             '</button>'
             '<ul class="tq-lang__menu" hidden>%s</ul></div>'
-            % (render_attr(s('fab.aria')), render_attr(s('lang.label')), html.escape(cur['name']), html.escape(code), ''.join(items)))
+            % (render_attr(s('lang.label')), html.escape(cur['name']), html.escape(code), ''.join(items)))
 
 
 # phones: the language sheet (partials/mnav.html): a round flag per language (assets/lang/flags.webp, one 96px circle
@@ -331,12 +325,16 @@ def nav_href(home, pid, path):
 
 
 def site_nav(home, page_id, s):
-    """The header's row: "Programs" with its panel (landing.js startProgMenu), then the other pages."""
+    """The header's row: "Programs" with its panel (landing.js startProgMenu), then the other pages. Tablets, and wherever
+    the row does not fit: one button, "Menu", whose panel holds the other pages too (.tq-pm__more)."""
     here = page_id == COMPARE[0] or any(page_id == p[0] for p in PROGRAMS)
-    out = ['<div class="tq-pm" data-pm><button type="button" class="tq-nav-link tq-pm__b%s" aria-expanded="false" aria-controls="tq-pm-p">%s'
+    out = ['<div class="tq-pm" data-pm><button type="button" class="tq-nav-link tq-pm__b%s" aria-expanded="false" aria-controls="tq-pm-p">'
+           '<svg class="tq-pm__m" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>'
+           '<span class="tq-pm__lp">%s</span><span class="tq-pm__lm">%s</span>'
            '<svg class="tq-pm__v" width="10" height="7" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5"></path></svg></button>'
-           '<div class="tq-pm__p" id="tq-pm-p"><ul>%s</ul></div></div>'
-           % (' is-here' if here else '', html.escape(s('menu.programs')), program_links(home, page_id, s, 'tq-pm'))]
+           '<div class="tq-pm__p" id="tq-pm-p"><ul>%s%s</ul></div></div>'
+           % (' is-here' if here else '', html.escape(s('menu.programs')), html.escape(s('fab.aria')), program_links(home, page_id, s, 'tq-pm'),
+              ''.join('<li class="tq-pm__more"><a %s>%s</a></li>' % (nav_attrs(home, page_id, pid, path), html.escape(s(key))) for pid, path, key in NAV))]
     for pid, path, key in NAV:
         out.append('<a class="hv-red tq-nav-link" %s>%s</a>' % (nav_attrs(home, page_id, pid, path), html.escape(s(key))))
     return '\n        '.join(out)
