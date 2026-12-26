@@ -926,6 +926,29 @@
     startTranslateSwitch();
   }
 
+  /* ---- the header's "Programs" (desktops): a click opens and closes its panel; a mouse also opens it by coming over
+   * "Programs" and closes it a moment after leaving both. Escape, a click elsewhere, or the focus going out close it. */
+  function startProgMenu() {
+    const box = $('[data-pm]');
+    if (!box) return;
+    const btn = $('.tq-pm__b', box);
+    let open = false, over = false, t = 0;   /* over: opened by the mouse coming over, not by a click */
+    const set = (on) => {
+      clearTimeout(t);
+      if (on === open) return;
+      open = on; over = false;
+      box.classList.toggle('is-open', on);
+      btn.setAttribute('aria-expanded', String(on));
+    };
+    /* a click on a panel the mouse opened by coming over keeps it open; the next one closes it */
+    btn.addEventListener('click', () => { if (over) over = false; else set(!open); });
+    box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !open) { set(true); over = true; } else clearTimeout(t); });
+    box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(() => set(false), 220); } });
+    box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('click', (e) => { if (!box.contains(e.target) || e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { set(false); if (box.contains(document.activeElement)) btn.focus(); } });
+  }
+
   /* the auto-translate switches (the header's language menu, the phones' language sheet): one setting */
   function startTranslateSwitch() {
     const sw = $$('[data-translate-toggle]');
@@ -998,6 +1021,8 @@
     if (nav && burger) {
       burger.addEventListener('click', () => setNav(!navOpen));
       $$('a', nav).forEach((a) => a.addEventListener('click', () => setNav(false)));
+      const grp = $('[data-mnav-grp]', nav);
+      if (grp) grp.addEventListener('click', () => grp.setAttribute('aria-expanded', String(grp.getAttribute('aria-expanded') !== 'true')));
     }
     if (sheet) {
       $$('[data-lsheet-open]').forEach((b) => b.addEventListener('click', () => setSheet(true)));
@@ -1615,6 +1640,7 @@
   startReviewsRow();
   startTwoLine();
   startLang();
+  startProgMenu();
   startPhoneNav();
   startStartTimer();
 })();

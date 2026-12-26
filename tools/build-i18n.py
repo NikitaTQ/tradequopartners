@@ -41,19 +41,21 @@ PAGES = [
     # Partner Network (November 2026; public and in the header since 15 December 2026): the program's own page, English
     # only for now, like the one above (README: Страница Partner Network). Its table of contents is TOC['network'].
     {'id': 'network', 'template': 'network.html', 'slug': 'partner-network', 'css': ['partner', 'network']},
-    # White Label (21 December 2026): EnterTrade's white-label solutions (a brokerage, an academy, private communities),
-    # in every language since 25 December 2026 but not published yet (owner): 'private' keeps it out of the sitemap, the template
-    # carries noindex, no menu leads to it. To publish: drop 'private' here and the robots line in whitelabel.html, add the menu. Its contents: TOC['whitelabel'].
-    {'id': 'whitelabel', 'template': 'whitelabel.html', 'slug': 'white-label', 'private': True, 'css': ['partner', 'whitelabel'], 'h2Preload': True},
+    # White Label (21 December 2026): EnterTrade's white-label solutions (a brokerage, an academy, private communities), in
+    # every language; public and in the menu since 26 December 2026. Its contents: TOC['whitelabel'].
+    {'id': 'whitelabel', 'template': 'whitelabel.html', 'slug': 'white-label', 'css': ['partner', 'whitelabel'], 'h2Preload': True},
 ]
-# The site navigation in the header: the pages, in this order (Marketing Tools was removed in November 2026; Partner
-# Network and For Influencers added on 15 December 2026, after Partner Programs: they are programs) (page id, path under
-# the language root, label).
+# The site navigation (owner's design, 26 December 2026): "Programs" opens the four programs, each with its icon and a line
+# on what it is, and under them "Compare all programs" (the Programs page); beside it Partner Terms and IB Tools. The home
+# page is the Introducing Broker's. (page id, path under the language root, label, line under it, icon)
+PROGRAMS = [
+    ('landing', '', 'menu.ib', 'menu.ib.d', 'ib'),
+    ('network', 'partner-network/', 'fan.network', 'menu.net.d', 'net'),
+    ('influencers', 'for-influencers/', 'fan.influencers', 'menu.inf.d', 'inf'),
+    ('whitelabel', 'white-label/', 'menu.wl', 'menu.wl.d', 'wl'),
+]
+COMPARE = ('programs', 'programs/', 'menu.all')
 NAV = [
-    ('landing', '', 'fan.home'),
-    ('programs', 'programs/', 'fan.programs'),
-    ('network', 'partner-network/', 'fan.network'),
-    ('influencers', 'for-influencers/', 'fan.influencers'),
     ('commission', 'partner-terms/', 'fan.commission'),
     ('ibtools', 'ib-tools/', 'fan.ibtools'),
 ]
@@ -214,14 +216,11 @@ SHORT = {'zh-hans': '简体', 'zh-hant': '繁體'}
 
 
 def switcher(cur, s, slug='', page_id='landing', home=''):
-    # below 1140px the site navigation lives here: the four pages first, then "Language" and the languages
-    items = []
-    for pid, path, key in NAV:
-        if pid == page_id:
-            items.append('<li class="tq-lang__page"><a href="#" aria-current="page" data-to-top>%s</a></li>' % html.escape(s(key)))
-        else:
-            items.append('<li class="tq-lang__page"><a href="%s" data-page-link>%s</a></li>'
-                         % (nav_href(home, pid, path), html.escape(s(key))))
+    # below 1140px the site navigation lives here: the programs, the other pages, then "Language" and the languages
+    items = ['<li class="tq-lang__page tq-lang__label tq-lang__label--first" aria-hidden="true">%s</li>' % html.escape(s('menu.programs'))]
+    for n, (pid, path, key) in enumerate([p[:3] for p in PROGRAMS] + [COMPARE] + NAV):
+        cls = 'tq-lang__page' + (' tq-lang__page--sep' if n == len(PROGRAMS) + 1 else '')
+        items.append('<li class="%s"><a %s>%s</a></li>' % (cls, nav_attrs(home, page_id, pid, path), html.escape(s(key))))
     items.append('<li class="tq-lang__page tq-lang__label" aria-hidden="true">%s</li>' % html.escape(s('lang.label')))
     for t in languages:
         current = ' aria-current="true"' if t['code'] == cur['code'] else ''
@@ -264,16 +263,34 @@ def lang_sheet_items(cur, slug=''):
     return '\n          '.join(items)
 
 
-def mnav_links(home, page_id, s):
-    """phones: the menu's four pages, numbered; the page you are on is marked (and takes you back to its top)"""
+def nav_attrs(home, page_id, pid, path):
+    """a menu link's address; the page you are on is marked (and takes you back to its top)"""
+    return 'href="#" aria-current="page" data-to-top' if pid == page_id else 'href="%s" data-page-link' % nav_href(home, pid, path)
+
+
+def program_links(home, page_id, s, cls):
+    """the four programs (icon, name, line) and "Compare all programs", for the header's panel and the phones' menu"""
     out = []
+    for pid, path, key, line, icon in PROGRAMS:
+        pic = ('<span class="tq-pi tq-pi--ib" aria-hidden="true">87<b>%</b></span>' if icon == 'ib' else
+               '<svg class="tq-pi" aria-hidden="true"><use href="#tq-i-' + icon + '"></use></svg>')
+        out.append('<li><a class="%s__a" %s>%s<span class="tq-pi__t"><b>%s</b><span>%s</span></span></a></li>'
+                   % (cls, nav_attrs(home, page_id, pid, path), pic, html.escape(s(key)), html.escape(s(line))))
+    pid, path, key = COMPARE
+    out.append('<li class="%s__all"><a %s>%s<svg width="16" height="12" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"></path></svg></a></li>'
+               % (cls, nav_attrs(home, page_id, pid, path), html.escape(s(key))))
+    return ''.join(out)
+
+
+def mnav_links(home, page_id, s):
+    """phones: "Programs", open from the start (owner), with the four programs, then the other pages, numbered"""
+    out = ['<li class="tq-mnav__grp"><button type="button" class="tq-mnav__a" aria-expanded="true" aria-controls="tq-mnav-p" data-mnav-grp>'
+           '<span class="tq-mnav__n">01</span><span class="tq-mnav__t">%s</span><i class="tq-mnav__pm" aria-hidden="true"></i></button>'
+           '<div class="tq-mnav__sub" id="tq-mnav-p"><ul>%s</ul></div></li>'
+           % (html.escape(s('menu.programs')), program_links(home, page_id, s, 'tq-mp'))]
     for i, (pid, path, key) in enumerate(NAV):
-        inner = '<span class="tq-mnav__n">%02d</span><span class="tq-mnav__t">%s</span>' % (i + 1, html.escape(s(key)))
-        if pid == page_id:
-            out.append('<li><a class="tq-mnav__a" href="#" aria-current="page" data-to-top>%s</a></li>' % inner)
-        else:
-            out.append('<li><a class="tq-mnav__a" href="%s" data-page-link>%s</a></li>'
-                       % (nav_href(home, pid, path), inner))
+        out.append('<li><a class="tq-mnav__a" %s><span class="tq-mnav__n">%02d</span><span class="tq-mnav__t">%s</span></a></li>'
+                   % (nav_attrs(home, page_id, pid, path), i + 2, html.escape(s(key))))
     return '\n      '.join(out)
 
 
@@ -313,15 +330,15 @@ def nav_href(home, pid, path):
     return ((home + ('../' if NAV_LANG['path'] else '')) + path) or './'
 
 
-def site_nav(home, page_id):
-    """The header's links to the four pages; the page you are on is marked (and takes you back to its top)."""
-    out = []
+def site_nav(home, page_id, s):
+    """The header's row: "Programs" with its panel (landing.js startProgMenu), then the other pages."""
+    here = page_id == COMPARE[0] or any(page_id == p[0] for p in PROGRAMS)
+    out = ['<div class="tq-pm" data-pm><button type="button" class="tq-nav-link tq-pm__b%s" aria-expanded="false" aria-controls="tq-pm-p">%s'
+           '<svg class="tq-pm__v" width="10" height="7" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5"></path></svg></button>'
+           '<div class="tq-pm__p" id="tq-pm-p"><ul>%s</ul></div></div>'
+           % (' is-here' if here else '', html.escape(s('menu.programs')), program_links(home, page_id, s, 'tq-pm'))]
     for pid, path, key in NAV:
-        if pid == page_id:
-            out.append('<a class="hv-red tq-nav-link" href="#" aria-current="page" data-to-top>{{%s}}</a>' % key)
-        else:
-            out.append('<a class="hv-red tq-nav-link" href="%s" data-page-link>{{%s}}</a>'
-                       % (nav_href(home, pid, path), key))
+        out.append('<a class="hv-red tq-nav-link" %s>%s</a>' % (nav_attrs(home, page_id, pid, path), html.escape(s(key))))
     return '\n        '.join(out)
 
 
@@ -414,7 +431,7 @@ for page in PAGES:
             text = s(key)
             return render_text(keep_thai(text) if lang.get('script') == 'thai' else text)
 
-        out = (template.replace('{{fanMenu}}', fan_menu(page['id'])).replace('{{siteNav}}', site_nav(home, page['id']))
+        out = (template.replace('{{fanMenu}}', fan_menu(page['id'])).replace('{{siteNav}}', site_nav(home, page['id'], s))
                .replace('{{fabLinks}}', fab_links(page['id'])))
         # {{json:prefix}}: the strings under a prefix as JSON, for a page's scripts that draw words themselves (the
         # network page's scenes: <script type="application/json" id="tq-t">), '<' escaped for a script element

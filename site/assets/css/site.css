@@ -426,32 +426,13 @@ html { scroll-snap-type: y proximity; }
   .tq-lang__btn .tq-lang__burger { display: block; }
   .tq-lang__menu .tq-lang__page { display: block; }
 }
-/* (header .tq-nav-link: the base 15px is declared further down and would win over a bare .tq-nav-link here) */
-@media (min-width: 1140px) and (max-width: 1599px) { header nav { gap: 16px !important; } header .tq-nav-link { font-size: 14px; } }   /* six pages since 15 December 2026: compact up to 1599px */
-/* wherever the row of pages does not fit the header (six pages; the longer languages), they move into the menu as below
+/* wherever the row of pages does not fit the header (the longer languages), they move into the menu as below
    1140px: the header's own script (partials/page-header-end.html) sets html.tq-navmenu */
 html.tq-navmenu [data-fanmenu], html.tq-navmenu [data-fanveil], html.tq-navmenu [data-navlinks] { display: none !important; }
 html.tq-navmenu [data-fab] { display: flex !important; }
 html.tq-navmenu .tq-lang__btn .tq-lang__globe { display: none; }
 html.tq-navmenu .tq-lang__btn .tq-lang__burger { display: block; }
 html.tq-navmenu .tq-lang__menu .tq-lang__page { display: block; }
-/* five pages in the row: the longest languages (es, pt, pl, uk) keep that compact row up to 1439px, and below 1260px
-   they use the menu, as every language does below 1140px (Vietnamese below 1180px): the steel plate's ends take room */
-@media (min-width: 1280px) and (max-width: 1439px) { html:lang(es) header nav, html:lang(pt) header nav, html:lang(pl) header nav, html:lang(uk) header nav { gap: 16px !important; } html:lang(es) .tq-nav-link, html:lang(pt) .tq-nav-link, html:lang(pl) .tq-nav-link, html:lang(uk) .tq-nav-link { font-size: 14px; } }
-@media (min-width: 1140px) and (max-width: 1259px) {
-  html:lang(es) [data-fanmenu], html:lang(es) [data-fanveil], html:lang(es) [data-navlinks], html:lang(pt) [data-fanmenu], html:lang(pt) [data-fanveil], html:lang(pt) [data-navlinks], html:lang(pl) [data-fanmenu], html:lang(pl) [data-fanveil], html:lang(pl) [data-navlinks], html:lang(uk) [data-fanmenu], html:lang(uk) [data-fanveil], html:lang(uk) [data-navlinks] { display: none !important; }
-  html:lang(es) [data-fab], html:lang(pt) [data-fab], html:lang(pl) [data-fab], html:lang(uk) [data-fab] { display: flex !important; }
-  html:lang(es) .tq-lang__btn .tq-lang__globe, html:lang(pt) .tq-lang__btn .tq-lang__globe, html:lang(pl) .tq-lang__btn .tq-lang__globe, html:lang(uk) .tq-lang__btn .tq-lang__globe { display: none; }
-  html:lang(es) .tq-lang__btn .tq-lang__burger, html:lang(pt) .tq-lang__btn .tq-lang__burger, html:lang(pl) .tq-lang__btn .tq-lang__burger, html:lang(uk) .tq-lang__btn .tq-lang__burger { display: block; }
-  html:lang(es) .tq-lang__menu .tq-lang__page, html:lang(pt) .tq-lang__menu .tq-lang__page, html:lang(pl) .tq-lang__menu .tq-lang__page, html:lang(uk) .tq-lang__menu .tq-lang__page { display: block; }
-}
-@media (min-width: 1140px) and (max-width: 1179px) {
-  html:lang(vi) [data-fanmenu], html:lang(vi) [data-fanveil], html:lang(vi) [data-navlinks] { display: none !important; }
-  html:lang(vi) [data-fab] { display: flex !important; }
-  html:lang(vi) .tq-lang__btn .tq-lang__globe { display: none; }
-  html:lang(vi) .tq-lang__btn .tq-lang__burger { display: block; }
-  html:lang(vi) .tq-lang__menu .tq-lang__page { display: block; }
-}
 /* a short screen (a phone on its side) scrolls the menu's list */
 @media (max-height: 640px) { [data-fab-list] { max-height: calc(100vh - 96px); overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px; margin: -10px -14px; } }
 [data-fanmenu] > div:hover { z-index: 9 !important; }
@@ -1043,11 +1024,11 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-mnav.is-open { opacity: 1; }
   .tq-mnav__label { margin: 0 0 12px; padding-inline: 10px; color: #8a8d94; font: 600 11px/1 'TQ Exo', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
   .tq-mnav__list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid rgba(255,255,255,.08); }
-  .tq-mnav__list li { border-top: 1px solid rgba(255,255,255,.08); opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
-  .tq-mnav.is-open .tq-mnav__list li { opacity: 1; transform: none; }
-  .tq-mnav.is-open .tq-mnav__list li:nth-child(2) { transition-delay: .03s; }
-  .tq-mnav.is-open .tq-mnav__list li:nth-child(3) { transition-delay: .06s; }
-  .tq-mnav.is-open .tq-mnav__list li:nth-child(4) { transition-delay: .09s; }
+  .tq-mnav__list > li { border-top: 1px solid rgba(255,255,255,.08); opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+  .tq-mnav.is-open .tq-mnav__list > li { opacity: 1; transform: none; }
+  .tq-mnav.is-open .tq-mnav__list > li:nth-child(2) { transition-delay: .03s; }
+  .tq-mnav.is-open .tq-mnav__list > li:nth-child(3) { transition-delay: .06s; }
+  .tq-mnav.is-open .tq-mnav__list > li:nth-child(4) { transition-delay: .09s; }
   .tq-mnav__a { display: flex; align-items: center; gap: 18px; min-height: 62px; padding: 8px 10px; box-sizing: border-box; color: #bebec3; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color .2s ease; }
   .tq-mnav__a:hover, .tq-mnav__a:active { color: #fff; }
   .tq-mnav__a:focus-visible { outline: 2px solid #e7131b; outline-offset: -2px; border-radius: 10px; }
@@ -1113,8 +1094,65 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-lsheet__opt[aria-checked="true"] .tq-lang__switch::after { transform: translateX(14px); }
   [dir="rtl"] .tq-lsheet__opt[aria-checked="true"] .tq-lang__switch::after { transform: translateX(-14px); }
 }
+/* ---- the menu's programs (owner's design, 26 December 2026; tools/build-i18n.py PROGRAMS): an icon (87% live, the rest
+   from the sprite in mnav.html), the name, a line on what it is; the page you are on lit, with the red edge.
+   Desktops: "Programs" opens a dark panel (startProgMenu). Phones: the list stands open under 01 Programs. */
+.tq-pi { flex: none; width: 44px; height: 32px; }
+.tq-pi--ib { display: flex; align-items: baseline; justify-content: center; font: 800 22px/32px 'TQ Exo', sans-serif; letter-spacing: -.05em; direction: ltr; color: transparent; background: linear-gradient(180deg, #fff 22%, #a9acb5 60%, #e9eaee 82%); -webkit-background-clip: text; background-clip: text; }
+.tq-pi--ib b { font-size: 15px; font-weight: 800; color: #e7131b; }
+.tq-pi__t { min-width: 0; display: grid; gap: 4px; }
+.tq-pi__t > b { font: 700 16px/1.15 'TQ Exo', sans-serif; letter-spacing: -.005em; color: #fff; }
+.tq-pi__t > span { font: 400 13.5px/1.25 'TQ Exo', sans-serif; color: #b9bbc2; }
+.tq-pm { position: relative; }
+.tq-pm__b { display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 0; border: 0; background: none; font-family: inherit; font-weight: inherit; line-height: inherit; cursor: pointer; transition: color .2s ease; }
+.tq-pm__b::before { content: ''; position: absolute; inset: -14px -12px -18px; }   /* the pointer's way down to the panel */
+.tq-head .tq-pm__b:hover, .tq-head .tq-pm__b[aria-expanded="true"], .tq-head .tq-pm__b.is-here { color: #f4f4f6; }
+.tq-head .tq-pm__b.is-here { font-weight: 600; }
+.tq-pm__b.is-here::after { content: ''; position: absolute; left: 50%; bottom: -11px; width: 66%; height: 2.5px; margin-left: -33%; border-radius: 2px; background: #d9161d; box-shadow: 0 0 8px rgba(231,19,27,.55); }
+.tq-head.is-stuck .tq-pm__b.is-here::after { bottom: -8px; }
+.tq-pm__b:focus-visible { outline: 2px solid #e7131b; outline-offset: 6px; border-radius: 4px; }
+.tq-pm__v { flex: none; color: #8d9098; transition: transform .3s ease, color .2s ease; }
+.tq-pm__b[aria-expanded="true"] .tq-pm__v { transform: rotate(180deg); color: #e7131b; }
+.tq-pm__p { position: absolute; z-index: 90; top: calc(100% + 22px); inset-inline-start: -28px; width: max-content; min-width: 340px; max-width: 460px; box-sizing: border-box; padding: 10px; border-radius: 22px;
+  background: linear-gradient(180deg, #1d1d20, #151517); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.07), 0 30px 60px -20px rgba(0,0,0,.6);
+  opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .3s cubic-bezier(.2,.8,.2,1), visibility 0s .3s; }
+.tq-pm.is-open .tq-pm__p { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.tq-pm__p ul, .tq-mnav__sub ul { margin: 0; padding: 0; list-style: none; }
+.tq-pm__a { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px; border-radius: 15px; text-decoration: none; transition: background .18s ease; }
+[dir="rtl"] .tq-pm__a { padding: 12px 12px 12px 18px; }
+.tq-pm__a:hover, .tq-pm__a:focus-visible, .tq-pm__a[aria-current="page"] { background: rgba(255,255,255,.075); outline: none; }
+.tq-pm__a::before, .tq-mp__a::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border-inline-start: 2px solid #e7131b; opacity: 0; transition: opacity .18s ease; pointer-events: none; }
+.tq-pm__a:focus-visible::before, .tq-pm__a[aria-current="page"]::before, .tq-mp__a[aria-current="page"]::before { opacity: 1; }
+.tq-pm__all { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.09); }
+.tq-pm__all a, .tq-mp__all a { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 12px; color: #d5d6db; font: 600 14px/1.2 'TQ Exo', sans-serif; text-decoration: none; transition: color .18s ease; }
+.tq-pm__all a:hover, .tq-pm__all a:focus-visible, .tq-pm__all a[aria-current="page"], .tq-mp__all a[aria-current="page"] { color: #fff; outline: none; }
+.tq-pm__all svg, .tq-mp__all svg { flex: none; color: #e7131b; transition: transform .25s ease; }
+.tq-pm__all a:hover svg { transform: translateX(3px); }
+[dir="rtl"] .tq-pm__all svg, [dir="rtl"] .tq-mp__all svg { transform: scaleX(-1); }
+.tq-lang__menu .tq-lang__label--first { margin-top: 0; padding-top: 6px; border-top: 0; }
+.tq-lang__page--sep { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.1); }
+@media (prefers-reduced-motion: reduce) { .tq-pm__p, .tq-pm__v { transition: none; } }
+@media (max-width: 640px) {
+  button.tq-mnav__a { width: 100%; margin: 0; border: 0; background: none; text-align: start; cursor: pointer; }
+  .tq-mnav__a { min-height: 56px; }
+  .tq-mnav__grp .tq-mnav__a .tq-mnav__t { color: #f4f4f6; }
+  .tq-mnav__pm { position: relative; flex: none; width: 14px; height: 14px; margin-inline-end: 4px; }
+  .tq-mnav__pm::before, .tq-mnav__pm::after { content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; border-radius: 1px; background: #e7131b; transition: transform .3s ease; }
+  [aria-expanded="false"] > .tq-mnav__pm::after { transform: rotate(90deg); }
+  .tq-mnav__sub { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .35s ease; }
+  .tq-mnav__sub > ul { overflow: hidden; }
+  [aria-expanded="false"] + .tq-mnav__sub { grid-template-rows: 0fr; }
+  [aria-expanded="false"] + .tq-mnav__sub > ul { visibility: hidden; transition: visibility 0s .35s; }
+  .tq-mp__a { position: relative; display: flex; align-items: center; gap: 13px; min-height: 54px; box-sizing: border-box; padding: 7px 10px; border-radius: 14px; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .tq-mp__a:active, .tq-mp__a[aria-current="page"] { background: rgba(255,255,255,.07); }
+  .tq-mp__a .tq-pi__t { gap: 3px; }
+  .tq-mp__a .tq-pi__t > b { font-size: 16.5px; }
+  .tq-mp__a .tq-pi__t > span { font-size: 13px; }
+  .tq-mp__all a { padding: 12px 10px 14px 67px; }
+  [dir="rtl"] .tq-mp__all a { padding: 12px 67px 14px 10px; }
+}
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
-  .tq-mnav, .tq-mnav__list li, .tq-lsheet__veil, .tq-lsheet__box { transition: none; }
+  .tq-mnav, .tq-mnav__sub, .tq-mnav__list > li, .tq-lsheet__veil, .tq-lsheet__box { transition: none; }
 }
 
 /* ---- Phones: the first CTA of /programs/ and /partner-terms/ in the first screen -------------------------
