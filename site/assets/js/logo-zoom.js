@@ -1,8 +1,8 @@
 /* Partner Network hero (owner's design "TradeQuo Partners Hero", logo zoom-out, 29 November 2026): <logo-zoom
  * data-src="…logo-mark.webp">. A canvas: a close-up of one Sub-IB tree (YOU, three Sub-IBs, their partners, a red
  * pulse running up the red branch), the camera pulls out and the trees multiply until they are the whole TradeQuo
- * mark (each a tiny network, black, its dot red), the mark turns glossy, a shine sweeps it, and back in, round and
- * round. The design's component (tools/network/logo-zoom-design.js) with: the mark from the site's file; the design's
+ * mark (each a tiny network, black, its dot red), the mark turns glossy, a shine sweeps it, and there it stays: it plays
+ * once a visit (owner, 27 Dec 2026; the design went round and round). The design's component (tools/network/logo-zoom-design.js) with: the mark from the site's file; the design's
  * Exo 2 the site's heading face (--h2f), its DM Sans TQ Exo; on narrow screens (under 820px) the scene's room the
  * largest free band between the block's words (phones: between the heading and the button) and the canvas cleared
  * above and below it; under reduced motion one still frame (the whole glossy mark). Draws only while on screen and
@@ -20,8 +20,8 @@
   let seed = 5;
   const srand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const LW = 806, LH = 645, CELL = 20, TS = 1.35, DOT = { x: 720, y: 560, r: 81 };
-  const PH = { hold: 1.2, out: 6.5, logo: 3.4, in: 2.6 };
-  const LOOP = PH.hold + PH.out + PH.logo + PH.in, INTRO = 1.3;
+  const PH = { hold: 2.6, out: 6.5, logo: 3.4 };   /* hold: the tree stands while the red pulse runs up its branch twice */
+  const INTRO = 1.3, END = INTRO + PH.hold + PH.out + PH.logo;
   const GREY = [170, 171, 178], REDC = [231, 19, 27], BLK = [14, 14, 16], WHT = [226, 227, 232];
   const CS = 1.3, PAD = 12;          // cached far-view: px per logo unit, padding in units
   const GS = 1.4, GPAD = 50;         // baked glossy mark
@@ -154,44 +154,58 @@
 
       // baked: far view of the network-logo (final colours) and the glossy mark with shadow + engraving
       let far = null, gloss = null, midA = null, midB = null;
-      const bake = () => {
-        far = document.createElement('canvas'); far.width = Math.round((LW + PAD * 2) * CS); far.height = Math.round((LH + PAD * 2) * CS);
-        let g = far.getContext('2d'); g.setTransform(CS, 0, 0, CS, PAD * CS, PAD * CS); g.lineWidth = 0.4; g.lineCap = 'round';
-        for (const reg of ['k', 'r']) {
-          g.beginPath(); for (const c of cells) if (c.reg === reg) for (const n of c.nodes) if (n.p >= 0) seg(g, c.nodes[n.p], n);
-          g.strokeStyle = reg === 'r' ? '#E7131B' : '#0E0E10'; g.stroke();
-          g.beginPath(); for (const c of cells) if (c.reg === reg) for (const n of c.nodes) { g.moveTo(n.wx + n.r, n.wy); g.arc(n.wx, n.wy, n.r, 0, Math.PI * 2); }
-          g.fillStyle = reg === 'r' ? '#E7131B' : '#0E0E10'; g.fill();
-        }
-        g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-in';
-        g.drawImage(img, PAD * CS, PAD * CS, LW * CS, LH * CS); g.globalCompositeOperation = 'source-over';
-        gloss = document.createElement('canvas'); gloss.width = Math.round((LW + GPAD * 2) * GS); gloss.height = Math.round((LH + GPAD * 2) * GS);
-        g = gloss.getContext('2d');
-        const mk = document.createElement('canvas'); mk.width = Math.round(LW * GS); mk.height = Math.round(LH * GS);
-        const m = mk.getContext('2d'); m.drawImage(img, 0, 0, mk.width, mk.height);
-        m.globalCompositeOperation = 'source-atop';
-        const lg = m.createLinearGradient(0, 0, 0, mk.height); lg.addColorStop(0, 'rgba(255,255,255,0.26)'); lg.addColorStop(0.42, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(0,0,0,0.14)');
-        m.fillStyle = lg; m.fillRect(0, 0, mk.width, mk.height);
-        m.setTransform(GS, 0, 0, GS, 0, 0); m.lineWidth = 0.5; m.strokeStyle = 'rgba(255,255,255,0.2)';
-        m.beginPath(); for (const c of cells) for (const n of c.nodes) if (n.p >= 0) bez(m, c.nodes[n.p], n); m.stroke();
-        g.shadowColor = 'rgba(14,14,22,0.22)'; g.shadowBlur = 30 * GS; g.shadowOffsetY = 14 * GS;
-        g.drawImage(mk, GPAD * GS, GPAD * GS);
-        if (LITE) setTimeout(() => { if (!this._dead) { midA = bakeMid(0); midB = bakeMid(1); } }, 200);
+      const canvas = (cw, ch) => { const c = document.createElement('canvas'); c.width = Math.round(cw); c.height = Math.round(ch); return c; };
+      const edges = (g, reg, want, col) => {
+        g.beginPath(); for (const c of cells) if (c.reg === reg) for (const n of c.nodes) if (n.p >= 0 && want(n)) seg(g, c.nodes[n.p], n);
+        g.strokeStyle = col; g.stroke();
       };
-      /* the network at colour state t (0: the close-up's grey lines and white, black and red nodes; 1: the mark's black
-         and red), its lines .3 units wide, its nodes full size: what the vector drawing shows once nodes are small */
-      const bakeMid = (t) => {
-        const c = document.createElement('canvas'); c.width = Math.round((LW + PAD * 2) * MR); c.height = Math.round((LH + PAD * 2) * MR);
-        const g = c.getContext('2d'); g.setTransform(MR, 0, 0, MR, PAD * MR, PAD * MR); g.lineWidth = 0.3; g.lineCap = 'round';
-        for (const [reg, red, col] of [['k', false, mix(GREY, BLK, t)], ['k', true, mix(REDC, BLK, t)], ['r', false, mix(GREY, REDC, t)], ['r', true, 'rgb(231,19,27)']]) {
-          g.beginPath(); for (const cl of cells) if (cl.reg === reg) for (const n of cl.nodes) if (n.p >= 0 && (n.kind === 'red') === red) seg(g, cl.nodes[n.p], n);
-          g.strokeStyle = col; g.stroke();
+      const dots = (g, reg, want, col) => {
+        g.beginPath(); for (const c of cells) if (c.reg === reg) for (const n of c.nodes) if (want(n)) { g.moveTo(n.wx + n.r, n.wy); g.arc(n.wx, n.wy, n.r, 0, Math.PI * 2); }
+        g.fillStyle = col; g.fill();
+      };
+      const all = () => true;
+      /* made in short steps, one at a time with a pause after each, so no step holds a slow phone's processor for long
+         (audit, 27 Dec 2026: in one go they fell on the page's busiest second, together with the form) */
+      const bakes = () => {
+        const list = [];
+        const f = canvas((LW + PAD * 2) * CS, (LH + PAD * 2) * CS), g = f.getContext('2d');
+        g.setTransform(CS, 0, 0, CS, PAD * CS, PAD * CS); g.lineWidth = 0.4; g.lineCap = 'round';
+        for (const [reg, col] of [['k', '#0E0E10'], ['r', '#E7131B']]) list.push(() => edges(g, reg, all, col), () => dots(g, reg, all, col));
+        list.push(() => {
+          g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-in';
+          g.drawImage(img, PAD * CS, PAD * CS, LW * CS, LH * CS); far = f;
+        });
+        const mk = canvas(LW * GS, LH * GS), m = mk.getContext('2d');
+        list.push(() => {
+          m.drawImage(img, 0, 0, mk.width, mk.height);
+          m.globalCompositeOperation = 'source-atop';
+          const lg = m.createLinearGradient(0, 0, 0, mk.height); lg.addColorStop(0, 'rgba(255,255,255,0.26)'); lg.addColorStop(0.42, 'rgba(255,255,255,0)'); lg.addColorStop(1, 'rgba(0,0,0,0.14)');
+          m.fillStyle = lg; m.fillRect(0, 0, mk.width, mk.height);
+        }, () => {
+          m.setTransform(GS, 0, 0, GS, 0, 0); m.lineWidth = 0.5; m.strokeStyle = 'rgba(255,255,255,0.2)';
+          m.beginPath(); for (const c of cells) for (const n of c.nodes) if (n.p >= 0) bez(m, c.nodes[n.p], n); m.stroke();
+        }, () => {
+          const o = canvas((LW + GPAD * 2) * GS, (LH + GPAD * 2) * GS), q = o.getContext('2d');
+          q.shadowColor = 'rgba(14,14,22,0.22)'; q.shadowBlur = 30 * GS; q.shadowOffsetY = 14 * GS;
+          q.drawImage(mk, GPAD * GS, GPAD * GS); gloss = o;
+        });
+        if (LITE) for (const t of [0, 1]) {
+          /* the network at colour state t (0: the close-up's grey lines and white, black and red nodes; 1: the mark's black
+             and red), its lines .3 units wide, its nodes full size: what the vector drawing shows once nodes are small */
+          const c = canvas((LW + PAD * 2) * MR, (LH + PAD * 2) * MR), q = c.getContext('2d');
+          q.setTransform(MR, 0, 0, MR, PAD * MR, PAD * MR); q.lineWidth = 0.3; q.lineCap = 'round';
+          for (const [reg, red, col] of [['k', false, mix(GREY, BLK, t)], ['k', true, mix(REDC, BLK, t)], ['r', false, mix(GREY, REDC, t)], ['r', true, 'rgb(231,19,27)']])
+            list.push(() => edges(q, reg, n => (n.kind === 'red') === red, col));
+          for (const kind of ['w', 'you', 'red']) for (const reg of ['k', 'r'])
+            list.push(() => dots(q, reg, n => n.kind === kind, mix(kind === 'you' ? BLK : kind === 'red' ? REDC : WHT, reg === 'r' ? REDC : BLK, t)));
+          list.push(() => { if (t) midB = c; else midA = c; });
         }
-        for (const kind of ['w', 'you', 'red']) for (const reg of ['k', 'r']) {
-          g.beginPath(); for (const cl of cells) if (cl.reg === reg) for (const n of cl.nodes) if (n.kind === kind) { g.moveTo(n.wx + n.r, n.wy); g.arc(n.wx, n.wy, n.r, 0, Math.PI * 2); }
-          g.fillStyle = mix(kind === 'you' ? BLK : kind === 'red' ? REDC : WHT, reg === 'r' ? REDC : BLK, t); g.fill();
-        }
-        return c;
+        return list;
+      };
+      const prepare = (done) => {
+        const list = bakes();
+        const next = () => { if (this._dead) return; const step = list.shift(); if (!step) { if (done) done(); return; } step(); setTimeout(next, 24); };
+        next();
       };
       // shine: small mask-sized layer, only composited during the 1.5 s sweep
       const sh = document.createElement('canvas'); sh.width = LW; sh.height = LH; const shx = sh.getContext('2d');
@@ -226,16 +240,14 @@
         RC = { x: x0 + rw / 2, y: y0 + rh / 2 };
         Z1 = 0.9 * Math.min(rw / LW, rh / LH);
         Z0 = Math.max(Z1 * 8, Math.min(rw, rh) / 13.5);
-        cv.style.webkitMaskImage = ''; cv.style.maskImage = '';
-        if (el._after) el._after();   /* reduced motion: the still frame again (a resize clears the canvas) */
+        if (el._after) el._after();   /* standing still: the picture again (a resize clears the canvas) */
       };
       resize();
       this._ro = new ResizeObserver(resize); this._ro.observe(el);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!this._dead) resize(); });
       setTimeout(() => { if (!this._dead) resize(); }, 1200);
-      setTimeout(() => { if (!this._dead) bake(); }, 60);
       this._vis = true;
-      this._io = new IntersectionObserver(es => { this._vis = es[0].isIntersecting; if (this._vis && !this._raf && !this._dead && this._frame && !REDUCE && !this._hold) this._raf = requestAnimationFrame(this._frame); }); this._io.observe(el);
+      this._io = new IntersectionObserver(es => { this._vis = es[0].isIntersecting; if (this._vis && !this._raf && !this._dead && this._frame && !REDUCE && !this._done) this._raf = requestAnimationFrame(this._frame); }); this._io.observe(el);
 
       const A = { x: DOT.x - 0.75, y: DOT.y + 0.4 }, B = { x: LW / 2, y: LH / 2 };
       const pill = (x, y, text, bgc, al) => {
@@ -256,25 +268,26 @@
       };
       const minDt = 0;   /* the design held touch screens to 30 fps: the zoom-out stepped visibly; LITE drawing keeps 60 cheap */
 
-      let time = 0, last = performance.now(), lastDraw = 0, loopIdx = -1;
+      let time = 0, pulse = 0, last = performance.now(), lastDraw = 0;   /* pulse: the red dot's own clock, running while the tree stands */
       const frame = (now) => {
         if (this._dead) return;
         if (!this._vis && this._dbgT == null) { this._raf = 0; return; }   /* off screen the loop stops; the observer starts it again */
         this._raf = requestAnimationFrame(frame);
         const dt = Math.min(0.05, (now - last) / 1000); last = now;
         if (document.hidden && this._dbgT == null) return;
-        time = this._dbgT != null ? this._dbgT : time + dt * 1.15 * (this._speed === 'slow' ? 0.75 : 1);
+        const go = dt * 1.15 * (this._speed === 'slow' ? 0.75 : 1);
+        pulse += go;
+        time = this._dbgT != null ? this._dbgT : this._hold ? INTRO : Math.min(END, time + go);
+        if (time >= END) { this._done = true; cancelAnimationFrame(this._raf); this._raf = 0; }   /* the mark: this frame is the last */
         if (minDt && (now - lastDraw) / 1000 < minDt) return;
         lastDraw = now;
 
         let phase = 'intro', k = 0, e = 0;
         if (time >= INTRO) {
-          const t2 = time - INTRO, li = Math.floor(t2 / LOOP), lt = t2 % LOOP;
-          if (li !== loopIdx) { loopIdx = li; for (const c of cells) c.seen = null; }
+          const lt = time - INTRO;
           if (lt < PH.hold) { phase = 'hold'; k = lt / PH.hold; }
           else if (lt < PH.hold + PH.out) { phase = 'out'; k = (lt - PH.hold) / PH.out; e = eio(k); }
-          else if (lt < PH.hold + PH.out + PH.logo) { phase = 'logo'; k = (lt - PH.hold - PH.out) / PH.logo; e = 1; }
-          else { phase = 'in'; k = (lt - PH.hold - PH.out - PH.logo) / PH.in; e = 1 - eio(k); }
+          else { phase = 'logo'; k = (lt - PH.hold - PH.out) / PH.logo; e = 1; }
         }
         const Z = Z0 * Math.pow(Z1 / Z0, e);
         const cx = A.x - (A.x - B.x) * Z1 * e / Z, cy = A.y - (A.y - B.y) * Z1 * e / Z;
@@ -282,7 +295,7 @@
         const zr = Math.log(Z / Z1) / Math.log(Z0 / Z1);           // 1 = opening close-up, 0 = whole mark
         const T = 1 - ss(0.2, 0.55, zr);                            // colour shift finishes before the cached view takes over
         const useFar = far && zr <= 0.19;
-        const F = phase === 'out' ? ss(0.9, 1, e) : phase === 'logo' ? 1 : phase === 'in' ? 1 - ss(0, 0.3, k) : 0;
+        const F = phase === 'out' ? ss(0.9, 1, e) : phase === 'logo' ? 1 : 0;
         const labA = (phase === 'intro' || phase === 'hold') ? 1 : ss(0.8, 0.97, Z / Z0);
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -304,7 +317,7 @@
           for (const c of cells) {
             if (c.cx < wx0 || c.cx > wx1 || c.cy < wy0 || c.cy > wy1) continue;
             if (phase === 'intro' || phase === 'hold') c.a = c.hero ? 1 : 0;
-            else if (phase === 'in' || phase === 'logo') c.a = 1;
+            else if (phase === 'logo') c.a = 1;
             else { if (c.seen === null) c.seen = time; c.a = clamp((time - c.seen) / 0.55, 0, 1); }
             if (c.a > 0) vis.push(c);
           }
@@ -393,7 +406,7 @@
             ctx.globalAlpha = 1;
             const nl = heroCell.nodes[1];
             if (nodeK(heroCell, nl) >= 1 && T < 0.5) {
-              const q = (time % 1.3) / 1.3, [px, py] = bezPt(heroCell.nodes[0], nl, 1 - q);
+              const q = (pulse % 1.3) / 1.3, [px, py] = bezPt(heroCell.nodes[0], nl, 1 - q);
               const sx = ox + px * Z, sy = oy + py * Z, rr = clamp(0.2 * Z, 3, 7);
               ctx.globalAlpha = labA * (1 - T * 2);
               ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(sx, sy, rr + 2, 0, Math.PI * 2); ctx.fill();
@@ -417,7 +430,7 @@
             ctx.drawImage(sh, ox, oy, LW * Z, LH * Z);
           }
           if (this._pin) {
-            const pa = phase === 'logo' ? ss(0.15, 0.4, k) : phase === 'in' ? 1 - ss(0, 0.2, k) : 0;
+            const pa = phase === 'logo' ? ss(0.15, 0.4, k) : 0;
             if (pa > 0.01) {
               const dx = ox + DOT.x * Z, dy = oy + DOT.y * Z, py = dy + DOT.r * Z + 34;
               ctx.globalAlpha = pa; ctx.strokeStyle = 'rgba(14,14,16,0.5)'; ctx.lineWidth = 1;
@@ -448,21 +461,18 @@
         ctx.globalCompositeOperation = 'source-over';
       };
       this._frame = frame;
-      if (REDUCE) {
-        const still = () => { if (this._dead || !gloss) return; this._dbgT = INTRO + PH.hold + PH.out + PH.logo * 0.8; this._vis = true; frame(performance.now()); cancelAnimationFrame(this._raf); };
-        this._after = () => setTimeout(still, 0);
-        setTimeout(still, 120);
-        return;
-      }
-      /* touch screens: the first frame now, the motion once the page has loaded and the browser is idle, so the drawing
-         does not compete with the page's first seconds (audit, 24.12.2026; 60 fps kept: at 30 the zoom-out stepped) */
-      if (COARSE && document.readyState !== 'complete') {
+      /* one frame by itself, when nothing is running: after a resize (the canvas is cleared by it) */
+      const still = () => { if (this._dead || this._raf) return; const v = this._vis; this._vis = true; frame(performance.now()); cancelAnimationFrame(this._raf); this._raf = 0; this._vis = v; };
+      this._after = () => setTimeout(still, 0);
+      if (REDUCE) { this._dbgT = INTRO + PH.hold + PH.out + PH.logo * 0.8; prepare(still); return; }
+      /* touch screens: the tree stands there at once, its red pulse running; its pictures are made once the page has loaded
+         and the browser is idle, then it moves on (audits, 24 and 27 Dec 2026) */
+      if (COARSE) {
         this._hold = true;
-        requestAnimationFrame(now => { if (this._dead) return; frame(now); cancelAnimationFrame(this._raf); this._raf = 0; });
         const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1200 }) : f => setTimeout(f, 250);
-        addEventListener('load', () => idle(() => { this._hold = false; if (!this._dead && !this._raf && this._vis) this._raf = requestAnimationFrame(frame); }), { once: true });
-        return;
-      }
+        const start = () => idle(() => prepare(() => { time = INTRO + Math.min(PH.hold, pulse); this._hold = false; }));
+        if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+      } else setTimeout(() => prepare(), 60);
       this._raf = requestAnimationFrame(frame);
     }
   }
