@@ -9,6 +9,9 @@
 <meta name="theme-color" content="#ffffff">
 {{> head}}
 <link rel="preload" as="image" type="image/avif" href="{{root}}assets/testorb/orb-1120.avif" imagesrcset="{{root}}assets/testorb/orb-700.avif 700w, {{root}}assets/testorb/orb-1120.avif 1120w" imagesizes="(max-width: 640px) 280px, min(42vw, 60vh, 600px)" fetchpriority="high">
+<link rel="preload" as="image" href="{{root}}assets/testorb/mark.webp">
+<link rel="preload" as="image" href="{{root}}assets/testorb/ruby.webp">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&Element.prototype.animate)document.documentElement.classList.add('tob-wait')</script>
 </head>
 <body>
 <div class="tp">
@@ -23,7 +26,7 @@
     <section id="orb" data-hero class="tob" data-screen-label="Test — glass sphere">
       <div class="tob__in">
         <div class="tob__copy">
-          <h1 class="tob__h1 tq-h1">Your audience.<br>Your influence.<br><red>Your earnings.</red></h1>
+          <h1 class="tob__h1 tq-h1"><span>Your audience.</span> <span>Your influence.</span> <span><red>Your earnings.</red></span></h1>
           <div class="tob__info">
             <div class="tob__i is-on" data-ob="0">
               <p class="tob__sub">Share your referral link on YouTube, your blog or social channels. Your terms are individual.</p>
@@ -42,8 +45,9 @@
         </div>
         <div class="tob__viz" data-ob-box>
           <img class="tob__floor" src="{{root}}assets/testorb/floor.webp" width="1080" height="140" alt="" decoding="async">
-          <div class="tob__ball" data-ob-ball>
+          <div class="tob__fly" data-ob-fly><div class="tob__ball" data-ob-ball>
             <picture><source type="image/avif" srcset="{{root}}assets/testorb/orb-700.avif 700w, {{root}}assets/testorb/orb-1120.avif 1120w" sizes="(max-width: 640px) 280px, min(42vw, 60vh, 600px)"><img class="tob__img" data-ob-img src="{{root}}assets/testorb/orb-1120.webp" srcset="{{root}}assets/testorb/orb-700.webp 700w, {{root}}assets/testorb/orb-1120.webp 1120w" sizes="(max-width: 640px) 280px, min(42vw, 60vh, 600px)" width="1120" height="1120" alt="" fetchpriority="high"></picture>
+            <img class="tob__ruby" data-ob-ruby src="{{root}}assets/testorb/ruby.webp" width="260" height="260" alt="">
             <span class="tob__sheen" aria-hidden="true"><i data-ob-sheen></i></span>
             <span class="tob__ex">Example</span>
             <div class="tob__vals" aria-live="polite">
@@ -66,10 +70,11 @@
                 <p class="tob__per">≈ $3,105 / day &nbsp;·&nbsp; $1,117,800 / year</p>
               </div>
             </div>
-          </div>
+          </div></div>
           <div class="tob__tabs" role="group" aria-label="Partner profile"><button type="button" data-ob-tab="0" aria-pressed="true">Content creator</button><button type="button" data-ob-tab="1" aria-pressed="false">Group owners</button><button type="button" data-ob-tab="2" aria-pressed="false">Education business</button></div>
         </div>
       </div>
+      <span class="tob__mark" data-ob-mark aria-hidden="true"><i></i></span>
     </section>
 
 {{> join}}
@@ -92,6 +97,33 @@
     sheen.animate([{transform:'translateX('+-140*dir+'%) rotate(38deg)',opacity:0},{opacity:1,offset:.45},{transform:'translateX('+260*dir+'%) rotate(38deg)',opacity:0}],{duration:820,easing:'cubic-bezier(.4,0,.3,1)'});
   }
   tabs.forEach(function(b,i){b.addEventListener('click',function(){pick(i);});});
+  /* the opening (the concept's own timing and path): the mark, its red dot flies out, grows and clears into the sphere */
+  var root=document.documentElement,q=function(s){return document.querySelector(s);};
+  function open(){
+    if(!root.classList.contains('tob-wait'))return;
+    var fly=q('[data-ob-fly]'),mark=q('[data-ob-mark]'),sec=q('#orb').getBoundingClientRect(),b=fly.getBoundingClientRect(),small=innerWidth<=900;
+    var sat=function(v){return Math.max(0,Math.min(1,v));},ease=function(a,b,x){var u=sat((x-a)/(b-a));return u*u*u*(10+u*(6*u-15));};
+    var R=b.width/2,k=R/(small?345:326),st=(small?.439:.48)*k,r0=st*81,tx=b.left+R,ty=b.top+R;
+    var sx=sec.left+sec.width/2+317*st,sy=sec.top+Math.min(sec.height,innerHeight-sec.top)/2+237.5*st;
+    var F=[],K=[],D=2420,n=48,i,t,r,x,y,m=ease(.56,2.2,0);
+    mark.style.width=806*st*2+'px';mark.style.left=sx-sec.left-720*st*2+'px';mark.style.top=sy-sec.top-560*st*2+'px';   /* twice its first size, so it stays sharp while it grows */
+    for(i=0;i<=n;i++){
+      t=i/n*D/1000;r=r0*Math.pow(R/r0,ease(.44,2.39,t));m=ease(.56,2.2,t);x=sx+(tx-sx)*m;y=sy+(ty-sy)*m;
+      F.push({transform:'translate('+(x-tx).toFixed(2)+'px,'+(y-ty).toFixed(2)+'px) scale('+(r/R).toFixed(5)+')'});
+      K.push({transform:'translate('+(x-sx).toFixed(2)+'px,'+(y-sy).toFixed(2)+'px) scale('+(r/r0/2).toFixed(5)+')',opacity:1-ease(.96,1.69,t)});
+    }
+    var S='cubic-bezier(.6,0,.35,1)',go=function(e,f,o){o.fill=o.fill||'backwards';return e.animate(f,o);};
+    var up=function(s,at,d,y){[].forEach.call(document.querySelectorAll(s),function(e,j){go(e,[{opacity:0,transform:'translateY('+y+'px)'},{opacity:1,transform:'none'}],{delay:at+66*j,duration:d,easing:S});});};
+    go(fly,F,{duration:D});go(mark,K,{duration:D}).onfinish=function(){mark.remove();};
+    go(mark.firstChild,[{transform:'translateX(-120%) skewX(-24deg)'},{transform:'translateX(420%) skewX(-24deg)'}],{duration:1440,easing:S});
+    go(q('[data-ob-ruby]'),[{opacity:1},{opacity:0}],{delay:1140,duration:1280,easing:S});
+    go(q('.tob__floor'),[{opacity:0},{opacity:1}],{delay:1480,duration:1020,easing:S});
+    go(sheen,[{transform:'translateX(-140%) rotate(38deg)',opacity:0},{opacity:1,offset:.45},{transform:'translateX(260%) rotate(38deg)',opacity:0}],{delay:1600,duration:1000,easing:'ease-in-out'});
+    up('.tob__h1 span',1480,940,34);up('.tob__info',1810,900,26);up('.tob__cta',1930,900,24);up('.tob__vals,.tob__ex',2010,810,14);up('.tob__tabs',2120,790,19);
+    root.classList.remove('tob-wait');
+  }
+  var ready=[img,q('[data-ob-ruby]'),(function(){var m=new Image();m.src=q('link[href*="testorb/mark"]').href;return m;})()].map(function(e){return e.decode?e.decode().catch(function(){}):0;});
+  Promise.race([Promise.all(ready),new Promise(function(f){setTimeout(f,2500);})]).then(open).catch(function(){root.classList.remove('tob-wait');});
   var x0=null,y0=0;
   ball.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
   ball.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4)pick(cur+(dx<0?1:-1));},{passive:true});
