@@ -1,7 +1,8 @@
 /* trial page /test-orb/ (owner, 27 Dec 2026): the glass sphere as a first screen (tools/i18n/testorb.html) */
-.tob { --o: min(42vw, 60vh, 600px); position: relative; margin-top: -24px; padding: 24px clamp(16px, 4vw, 56px); background: #f7f8fa url(../testorb/bg.webp) 50% 50% / cover no-repeat; color: #0c0d10; }
+.tob { --o: min(42vw, 60vh, 600px); position: relative; overflow: hidden; overflow: clip; margin-top: -24px; padding: 24px clamp(16px, 4vw, 56px); background: #f7f8fa url(../testorb/bg.webp) 50% 50% / cover no-repeat; color: #0c0d10; }
 .tob__in { display: grid; grid-template-columns: minmax(0, 1fr) var(--o); align-items: center; gap: clamp(24px, 5vw, 96px); max-width: 1240px; min-height: calc(100vh - 112px); margin: 0 auto; }
 .tob__h1 { margin: 0; padding: 0; font-size: clamp(30px, 3.9vw, 58px); line-height: 1.08; white-space: nowrap; }
+.tob__h1 span { display: block; }
 .tob__h1 red { color: #e7131b; }
 .tob__info { display: grid; margin-top: 24px; }
 .tob__i { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .3s ease, transform .45s cubic-bezier(.2,.8,.2,1), visibility 0s .3s; }
@@ -17,13 +18,19 @@
 .tob__cta svg { width: 17px; }
 .tob__cta:focus-visible { outline: 2px solid #e7131b; outline-offset: 4px; }
 .tob__viz { position: relative; display: flex; flex-direction: column; align-items: center; gap: 34px; width: var(--o); }
-.tob__ball { position: relative; z-index: 1; width: var(--o); height: var(--o); touch-action: pan-y; animation: tobFloat 6.4s ease-in-out infinite alternate; }
+.tob__ball { position: relative; width: 100%; height: 100%; touch-action: pan-y; animation: tobFloat 6.4s ease-in-out infinite alternate; }
 @keyframes tobFloat { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
+.tob__fly { position: relative; z-index: 1; width: var(--o); height: var(--o); }
+/* the opening: the mark without its dot (the dot is the sphere, still red and small) */
+.tob__ruby { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.tob__mark { position: absolute; z-index: 2; aspect-ratio: 806 / 645; overflow: hidden; opacity: 0; transform-origin: 89.33% 86.82%; pointer-events: none; background: url(../testorb/mark.webp) 0 0 / 100% 100% no-repeat; -webkit-mask: url(../testorb/mark.webp) 0 0 / 100% 100% no-repeat; mask: url(../testorb/mark.webp) 0 0 / 100% 100% no-repeat; }
+.tob__mark i { position: absolute; left: 0; top: -10%; width: 24%; height: 120%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.34) 50%, rgba(255,255,255,0)); }
+.tob-wait :is(.tob__h1, .tob__info, .tob__cta, .tob__viz) { opacity: 0; }
 .tob__img { display: block; width: 100%; height: 100%; }
 .tob__floor { position: absolute; left: 50%; top: calc(var(--o) - var(--o) * .055); width: calc(var(--o) * 1.62); max-width: none; height: auto; transform: translateX(-43%); }
 .tob__sheen { position: absolute; inset: 1.2%; border-radius: 50%; overflow: hidden; pointer-events: none; }
 .tob__sheen i { position: absolute; left: 0; top: -20%; width: 34%; height: 140%; opacity: 0; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.62) 48%, rgba(255,255,255,.28) 62%, rgba(255,255,255,0)); }
-.tob__ex { position: absolute; left: 50%; top: 75%; transform: translateX(-50%); padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.62); box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 0 0 1px rgba(60,66,82,.12); font: 600 calc(var(--o) * .024 + 2px)/1 'TQ Exo', sans-serif; color: #50525b; }
+.tob__ex { position: absolute; left: 50%; top: 75%; translate: -50% 0; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.62); box-shadow: inset 0 0 0 1px rgba(255,255,255,.9), 0 0 0 1px rgba(60,66,82,.12); font: 600 calc(var(--o) * .024 + 2px)/1 'TQ Exo', sans-serif; color: #50525b; }
 .tob__vals { position: absolute; inset: 0; }
 .tob__v { position: absolute; inset: 0; text-align: center; opacity: 0; visibility: hidden; transform: translateY(5%) scale(.91); transition: opacity .28s ease, transform .5s cubic-bezier(.2,.8,.2,1), visibility 0s .28s; }
 .tob__v.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: .2s, .2s, 0s; }
