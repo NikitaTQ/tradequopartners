@@ -44,6 +44,10 @@ PAGES = [
     # White Label (21 December 2026): EnterTrade's white-label solutions (a brokerage, an academy, private communities), in
     # every language; public and in the menu since 26 December 2026. Its contents: TOC['whitelabel'].
     {'id': 'whitelabel', 'template': 'whitelabel.html', 'slug': 'white-label', 'css': ['partner', 'whitelabel'], 'h2Preload': True},
+    # A trial page, in English only (owner, 27 December 2026): how the glass sphere of the owner's concept behaves as a first
+    # screen, on Partner Terms' content. No links to it, noindex, not in the sitemap ('private'). To remove: this line,
+    # tools/i18n/testorb.html, strings/testorb/, site/assets/testorb/, site/assets/css/testorb.css, site/test-orb/.
+    {'id': 'testorb', 'template': 'testorb.html', 'slug': 'test-orb', 'private': True, 'css': ['partner', 'testorb']},
 ]
 # The site navigation (owner's design, 26 December 2026): "Programs" opens the four programs, each with its icon and a line
 # on what it is, and under them "Compare all programs" (the Programs page); beside it Partner Terms and IB Tools. The home
