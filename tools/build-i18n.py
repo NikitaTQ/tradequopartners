@@ -40,7 +40,7 @@ PAGES = [
     {'id': 'influencers', 'template': 'influencers.html', 'slug': 'for-influencers', 'css': ['partner', 'influencers']},   # partner.css: the closing call,
     # Partner Network (November 2026; public and in the header since 15 December 2026): the program's own page, English
     # only for now, like the one above (README: Страница Partner Network). Its table of contents is TOC['network'].
-    {'id': 'network', 'template': 'network.html', 'slug': 'partner-network', 'css': ['partner', 'network']},
+    {'id': 'network', 'template': 'network.html', 'slug': 'partner-network', 'css': ['partner', 'network'], 'display': 'h2'},
     # White Label (21 December 2026): EnterTrade's white-label solutions (a brokerage, an academy, private communities), in
     # every language; public and in the menu since 26 December 2026. Its contents: TOC['whitelabel'].
     {'id': 'whitelabel', 'template': 'whitelabel.html', 'slug': 'white-label', 'css': ['partner', 'whitelabel'], 'h2Preload': True},

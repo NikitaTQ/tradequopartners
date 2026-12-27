@@ -101,6 +101,7 @@
  background:rgba(255,255,255,.95);
  border:1.5px solid rgba(255,255,255,.95);box-shadow:0 14px 30px -16px rgba(20,24,32,.32),0 2px 6px rgba(20,24,32,.05);
  transition:height .4s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s,padding .4s}
+.nt .card,.nt .card *{transition:none!important}
 .card svg{flex:none;width:34px;height:34px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#111;transition:width .4s,height .4s,stroke .35s}
 .card .sep{flex:none;width:1px;height:34px;margin:0 16px 0 18px;background:rgba(17,17,17,.13);transition:height .4s,margin .4s}
 .card .tx{display:flex;flex-direction:column;justify-content:center}
@@ -161,6 +162,7 @@
       let rq = 0;
       addEventListener('resize', () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; this.layout(); }); });   /* its size follows the screen's height too */
       this.layout();
+      if (document.fonts) document.fonts.ready.then(() => this.layout());   /* the cards' widths in their own face */
       const load = () => {
         if (this._loaded) return; this._loaded = true;
         const ims = [[$('.base'), 'base'], [$('.sw img'), 'sweep'], [$('.hub'), 'hub']];
@@ -219,6 +221,7 @@
     layout() {
       const W = this.clientWidth; if (!W) return;
       this.narrow = W < 900;
+      this.fit.classList.add('nt');   /* the words take their size at once, so the cards are measured at it */
       this.fit.classList.toggle('narrow', this.narrow);
       if (!this.narrow) {
         const cw = WIDE.x1 - WIDE.x0, ch = WIDE.y1 - WIDE.y0;
@@ -249,6 +252,7 @@
         this.narrowTop = top;
         this.placeNarrowCard();
       }
+      void this.fit.offsetWidth; this.fit.classList.remove('nt');
     }
     /* the picture's edges fade into the section's grey (#E9EAEC): bands of it over the picture, under the cards */
     fades(x0, x1, y0, y1, fx, fy, fb) {
@@ -279,7 +283,11 @@
     }
     /* a card where the picture has it */
     home(el) {
-      el.style.left = el.dataset.l + 'px'; el.style.bottom = el.dataset.b + 'px';
+      /* on the wide box its words are larger than the picture's: a card that would pass the box's edge moves in
+         (with room for the found card, 33px wider, and its corners) */
+      const l = +el.dataset.l, w = el.offsetWidth + (el.classList.contains('found') ? 0 : 33), x = l + parseFloat(el.dataset.tf.slice(11)) / 100 * w;
+      const dx = this.narrow ? 0 : Math.max(0, WIDE.x0 + 14 - x) - Math.max(0, x + w - WIDE.x1 + 14);
+      el.style.left = l + dx + 'px'; el.style.bottom = el.dataset.b + 'px';
       el.style.transform = el.dataset.tf; el.style.transformOrigin = '';
     }
   }
