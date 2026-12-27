@@ -1,8 +1,8 @@
 /* Partner Network hero (owner's design "TradeQuo Partners Hero", logo zoom-out, 29 November 2026): <logo-zoom
  * data-src="…logo-mark.webp">. A canvas: a close-up of one Sub-IB tree (YOU, three Sub-IBs, their partners, a red
  * pulse running up the red branch), the camera pulls out and the trees multiply until they are the whole TradeQuo
- * mark (each a tiny network, black, its dot red), the mark turns glossy, a shine sweeps it, and there it stays: it plays
- * once a visit (owner, 27 Dec 2026; the design went round and round). The design's component (tools/network/logo-zoom-design.js) with: the mark from the site's file; the design's
+ * mark (each a tiny network, black, its dot red), the mark turns glossy, a shine sweeps it, it stands 3.5 s with
+ * nothing drawn, and the camera goes back to the tree; touch screens: it plays once and stays the mark (owner, 28 Dec 2026). The design's component (tools/network/logo-zoom-design.js) with: the mark from the site's file; the design's
  * Exo 2 the site's heading face (--h2f), its DM Sans TQ Exo; on narrow screens (under 820px) the scene's room the
  * largest free band between the block's words (phones: between the heading and the button) and the canvas cleared
  * above and below it; under reduced motion one still frame (the whole glossy mark). Draws only while on screen and
@@ -20,8 +20,8 @@
   let seed = 5;
   const srand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const LW = 806, LH = 645, CELL = 20, TS = 1.35, DOT = { x: 720, y: 560, r: 81 };
-  const PH = { hold: 2.6, out: 6.5, logo: 3.4 };   /* hold: the tree stands while the red pulse runs up its branch twice */
-  const INTRO = 1.3, END = INTRO + PH.hold + PH.out + PH.logo;
+  const PH = { hold: 2.6, out: 4.6, logo: 3.4, in: 2.6 };   /* hold: the tree stands while the red pulse runs up its branch twice */
+  const INTRO = 1.3, END = INTRO + PH.hold + PH.out + PH.logo * 0.55, REST = 3500;   /* END: the mark complete, its light run over; it stands REST ms, then, with a mouse, back to the tree (owner, 28 Dec 2026) */
   const GREY = [170, 171, 178], REDC = [231, 19, 27], BLK = [14, 14, 16], WHT = [226, 227, 232];
   const CS = 1.3, PAD = 12;          // cached far-view: px per logo unit, padding in units
   const GS = 1.4, GPAD = 50;         // baked glossy mark
@@ -85,7 +85,7 @@
     }
     disconnectedCallback() {
       this._dead = true; this._on = false;
-      cancelAnimationFrame(this._raf);
+      cancelAnimationFrame(this._raf); clearTimeout(this._rest);
       if (this._ro) this._ro.disconnect();
       if (this._io) this._io.disconnect();
     }
@@ -277,8 +277,12 @@
         if (document.hidden && this._dbgT == null) return;
         const go = dt * 1.15 * (this._speed === 'slow' ? 0.75 : 1);
         pulse += go;
-        time = this._dbgT != null ? this._dbgT : this._hold ? INTRO : Math.min(END, time + go);
-        if (time >= END) { this._done = true; cancelAnimationFrame(this._raf); this._raf = 0; }   /* the mark: this frame is the last */
+        time = this._dbgT != null ? this._dbgT : this._hold ? INTRO : this._back ? time + go : Math.min(END, time + go);
+        if (this._back) { if (time >= END + PH.in) { this._back = false; time = INTRO; pulse = 0; } }
+        else if (time >= END && this._dbgT == null) {   /* the mark: nothing is drawn while it stands */
+          cancelAnimationFrame(this._raf); this._raf = 0;
+          if (!this._done) { this._done = true; if (!COARSE) this._rest = setTimeout(() => { this._done = false; this._back = true; if (this._vis && !this._raf && !this._dead) this._raf = requestAnimationFrame(frame); }, REST); }
+        }
         if (minDt && (now - lastDraw) / 1000 < minDt) return;
         lastDraw = now;
 
@@ -287,6 +291,7 @@
           const lt = time - INTRO;
           if (lt < PH.hold) { phase = 'hold'; k = lt / PH.hold; }
           else if (lt < PH.hold + PH.out) { phase = 'out'; k = (lt - PH.hold) / PH.out; e = eio(k); }
+          else if (this._back) { phase = 'in'; k = (time - END) / PH.in; e = 1 - eio(k); }
           else { phase = 'logo'; k = (lt - PH.hold - PH.out) / PH.logo; e = 1; }
         }
         const Z = Z0 * Math.pow(Z1 / Z0, e);
@@ -295,7 +300,7 @@
         const zr = Math.log(Z / Z1) / Math.log(Z0 / Z1);           // 1 = opening close-up, 0 = whole mark
         const T = 1 - ss(0.2, 0.55, zr);                            // colour shift finishes before the cached view takes over
         const useFar = far && zr <= 0.19;
-        const F = phase === 'out' ? ss(0.9, 1, e) : phase === 'logo' ? 1 : 0;
+        const F = phase === 'out' ? ss(0.9, 1, e) : phase === 'logo' ? 1 : phase === 'in' ? 1 - ss(0, 0.3, k) : 0;
         const labA = (phase === 'intro' || phase === 'hold') ? 1 : ss(0.8, 0.97, Z / Z0);
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -317,7 +322,7 @@
           for (const c of cells) {
             if (c.cx < wx0 || c.cx > wx1 || c.cy < wy0 || c.cy > wy1) continue;
             if (phase === 'intro' || phase === 'hold') c.a = c.hero ? 1 : 0;
-            else if (phase === 'logo') c.a = 1;
+            else if (phase === 'logo' || phase === 'in') c.a = 1;
             else { if (c.seen === null) c.seen = time; c.a = clamp((time - c.seen) / 0.55, 0, 1); }
             if (c.a > 0) vis.push(c);
           }
@@ -430,7 +435,7 @@
             ctx.drawImage(sh, ox, oy, LW * Z, LH * Z);
           }
           if (this._pin) {
-            const pa = phase === 'logo' ? ss(0.15, 0.4, k) : 0;
+            const pa = phase === 'logo' ? ss(0.15, 0.4, k) : phase === 'in' ? 1 - ss(0, 0.2, k) : 0;
             if (pa > 0.01) {
               const dx = ox + DOT.x * Z, dy = oy + DOT.y * Z, py = dy + DOT.r * Z + 34;
               ctx.globalAlpha = pa; ctx.strokeStyle = 'rgba(14,14,16,0.5)'; ctx.lineWidth = 1;
