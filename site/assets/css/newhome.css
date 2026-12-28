@@ -24,12 +24,16 @@
 .nt-l{stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round}.nt-n{transform:scale(0)}.nt-s,.nt-p{opacity:0}
 .is-on .nt-l{stroke-dashoffset:0;transition:stroke-dashoffset .4s calc(.15s + var(--i)*.11s) ease-out}.is-on .nt-n{transform:none;transition:transform .5s calc(.12s + var(--i)*.11s) cubic-bezier(.2,1.4,.35,1)}.is-on .nt-s{opacity:1;transition:opacity .4s calc(.2s + var(--i)*.11s)}.is-on .nt-p{opacity:1;transition:opacity .3s 1s}
 .nh-ball .nh-sc{left:0;top:0;width:100%;margin:0;filter:none;transform:none}.nh-sc svg{display:block;width:100%;height:auto;font-family:'TQ Exo',sans-serif}
-.nr{position:absolute;inset:0;transform:rotate(-46deg) scale(.86)}.is-on .nr{transform:none;transition:transform .9s cubic-bezier(.2,.9,.25,1)}.nr img,.nr i{inset:0;width:100%;height:100%}.nr+svg{position:relative;opacity:0}.is-on .nr+svg{opacity:1;transition:opacity .45s .3s}
-/* a light runs once round the band and wakes the steps one after another */
+.nr{position:absolute;inset:0;transform:rotate(-46deg) scale(.86)}.is-on .nr{transform:none;transition:transform .9s cubic-bezier(.2,.9,.25,1)}.nr>img,.nr i,.nr b{inset:0;width:100%;height:100%}.nr+svg{position:relative;opacity:0}.is-on .nr+svg{opacity:1;transition:opacity .45s .3s}
+/* a light runs once round the band and wakes the steps one after another; from the client's market on, coins ride with it to you */
 .nr i{position:absolute;opacity:0;border-radius:50%;background:conic-gradient(rgba(255,255,255,0) 72%,rgba(255,255,255,.12) 82%,rgba(255,255,255,.42) 93%,rgba(255,255,255,.12) 97.5%,rgba(255,255,255,0));-webkit-mask:radial-gradient(closest-side,transparent 56%,#000 62%,#000 69%,transparent 75%);mask:radial-gradient(closest-side,transparent 56%,#000 62%,#000 69%,transparent 75%)}
 .nr-s{transform-box:fill-box;transform-origin:50% 50%}.nh-live .is-on .nr i{animation:nrTurn 7s linear infinite}.nh-live .is-on .nr-s{animation:nrStep 7s calc(var(--i)*1.4s - .12s) ease-in-out infinite}
+
+.nr b{position:absolute;opacity:0}.nr b img{left:50%;top:17.25%;width:11%;height:auto;margin:-5.5% 0 0 -5.5%}
+.nh-live .is-on .nr b{animation:nrCoin 7s calc(var(--k)*.31s) linear infinite}.nh-live .is-on .nr b img{animation:nrUp 7s calc(var(--k)*.31s) linear infinite}
+@keyframes nrCoin{0%,61.5%{opacity:0;transform:rotate(216deg)}65%{opacity:1}94%{opacity:1}97%,100%{opacity:0;transform:rotate(349deg)}}@keyframes nrUp{0%,61.5%{transform:rotate(-216deg)}97%,100%{transform:rotate(-349deg)}}
 @keyframes nrTurn{0%{opacity:0;transform:none}7%,92%{opacity:1}100%{opacity:0;transform:rotate(360deg)}}@keyframes nrStep{0%,14%,100%{transform:none}5%{transform:scale(1.24)}}
-.nh-hero.is-off :is(.nr i,.nr-s){animation-play-state:paused!important}
+.nh-hero.is-off :is(.nr i,.nr b,.nr b img,.nr-s){animation-play-state:paused!important}
 .ns-l{opacity:0;transform:translateY(-34px)}.is-on .ns-l{opacity:1;transform:none;transition:opacity .35s calc(.12s + var(--i)*.09s),transform .55s calc(.12s + var(--i)*.09s) cubic-bezier(.2,1.2,.35,1)}
 .nh-mini{display:block;width:46px;height:36px}
 .nh-shadow{position:absolute;left:50%;top:calc(var(--o)*.955);width:calc(var(--o)*1.02);height:calc(var(--o)*.105);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(24,28,42,.42),rgba(24,28,42,.14) 55%,rgba(24,28,42,0));border-radius:50%}
