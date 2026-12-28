@@ -17,24 +17,14 @@
 .nh-fly{position:relative;z-index:1;width:var(--o);height:var(--o)}.nh-ball{position:relative;z-index:1;width:100%;height:100%}
 .nh-ball img{position:absolute}.nh-ball__glass,.nh-ball__ruby{inset:0;width:100%;height:100%}.nh-ball__ruby{opacity:0}.nh-ball__in{position:absolute;inset:0}
 .nh-ic{position:absolute;left:50%;top:50%;width:66%;height:auto;margin:-24.75% 0 0 -33%;opacity:0;transform:translateY(9%) scale(.72) rotate(-6deg);transition:opacity .22s,transform .3s ease-in;filter:drop-shadow(0 18px 14px rgba(24,28,40,.28))}
-.nh-ic.is-on{opacity:1;transform:none;transition:opacity .3s .2s,transform .6s .2s cubic-bezier(.2,1.25,.35,1)}.nh-ic--net,.nh-ic--ib{width:72%;margin:-27% 0 0 -36%}
-/* the scenes. Refer: clients fly into the glass; network: the tree draws itself; audience: the three channels go round the
-   ball, before it and behind; brand: the client's own building */
+.nh-ic.is-on{opacity:1;transform:none;transition:opacity .3s .2s,transform .6s .2s cubic-bezier(.2,1.25,.35,1)}
+/* the scenes, one picture each: what you get for a client, the partner tree, one link in three channels, your brand on the three
+   products (drawn by tools/newhome/scenes.py) */
 .nh-ball .nh-ic--tree{width:74%;margin:-34.5% 0 0 -37%;filter:none;transform:none}.nh-tree{display:block;width:100%;height:auto;overflow:visible}
 .nt-l{stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round}.nt-n{transform:scale(0)}.nt-s,.nt-p{opacity:0}
 .is-on .nt-l{stroke-dashoffset:0;transition:stroke-dashoffset .4s calc(.15s + var(--i)*.11s) ease-out}.is-on .nt-n{transform:none;transition:transform .5s calc(.12s + var(--i)*.11s) cubic-bezier(.2,1.4,.35,1)}.is-on .nt-s{opacity:1;transition:opacity .4s calc(.2s + var(--i)*.11s)}.is-on .nt-p{opacity:1;transition:opacity .3s 1s}
-.nh-ic--shelf{width:62%;margin:-34.5% 0 0 -31%}.nh-ic.nh-ic--shelf{position:absolute}.nh-ball .nh-ic--shelf img{position:static}
-.nh-orb,.nh-cli{position:absolute;left:50%;top:50%;opacity:0;transition:opacity .25s;pointer-events:none}
-.nh-orb{--t:7.5s;--a:calc(var(--o)*.61);z-index:3}.nh-orb.is-on{opacity:1;transition:opacity .5s .35s}
-.nh-orb.is-on{animation:nhZ var(--t) linear calc(var(--d)*var(--t)/-3) infinite}.nh-orb.is-on i{animation:nhX calc(var(--t)/2) cubic-bezier(.37,0,.63,1) calc(var(--d)*var(--t)/-3) infinite alternate}.nh-orb.is-on b{animation:nhY calc(var(--t)/2) cubic-bezier(.37,0,.63,1) calc(var(--d)*var(--t)/-3 - var(--t)/4) infinite alternate}
-.nh-orb i,.nh-orb b{display:block}.nh-orb svg{display:block;width:calc(var(--o)*.165);height:calc(var(--o)*.165);margin:calc(var(--o)*-.0825) 0 0 calc(var(--o)*-.0825);filter:drop-shadow(0 10px 10px rgba(24,28,40,.3))}
-@keyframes nhX{from{transform:translate(var(--a),calc(var(--a)*-.26))}to{transform:translate(calc(var(--a)*-1),calc(var(--a)*.26))}}
-@keyframes nhY{from{transform:translateY(calc(var(--o)*-.12)) scale(.74)}to{transform:translateY(calc(var(--o)*.12)) scale(1.12)}}
-@keyframes nhZ{0%,50%{z-index:3}50.01%,100%{z-index:0}}
-.nh-cli{z-index:3}.nh-cli svg{display:block;width:calc(var(--o)*.12);height:calc(var(--o)*.12);margin:calc(var(--o)*-.06) 0 0 calc(var(--o)*-.06);filter:drop-shadow(0 8px 8px rgba(24,28,40,.25))}
-.nh-live .nh-cli.is-on{animation:nhC 3.2s calc(var(--k)*.8s) cubic-bezier(.5,0,.6,1) infinite backwards}
-@keyframes nhC{0%{opacity:0;transform:translate(calc(var(--o)*var(--x)),calc(var(--o)*var(--y))) scale(.7)}18%{opacity:1}30%{transform:translate(calc(var(--o)*var(--x)*.86),calc(var(--o)*var(--y)*1.02)) scale(1)}72%{opacity:1}85%,100%{opacity:0;transform:translate(0,0) scale(.16)}}
-.nh-hero.is-off :is(.nh-orb,.nh-orb i,.nh-orb b,.nh-cli){animation-play-state:paused!important}
+.nh-ball .nh-sc{left:0;top:0;width:100%;margin:0;filter:none;transform:none}.nh-sc svg{display:block;width:100%;height:auto;font-family:'TQ Exo',sans-serif}
+.ns-l{opacity:0;transform:translateY(-34px)}.is-on .ns-l{opacity:1;transform:none;transition:opacity .35s calc(.12s + var(--i)*.09s),transform .55s calc(.12s + var(--i)*.09s) cubic-bezier(.2,1.2,.35,1)}
 .nh-mini{display:block;width:46px;height:36px}
 .nh-shadow{position:absolute;left:50%;top:calc(var(--o)*.955);width:calc(var(--o)*1.02);height:calc(var(--o)*.105);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(24,28,42,.42),rgba(24,28,42,.14) 55%,rgba(24,28,42,0));border-radius:50%}
 .nh-pick{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:580px;margin-top:38px;padding:6px;border-radius:24px;box-sizing:border-box;background:linear-gradient(180deg,#fff,#eceef2);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(120,126,142,.2),0 18px 30px -20px rgba(22,26,38,.45)}
@@ -55,8 +45,8 @@
 .nh-flare{inset:-24%;background:radial-gradient(closest-side,rgba(255,206,200,.62) 0,rgba(255,150,146,.4) 45%,rgba(255,96,98,.16) 74%,rgba(255,80,86,0))}
 .nh-hero__h,.nh-now b,.nh-now>span,.nh-now .nh-go{transition:color .5s}
 .nh-night :is(.nh-dark,.nh-dusk){opacity:1;transition:none}.nh-night :is(.nh-hero__h,.nh-now b,.nh-now .nh-go){color:#fff}.nh-night .nh-now>span{color:#b4b6bf}
-html:not(.nh-on) .nh-hero__viz{opacity:0}html:not(.nh-live) .nh-cli{opacity:0}
-@media(prefers-reduced-motion:reduce){.nh-hero *{animation:none!important}.nh-cli{display:none}}
+html:not(.nh-on) .nh-hero__viz{opacity:0}html:not(.nh-live) .nh-sc .nt-p{opacity:0}
+@media(prefers-reduced-motion:reduce){.nh-hero *{animation:none!important}.nt-p{display:none}}
 .nh-way{padding:clamp(40px,5vw,80px) clamp(16px,4vw,56px);background:#fff}.nh-way--net{background:#e9eaec}.nh-way--inf{background:#f3f3f7}
 .nh-way__in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,100px);max-width:1240px;margin:0 auto}
 .nh-way--flip .nh-way__v{order:-1}.nh-way--flip .nh-way__in{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
@@ -78,7 +68,7 @@ html:not(.nh-on) .nh-hero__viz{opacity:0}html:not(.nh-live) .nh-cli{opacity:0}
 @media(max-width:640px){
  .nh-hero{--e:calc(100lvh - 100svh + 134px);--o:clamp(150px,calc(100svh - 440px),min(74vw,310px));padding:18px 14px var(--e)}.nh-hero__in{min-height:calc(100svh - 74px);padding-bottom:12px}
 .nh-hero__viz{order:1;width:100%;margin-top:14px}.nh-hero__now{order:2;margin-top:14px;padding:0;border:0}.nh-now{justify-items:center;gap:3px}.nh-now b{font-size:21px}.nh-now>span{font-size:15.5px}.nh-now .nh-go--line{font-size:15px;margin-top:0}
- .nh-cta{order:3;width:100%;min-height:52px;margin-top:10px;box-sizing:border-box}.nh-pick{margin-top:22px;border-radius:20px}.nh-pick button{min-height:68px;font-size:11.5px;gap:4px;border-radius:15px;padding:6px 2px}.nh-pick img,.nh-mini{width:38px}.nh-mini{height:30px}.nh-orb{--a:min(calc(var(--o)*.61),43vw)}
+ .nh-cta{order:3;width:100%;min-height:52px;margin-top:10px;box-sizing:border-box}.nh-pick{margin-top:22px;border-radius:20px}.nh-pick button{min-height:68px;font-size:11.5px;gap:4px;border-radius:15px;padding:6px 2px}.nh-pick img,.nh-mini{width:38px}.nh-mini{height:30px}
  .nh-way__in{gap:22px}.nh-way,.nh-pair{padding:44px 16px}.nh-way--flip .nh-way__v{order:0}.nh-way__t{justify-items:center;text-align:center}.nh-way__ic{width:92px;margin-bottom:12px}.nh-way__p{font-size:16px;margin:12px 0 18px}.nh-way__h{--h2s:23px}
  .nh-refer__head{flex-direction:column;gap:8px;text-align:center;margin-bottom:18px}.nh-card{min-height:0;padding:28px 22px;border-radius:26px;align-items:center;text-align:center}.nh-card .nh-go{margin-top:28px}.nh-week{gap:5px;margin-top:26px}.nh-week li{font-size:12.5px}
  .nh-card--tools{min-height:500px}.nh-hands{width:92%;transform:translateX(-50%);bottom:72px}.nh-card--tools .nh-go{margin-top:auto}

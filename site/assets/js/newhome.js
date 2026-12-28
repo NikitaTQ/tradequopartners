@@ -1,9 +1,9 @@
 /* the new home's first screen: night; the mark's red dot takes fire, lights the page and is left as a glass ball, which shows the four ways, round and round
    until the visitor picks one */
 (function(){
-  var root=document.documentElement,q=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))},tabs=all('[data-tab]'),sets=all('[data-w]'),glass=q('[data-glass-img]'),cur=0,auto=true,seen=true,tree=q('.nh-tree');
-  /* nothing moves off the screen; the tree's red dot runs only in its own scene */
-  function rest(){q('#start').classList.toggle('is-off',!seen);if(tree.pauseAnimations)tree[seen&&cur===1?'unpauseAnimations':'pauseAnimations']()}
+  var root=document.documentElement,q=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))},tabs=all('[data-tab]'),sets=all('[data-w]'),glass=q('[data-glass-img]'),cur=0,auto=true,seen=true,anims=[0,1,2,3].map(function(n){return q('.nh-ic[data-w="'+n+'"] svg')}),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* nothing moves off the screen; each scene runs only while it is shown */
+  function rest(){q('#start').classList.toggle('is-off',!seen);anims.forEach(function(s,i){if(s.pauseAnimations)s[seen&&!still&&cur===i?'unpauseAnimations':'pauseAnimations']()})}
   rest();if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;rest()}).observe(q('#start'));
   function pick(n){n=(n+4)%4;if(n===cur)return;var d=n>cur?1:-1;cur=n;rest();tabs.forEach(function(b,i){b.setAttribute('aria-pressed',i===n)});sets.forEach(function(e){e.classList.toggle('is-on',+e.dataset.w===n)});
     glass.animate([{transform:'none'},{transform:'rotate('+9*d+'deg) scale(.972)',offset:.4},{transform:'none'}],{duration:780,easing:'cubic-bezier(.35,.1,.25,1)'})}
@@ -32,5 +32,5 @@
     setTimeout(function(){root.classList.add('nh-live')},W+3300);setTimeout(function f(){if(!auto)return;if(!document.hidden&&q('#start').getBoundingClientRect().bottom>200)pick(cur+1);setTimeout(f,4800)},W+7200)}
   function day(){root.classList.remove('nh-night');root.classList.add('nh-on','nh-live')}
   if(!root.classList.contains('nh-night')){day();auto=false;all('[data-mark],[data-light]').forEach(function(m){m.remove()})}
-  else Promise.race([Promise.all([glass.decode(),q('[data-ruby]').decode(),q('.nh-ic').decode()]),new Promise(function(f){setTimeout(f,2500)})]).catch(function(){}).then(open).catch(day);
+  else Promise.race([Promise.all([glass.decode(),q('[data-ruby]').decode()]),new Promise(function(f){setTimeout(f,2500)})]).catch(function(){}).then(open).catch(day);
 })();
