@@ -1,4 +1,5 @@
-"""The coin on the ring of /new-home/, rendered with Blender's Cycles: python3 coin.py -> coin.png, which shine.py finishes."""
+"""The coin on the ring of /new-home/, rendered with Blender's Cycles: python3 coin.py -> coin.png and you.png,
+which shine.py finishes."""
 import bpy, math, os, tempfile
 from mathutils import Vector
 from fontTools.ttLib import TTFont
@@ -28,3 +29,7 @@ d = bpy.data.curves.new('t', 'FONT'); d.body = '$'; d.font = bpy.data.fonts.load
 t.rotation_euler = (math.pi / 2, 0, 0); t.location = (0, -h + .03, 0); bpy.context.view_layer.update(); bb = [t.matrix_world @ Vector(v) for v in t.bound_box]; t.location.x -= (min(v.x for v in bb) + max(v.x for v in bb)) / 2; t.location.z -= (min(v.z for v in bb) + max(v.z for v in bb)) / 2; t.parent = coin
 coin.rotation_euler = (math.radians(-7), 0, math.radians(-17))
 s.render.filepath = os.path.join(D, 'coin.png'); bpy.ops.render.render(write_still=True)
+# and you: the same piece in black enamel with a silver rim, facing straight ahead
+t.hide_render = True; coin.rotation_euler = (math.radians(-7), 0, 0); me.materials.append(mat((.006, .006, .008), .38, 0, .12))
+for p in me.polygons: p.material_index = 1 if max(math.hypot(me.vertices[v].co.x, me.vertices[v].co.z) for v in p.vertices) < .84 and p.center.y < 0 else 0
+s.render.filepath = os.path.join(D, 'you.png'); bpy.ops.render.render(write_still=True)

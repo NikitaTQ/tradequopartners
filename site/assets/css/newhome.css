@@ -24,16 +24,27 @@
 .nt-l{stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round}.nt-n{transform:scale(0)}.nt-s,.nt-p{opacity:0}
 .is-on .nt-l{stroke-dashoffset:0;transition:stroke-dashoffset .4s calc(.15s + var(--i)*.11s) ease-out}.is-on .nt-n{transform:none;transition:transform .5s calc(.12s + var(--i)*.11s) cubic-bezier(.2,1.4,.35,1)}.is-on .nt-s{opacity:1;transition:opacity .4s calc(.2s + var(--i)*.11s)}.is-on .nt-p{opacity:1;transition:opacity .3s 1s}
 .nh-ball .nh-sc{left:0;top:0;width:100%;margin:0;filter:none;transform:none}.nh-sc svg{display:block;width:100%;height:auto;font-family:'TQ Exo',sans-serif}
-.nr{position:absolute;inset:0;transform:rotate(-46deg) scale(.86)}.is-on .nr{transform:none;transition:transform .9s cubic-bezier(.2,.9,.25,1)}.nr>img,.nr i,.nr b{inset:0;width:100%;height:100%}.nr+svg{position:relative;opacity:0}.is-on .nr+svg{opacity:1;transition:opacity .45s .3s}
-/* a light runs once round the band and wakes the steps one after another; from the client's market on, coins ride with it to you */
-.nr i{position:absolute;opacity:0;border-radius:50%;background:conic-gradient(rgba(255,255,255,0) 72%,rgba(255,255,255,.12) 82%,rgba(255,255,255,.42) 93%,rgba(255,255,255,.12) 97.5%,rgba(255,255,255,0));-webkit-mask:radial-gradient(closest-side,transparent 56%,#000 62%,#000 69%,transparent 75%);mask:radial-gradient(closest-side,transparent 56%,#000 62%,#000 69%,transparent 75%)}
-.nr-s{transform-box:fill-box;transform-origin:50% 50%}.nh-live .is-on .nr i{animation:nrTurn 7s linear infinite}.nh-live .is-on .nr-s{animation:nrStep 7s calc(var(--i)*1.4s - .12s) ease-in-out infinite}
-
-.nr b{position:absolute;opacity:0}.nr b img{left:50%;top:17.25%;width:11%;height:auto;margin:-5.5% 0 0 -5.5%}
-.nh-live .is-on .nr b{animation:nrCoin 7s calc(var(--k)*.31s) linear infinite}.nh-live .is-on .nr b img{animation:nrUp 7s calc(var(--k)*.31s) linear infinite}
-@keyframes nrCoin{0%,61.5%{opacity:0;transform:rotate(216deg)}65%{opacity:1}94%{opacity:1}97%,100%{opacity:0;transform:rotate(349deg)}}@keyframes nrUp{0%,61.5%{transform:rotate(-216deg)}97%,100%{transform:rotate(-349deg)}}
-@keyframes nrTurn{0%{opacity:0;transform:none}7%,92%{opacity:1}100%{opacity:0;transform:rotate(360deg)}}@keyframes nrStep{0%,14%,100%{transform:none}5%{transform:scale(1.24)}}
-.nh-hero.is-off :is(.nr i,.nr b,.nr b img,.nr-s){animation-play-state:paused!important}
+/* Refer: ten seconds, four steps. The band fills up to a step, its icon wakes, the middle says it; then the money comes */
+@property --nr{syntax:'<angle>';inherits:false;initial-value:372deg}@property --nr0{syntax:'<number>';inherits:false;initial-value:1}
+.nr{position:absolute;inset:0}.nr::before,.nr>*,.nr i img{position:absolute;inset:0;width:100%;height:100%}.nr+svg{position:relative}
+.nr::before{content:'';border-radius:50%;background:linear-gradient(180deg,#b5b9c5,#d2d5de 60%,#e2e4ea);-webkit-mask:radial-gradient(closest-side,transparent 54.1%,#000 54.6%,#000 76.3%,transparent 76.8%);mask:radial-gradient(closest-side,transparent 54.1%,#000 54.6%,#000 76.3%,transparent 76.8%)}
+.nr i{--nr:372deg;--nr0:1;-webkit-mask:conic-gradient(from -12deg,rgba(0,0,0,var(--nr0)),#000 12deg,#000 var(--nr),transparent calc(var(--nr) + 12deg));mask:conic-gradient(from -12deg,rgba(0,0,0,var(--nr0)),#000 12deg,#000 var(--nr),transparent calc(var(--nr) + 12deg))}
+.nr b{opacity:0}.nr b img{position:absolute;left:50%;top:17.25%;width:11%;height:auto;margin:-5.5% 0 0 -5.5%}.nr-t{opacity:0}.nr-s,.nr-you{transform-box:fill-box;transform-origin:50% 50%}
+.nh-live .is-on :is(.nr i,.nr b,.nr b img,.nr-s,.nr-t,.nr-e,.nr-you){animation-duration:10s;animation-iteration-count:infinite;animation-fill-mode:backwards}
+.nh-live .is-on .nr i{animation-name:nrFill}.nh-live .is-on .nr-t{animation-name:nrSay;animation-delay:calc(var(--i)*2s - 2s)}.nh-live .is-on .nr-e{animation-name:nrEarn}.nh-live .is-on .nr-you{animation-name:nrYou}
+.nh-live .is-on .nr b{animation-name:nrCoin;animation-delay:calc(var(--k)*.3s);animation-timing-function:linear}.nh-live .is-on .nr b img{animation-name:nrUp;animation-delay:calc(var(--k)*.3s);animation-timing-function:linear}
+.nh-live .is-on .nr-s:nth-of-type(1){animation-name:nrS1}.nh-live .is-on .nr-s:nth-of-type(2){animation-name:nrS2}.nh-live .is-on .nr-s:nth-of-type(3){animation-name:nrS3}.nh-live .is-on .nr-s:nth-of-type(4){animation-name:nrS4}
+@keyframes nrFill{0%{--nr:12deg;--nr0:0;opacity:1}8%,20%{--nr:92deg}28%,40%{--nr:164deg}48%,60%{--nr:236deg;--nr0:0}72%{--nr:372deg;--nr0:1}97%{--nr:372deg;--nr0:1;opacity:1}99.9%{--nr:372deg;--nr0:1;opacity:0}100%{--nr:12deg;--nr0:0;opacity:0}}
+@keyframes nrSay{0%{opacity:0;transform:translateY(8px)}4%,17.500%{opacity:1;transform:none}20.500%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes nrEarn{0%,60.500%{opacity:0;transform:translateY(8px)}65%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes nrS1{0%,5%{opacity:0;transform:scale(.7)}9%{opacity:1;transform:scale(1.35)}13%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes nrS2{0%,25%{opacity:0;transform:scale(.7)}29%{opacity:1;transform:scale(1.35)}33%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes nrS3{0%,45%{opacity:0;transform:scale(.7)}49%{opacity:1;transform:scale(1.35)}53%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes nrS4{0%,64%{opacity:0;transform:scale(.4)}69%{opacity:1;transform:scale(1.16)}73%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes nrCoin{0%,62%{opacity:0;transform:rotate(222deg)}64%{opacity:1}84%{opacity:1}86%,100%{opacity:0;transform:rotate(352deg)}}@keyframes nrUp{0%,62%{transform:rotate(-222deg)}86%,100%{transform:rotate(-352deg)}}
+@keyframes nrYou{0%{transform:scale(1.12)}5%,83%{transform:none}86%{transform:scale(1.14)}89%{transform:none}92%{transform:scale(1.08)}96%{transform:none}100%{transform:none}}
+html.nh-on:not(.nh-live) :is(.nr i,.nr-s,.nr-e){opacity:0}
+.nh-hero.is-off :is(.nr i,.nr b,.nr b img,.nr-s,.nr-t,.nr-e,.nr-you){animation-play-state:paused!important}
 .ns-l{opacity:0;transform:translateY(-34px)}.is-on .ns-l{opacity:1;transform:none;transition:opacity .35s calc(.12s + var(--i)*.09s),transform .55s calc(.12s + var(--i)*.09s) cubic-bezier(.2,1.2,.35,1)}
 .nh-mini{display:block;width:46px;height:36px}
 .nh-shadow{position:absolute;left:50%;top:calc(var(--o)*.955);width:calc(var(--o)*1.02);height:calc(var(--o)*.105);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(24,28,42,.42),rgba(24,28,42,.14) 55%,rgba(24,28,42,0));border-radius:50%}
