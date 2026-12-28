@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{nh.title}}</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="{{canonical}}">
+<meta name="theme-color" content="#ffffff">
+{{> head}}
+<link rel="preload" as="image" href="{{root}}assets/newhome/ball.webp" fetchpriority="high">
+<link rel="preload" as="image" href="{{root}}assets/newhome/ruby.webp">
+<link rel="preload" as="image" href="{{root}}assets/newhome/mark.webp">
+</head>
+<body>
+<div class="tp">
+
+  {{> page-header-start}}
+  {{> page-header-end}}
+
+  <main data-rhythm>
+    <!-- trial of a new home page, a hub (owner, 28 Dec 2026): the glass ball with the four ways, then a block per page. Its
+         "Explore" links leave the page on purpose ('hub' in build-i18n.py PAGES); the red buttons go to the form below -->
+
+    <section id="start" data-hero data-fullsize class="nh-hero" data-screen-label="Four ways">
+      <div class="nh-hero__in">
+        <div class="nh-hero__copy">
+          <h1 class="tq-h1 nh-hero__h"><span>One partner</span> <span>program.</span> <red><span>Four ways</span> <span>to earn.</span></red></h1>
+          <div class="nh-hero__now"><div class="nh-now is-on" data-w="0"><b>Refer Clients</b><span>Earn up to 87% of the spread.</span><a class="nh-go nh-go--line" href="{{root}}"><span>See how referring works</span><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"/></svg></a></div><div class="nh-now" data-w="1"><b>Build a Network</b><span>Earn across unlimited partner tiers.</span><a class="nh-go nh-go--line" href="{{root}}partner-network/"><span>Explore Partner Network</span><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"/></svg></a></div><div class="nh-now" data-w="2"><b>Monetize Your Audience</b><span>Turn your influence into commissions.</span><a class="nh-go nh-go--line" href="{{root}}for-influencers/"><span>Explore For Influencers</span><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"/></svg></a></div><div class="nh-now" data-w="3"><b>Launch Your Brand</b><span>Get your own white-label platform.</span><a class="nh-go nh-go--line" href="{{root}}white-label/"><span>Explore White Label</span><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"/></svg></a></div></div>
+          <a class="nh-cta" href="#join"><span>Get Started</span><i><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"/></svg></i></a>
+        </div>
+        <div class="nh-hero__viz">
+          <span class="nh-shadow" data-shadow></span>
+          <div class="nh-fly" data-fly><div class="nh-ball"><img class="nh-ball__glass" data-glass-img src="{{root}}assets/newhome/ball.webp" alt=""><img class="nh-ball__ruby" data-ruby src="{{root}}assets/newhome/ruby.webp" alt=""><div class="nh-ball__in" data-in><img class="nh-ic nh-ic--ib is-on" data-w="0" src="{{root}}assets/newhome/ib.webp" alt=""><img class="nh-ic nh-ic--net" data-w="1" src="{{root}}assets/newhome/net.webp" alt=""><img class="nh-ic nh-ic--inf" data-w="2" src="{{root}}assets/newhome/inf.webp" alt=""><img class="nh-ic nh-ic--wl" data-w="3" src="{{root}}assets/newhome/wl.webp" alt=""></div></div></div>
+          <div class="nh-pick" data-pick><button type="button" data-tab="0" aria-pressed="true"><img src="{{root}}assets/newhome/ib.webp" alt=""><span>Refer Clients</span></button><button type="button" data-tab="1" aria-pressed="false"><img src="{{root}}assets/newhome/net.webp" alt=""><span>Build a Network</span></button><button type="button" data-tab="2" aria-pressed="false"><img src="{{root}}assets/newhome/inf.webp" alt=""><span>Monetize Your Audience</span></button><button type="button" data-tab="3" aria-pressed="false"><img src="{{root}}assets/newhome/wl.webp" alt=""><span>Launch Your Brand</span></button></div>
+        </div>
+      </div>
+      <span class="nh-mark" data-mark aria-hidden="true"></span>
+    </section>
+
+  <section id="reviews" data-screen-label="Reputation — reviews" style="position: relative; padding: var(--tq-half) 0 calc(var(--tq-half) - 30px); background: #fff; color: #0a0a0a;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;">
+      <h2 class="tq-h2" style="margin: 0; max-width: 20ch;" data-fitw>{{reviews.title}}</h2>
+    </div>
+    <div data-rep-stage="" style="position: relative; margin-top: clamp(24px, 3.4vw, 44px);">
+    <div class="tq-rv-row" data-rep-viewport tabindex="0" role="region" aria-label="{{@reviews.title}}">
+    <div class="tq-rv-track">
+      <article class="tq-rv" data-rep-card>
+        <div class="tq-rv-head"><span class="tq-rv-brand"><span class="tq-rv-name"><img decoding="async" fetchpriority="low" src="{{root}}assets/reviews/topbrokers.svg" alt="">TopBrokers</span></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="{{@reviews.of45}}">★★★★<span class="tq-rv-half">★</span></span><span class="tq-rv-pill">{{reviews.verdict}}</span></span></div>
+        <p class="tq-rv-q">“In just a few years, TradeQuo has expanded across Asia, Latin America, Africa, and the Middle East, and now holds a diverse client base.”</p>
+        <div class="tq-rv-by"><span class="tq-rv-av">TB</span><span class="tq-rv-who"><b>Topbrokers Team</b><span>TradeQuo review · Oct 5, 2026</span></span></div>
+      </article>
+      <article class="tq-rv" data-rep-card>
+        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="{{root}}assets/reviews/logo-trustpilot.webp" width="422" height="108" alt="Trustpilot" style="--lh: 39.5;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="{{@reviews.of5}}">★★★★★</span></span></div>
+        <p class="tq-rv-q">“I had a lovely support. Her name was Adrianna and she was suuuper nice &amp; really helped me. It was also so fast.”</p>
+        <div class="tq-rv-by"><span class="tq-rv-av">LH</span><span class="tq-rv-who"><b>Linda Hennemann</b><span>US · Aug 28, 2026</span></span></div>
+      </article>
+      <article class="tq-rv" data-rep-card>
+        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="{{root}}assets/reviews/logo-myfxbook.webp" width="417" height="114" alt="Myfxbook" style="--lh: 41.2;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="{{@reviews.of5}}">★★★★★</span></span></div>
+        <p class="tq-rv-q">“The best customer service I have ever experienced… Deposits and withdrawals are processed on time. Nothing to add, nothing to take away.”</p>
+        <div class="tq-rv-by"><span class="tq-rv-av tq-rv-av--1">F</span><span class="tq-rv-who"><b>fotooliw87</b><span>3–5 years with TradeQuo · Jul 16</span></span></div>
+      </article>
+      <article class="tq-rv" data-rep-card>
+        <div class="tq-rv-head"><span class="tq-rv-brand"><span class="tq-rv-name"><img decoding="async" fetchpriority="low" src="{{root}}assets/reviews/dailyforex.webp" alt="">DailyForex</span></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="{{@reviews.of4}}">★★★★<span class="tq-rv-off">★</span></span><span class="tq-rv-pill">{{reviews.verdict}}</span></span></div>
+        <p class="tq-rv-q">“On paper, the pricing is super competitive — spreads from 0 pip with a $3-per-side commission, and zero commission on Standard and Limitless accounts.”</p>
+        <div class="tq-rv-by"><span class="tq-rv-av">DF</span><span class="tq-rv-who"><b>DailyForex Editorial</b><span>TradeQuo broker review</span></span></div>
+      </article>
+      <article class="tq-rv" data-rep-card>
+        <div class="tq-rv-head"><span class="tq-rv-brand"><img class="tq-rv-logo" decoding="async" fetchpriority="low" src="{{root}}assets/reviews/logo-fastbull.webp" width="459" height="87" alt="FastBull" style="--lh: 31.5;"></span><span class="tq-rv-meta"><span class="tq-rv-stars" aria-label="{{@reviews.of5}}">★★★★★</span></span></div>
+        <p class="tq-rv-q">“Lightning fast withdrawal, easy deposit guided by friendly HUMAN support which i appreciates alot. Keep providing the low spread and i will stay FOREVER!”</p>
+        <div class="tq-rv-by"><span class="tq-rv-av tq-rv-av--1">C</span><span class="tq-rv-who"><b>clarence.zero</b><span>South Korea · Raw Account · Jun 3, 2025</span></span></div>
+      </article>
+    </div>
+    </div>
+    </div>
+  </section>
+
+    <section id="calculator" class="tp-sec nh-refer" data-screen-label="Refer clients">
+      <div class="nh-refer__head"><img class="nh-way__ic" src="{{root}}assets/newhome/ib.webp" width="720" height="540" alt="" loading="lazy"><h2 class="tq-h2 nh-way__h">Refer clients. <red>Earn up to 87% of the spread.</red></h2></div>
+{{> calc-open}}
+        <h3 class="tq-pc__title tq-h2" data-fitw>{{calc.title}}</h3>
+{{> calc-body}}
+{{> calc-close}}
+      <div class="nh-mid"><a class="nh-go " href="{{root}}"><span>See how referring works</span><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"/></svg></a></div>
+    </section>
+
+    <section id="network" class="nh-way nh-way--net" data-screen-label="Build a network"><div class="nh-way__in">
+      <div class="nh-way__t"><img class="nh-way__ic" src="{{root}}assets/newhome/net.webp" width="720" height="540" alt="" loading="lazy"><h2 class="tq-h2 nh-way__h">Build a network. <red>Every tier pays.</red></h2><p class="nh-way__p">Look for people who already bring clients: educators, channel owners, IBs at other brokers. Sign one, and they become your Sub-IB, at unlimited depth.</p><a class="nh-go " href="{{root}}partner-network/"><span>Explore Partner Network</span><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"/></svg></a></div>
+      <div class="nh-way__v"><net-radar data-found="PARTNER FOUND" data-scan="SCANNING FOR PARTNERS" data-count="PARTNERS FOUND" data-c0="{{@net.find.c0}}" data-c1="{{@net.find.c1}}" data-c2="{{@net.find.c2}}" data-c3="{{@net.find.c3}}" data-c4="{{@net.find.c4}}" data-c5="{{@net.find.c5}}"></net-radar></div>
+    </div></section>
+
+    <section id="audience" class="nh-way nh-way--flip nh-way--inf" data-screen-label="Monetize your audience"><div class="nh-way__in">
+      <div class="nh-way__t"><img class="nh-way__ic" src="{{root}}assets/newhome/inf.webp" width="720" height="540" alt="" loading="lazy"><h2 class="tq-h2 nh-way__h">Your audience. <red>A new way to earn.</red></h2><p class="nh-way__p">Share your link on Instagram, Telegram or YouTube and earn commissions from eligible client activity.</p><a class="nh-go " href="{{root}}for-influencers/"><span>Explore For Influencers</span><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"/></svg></a></div>
+      <div class="nh-way__v"><img class="nh-pic" src="{{root}}assets/influencers/hero-1331.webp" alt="" loading="lazy"></div>
+    </div></section>
+
+    <section id="brand" class="nh-way" data-screen-label="Launch your brand"><div class="nh-way__in">
+      <div class="nh-way__t"><img class="nh-way__ic" src="{{root}}assets/newhome/wl.webp" width="720" height="540" alt="" loading="lazy"><h2 class="tq-h2 nh-way__h">Launch your own <red>branded platform.</red></h2><p class="nh-way__p">Start a brokerage, an academy or a private community under your name. EnterTrade sets up the technology.</p><a class="nh-go " href="{{root}}white-label/"><span>Explore White Label</span><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"/></svg></a></div>
+      <div class="nh-way__v"><div class="wl-shelf nh-shelf"><img class="wl-shelf__img" src="{{root}}assets/whitelabel/shelf.webp" alt="" loading="lazy"><b class="wl-shelf__sign" aria-hidden="true">YourBrand</b><span class="wl-shelf__by wl-shelf__by--1">YourBrand</span><span class="wl-shelf__by wl-shelf__by--2">YourBrand</span><span class="wl-shelf__by wl-shelf__by--3">YourBrand</span></div></div>
+    </div></section>
+
+    <section id="more" class="nh-pair" data-screen-label="Earnings and tools"><div class="nh-pair__in">
+      <article class="nh-card nh-card--dark"><h2 class="tq-h2 nh-way__h">Paid every day. <red>No fees.</red></h2><p class="nh-way__p">Commissions settle every day, and we cover processing and withdrawal fees.</p><ul class="nh-week"><li style="--i:0"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.6 4.5L19 7.5"/></svg></b><span>Mon</span></li><li style="--i:1"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.6 4.5L19 7.5"/></svg></b><span>Tue</span></li><li style="--i:2"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.6 4.5L19 7.5"/></svg></b><span>Wed</span></li><li style="--i:3"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.6 4.5L19 7.5"/></svg></b><span>Thu</span></li><li style="--i:4"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.6 4.5L19 7.5"/></svg></b><span>Fri</span></li><li style="--i:5"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.6 4.5L19 7.5"/></svg></b><span>Sat</span></li><li style="--i:6"><b><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.6 4.5L19 7.5"/></svg></b><span>Sun</span></li></ul><a class="nh-go nh-go--dark" href="{{root}}partner-terms/"><span>See Earnings</span><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"/></svg></a></article>
+      <article class="nh-card nh-card--tools"><h2 class="tq-h2 nh-way__h">Partner tools. <red>Included.</red></h2><p class="nh-way__p">Copy investing, branded market outlooks and live partner insights for you and your clients.</p><img class="nh-hands" src="{{root}}assets/newhome/tools.webp" alt="" loading="lazy"><a class="nh-go " href="{{root}}ib-tools/"><span>Explore Partner Tools</span><svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"/></svg></a></article>
+    </div></section>
+
+{{> join}}
+  </main>
+
+{{> footer}}
+</div>
+<script src="{{root}}assets/js/newhome.js" defer></script>
+<script src="{{root}}assets/js/transition.js" defer></script>
+<script src="{{root}}assets/js/landing.min.js" defer></script>
+<script src="{{root}}assets/js/net-radar.js" defer></script>
+<script src="{{root}}assets/js/ghl-mini.js" defer></script>
+</body>
+</html>

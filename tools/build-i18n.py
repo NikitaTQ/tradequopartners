@@ -44,6 +44,10 @@ PAGES = [
     # White Label (21 December 2026): EnterTrade's white-label solutions (a brokerage, an academy, private communities), in
     # every language; public and in the menu since 26 December 2026. Its contents: TOC['whitelabel'].
     {'id': 'whitelabel', 'template': 'whitelabel.html', 'slug': 'white-label', 'css': ['partner', 'whitelabel'], 'h2Preload': True},
+    # Trial of a new home page, a hub to all the pages (owner, 28 December 2026): English only, noindex, no links to it, not in
+    # the sitemap ('private'); 'hub': its links may leave the page. To remove: these lines, tools/i18n/newhome.html,
+    # strings/newhome/, tools/newhome/, site/assets/newhome/, site/assets/css/newhome.css, site/assets/js/newhome.js, site/new-home/.
+    {'id': 'newhome', 'template': 'newhome.html', 'slug': 'new-home', 'private': True, 'hub': True, 'css': ['partner', 'whitelabel', 'newhome'], 'h2Preload': True},
 ]
 # The site navigation (owner's wording, 28 December 2026): "Ways to Partner" opens the four ways, each with its icon and a
 # line on what it is; beside it Earnings (Partner Terms) and Partner Tools (IB Tools). The home page is the Introducing
@@ -438,7 +442,7 @@ for page in PAGES:
         # earnings" leads to its calculator, as it says, and the one on Programs to the home's too (owner, the same day)
         body = out[out.index('<main'):out.index('</main>')] if '<main' in out else ''
         stray = [h for h in re.findall(r'<a\b[^>]*?\shref="([^"]*)"', body) if h not in (own_form, '#apply') and not (slug in ('', 'programs') and h == (home if slug else '') + '#calculator')]
-        assert not stray, (page['id'], code, stray)
+        assert not stray or page.get('hub'), (page['id'], code, stray)
         out_dir = os.path.join(SITE, lang['path'], slug)
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, 'index.html'), 'w', encoding='utf-8') as f:
