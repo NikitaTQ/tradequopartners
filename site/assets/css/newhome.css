@@ -16,21 +16,17 @@
 .nh-hero__viz{position:relative;display:flex;flex-direction:column;align-items:center}
 .nh-fly{position:relative;z-index:1;width:var(--o);height:var(--o)}.nh-ball{position:relative;z-index:1;width:100%;height:100%}
 .nh-ball img{position:absolute}.nh-ball__glass,.nh-ball__ruby,.nh-ball__shine{inset:0;width:100%;height:100%}.nh-ball__shine{pointer-events:none}.nh-ball__ruby{opacity:0}.nh-ball__in{position:absolute;inset:0}
-.nh-ic{position:absolute;left:50%;top:50%;width:66%;height:auto;margin:-24.75% 0 0 -33%;opacity:0;transform:translateY(9%) scale(.72) rotate(-6deg);transition:opacity .22s,transform .3s ease-in;filter:drop-shadow(0 18px 14px rgba(24,28,40,.28))}
-.nh-ic.is-on{opacity:1;transform:none;transition:opacity .3s .2s,transform .6s .2s cubic-bezier(.2,1.25,.35,1)}
-/* the scenes, one picture each: what you get for a client, the partner tree, one link in three channels, your brand on the three
+.nh-ic{position:absolute;inset:0;opacity:0;transition:opacity .22s}.nh-ic.is-on{opacity:1;transition:opacity .3s .2s}
+/* the scenes, one picture each: what you get for a client, tiers of partners, one link in three channels, your brand on three
    products (drawn by tools/newhome/scenes.py) */
-.nh-ball .nh-ic--tree{width:74%;margin:-34.5% 0 0 -37%;filter:none;transform:none}.nh-tree{display:block;width:100%;height:auto;overflow:visible}
-.nt-l{stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round}.nt-n{transform:scale(0)}.nt-s,.nt-p{opacity:0}
-.is-on .nt-l{stroke-dashoffset:0;transition:stroke-dashoffset .4s calc(.15s + var(--i)*.11s) ease-out}.is-on .nt-n{transform:none;transition:transform .5s calc(.12s + var(--i)*.11s) cubic-bezier(.2,1.4,.35,1)}.is-on .nt-s{opacity:1;transition:opacity .4s calc(.2s + var(--i)*.11s)}.is-on .nt-p{opacity:1;transition:opacity .3s 1s}
-.nh-ball .nh-sc{left:0;top:0;width:100%;margin:0;filter:none;transform:none}.nh-sc svg{display:block;width:100%;height:auto;font-family:'TQ Exo',sans-serif}
+.nh-sc svg{display:block;width:100%;height:auto;font-family:'TQ Exo',sans-serif}
 /* Refer: six seconds; the first three steps take 1.25 s each, the money the rest. The band fills up to a step, its icon wakes, the middle says it; then the money comes */
 @property --nr{syntax:'<angle>';inherits:false;initial-value:372deg}@property --nr0{syntax:'<number>';inherits:false;initial-value:1}
 .nr{position:absolute;inset:0}.nr::before,.nr>*,.nr i img{position:absolute;inset:0;width:100%;height:100%}.nr+svg{position:relative}
 .nr::before{content:'';border-radius:50%;background:linear-gradient(180deg,#b5b9c5,#d2d5de 60%,#e2e4ea);-webkit-mask:radial-gradient(closest-side,transparent 54.1%,#000 54.6%,#000 76.3%,transparent 76.8%);mask:radial-gradient(closest-side,transparent 54.1%,#000 54.6%,#000 76.3%,transparent 76.8%)}
 .nr i{--nr:372deg;--nr0:1;-webkit-mask:conic-gradient(from -12deg,rgba(0,0,0,var(--nr0)),#000 12deg,#000 var(--nr),transparent calc(var(--nr) + 12deg));mask:conic-gradient(from -12deg,rgba(0,0,0,var(--nr0)),#000 12deg,#000 var(--nr),transparent calc(var(--nr) + 12deg))}
 .nr b{opacity:0}.nr b img{position:absolute;left:50%;top:17.25%;width:11%;height:auto;margin:-5.5% 0 0 -5.5%}.nr-t{opacity:0}.nr-s,.nr-you{transform-box:fill-box;transform-origin:50% 50%}
-.nh-sc{--T:6s}.nh-live .is-on :is(.nr i,.nr b,.nr b img,.nr-s,.nr-t,.nr-e,.nr-you,.nt-w,.ni-t,.ni-p,.nw,.nw-l){animation-duration:var(--T);animation-iteration-count:infinite;animation-fill-mode:backwards;animation-timing-function:ease-in-out}
+.nh-sc{--T:6s}.nh-live .is-on :is(.nr i,.nr b,.nr b img,.nr-s,.nr-t,.nr-e,.nr-you,.nt-w,.ni-t,.ni-p,.nn i,.nn b,.nn b img,.nn-p1,.nn-p2,.nn-p3,.nw-t,.nw-c,.nw-y,.nw-r,.nw-b){animation-duration:var(--T);animation-iteration-count:infinite;animation-fill-mode:backwards;animation-timing-function:ease-in-out}
 .nh-live .is-on .nr i{animation-name:nrFill}.nh-live .is-on .nr-t{animation-name:nrSay;animation-delay:calc((var(--i) - 1)*1.25s)}.nh-live .is-on .nr-e{animation-name:nrEarn}.nh-live .is-on .nr-you{animation-name:nrYou}
 .nh-live .is-on .nr b{animation-name:nrCoin;animation-delay:calc(var(--k)*.15s);animation-timing-function:linear}.nh-live .is-on .nr b img{animation-name:nrUp;animation-delay:calc(var(--k)*.15s);animation-timing-function:linear}
 .nh-live .is-on .nr-s:nth-of-type(1){animation-name:nrS1}.nh-live .is-on .nr-s:nth-of-type(2){animation-name:nrS2}.nh-live .is-on .nr-s:nth-of-type(3){animation-name:nrS3}.nh-live .is-on .nr-s:nth-of-type(4){animation-name:nrS4}
@@ -50,22 +46,38 @@
 .nr.ni::before{-webkit-mask:radial-gradient(closest-side,transparent 60.9%,#000 61.4%,#000 69.5%,transparent 70%);mask:radial-gradient(closest-side,transparent 60.9%,#000 61.4%,#000 69.5%,transparent 70%)}
 .ni i{--nr:181deg;-webkit-mask:conic-gradient(#000 var(--nr),transparent calc(var(--nr) + 8deg),transparent calc(352deg - var(--nr)),#000 calc(360deg - var(--nr)));mask:conic-gradient(#000 var(--nr),transparent calc(var(--nr) + 8deg),transparent calc(352deg - var(--nr)),#000 calc(360deg - var(--nr)))}
 .nh-live .is-on .ni i{animation-name:niFill}@keyframes niFill{0%{--nr:8deg;opacity:1}10%{--nr:92deg}14%{--nr:98deg}25%{--nr:172deg;opacity:1}26%{--nr:181deg}97%{--nr:181deg;opacity:1}99.9%{--nr:181deg;opacity:0}100%{--nr:8deg;opacity:0}}
-.ni-t,.ni-p,.nw-l{transform-box:fill-box;transform-origin:50% 50%}.nh-live .is-on .ni-t{animation-name:niT}.nh-live .is-on .ni-t[style*='1']{animation-name:niT2}.nh-live .is-on .ni-p{animation-name:niP;animation-delay:calc(var(--k)*.06s)}
+.ni-t,.ni-p,.nn-p1,.nn-p2,.nn-p3,.nw-t,.nw-y,.nw-b{transform-box:fill-box;transform-origin:50% 50%}.nh-live .is-on .ni-t{animation-name:niT}.nh-live .is-on .ni-t[style*='1']{animation-name:niT2}.nh-live .is-on .ni-p{animation-name:niP;animation-delay:calc(var(--k)*.06s)}
 @keyframes niT{0%,5%{opacity:.5;transform:none}10%{opacity:1;transform:scale(1.14)}15%,97%{opacity:1;transform:none}100%{opacity:.5;transform:none}}
 @keyframes niT2{0%,17%{opacity:.5;transform:none}22%{opacity:1;transform:scale(1.14)}27%,97%{opacity:1;transform:none}100%{opacity:.5;transform:none}}
 @keyframes niP{0%,33%{opacity:0;transform:scale(.3)}39%{opacity:1;transform:scale(1.2)}43%,91%{opacity:1;transform:none}93%,100%{opacity:0;transform:none}}
 .nh-live .is-on .ni b.r{animation-name:niR}.nh-live .is-on .ni b.r img{animation-name:niRu}.nh-live .is-on .ni b.l{animation-name:niL}.nh-live .is-on .ni b.l img{animation-name:niLu}
 @keyframes niR{0%,63%{opacity:0;transform:rotate(172deg)}66%,82%{opacity:1}84%,100%{opacity:0;transform:rotate(8deg)}}@keyframes niRu{0%,63%{transform:rotate(-172deg)}84%,100%{transform:rotate(-8deg)}}
 @keyframes niL{0%,63%{opacity:0;transform:rotate(-172deg)}66%,82%{opacity:1}84%,100%{opacity:0;transform:rotate(-8deg)}}@keyframes niLu{0%,63%{transform:rotate(172deg)}84%,100%{transform:rotate(8deg)}}
-.nw-s,.nw,.nw>*{position:absolute;inset:0;width:100%;height:100%}.nw-s+svg{position:relative}.nw{transform:translateY(var(--y))}
-.nh-live .is-on .nw{animation-timing-function:cubic-bezier(.3,.7,.3,1)}.nh-live .is-on .nw1{animation-name:nw1}.nh-live .is-on .nw2{animation-name:nw2}.nh-live .is-on .nw3{animation-name:nw3}.nh-live .is-on .nw4{animation-name:nw4}
-@keyframes nw1{0%{opacity:0;transform:translateY(calc(var(--y) - 14%))}8%,97%{opacity:1;transform:translateY(var(--y))}100%{opacity:0;transform:translateY(var(--y))}}
-@keyframes nw2{0%,8%{opacity:0;transform:translateY(calc(var(--y) - 14%))}16%,97%{opacity:1;transform:translateY(var(--y))}100%{opacity:0;transform:translateY(var(--y))}}
-@keyframes nw3{0%,16%{opacity:0;transform:translateY(calc(var(--y) - 14%))}24%,97%{opacity:1;transform:translateY(var(--y))}100%{opacity:0;transform:translateY(var(--y))}}
-@keyframes nw4{0%,33%{opacity:0;transform:translateY(calc(var(--y) - 16%))}43%,97%{opacity:1;transform:translateY(var(--y))}100%{opacity:0;transform:translateY(var(--y))}}
-.nh-live .is-on .nw-l{animation-name:nwL;animation-delay:calc(var(--k)*.09s)}@keyframes nwL{0%,60%{opacity:.16;transform:none}63%{opacity:1;transform:scale(1.9)}67%,90%{opacity:1;transform:none}92%,100%{opacity:.16;transform:none}}
+/* Network: a band for every tier */
+.nn,.nn::before,.nn u,.nn i,.nn i img{position:absolute;inset:0;width:100%;height:100%}.nn+svg{position:relative}
+.nn::before{content:'';border-radius:50%;background:radial-gradient(closest-side,transparent 41.4%,#c3c7d1 41.9%,#c9ccd6 50.1%,transparent 50.6%,transparent 57.4%,#c3c7d1 57.9%,#c9ccd6 66.1%,transparent 66.6%,transparent 73.4%,#c3c7d1 73.9%,#c9ccd6 82.1%,transparent 82.6%)}
+.nn1{-webkit-mask:radial-gradient(closest-side,#000 53.8%,transparent 54.2%);mask:radial-gradient(closest-side,#000 53.8%,transparent 54.2%)}.nn2{-webkit-mask:radial-gradient(closest-side,transparent 53.8%,#000 54.2%,#000 69.8%,transparent 70.2%);mask:radial-gradient(closest-side,transparent 53.8%,#000 54.2%,#000 69.8%,transparent 70.2%)}.nn3{-webkit-mask:radial-gradient(closest-side,transparent 69.8%,#000 70.2%);mask:radial-gradient(closest-side,transparent 69.8%,#000 70.2%)}
+.nn i{--nr:360deg;-webkit-mask:conic-gradient(#000 var(--nr),transparent calc(var(--nr) + 10deg));mask:conic-gradient(#000 var(--nr),transparent calc(var(--nr) + 10deg))}
+.nn b{position:absolute;inset:0;opacity:0}.nn b img{position:absolute;left:50%;top:var(--y);width:8.6%;height:auto;margin:-4.3% 0 0 -4.3%}
+.nh-live .is-on .nn1 i{animation-name:nn1}.nh-live .is-on .nn2 i{animation-name:nn2}.nh-live .is-on .nn3 i{animation-name:nn3}
+@keyframes nn1{0%{--nr:8deg;opacity:1}18%,97%{--nr:360deg;opacity:1}99.9%{--nr:360deg;opacity:0}100%{--nr:8deg;opacity:0}}
+@keyframes nn2{0%,32%{--nr:8deg;opacity:0}32.1%{--nr:8deg;opacity:1}47%,97%{--nr:360deg;opacity:1}99.9%{--nr:360deg;opacity:0}100%{--nr:8deg;opacity:0}}
+@keyframes nn3{0%,45%{--nr:8deg;opacity:0}45.1%{--nr:8deg;opacity:1}61%,97%{--nr:360deg;opacity:1}99.9%{--nr:360deg;opacity:0}100%{--nr:8deg;opacity:0}}
+.nh-live .is-on .nn-p1{animation-name:nnP1;animation-delay:calc(var(--k)*.28s)}.nh-live .is-on .nn-p2{animation-name:nnP2;animation-delay:calc(var(--k)*.2s)}.nh-live .is-on .nn-p3{animation-name:nnP3;animation-delay:calc(var(--k)*.16s)}
+@keyframes nnP1{0%,5%{opacity:0;transform:scale(.3)}10%{opacity:1;transform:scale(1.2)}14%,91%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
+@keyframes nnP2{0%,34%{opacity:0;transform:scale(.3)}39%{opacity:1;transform:scale(1.2)}43%,93%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
+@keyframes nnP3{0%,46%{opacity:0;transform:scale(.3)}51%{opacity:1;transform:scale(1.2)}55%,91.500%{opacity:1;transform:none}93.500%,100%{opacity:0;transform:none}}
+.nh-live .is-on .nn b{animation-name:nnC;animation-delay:calc(var(--k)*.3s);animation-timing-function:linear}.nh-live .is-on .nn b img{animation-name:nnU;animation-delay:calc(var(--k)*.3s);animation-timing-function:linear}
+@keyframes nnC{0%,64%{opacity:0;transform:rotate(var(--a))}67%,81%{opacity:1}84%,100%{opacity:0;transform:rotate(348deg)}}@keyframes nnU{0%,64%{transform:rotate(calc(var(--a)*-1))}84%,100%{transform:rotate(-348deg)}}
+/* White Label: blank, then the client's own */
+.nw-r{stroke-dasharray:1}.nh-live .is-on .nw-r{animation-name:nwR}.nh-live .is-on .nw-b{animation-name:nwB}.nh-live .is-on .nw-t{animation-name:nwT;animation-delay:calc(var(--k)*.3s)}.nh-live .is-on .nw-c{animation-name:nwC;animation-delay:calc(var(--k)*.08s)}.nh-live .is-on .nw-y{animation-name:nwY;animation-delay:calc(var(--k)*.1s)}
+@keyframes nwT{0%,3%{opacity:.25;transform:scale(.86)}9%{opacity:1;transform:scale(1.07)}13%,100%{opacity:1;transform:none}}
+@keyframes nwB{0%,33%{opacity:0;transform:translateY(-14px) scale(1.08)}40%{opacity:1;transform:translateY(1px) scale(.99)}43%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes nwR{0%,62%{stroke-dashoffset:1;opacity:1}71%,96%{stroke-dashoffset:0;opacity:1}99.9%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+@keyframes nwC{0%,69%{opacity:0}74%,94%{opacity:1}97%,100%{opacity:0}}
+@keyframes nwY{0%,72%{opacity:0;transform:scale(.3)}77%{opacity:1;transform:scale(1.25)}81%,92%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
 html.nh-on:not(.nh-live) :is(.nr i,.nr-s,.nr-e){opacity:0}
-.nh-hero.is-off :is(.nr i,.nr b,.nr b img,.nr-s,.nr-t,.nr-e,.nr-you,.nt-w,.ni-t,.ni-p,.nw,.nw-l){animation-play-state:paused!important}
+.nh-hero.is-off :is(.nr i,.nr b,.nr b img,.nr-s,.nr-t,.nr-e,.nr-you,.nt-w,.ni-t,.ni-p,.nn i,.nn b,.nn b img,.nn-p1,.nn-p2,.nn-p3,.nw-t,.nw-c,.nw-y,.nw-r,.nw-b){animation-play-state:paused!important}
 .nh-mini{display:block;width:46px;height:36px}
 .nh-shadow{position:absolute;left:50%;top:calc(var(--o)*.955);width:calc(var(--o)*1.02);height:calc(var(--o)*.105);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(24,28,42,.42),rgba(24,28,42,.14) 55%,rgba(24,28,42,0));border-radius:50%}
 .nh-pick{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:580px;margin-top:38px;padding:6px;border-radius:24px;box-sizing:border-box;background:linear-gradient(180deg,#fff,#eceef2);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(120,126,142,.2),0 18px 30px -20px rgba(22,26,38,.45)}
@@ -86,8 +98,8 @@ html.nh-on:not(.nh-live) :is(.nr i,.nr-s,.nr-e){opacity:0}
 .nh-flare{inset:-24%;background:radial-gradient(closest-side,rgba(255,206,200,.62) 0,rgba(255,150,146,.4) 45%,rgba(255,96,98,.16) 74%,rgba(255,80,86,0))}
 .nh-hero__h,.nh-now b,.nh-now>span,.nh-now .nh-go{transition:color .5s}
 .nh-night :is(.nh-dark,.nh-dusk){opacity:1;transition:none}.nh-night :is(.nh-hero__h,.nh-now b,.nh-now .nh-go){color:#fff}.nh-night .nh-now>span{color:#b4b6bf}
-html:not(.nh-on) .nh-hero__viz{opacity:0}html:not(.nh-live) .nh-sc .nt-p{opacity:0}
-@media(prefers-reduced-motion:reduce){.nh-hero *{animation:none!important}.nt-p{display:none}}
+html:not(.nh-on) .nh-hero__viz{opacity:0}
+@media(prefers-reduced-motion:reduce){.nh-hero *{animation:none!important}}
 .nh-way{padding:clamp(40px,5vw,80px) clamp(16px,4vw,56px);background:#fff}.nh-way--net{background:#e9eaec}.nh-way--inf{background:#f3f3f7}
 .nh-way__in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,100px);max-width:1240px;margin:0 auto}
 .nh-way--flip .nh-way__v{order:-1}.nh-way--flip .nh-way__in{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
