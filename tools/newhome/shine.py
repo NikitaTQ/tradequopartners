@@ -1,5 +1,5 @@
 """Finishes the ball of /new-home/: python3 tools/newhome/shine.py (after ball.py). ball.webp is the glass itself, shine.webp the
-light on its front, which lies over the pictures inside and stays put when the ball turns; the other pieces come from ring.py, coin.py and blocks.py."""
+light on its front, which lies over the pictures inside and stays put when the ball turns; the other pieces come from ring.py, coin.py and plates.py."""
 import os
 import numpy as np
 from PIL import Image, ImageFilter
@@ -27,9 +27,9 @@ sh = lambda p, q: (lambda u: u * u * (3 - 2 * u))(np.clip((rr - p) / (q - p), 0,
 k = (.11 * sh(.55, .97) + .07 * np.clip(-(xx + yy) / 1.4, 0, 1) * sh(.3, .9)) * (1 - sh(.972, .985))
 b[..., :3] *= 1 - k[..., None] * np.array([1.08, 1.0, .86]); Image.fromarray(np.clip(b, 0, 255).astype(np.uint8)).save(OUT + 'ball.webp', quality=88, method=6, alpha_quality=92)
 # the pieces, each with its soft shadow on what is behind it: (name, canvas margin, output size, [(offset down, blur, strength)])
-for n, pad, size, sh in (('ring', 0, 1000, ((34, 26, .30), (9, 7, .22))), ('ring-thin', 0, 1000, ((16, 12, .30), (5, 4, .2))), ('coin', 60, 240, ((24, 20, .5),)), ('you', 60, 240, ((24, 20, .5),)), ('tile', 60, 280, ((26, 20, .42),)),
-                         ('block-w', 0, 900, ((10, 9, .36),)), ('block-r', 0, 900, ((10, 9, .40),))):
+for n, pad, size, sh in (('ring', 0, 1000, ((34, 26, .30), (9, 7, .22))), ('ring-thin', 0, 1000, ((16, 12, .30), (5, 4, .2))), ('ring-tiers', 0, 880, ((9, 8, .34), (4, 3, .2))), ('coin', 60, 240, ((24, 20, .5),)), ('you', 60, 240, ((24, 20, .5),)), ('token', 60, 120, ((24, 18, .5),)), ('tile', 60, 280, ((26, 20, .42),)),
+                         ('plate-w', 0, 720, ((22, 16, .36),)), ('plate-k', 0, 720, ((22, 16, .42),))):
     q = Image.open(os.path.join(D, n + '.png')).convert('RGBA'); w = q.width + 2 * pad; z = Image.new('RGBA', (w, w))
     for dy, blur, o in sh:
         m = Image.new('L', z.size); m.paste(q.getchannel('A'), (pad, pad + dy)); m = m.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: int(v * o)); l = Image.new('RGBA', z.size, (20, 8, 14, 0)); l.putalpha(m); z.alpha_composite(l)
-    z.alpha_composite(q, (pad, pad)); z.resize((size, size), Image.LANCZOS).save(OUT + n + '.webp', quality=86, method=6, alpha_quality=80)
+    z.alpha_composite(q, (pad, pad)); z.resize((size, size), Image.LANCZOS).save(OUT + n + '.webp', quality=74 if n == 'ring-tiers' else 86, method=6, alpha_quality=60 if n == 'ring-tiers' else 80)

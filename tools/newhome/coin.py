@@ -1,5 +1,5 @@
-"""The coin on the ring of /new-home/, rendered with Blender's Cycles: python3 coin.py -> coin.png and you.png,
-which shine.py finishes."""
+"""The coin on the ring of /new-home/, rendered with Blender's Cycles: python3 coin.py -> coin.png, you.png and
+token.png, which shine.py finishes."""
 from studio import *
 silver, red = mat((.88, .89, .92), .2, 1), mat((.68, .004, .010), .22, 0, .8)
 # the coin: a turned profile, raised rim, milled edge; it faces -y, turned a little to show that it is thick
@@ -17,3 +17,5 @@ shoot('coin', 480, 2.16)
 t.hide_render = True; coin.rotation_euler = (math.radians(-7), 0, 0); me.materials.append(mat((.006, .006, .008), .38, 0, .12))
 for p in me.polygons: p.material_index = 1 if max(math.hypot(me.vertices[v].co.x, me.vertices[v].co.z) for v in p.vertices) < .84 and p.center.y < 0 else 0
 shoot('you', 480, 2.16)
+# and a partner: the same in white, blank
+me.materials[1] = mat((.84, .85, .88), .32, 0, .3); shoot('token', 480, 2.16)
