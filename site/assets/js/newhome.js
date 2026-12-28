@@ -30,7 +30,7 @@
     go(q('[data-shadow]'),[{opacity:0},{opacity:1}],W+2300,800);
     go(q('[data-in]'),[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],W+2800,700,'cubic-bezier(.2,1.2,.3,1)');go(q('[data-pick]'),[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],W+3050,600,'cubic-bezier(.2,.8,.2,1)');
     root.classList.add('nh-on');setTimeout(function(){root.classList.remove('nh-night')},W+(innerWidth>900?1900:1700));
-    setTimeout(function(){root.classList.add('nh-live')},W+3300);setTimeout(function f(){if(!auto)return;if(!document.hidden&&q('#start').getBoundingClientRect().bottom>200)pick(cur+1);setTimeout(f,cur?4800:1e4)},W+13300)}
+    setTimeout(function(){root.classList.add('nh-live')},W+3300);setTimeout(function f(){if(!auto)return;if(!document.hidden&&q('#start').getBoundingClientRect().bottom>200)pick(cur+1);setTimeout(f,6e3)},W+9300)}
   function day(){root.classList.remove('nh-night');root.classList.add('nh-on','nh-live')}
   if(!root.classList.contains('nh-night')){day();auto=false;all('[data-mark],[data-light]').forEach(function(m){m.remove()})}
   else Promise.race([Promise.all([glass.decode(),q('[data-ruby]').decode(),q('[data-shine]').decode()]),new Promise(function(f){setTimeout(f,2500)})]).catch(function(){}).then(open).catch(day);
