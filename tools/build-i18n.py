@@ -49,19 +49,18 @@ PAGES = [
     # tools/i18n/testorb.html, strings/testorb/, site/assets/testorb/, site/assets/css/testorb.css, site/test-orb/.
     {'id': 'testorb', 'template': 'testorb.html', 'slug': 'test-orb', 'private': True, 'css': ['partner', 'testorb']},
 ]
-# The site navigation (owner's design, 26 December 2026): "Programs" opens the four programs, each with its icon and a line
-# on what it is, and under them "Compare all programs" (the Programs page); beside it Partner Terms and IB Tools. The home
-# page is the Introducing Broker's. (page id, path under the language root, label, line under it, icon)
+# The site navigation (owner's wording, 28 December 2026): "Ways to Partner" opens the four ways, each with its icon and a
+# line on what it is; beside it Earnings (Partner Terms) and Partner Tools (IB Tools). The home page is the Introducing
+# Broker's ("Refer Clients"). (page id, path under the language root, label, line under it, icon)
 PROGRAMS = [
     ('landing', '', 'menu.ib', 'menu.ib.d', 'ib'),
-    ('network', 'partner-network/', 'fan.network', 'menu.net.d', 'net'),
-    ('influencers', 'for-influencers/', 'fan.influencers', 'menu.inf.d', 'inf'),
+    ('network', 'partner-network/', 'menu.net', 'menu.net.d', 'net'),
+    ('influencers', 'for-influencers/', 'menu.inf', 'menu.inf.d', 'inf'),
     ('whitelabel', 'white-label/', 'menu.wl', 'menu.wl.d', 'wl'),
 ]
-COMPARE = ('programs', 'programs/', 'menu.all')
 NAV = [
-    ('commission', 'partner-terms/', 'fan.commission'),
-    ('ibtools', 'ib-tools/', 'fan.ibtools'),
+    ('commission', 'partner-terms/', 'menu.earn'),
+    ('ibtools', 'ib-tools/', 'menu.tools'),
 ]
 # Each page's table of contents: the fan bottom right on desktop, the red menu on phones (section id, label).
 TOC = {
@@ -267,16 +266,13 @@ def nav_attrs(home, page_id, pid, path):
 
 
 def program_links(home, page_id, s, cls):
-    """the four programs (icon, name, line) and "Compare all programs", for the header's panel and the phones' menu"""
+    """the four ways to partner (icon, name, line), for the header's panel and the phones' menu"""
     out = []
     for pid, path, key, line, icon in PROGRAMS:
         pic = ('<span class="tq-pi tq-pi--ib" aria-hidden="true">87<b>%</b></span>' if icon == 'ib' else
                '<svg class="tq-pi" aria-hidden="true"><use href="#tq-i-' + icon + '"></use></svg>')
         out.append('<li><a class="%s__a" %s>%s<span class="tq-pi__t"><b>%s</b><span>%s</span></span></a></li>'
                    % (cls, nav_attrs(home, page_id, pid, path), pic, html.escape(s(key)), html.escape(s(line))))
-    pid, path, key = COMPARE
-    out.append('<li class="%s__all"><a %s>%s<svg width="16" height="12" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"></path></svg></a></li>'
-               % (cls, nav_attrs(home, page_id, pid, path), html.escape(s(key))))
     return ''.join(out)
 
 
@@ -331,7 +327,7 @@ def nav_href(home, pid, path):
 def site_nav(home, page_id, s):
     """The header's row: "Programs" with its panel (landing.js startProgMenu), then the other pages. Tablets, and wherever
     the row does not fit: one button, "Menu", whose panel holds the other pages too (.tq-pm__more)."""
-    here = page_id == COMPARE[0] or any(page_id == p[0] for p in PROGRAMS)
+    here = any(page_id == p[0] for p in PROGRAMS)
     out = ['<div class="tq-pm" data-pm><button type="button" class="tq-nav-link tq-pm__b%s" aria-expanded="false" aria-controls="tq-pm-p">'
            '<svg class="tq-pm__m" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>'
            '<span class="tq-pm__lp">%s</span><span class="tq-pm__lm">%s</span>'
