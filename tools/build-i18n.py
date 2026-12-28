@@ -269,8 +269,7 @@ def program_links(home, page_id, s, cls):
     """the four ways to partner (icon, name, line), for the header's panel and the phones' menu"""
     out = []
     for pid, path, key, line, icon in PROGRAMS:
-        pic = ('<span class="tq-pi tq-pi--ib" aria-hidden="true">87<b>%</b></span>' if icon == 'ib' else
-               '<svg class="tq-pi" aria-hidden="true"><use href="#tq-i-' + icon + '"></use></svg>')
+        pic = '<img class="tq-pi" src="%sassets/menu/%s.webp" width="48" height="36" alt="" loading="lazy" decoding="async">' % (NAV_LANG['root'], icon)
         out.append('<li><a class="%s__a" %s>%s<span class="tq-pi__t"><b>%s</b><span>%s</span></span></a></li>'
                    % (cls, nav_attrs(home, page_id, pid, path), pic, html.escape(s(key)), html.escape(s(line))))
     return ''.join(out)
@@ -396,7 +395,7 @@ for page in PAGES:
                     return source[key]
             raise KeyError(key)
 
-        root = root_of(lang, slug)
+        root = NAV_LANG['root'] = root_of(lang, slug)
         home = '../' if slug else ''
         faces, preload = font_css(lang.get('script'), root)
         if code in ('tr', 'pl', 'ro'):   # their letters (ş ğ İ, ą ę ł, ă ș ț) are in TQ Exo's Latin-extended file: fetched
