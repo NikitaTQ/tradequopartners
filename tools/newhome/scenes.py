@@ -12,17 +12,19 @@ def tile(x, y, w, h, rx): return f'<ellipse cx="{f(x)}" cy="{f(y+h/2+7)}" rx="{f
 def dot(path, dur, beg='0s', rep='indefinite', keys=''): return f'<g class="nt-p"><circle r="8" fill="#fff"/><circle r="5.600" fill="#e7131b"/><animateMotion dur="{dur}" begin="{beg}" repeatCount="{rep}" {keys}path="{path}"/></g>'
 def svg(n, body, under=''): return f'<div class="nh-ic nh-sc{" is-on" if n == 0 else ""}" data-w="{n}">{under}<svg viewBox="0 0 400 400" fill="none" aria-hidden="true">{body}</svg></div>'
 
-# A1: one ring (ring.py) from you and back to you, four numbered steps on it, what you get in the middle
+# A1: one ring (ring.py) from you and back to you, four numbered steps on it, the last one a coin (coin.py); the coins the client's
+# market makes run on to you; what you earn stands in the middle
 cx, cy, R = 200, 200, 131
 at = lambda a, r=R: (cx+r*math.sin(math.radians(a)), cy-r*math.cos(math.radians(a)))
-ICON = [LINK, 'M12 11.200a3.900 3.900 0 1 0 0-7.800 3.900 3.900 0 0 0 0 7.800M4.800 20.400c.3-4.200 3.200-6.300 7.200-6.300s6.900 2.100 7.200 6.300', 'M3.500 16.500 9 11l4 4 7.500-8M15.500 6.500h5.300v5.300', 'M18.500 5.500l-13 13M7.600 10a2.600 2.600 0 1 0 0-5.200 2.600 2.600 0 0 0 0 5.200M16.400 19.200a2.600 2.600 0 1 0 0-5.200 2.600 2.600 0 0 0 0 5.200']
+ICON = [LINK, 'M12 11.200a3.900 3.900 0 1 0 0-7.800 3.900 3.900 0 0 0 0 7.800M4.800 20.400c.3-4.200 3.200-6.300 7.200-6.300s6.900 2.100 7.200 6.300', 'M3.500 16.500 9 11l4 4 7.500-8M15.500 6.500h5.300v5.300']
 def step(i):   # the icon on the band, its number inside, in the band's colour there
-    a = 72*i; (x, y), (X, Y) = at(a), at(a, 93); c = ('', '#1c0508', '#7a0a10', '#c40f16', '#e7131b')[i]
-    return f'<g class="nr-s" style="--i:{i}"><path d="{ICON[i-1]}" transform="translate({f(x-15)} {f(y-15)}) scale(1.25)" stroke="#fff" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"/></g><text x="{f(X)}" y="{f(Y+5.8)}" text-anchor="middle" font-weight="700" font-size="17" fill="{c}">{i}</text>'
+    a = 72*i; (x, y), (X, Y) = at(a), at(a, 85 if i == 4 else 93); c = ('', '#1c0508', '#7a0a10', '#c40f16', '#e7131b')[i]
+    mark = f'<image href="{{{{root}}}}assets/newhome/coin.webp" x="{f(x-41)}" y="{f(y-41)}" width="82" height="82"/>' if i == 4 else f'<path d="{ICON[i-1]}" transform="translate({f(x-15)} {f(y-15)}) scale(1.25)" stroke="#fff" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"/>'
+    return f'<g class="nr-s" style="--i:{i}">{mark}</g><text x="{f(X)}" y="{f(Y+5.8)}" text-anchor="middle" font-weight="700" font-size="17" fill="{c}">{i}</text>'
 A1 = ('<defs><linearGradient id="ns-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eceef3"/></linearGradient><radialGradient id="ns-s"><stop offset="0" stop-color="#14161f" stop-opacity=".34"/><stop offset=".55" stop-color="#14161f" stop-opacity=".17"/><stop offset="1" stop-color="#14161f" stop-opacity="0"/></radialGradient></defs>'
-  + '<text x="201" y="76" text-anchor="middle" font-weight="600" font-size="19" fill="#fff">You</text>'
+  + '<g class="nr-s" style="--i:4.75"><text x="201" y="76" text-anchor="middle" font-weight="600" font-size="19" fill="#fff">You</text></g>'
   + ''.join(step(i) for i in range(1, 5))
-  + '<text x="200" y="165" text-anchor="middle" font-weight="500" font-size="21" fill="#6d707c">Up to</text><text x="199" y="233" text-anchor="middle" font-weight="700" font-size="68" letter-spacing="-2.500" fill="#0c0d10">87%</text>')
+  + '<text x="200" y="162" text-anchor="middle" font-weight="500" font-size="18" fill="#6d707c">You earn up to</text><text x="199" y="223" text-anchor="middle" font-weight="700" font-size="64" letter-spacing="-2.300" fill="#0c0d10">87%</text><text x="200" y="247" text-anchor="middle" font-weight="500" font-size="16" fill="#6d707c">of the spread</text>')
 
 # C2: one link, three channels
 D = 116; H = (200, 206)
@@ -69,6 +71,6 @@ def put(n, new):
     if n == 3: old = r'<div class="wl-shelf nh-ic nh-ic--shelf" data-w="3">.*?</div>'
     sc = rf'<div class="nh-ic nh-sc(?: is-on)?" data-w="{n}">.*?</svg></div>'
     h, k = re.subn(sc if re.search(sc, h) else old, lambda _: new, h, flags=re.S); assert k == 1, (n, k)
-put(0, svg(0, A1, '<span class="nr"><img src="{{root}}assets/newhome/ring.webp" alt=""><i></i></span>')); put(2, svg(2, C2)); put(3, svg(3, D3))
+put(0, svg(0, A1, '<span class="nr"><img src="{{root}}assets/newhome/ring.webp" alt=""><i></i>' + ''.join(f'<b style="--k:{k}"><img src="{{{{root}}}}assets/newhome/coin.webp" alt=""></b>' for k in range(3)) + '</span>')); put(2, svg(2, C2)); put(3, svg(3, D3))
 h = re.sub(r'<span class="nh-(?:orb|cli)[ "].*?</svg>(?:</b></i>)?</span>', '', h, flags=re.S)   # the first version's flying clients and channels
 open(P, 'w', encoding='utf-8').write(h)

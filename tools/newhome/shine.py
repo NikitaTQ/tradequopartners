@@ -1,5 +1,5 @@
 """Finishes the ball of /new-home/: python3 tools/newhome/shine.py (after ball.py). ball.webp is the glass itself, shine.webp the
-light on its front, which lies over the pictures inside and stays put when the ball turns; ring.webp comes from ring.py."""
+light on its front, which lies over the pictures inside and stays put when the ball turns; ring.webp comes from ring.py, coin.webp from coin.py."""
 import os
 import numpy as np
 from PIL import Image, ImageFilter
@@ -31,3 +31,6 @@ q = Image.open(os.path.join(D, 'ring.png')).convert('RGBA'); z = Image.new('RGBA
 for dy, blur, o in ((34, 26, .30), (9, 7, .22)):
     m = Image.new('L', q.size); m.paste(al, (0, dy)); m = m.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: int(v * o)); l = Image.new('RGBA', q.size, (22, 14, 22, 0)); l.putalpha(m); z.alpha_composite(l)
 z.alpha_composite(q); z.resize((1000, 1000), Image.LANCZOS).save(OUT + 'ring.webp', quality=86, method=6, alpha_quality=80)
+# the coin, with room for its shadow
+q = Image.open(os.path.join(D, 'coin.png')).convert('RGBA'); z = Image.new('RGBA', (600, 600)); m = Image.new('L', z.size); m.paste(q.getchannel('A'), (60, 84)); m = m.filter(ImageFilter.GaussianBlur(20)).point(lambda v: int(v * .5))
+l = Image.new('RGBA', z.size, (20, 2, 6, 0)); l.putalpha(m); z.alpha_composite(l); z.alpha_composite(q, (60, 60)); z.resize((240, 240), Image.LANCZOS).save(OUT + 'coin.webp', quality=90, method=6)
