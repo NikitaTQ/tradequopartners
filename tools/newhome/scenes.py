@@ -34,9 +34,9 @@ end = lambda k: ' nt-end' if k == 2 else ''
 line = lambda k, a, b, z=21: f'<g class="nt-w{end(k)}" style="--k:{k}" font-size="{z}"><text x="200" y="{f(212-z*.42)}">{a}</text><text x="200" y="{f(212+z*.76)}">{b}</text></g>'
 foot = lambda *t: '<g text-anchor="middle" font-weight="700" font-size="20" letter-spacing="-.2" fill="#0c0d10">' + ''.join(f'<text class="nt-w{end(k)}" style="--k:{k}" x="200" y="339">{x}</text>' for k, x in enumerate(t)) + '</g>'
 
-# the network: a tunnel of tiers that never ends (glass.py's lens; the tunnel is drawn live by newhome.js)
-B1 = '<g class="nr-you"><text x="200" y="61" text-anchor="middle" font-weight="700" font-size="17" fill="#fff">You</text></g>' + foot('You invite partners', 'They invite theirs', 'Every tier pays you')
-U1 = f'<span class="nn"><canvas data-live="1"></canvas><img src="{N}lens.webp" alt=""></span>'
+# the network: a tunnel of tiers that never ends (glass.py's lens; the tunnel, and the coin every tier sends you, are drawn live by newhome.js)
+B1 = f'<g class="nr-you">{put_("you", 200, 57, 84)}<text x="200" y="63" text-anchor="middle" font-weight="700" font-size="18" fill="#fff">You</text></g>' + foot('You invite partners', 'They invite theirs', 'Every tier pays you')
+U1 = f'<span class="nn"><img src="{N}lens.webp" alt=""><canvas data-live="1" data-coin="{N}coin.webp"></canvas></span>'
 
 # C2: your link goes round to three channels (ring.py channels), and round them breathes the audience, drawn live by newhome.js
 CHAN = {270: 'M8 3.500h8A4.500 4.500 0 0 1 20.500 8v8a4.500 4.500 0 0 1-4.500 4.500H8A4.500 4.500 0 0 1 3.500 16V8A4.500 4.500 0 0 1 8 3.500ZM12 8.300a3.700 3.700 0 1 0 0 7.400 3.700 3.700 0 0 0 0-7.400M16.900 7.100h.01',
@@ -46,14 +46,14 @@ C2 = (''.join(f'<g class="ni-t" style="--k:{int(a == 180)}">{chan(a, "#fff")}</g
   + '<g text-anchor="middle" font-weight="700" letter-spacing="-.3" fill="#0c0d10">' + line(0, 'You post', 'your link') + line(1, 'Followers', 'sign up') + line(2, 'You earn', 'commissions') + '</g>')
 U2 = f'<span class="nr ni"><canvas data-live="2"></canvas><svg viewBox="0 0 400 400" fill="none">' + ''.join(chan(a, '#a2a5b1') for a in CHAN) + f'</svg><i><img src="{N}ring-channels.webp" alt=""></i>' + ''.join(f'<b class="{c}" style="--k:{k}"><img src="{N}coin.webp" alt=""></b>' for k in range(3) for c in ('r', 'l')) + '</span>'
 
-# D3: the platform taken apart (glass.py): three sheets of black glass, on top the blank white label, which becomes the client's own;
+# D3: the platform taken apart (glass.py): three sheets of smoked glass, on top the blank white label, which becomes the client's own;
 # the words lie on the glass: the plane is turned 45 degrees and seen from 33
 LIE = 'matrix(.7071 .3851 -.7071 .3851 200 200)'
-def sheet(k, dy, name): return f'<b class="nw nw{k}" style="--y:{dy/4}%"><img src="{N}sheet.webp" alt=""><img class="nw-on" style="--k:{k}" src="{N}sheet-lit.webp" alt=""><svg viewBox="0 0 400 400" fill="none"><text transform="{LIE}" y="67" text-anchor="middle" font-weight="600" font-size="16.500" letter-spacing=".3" fill="#fff">{name}</text></svg></b>'
-def top(c, n, body): return f'<b class="nw {c}" style="--y:-18%"><img src="{N}{n}.webp" alt=""><svg viewBox="0 0 400 400" fill="none"><g transform="{LIE}">{body}</g></svg></b>'
-U3 = ('<span class="nw-s">' + sheet(1, 38, 'Communities') + sheet(2, 4, 'Academy') + sheet(3, -30, 'Brokerage')
-  + top('nw4', 'blank', '<rect x="-64" y="-64" width="128" height="128" rx="24" stroke="#a9adb9" stroke-width="2" stroke-dasharray="7 6"/><text y="7" text-anchor="middle" font-weight="600" font-size="20" fill="#8b8f9c">Your logo</text>')
-  + top('nw5', 'brand', '<g transform="translate(0 -20) scale(2.250)"><rect x="-10.500" y="-10.500" width="21" height="21" rx="6" fill="#fff"/><path d="m-4.300-5.200 4.300 6.200 4.300-6.200M0 1v4.700" stroke="#d3121a" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"/></g><text y="37" text-anchor="middle" font-weight="700" font-size="24" fill="#fff">YourBrand</text>') + '</span>')
+WORK = {'Brokerage': 'M4 19.500V4.500M4 19.500h16M8 15.500l3.600-4.200 2.800 2.400L19.500 7.500M15.500 7.500h4v4', 'Academy': 'M2.500 9 12 5l9.500 4L12 13 2.500 9ZM6.500 11.200v4.600c3 2.200 8 2.200 11 0v-4.600M21.500 9v5.500', 'Communities': 'M4 5h11.500v8.500H9l-3.500 3v-3H4V5ZM18.500 9H20v8.500h-1.500v3l-3.500-3H9.500'}
+def sheet(k, dy, name): return f'<b class="nw nw{k}" style="--y:{dy/4}%"><img src="{N}sheet.webp" alt=""><img class="nw-on" style="--k:{k}" src="{N}sheet-lit.webp" alt=""><svg viewBox="0 0 400 400" fill="none"><g transform="{LIE}"><text x="-3" y="55" text-anchor="middle" font-weight="600" font-size="17.500" letter-spacing=".2" fill="#fff">{name}</text><path d="{WORK[name]}" transform="translate(37 -30) scale(1.300)" stroke="#fff" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></g></svg></b>'
+def top(c, n, body=''): return f'<b class="nw {c}" style="--y:-20.500%"><img src="{N}{n}.webp" alt="">{body}</b>'
+U3 = ('<span class="nw-s">' + sheet(1, 44, 'Communities') + sheet(2, 2, 'Academy') + sheet(3, -40, 'Brokerage')
+  + top('nw4', 'blank', f'<svg viewBox="0 0 400 400" fill="none"><g transform="{LIE}"><rect x="-60" y="-68" width="120" height="120" rx="24" stroke="#a9adb9" stroke-width="2" stroke-dasharray="7 6"/><text y="0" text-anchor="middle" font-weight="600" font-size="22" fill="#8b8f9c">Your logo</text></g></svg>') + top('nw5', 'brand') + '</span>')
 D3 = foot('Pick your products', 'Add your brand', 'Launch as your own')
 
 h = open(P, encoding='utf-8').read()

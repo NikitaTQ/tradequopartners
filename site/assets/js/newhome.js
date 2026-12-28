@@ -13,12 +13,16 @@
   /* tiers: the same ring of light again and again down a bend. It lights up tier by tier, then the light runs from the depth to you */
   var glow=(function(){var c=document.createElement('canvas'),x=c.getContext('2d'),g;c.width=c.height=300;g=x.createRadialGradient(150,150,66,150,150,146);[[0,0],[.2,.05],[.36,.17],[.45,.42],[.488,.8],[.52,.8],[.565,.42],[.66,.16],[.82,.05],[1,0]].forEach(function(v){g.addColorStop(v[0],'rgba(255,16,28,'+v[1]*.9+')')});x.fillStyle=g;x.fillRect(0,0,300,300);return c})();   // a ring of light, radius 106 of 150, drawn once
   function tunnel(x,t){var q=1.36,R=121,p=.12*t+1.15*Math.pow(Math.max(0,t-3.7),1.6)*.55,f=p%1,lit=t<1.92?1.05*st(.1,.7,t)+.0001:1.05+13*st(1.95,3.5,t),off=1-st(5.8,6,t),i,u,g,d,k,cx,cy,r,a;
-    x.save();x.beginPath();x.arc(200,200,111.5,0,TAU);x.clip();x.fillStyle='#050203';x.fillRect(80,80,240,240);
+    x.save();x.beginPath();x.arc(200,200,109.6,0,TAU);x.clip();x.fillStyle='#050203';x.fillRect(80,80,240,240);
     for(i=13;i>-2;i--){u=i+.72-f;g=Math.pow(q,u);d=Math.max(0,1-1/g);k=Math.pow(d,1.2);cx=200+30*d*k;cy=200-34*d*k;r=(R-1.6)/g;a=st(0,1,lit-i+(t>3.5?f:0))*off;if(t>3.6)a*=.7+.3*Math.max(0,Math.sin((u*.55+t*3.1)*TAU*.5));
       if(a<1){x.lineWidth=Math.max(.35,1.3/g);x.strokeStyle='rgba(120,112,118,'+.55*(1-a)*Math.min(1,.25+1/g)+')';x.beginPath();x.arc(cx,cy,r,0,TAU);x.stroke()}
       if(a>.01){x.globalCompositeOperation='lighter';x.globalAlpha=a;d=r*150/106;x.drawImage(glow,cx-d,cy-d,2*d,2*d);x.globalAlpha=1;
         x.lineWidth=Math.max(.5,r*.026);x.strokeStyle='rgba(255,52,58,'+a+')';x.beginPath();x.arc(cx,cy,r,0,TAU);x.stroke();x.globalCompositeOperation='source-over'}}
-    g=x.createRadialGradient(200,200,84,200,200,112);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.62)');x.fillStyle=g;x.fillRect(80,80,240,240);x.restore()}
+    g=x.createRadialGradient(200,200,84,200,200,112);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.62)');x.fillStyle=g;x.fillRect(80,80,240,240);x.restore();
+    /* every tier sends its coin: it leaves its ring in the depth, flies up the tunnel, over the edge and into "You" */
+    if(t>3.8&&t<5.7&&coin.naturalWidth)for(i=9;i>=0;i--){d=(t-3.8-i*.095)/(.7+i*.045);if(d<=0||d>=1)continue;k=i*2.4+.7;u=(1-d)*(i*.62+.9)+.1;g=Math.pow(q,u);a=Math.max(0,1-1/g);f=Math.pow(a,1.2);r=R/g*(.93-.25*d);cx=200+30*a*f+r*Math.sin(k);cy=200-34*a*f-r*Math.cos(k);
+      p=st(.5,1,d);cx+=(200-cx)*p;cy+=(76-cy)*p;g=(43/Math.pow(g,.8))*(1-.3*st(.8,1,d));f=.72+.28*Math.abs(Math.cos(d*5.2+i));if(d>.55)f+=(1-f)*st(.55,.75,d);x.globalAlpha=Math.min(1,d*6)*Math.min(1,(1-d)*9);x.drawImage(coin,cx-g*f*.72,cy-g*.72,g*f*1.44,g*1.44)}x.globalAlpha=1}
+  var coin=new Image;coin.src=q('[data-coin]').dataset.coin;
   /* the audience: rows of dots that swell round a channel when the link reaches it, turn red as people sign up, and keep breathing */
   var dots=(function(){var small=innerWidth<641,n=small?112:150,rows=small?9:10,D=[],o,i,a,r,g=function(a,c){return Math.exp(-Math.pow((a-c)/26,2))};
     for(o=0;o<rows;o++)for(i=0;i<n;i++){a=(i+.5*(o%2))/n*360;r=131+(5.9*o+.1*o*o)*(small?1.13:1);D.push([200+r*Math.sin(a/360*TAU),200-r*Math.cos(a/360*TAU),o,Math.max(g(a,90),g(a,270)),g(a,180),Math.min(1,Math.max(0,(Math.min(a,360-a)-4)/12))*(small?1.16:1)])}return D})();

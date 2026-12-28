@@ -29,10 +29,8 @@ b[..., :3] *= 1 - k[..., None] * np.array([1.08, 1.0, .86]); Image.fromarray(np.
 # the pieces, each with its soft shadow on what is behind it: (name, canvas margin, output size, [(offset down, blur, strength)])
 for n, pad, size, sh in (('ring', 0, 1000, ((34, 26, .30), (9, 7, .22))), ('ring-channels', 0, 900, ((30, 24, .30), (8, 6, .22))), ('lens', 0, 960, ((30, 24, .34), (8, 7, .24))),
                          ('coin', 60, 240, ((24, 20, .5),)), ('you', 60, 240, ((24, 20, .5),)), 
-                         ('brand', 0, 900, ((22, 15, .40),)), ('blank', 0, 900, ((22, 15, .34),)), ('sheet', 0, 900, ((16, 11, .34),)), ('sheet-lit', 0, 900, ((14, 10, .34), (0, 16, .85), (0, 5, .7)))):
+                         ('brand', 0, 900, ((22, 15, .40),)), ('blank', 0, 900, ((22, 15, .30),)), ('sheet', 0, 900, ((14, 11, .26),)), ('sheet-lit', 0, 900, ((14, 11, .26), (0, 20, .60), (0, 7, .55)))):
     q = Image.open(os.path.join(D, n + '.png')).convert('RGBA'); w = q.width + 2 * pad; z = Image.new('RGBA', (w, w))
-    if n in ('brand', 'sheet', 'sheet-lit'):   # a sheen across the black glass
-        v = np.asarray(q).astype(float); yy, xx = np.mgrid[0:q.height, 0:q.width] / q.height; k = np.clip(1.75 - 1.9 * np.abs(xx * .8 + yy * 1.3 - .82) - .55 * xx, .25, 1.5); dark = np.clip(1 - v[..., :3].max(2) / 110, 0, 1) > .15; v[..., :3][dark] *= k[dark][:, None]; q = Image.fromarray(np.clip(v, 0, 255).astype(np.uint8))
     for dy, blur, o in sh:
         m = Image.new('L', z.size); m.paste(q.getchannel('A'), (pad, pad + dy)); m = m.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: int(v * o)); l = Image.new('RGBA', z.size, (255, 24, 34, 0) if n == 'sheet-lit' and not dy else (20, 8, 14, 0)); l.putalpha(m); z.alpha_composite(l)
     z.alpha_composite(q, (pad, pad)); z.resize((size, size), Image.LANCZOS).save(OUT + n + '.webp', quality=84, method=6, alpha_quality=80)
