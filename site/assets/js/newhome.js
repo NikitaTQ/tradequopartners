@@ -25,6 +25,7 @@
     go(q('[data-halo]'),[{opacity:.35},{opacity:.95,offset:.58},{opacity:0}],0,W+D+500,'ease-in-out');
     go(q('[data-flare]'),[{opacity:0},{opacity:1,offset:.45},{opacity:0}],W+800,2000,'ease-in-out');
     go(q('[data-ruby]'),[{opacity:1},{opacity:0}],W+1250,1250,'ease-in-out');
+    go(q('[data-shine]'),[{opacity:0},{opacity:1}],W+1250,1250,'ease-in-out');
     go(light,[{transform:'scale(0)'},{transform:'scale('+Z+')'}],W+1000,2700,'cubic-bezier(.42,0,.45,1)','both').onfinish=function(){go(light,[{opacity:1},{opacity:0}],0,700,'ease','forwards').onfinish=function(){light.remove()}};
     go(q('[data-shadow]'),[{opacity:0},{opacity:1}],W+2300,800);
     go(q('[data-in]'),[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],W+2800,700,'cubic-bezier(.2,1.2,.3,1)');go(q('[data-pick]'),[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],W+3050,600,'cubic-bezier(.2,.8,.2,1)');
@@ -32,5 +33,5 @@
     setTimeout(function(){root.classList.add('nh-live')},W+3300);setTimeout(function f(){if(!auto)return;if(!document.hidden&&q('#start').getBoundingClientRect().bottom>200)pick(cur+1);setTimeout(f,4800)},W+7200)}
   function day(){root.classList.remove('nh-night');root.classList.add('nh-on','nh-live')}
   if(!root.classList.contains('nh-night')){day();auto=false;all('[data-mark],[data-light]').forEach(function(m){m.remove()})}
-  else Promise.race([Promise.all([glass.decode(),q('[data-ruby]').decode()]),new Promise(function(f){setTimeout(f,2500)})]).catch(function(){}).then(open).catch(day);
+  else Promise.race([Promise.all([glass.decode(),q('[data-ruby]').decode(),q('[data-shine]').decode()]),new Promise(function(f){setTimeout(f,2500)})]).catch(function(){}).then(open).catch(day);
 })();

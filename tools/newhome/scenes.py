@@ -12,19 +12,26 @@ def tile(x, y, w, h, rx): return f'<ellipse cx="{f(x)}" cy="{f(y+h/2+7)}" rx="{f
 def dot(path, dur, beg='0s', rep='indefinite', keys=''): return f'<g class="nt-p"><circle r="8" fill="#fff"/><circle r="5.600" fill="#e7131b"/><animateMotion dur="{dur}" begin="{beg}" repeatCount="{rep}" {keys}path="{path}"/></g>'
 def svg(n, body): return f'<div class="nh-ic nh-sc{" is-on" if n == 0 else ""}" data-w="{n}"><svg viewBox="0 0 400 400" fill="none" aria-hidden="true">{body}</svg></div>'
 
-# A1: you, your link, the client, and the share that comes back
-cx, cy, R = 200, 200, 114
+# A1: four numbered steps round what you get: your link, the client, the market, your share. The way warms up as it goes
+cx, cy, R = 200, 203, 119
 at = lambda a, r=R: (cx+r*math.sin(math.radians(a)), cy-r*math.cos(math.radians(a)))
-def head(a):   # an arrow on the ring, pointing clockwise
-    x, y = at(a); return f'<path d="M-7-8 3 0l-10 8" transform="translate({f(x)} {f(y)}) rotate({a})" stroke="#e7131b" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/>'
+STEP = [('#a3a7b4', 3.4), ('#f3a3a6', 4), ('#ef6167', 4.6), ('#e7131b', 5.2), ('#a80a11', 5.8)]   # you -> 1 -> 2 -> 3 -> 4 -> you
+def way(i):   # the arrow to the next stop
+    c, w = STEP[i]; a, b = 72*i+17, 72*i+(47 if i < 4 else 45); (x, y), (X, Y) = at(a), at(b+2); t = b+3
+    return f'<path class="nt-l" style="--i:{f(1+i*1.5)}" pathLength="1" d="M{f(x)} {f(y)}A{R} {R} 0 0 1 {f(X)} {f(Y)}" stroke="{c}" stroke-width="{w}"/>' + pop(f(1.6+i*1.5), *at(t), f'<path d="M-{f(6+w)}-{f(5+w)} {f(w*.8)} 0l-{f(6+w*1.8)} {f(5+w)}" transform="translate({f(at(t)[0])} {f(at(t)[1])}) rotate({t})" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
+def stop(i, s):   # a stop with its number, which has the colour of the way to it
+    x, y = at(72*i); X, Y = at(72*i, R+33); c = ('', '#7d8190', '#dd6a71', '#e5323b', '#a80a11')[i]
+    return pop(f(.6+i*1.5), x, y, s(x, y) + f'<circle cx="{f(X)}" cy="{f(Y)}" r="13" fill="{c}" stroke="#fff" stroke-width="2.200"/><text x="{f(X)}" y="{f(Y+5.6)}" text-anchor="middle" font-weight="700" font-size="16" fill="#fff">{i}</text>')
+man = lambda x, y: ball(x, y, 33, 'w') + f'<circle cx="{f(x)}" cy="{f(y-8)}" r="8.300" fill="#1b1c21"/><path d="M{f(x-15.5)} {f(y+16.5)}c0-10.500 6-15 15.500-15s15.500 4.500 15.500 15c0 1.700-.9 2.600-2.600 2.600h-25.800c-1.700 0-2.600-.9-2.600-2.600Z" fill="#1b1c21"/>'
+bar = lambda x, y, h, c: f'<path d="M{f(x)} {f(y-h/2-6)}v{f(h+12)}" stroke="{c}" stroke-width="2" stroke-linecap="round"/><rect x="{f(x-4)}" y="{f(y-h/2)}" width="8" height="{h}" rx="2" fill="{c}"/>'
+market = lambda x, y: tile(x, y, 62, 56, 18) + bar(x-15, y+5, 15, '#1b1c21') + bar(x, y-3, 19, '#e7131b') + bar(x+15, y+1, 13, '#1b1c21')
+share = lambda x, y: ball(x, y, 34, 'r') + f'<circle cx="{f(x)}" cy="{f(y)}" r="28.500" stroke="#fff" stroke-opacity=".5"/><text x="{f(x)}" y="{f(y+11)}" text-anchor="middle" font-weight="700" font-size="31" fill="#fff">%</text>'
 ring = f'M{cx} {cy-R}a{R} {R} 0 1 1 0 {2*R}a{R} {R} 0 1 1 0-{2*R}'
-(cxl, cyl), (px, py), (lx, ly) = at(120), at(240), at(58)
-A1 = (f'<defs><linearGradient id="ns-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eceef3"/></linearGradient><radialGradient id="ns-s"><stop offset="0" stop-color="#14161f" stop-opacity=".34"/><stop offset=".55" stop-color="#14161f" stop-opacity=".17"/><stop offset="1" stop-color="#14161f" stop-opacity="0"/></radialGradient></defs><path class="nt-l" style="--i:1" pathLength="1" d="{ring}" stroke="#e7131b" stroke-width="3.600"/>' + head(180) + head(300) + dot(ring, '7s')
-  + pop(0, 200, 86, ball(200, 86, 42, 'k') + shine(200, 86, 42) + '<text x="200" y="94.500" text-anchor="middle" font-weight="700" font-size="23" fill="#fff">YOU</text>')
-  + pop(2, lx, ly, tile(lx, ly, 58, 48, 17) + link(lx, ly, 1.4, '#e7131b', 2.4))
-  + pop(4, cxl, cyl, ball(cxl, cyl, 38, 'w') + f'<circle cx="{f(cxl)}" cy="{f(cyl-9)}" r="9.500" fill="#1b1c21"/><path d="M{f(cxl-18)} {f(cyl+19)}c0-12 7-17 18-17s18 5 18 17c0 2-1 3-3 3h-30c-2 0-3-1-3-3Z" fill="#1b1c21"/>')
-  + pop(6, px, py, ball(px, py, 38, 'r') + f'<circle cx="{f(px)}" cy="{f(py)}" r="32" stroke="#fff" stroke-opacity=".5"/><text x="{f(px)}" y="{f(py+12)}" text-anchor="middle" font-weight="700" font-size="34" fill="#fff">%</text>')
-  + '<text x="200" y="167" text-anchor="middle" font-weight="700" font-size="17" letter-spacing="1.500" fill="#4b4d57">UP TO</text><text x="200" y="221" text-anchor="middle" font-weight="700" font-size="62" letter-spacing="-1" fill="#0c0d10">87<tspan fill="#e7131b">%</tspan></text>')
+A1 = ('<defs><linearGradient id="ns-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eceef3"/></linearGradient><radialGradient id="ns-s"><stop offset="0" stop-color="#14161f" stop-opacity=".34"/><stop offset=".55" stop-color="#14161f" stop-opacity=".17"/><stop offset="1" stop-color="#14161f" stop-opacity="0"/></radialGradient></defs>'
+  + ''.join(way(i) for i in range(5)) + dot(ring, '8s')
+  + pop(0, *at(0), ball(*at(0), 38, 'k') + shine(*at(0), 38) + f'<text x="{cx}" y="{f(at(0)[1]+7.8)}" text-anchor="middle" font-weight="700" font-size="21" fill="#fff">YOU</text>')
+  + stop(1, lambda x, y: tile(x, y, 62, 56, 18) + link(x, y, 1.55, '#e7131b', 2.4)) + stop(2, man) + stop(3, market) + stop(4, share)
+  + '<text x="200" y="184" text-anchor="middle" font-weight="700" font-size="16" letter-spacing="1.500" fill="#4b4d57">UP TO</text><text x="200" y="235" text-anchor="middle" font-weight="700" font-size="58" letter-spacing="-1" fill="#0c0d10">87<tspan fill="#e7131b">%</tspan></text>')
 
 # C2: one link, three channels
 D = 116; H = (200, 206)

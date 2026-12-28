@@ -1,7 +1,6 @@
 """The glass ball of /new-home/ (28 December 2026), rendered with Blender's Cycles: pip install bpy; python3 ball.py ->
-ball.png; cropped to the ball itself it is site/assets/newhome/ball.webp. Light only behind it, dark round it: the glass
-draws its own edge."""
-import bpy, math, os
+ball.png, which shine.py finishes. Light only behind it, dark round it: the glass draws its own edge."""
+import bpy, bmesh, math, os
 from mathutils import Vector
 def reset(res=(700,700),spp=64,world=1.0):
     bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; s.render.engine='CYCLES'; c=s.cycles; c.device='CPU'; c.samples=spp; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'
@@ -29,11 +28,8 @@ def floor(z=-1):
     bpy.ops.mesh.primitive_plane_add(size=60,location=(0,0,z)); o=bpy.context.object; o.is_shadow_catcher=True; o.visible_glossy=False; o.visible_transmission=False; o.data.materials.append(mat('fl',(.9,.9,.92),rough=.35)); return o
 K = '1'
 def bright(w=5.2,h=4.6,y=5,e=1.0):   # bright-field: light only behind the ball, dark around, so the glass draws its own edge
-    panel((0,y,.35),(0,0,.1),(w,h),e,(.95,.96,.98))
-def lights(k=1):
-    panel((0,-.5,5.6),(0,0,.2),(3.6,1.3),4.5,(1,1,1)); panel((-4.4,2.0,.5),(0,0,0),(.55,4),3.5,(1,1,1)) if K!='2' else None; panel((4.4,2.0,.2),(0,0,0),(.4,3.4),2.4,(1,1,1)) if K!='2' else None
-    area((-3.2,-5,4.2),(0,0,0),(2.2,2.2),230*k); area((3.8,-4.5,2.2),(0,0,0),(1.2,3),120*k); area((0,2.5,4.5),(0,0,-.5),(5,1.6),160*k)
+    panel((0,y,.35),(0,0,.1),(w,h),e,(.95,.96,.98)); me=bpy.context.object.data; m=me.materials[0]; bm=bmesh.new(); bmesh.ops.create_circle(bm,cap_ends=True,segments=128,radius=.5); bm.to_mesh(me); me.materials.clear(); me.materials.append(m)   # round, or the edge breaks at four corners
 glass=lambda: mat('g',(1,1,1),rough=0,trans=1,ior=1.45)
 
-reset((1000, 1000), 48, .16); cam(scale=2.3, z=.35); bright(5.6, 5.4); lights(); ball(1, (0, 0, 0), glass(), .962)
-bpy.context.scene.render.filepath = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ball.png'); bpy.ops.render.render(write_still=True)
+reset((1000, 1000), 64, .16); cam(scale=2.3, z=.35); bright(5.6, 5.4); ball(1, (0, 0, 0), glass(), .962)
+D = os.path.dirname(os.path.abspath(__file__)); bpy.context.scene.render.filepath = os.path.join(D, 'ball.png'); bpy.ops.render.render(write_still=True)
