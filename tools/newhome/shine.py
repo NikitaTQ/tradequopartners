@@ -1,0 +1,28 @@
+"""Finishes the ball of /new-home/: python3 tools/newhome/shine.py (after ball.py). ball.webp is the glass itself, shine.webp the
+light on its front, which lies over the pictures inside and stays put when the ball turns."""
+import os
+import numpy as np
+from PIL import Image
+D = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(D, '../../site/assets/newhome/')
+N, SS = 872, 2
+src = Image.open(os.path.join(D, 'ball.png')).convert('RGBA'); src = src.crop(src.getchannel('A').point(lambda v: 255 * (v > 8)).getbbox()).resize((N, N), Image.LANCZOS)
+M = N * SS; v = (np.arange(M) + .5) / M * 2 - 1; x, y = np.meshgrid(v, v); r = np.hypot(x, y); th = np.degrees(np.arctan2(y, x))   # 0 = right, 90 = down
+st = lambda a, b, t: (lambda u: u * u * (3 - 2 * u))(np.clip((t - a) / (b - a), 0, 1))
+off = lambda a: np.abs((th - a + 180) % 360 - 180)
+def crescent(a, half, R, depth, soft, p=1.):   # light lying along the edge: crisp outside, melting inwards, running out to nothing at both ends
+    t = np.clip(1 - off(a) / half, 0, 1); t = t * t * (3 - 2 * t); w = depth * t ** p + 1e-4
+    return t ** .6 * st(R + .006, R - .006, r) * np.clip(1 - (R - r) / w, 0, 1) ** soft
+def glow(cx, cy, a, b, rot, p=2.):
+    c, s = np.cos(np.radians(rot)), np.sin(np.radians(rot)); u, w = (x - cx) * c + (y - cy) * s, -(x - cx) * s + (y - cy) * c; return np.exp(-((u / a) ** 2 + (w / b) ** 2) ** (p / 2))
+L = np.zeros((M, M)); add = lambda k, m: np.maximum(L, 0) + (1 - np.clip(L, 0, 1)) * k * m
+L = add(1, crescent(-138, 78, .915, .21, 1.15)); L = add(.62, crescent(-130, 64, .90, .50, 1.9))      # the window, upper left
+L = add(.95, crescent(-150, 58, .957, .016, .7)); L = add(.80, crescent(-52, 34, .945, .020, .8))      # hairlines on the rim
+L = add(.95, crescent(42, 60, .925, .11, 1.3)); L = add(.45, crescent(48, 50, .90, .34, 2.4))          # what comes through, lower right
+L = add(1, glow(-.485, -.655, .135, .044, -36.5, 4)); L = add(.9, glow(-.665, -.470, .034, .024, -54, 4))   # the lamp and its echo
+a = np.clip(L, 0, 1) * st(1., .985, r); S = 720; down = lambda m: np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize((S, S), Image.LANCZOS))
+im = np.zeros((S, S, 4), np.uint8); im[..., :3] = 255; im[..., 3] = down(a); Image.fromarray(im).save(OUT + 'shine.webp', quality=88, method=6, alpha_quality=80)
+# the glass: deeper towards the edge, so that the light on it can be seen
+b = np.asarray(src).astype(float); rr = np.hypot(*np.meshgrid(*[(np.arange(N) + .5) / N * 2 - 1] * 2)); xx, yy = np.meshgrid(*[(np.arange(N) + .5) / N * 2 - 1] * 2)
+sh = lambda p, q: (lambda u: u * u * (3 - 2 * u))(np.clip((rr - p) / (q - p), 0, 1))
+k = (.15 * sh(.5, .97) + .09 * np.clip(-(xx + yy) / 1.4, 0, 1) * sh(.3, .9)) * (1 - sh(.972, .985))
+b[..., :3] *= 1 - k[..., None] * np.array([1.08, 1.0, .86]); Image.fromarray(np.clip(b, 0, 255).astype(np.uint8)).save(OUT + 'ball.webp', quality=88, method=6, alpha_quality=92)
