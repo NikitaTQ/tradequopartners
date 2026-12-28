@@ -1111,12 +1111,6 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
 .tq-pm__a:hover, .tq-pm__a:focus-visible, .tq-pm__a[aria-current="page"] { background: rgba(255,255,255,.075); outline: none; }
 .tq-pm__a::before, .tq-mp__a::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border-inline-start: 2px solid #e7131b; opacity: 0; transition: opacity .18s ease; pointer-events: none; }
 .tq-pm__a:focus-visible::before, .tq-pm__a[aria-current="page"]::before, .tq-mp__a[aria-current="page"]::before { opacity: 1; }
-.tq-pm__all { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.09); }
-.tq-pm__all a, .tq-mp__all a { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 12px; color: #d5d6db; font: 600 14px/1.2 'TQ Exo', sans-serif; text-decoration: none; transition: color .18s ease; }
-.tq-pm__all a:hover, .tq-pm__all a:focus-visible, .tq-pm__all a[aria-current="page"], .tq-mp__all a[aria-current="page"] { color: #fff; outline: none; }
-.tq-pm__all svg, .tq-mp__all svg { flex: none; color: #e7131b; transition: transform .25s ease; }
-.tq-pm__all a:hover svg { transform: translateX(3px); }
-[dir="rtl"] .tq-pm__all svg, [dir="rtl"] .tq-mp__all svg { transform: scaleX(-1); }
 @media (prefers-reduced-motion: reduce) { .tq-pm__p, .tq-pm__v { transition: none; } }
 .tq-pm__m, .tq-pm__lm, .tq-pm__more { display: none; }
 /* tablets, a phone on its side, and wherever the row does not fit: "Menu", a glass pill like the language button; its panel
@@ -1135,12 +1129,9 @@ html.tq-liquid .tq-glass { backdrop-filter: url(#tq-liquid) blur(2px) saturate(1
   .tq-pm__p { top: calc(100% + 1px); inset-inline: auto clamp(16px, 4vw, 56px); width: min(720px, calc(100vw - 2 * clamp(16px, 4vw, 56px))); min-width: 0; max-width: none; max-height: calc(100vh - 72px); overflow-y: auto; overscroll-behavior: contain; }
   .tq-pm__p ul { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px 0; }
   .tq-pm__p li { grid-column: span 6; }
-  .tq-pm__p li.tq-pm__all, .tq-pm__p li.tq-pm__more { grid-column: span 4; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.09); }
+  .tq-pm__p li.tq-pm__more { grid-column: span 6; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.09); }
   .tq-pm__a { height: 100%; box-sizing: border-box; min-height: 66px; }
   .tq-pm__more a { display: flex; align-items: center; justify-content: center; padding: 10px 12px; min-height: 24px; border-radius: 12px; color: #fff; font: 600 15px/1.2 'TQ Exo', sans-serif; text-align: center; text-decoration: none; }
-  .tq-pm__p li.tq-pm__all { grid-column: span 5; }
-  .tq-pm__p li.tq-pm__more:last-child { grid-column: span 3; }
-  .tq-pm__all a { min-height: 24px; }
   .tq-pm__more a:hover, .tq-pm__more a:focus-visible, .tq-pm__more a[aria-current="page"] { background: rgba(255,255,255,.075); outline: none; }
   .tq-pm__more a[aria-current="page"] { box-shadow: inset 0 -2px 0 #e7131b; }
 }
@@ -1157,12 +1148,9 @@ html.tq-navmenu .tq-pm__b.is-here::after { content: none; }
 html.tq-navmenu .tq-pm__p { top: calc(100% + 1px); inset-inline: auto clamp(16px, 4vw, 56px); width: min(720px, calc(100vw - 2 * clamp(16px, 4vw, 56px))); min-width: 0; max-width: none; max-height: calc(100vh - 72px); overflow-y: auto; overscroll-behavior: contain; }
 html.tq-navmenu .tq-pm__p ul { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px 0; }
 html.tq-navmenu .tq-pm__p li { grid-column: span 6; }
-html.tq-navmenu .tq-pm__p li.tq-pm__all, html.tq-navmenu .tq-pm__p li.tq-pm__more { grid-column: span 4; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.09); }
+html.tq-navmenu .tq-pm__p li.tq-pm__more { grid-column: span 6; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.09); }
 html.tq-navmenu .tq-pm__a { height: 100%; box-sizing: border-box; min-height: 66px; }
 html.tq-navmenu .tq-pm__more a { display: flex; align-items: center; justify-content: center; padding: 10px 12px; min-height: 24px; border-radius: 12px; color: #fff; font: 600 15px/1.2 'TQ Exo', sans-serif; text-align: center; text-decoration: none; }
-html.tq-navmenu .tq-pm__p li.tq-pm__all { grid-column: span 5; }
-html.tq-navmenu .tq-pm__p li.tq-pm__more:last-child { grid-column: span 3; }
-html.tq-navmenu .tq-pm__all a { min-height: 24px; }
 html.tq-navmenu .tq-pm__more a:hover, html.tq-navmenu .tq-pm__more a:focus-visible, html.tq-navmenu .tq-pm__more a[aria-current="page"] { background: rgba(255,255,255,.075); outline: none; }
 html.tq-navmenu .tq-pm__more a[aria-current="page"] { box-shadow: inset 0 -2px 0 #e7131b; }
 @media (min-width: 641px) and (max-width: 819px) {   /* small tablets: the logo a little smaller, "Menu" its sign alone */
@@ -1189,8 +1177,6 @@ html.tq-navmenu .tq-pm__more a[aria-current="page"] { box-shadow: inset 0 -2px 0
   .tq-mp__a .tq-pi__t { gap: 3px; }
   .tq-mp__a .tq-pi__t > b { font-size: 16.5px; }
   .tq-mp__a .tq-pi__t > span { font-size: 13px; }
-  .tq-mp__all a { padding: 12px 10px 14px 67px; }
-  [dir="rtl"] .tq-mp__all a { padding: 12px 67px 14px 10px; }
 }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
   .tq-mnav, .tq-mnav__sub, .tq-mnav__list > li, .tq-lsheet__veil, .tq-lsheet__box { transition: none; }
