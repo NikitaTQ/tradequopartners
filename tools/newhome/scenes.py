@@ -67,9 +67,10 @@ D3 = ''
 # the caption under the ball: the step's number and words, and a line that fills up as the round goes on
 SAY = (('You share your link', 'Your client signs up', 'They engage with the markets', 'You get paid daily'), ('You invite partners', 'They invite theirs', 'Every tier pays you'),
   ('You post your link', 'Followers sign up', 'They engage with the markets', 'You earn commissions'), ('Pick one or combine', 'Add your brand', 'Launch as your own'))
+WAY = (('Refer Clients', ''), ('Build a Network', 'partner-network/'), ('Monetize Your Audience', 'for-influencers/'), ('Launch Your Brand', 'white-label/'))   # on phones the beads have no words: the way's name stands over its steps and leads to its page
 def cap(n, t):
     m = len(t); c = lambda i: ('nr-e' if i == 3 else 'nr-t') if m == 4 else 'nt-w' + ' nt-end' * (i == 2)
-    return f'<div class="nh-cap{" is-on" if n == 0 else ""}" data-w="{n}">' + ''.join(f'<b class="{c(i)}" style="--i:{i+1};--k:{i}"><em>{i+1}</em>{x}</b>' for i, x in enumerate(t)) + f'<i class="nh-bar" style="--n:{m}"></i></div>'
+    return f'<div class="nh-cap{" is-on" if n == 0 else ""}" data-w="{n}"><a class="nh-name" href="{{{{root}}}}{WAY[n][1]}">{WAY[n][0]}<svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.500 1.500 18 7l-5.500 5.500"/></svg></a>' + ''.join(f'<b aria-hidden="true" class="{c(i)}" style="--i:{i+1};--k:{i}"><em>{i+1}</em>{x}</b>' for i, x in enumerate(t)) + f'<i class="nh-bar" style="--n:{m}"></i></div>'
 
 h = open(P, encoding='utf-8').read()
 def put(n, new):
