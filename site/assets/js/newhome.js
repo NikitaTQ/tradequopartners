@@ -43,13 +43,13 @@
   var coin=new Image;coin.src=q('[data-coin]').dataset.coin;
   /* the audience: rows of dots that swell round a channel when the link reaches it, turn red as people sign up, and stand up into a
      chart going round the ring while they are active in the market */
-  var dots=(function(){var small=innerWidth<641,n=small?112:150,rows=small?9:10,D=[],o,i,a,r,g=function(a,c){return Math.exp(-Math.pow((a-c)/26,2))};
-    for(o=0;o<rows;o++)for(i=0;i<n;i++){a=(i+.5*(o%2))/n*360;r=131+(5.9*o+.1*o*o)*(small?1.13:1);D.push([200+r*Math.sin(a/360*TAU),200-r*Math.cos(a/360*TAU),o,Math.max(g(a,90),g(a,270)),g(a,180),Math.min(1,Math.max(0,(Math.min(a,360-a)-4)/12))*(small?1.16:1),Math.floor(i/3),i%3===2])}return D})(),rnd=function(a,b){a=Math.sin(a*127.1+b*311.7)*43758.5453;return a-Math.floor(a)};
+  var dots=(function(){var small=innerWidth<641,n=small?96:120,rows=small?6:7,D=[],o,i,a,r,g=function(a,c){return Math.exp(-Math.pow((a-c)/26,2))};
+    for(o=0;o<rows;o++)for(i=0;i<n;i++){a=(i+.5*(o%2))/n*360;r=131+(5.9*o+.1*o*o)*1.1;D.push([200+r*Math.sin(a/360*TAU),200-r*Math.cos(a/360*TAU),o,Math.max(g(a,90),g(a,270)),g(a,180),Math.min(1,Math.max(0,(Math.min(a,360-a)-4)/12))*(small?1.1:1),Math.floor(i/3),i%3===2])}return D})(),rnd=function(a,b){a=Math.sin(a*127.1+b*311.7)*43758.5453;return a-Math.floor(a)};
   function crowd(x,t){var off=1-st(5.75,6,t),A=st(.4,.9,t)*off,V=st(1.05,1.45,t)*off,red=st(1.3,2.3,t),mk=st(2.45,2.95,t)*off*(1-.45*st(3.9,4.5,t)),b=Math.floor(t/.4),h=st(0,1,t/.4-b),P=[new Path2D,new Path2D,new Path2D],C=['#e0141c','#17181d','#a9adb8'],w=[],o,i,d,k,s,p;
-    for(o=0;o<10;o++)w[o]=.5+.5*Math.sin(o*.95+(t<3.85?-1:1)*t*4.2);
+    for(o=0;o<7;o++)w[o]=.5+.5*Math.sin(o*.95+(t<3.85?-1:1)*t*4.2);
     for(i=0;i<dots.length;i++){d=dots[i];o=d[2];k=Math.max(d[3]*A,d[4]*V);s=(.62+2.1*k*(1-.055*o)*(.5+.5*w[o])+.3*w[o]*(1-.08*o))*(1-.045*o)*d[5];
       if(mk){p=.24+.76*(rnd(d[6],b)*(1-h)+rnd(d[6],b+1)*h);s+=((d[7]?.34:Math.max(.34,2.25*(1-.05*o)*Math.min(1,Math.max(0,p*10-o))))*d[5]-s)*mk}if(s<.28)continue;
-      p=P[mk>.4?(s<.6?2:rnd(d[6],7)>.36?0:1):red>0&&k*(1-.07*o)>1.02-.62*red?0:k>.12?1:2];if(s<.8)p.rect(d[0]-s*.88,d[1]-s*.88,s*1.76,s*1.76);else{p.moveTo(d[0]+s,d[1]);p.arc(d[0],d[1],s,0,TAU)}}
+      p=P[mk>.4?(s<.6?2:rnd(d[6],7)>.36?0:2):red>0&&k*(1-.07*o)>1.02-.62*red?0:k>.12?1:2];if(s<.8)p.rect(d[0]-s*.88,d[1]-s*.88,s*1.76,s*1.76);else{p.moveTo(d[0]+s,d[1]);p.arc(d[0],d[1],s,0,TAU)}}
     for(k=0;k<3;k++){x.fillStyle=C[k];x.fill(P[k])}}
   /* people: out of the crowd round a channel, on to the band; each of them then sends you coins */
   var seats=[[42,90],[66,90],[116,90],[152,180],[208,180],[244,270],[294,270],[318,270]],body=new Path2D('M0-9.700a5.200 5.200 0 1 1 0 10.400a5.200 5.200 0 1 1 0-10.400ZM-9.300 9.200c0-5.900 3.500-8.400 9.300-8.400s9.300 2.500 9.300 8.400c0 1-.5 1.500-1.500 1.500h-15.600c-1 0-1.500-.5-1.500-1.500Z');
