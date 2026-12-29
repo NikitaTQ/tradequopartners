@@ -16,8 +16,6 @@ ICON = [LINK, 'M12 11.200a3.900 3.900 0 1 0 0-7.800 3.900 3.900 0 0 0 0 7.800M4.
 def icon(i, c):
     x, y = at(72*i); return f'<path d="{ICON[i-1]}" transform="translate({f(x-15)} {f(y-15)}) scale(1.25)" stroke="{c}" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"/>'
 def pic(n, a, w): x, y = at(a); return f'<image href="{{{{root}}}}assets/newhome/{n}.webp" x="{f(x-w/2)}" y="{f(y-w/2)}" width="{w}" height="{w}"/>'
-def num_(i):
-    X, Y = at(72*i, 87 if i == 4 else 94); return f'<text x="{f(X)}" y="{f(Y+5.8)}" font-weight="700" font-size="16" fill="{("", "#1c0508", "#7a0a10", "#c40f16", "#e7131b")[i]}">{i}</text>'
 # the pieces the middle is made of: a disc with its shadow, a person, the glass candles (candles.py)
 N = '{{root}}assets/newhome/'
 def put_(n, x, y, w): return f'<image href="{N}{n}.webp" x="{f(x-w/2)}" y="{f(y-w/2)}" width="{w}" height="{w}"/>'
@@ -27,7 +25,6 @@ CANDLES = lambda x, y, dx, dy: (('candle-red', x-dx, y+dy), ('candle-clear', x, 
 A1 = ('<defs><linearGradient id="ns-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eceef3"/></linearGradient><radialGradient id="ns-s"><stop offset="0" stop-color="#14161f" stop-opacity=".34"/><stop offset=".55" stop-color="#14161f" stop-opacity=".17"/><stop offset="1" stop-color="#14161f" stop-opacity="0"/></radialGradient></defs>'
   + ''.join(f'<g class="nr-s" style="--i:{i}">{icon(i, "#fff") if i < 4 else pic("coin", 288, 82)}</g>' for i in range(1, 5))
   + '<g class="nr-you">' + pic('you', 0, 88) + f'<text x="{cx}" y="{f(at(0)[1]+6.5)}" text-anchor="middle" font-weight="700" font-size="19" fill="#fff">You</text></g><g text-anchor="middle">'
-  + ''.join(num_(i) for i in range(1, 5))
   + '<g class="nr-t" style="--i:1">' + disc('url(#np-a)') + f'<path d="{LINK}" transform="translate(167 167) scale(2.750)" stroke="#fff" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"/></g>'
   + '<g class="nr-t" style="--i:2">' + disc('url(#ns-t)') + man_(200, 203, 46, '#17181d') + '<circle cx="233" cy="231" r="16" fill="#e7131b" stroke="#fff" stroke-width="4"/><path d="m226 231.500 5 5 9-10" stroke="#fff" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></g>'
   + '<g class="nr-t" style="--i:3">' + ''.join(put_(n, x, y, 104) for n, x, y in CANDLES(200, 200, 42, 21)) + '</g>'
