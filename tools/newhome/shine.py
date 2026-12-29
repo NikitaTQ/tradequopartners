@@ -27,7 +27,7 @@ sh = lambda p, q: (lambda u: u * u * (3 - 2 * u))(np.clip((rr - p) / (q - p), 0,
 k = (.11 * sh(.55, .97) + .07 * np.clip(-(xx + yy) / 1.4, 0, 1) * sh(.3, .9)) * (1 - sh(.972, .985))
 b[..., :3] *= 1 - k[..., None] * np.array([1.08, 1.0, .86]); Image.fromarray(np.clip(b, 0, 255).astype(np.uint8)).save(OUT + 'ball.webp', quality=88, method=6, alpha_quality=92)
 # the pieces, each with its soft shadow on what is behind it: (name, canvas margin, output size, [(offset down, blur, strength)])
-for n, pad, size, sh in (('ring', 0, 1000, ((34, 26, .30), (9, 7, .22))), ('ring-channels', 0, 900, ((30, 24, .30), (8, 6, .22))), ('lens', 0, 960, ((30, 24, .34), (8, 7, .24))),
+for n, pad, size, sh in (('ring', 0, 1000, ((34, 26, .30), (9, 7, .22))), ('ring-channels', 0, 900, ((30, 24, .30), (8, 6, .22))), ('phone', 0, 900, ((22, 18, .40), (6, 6, .25))), ('lens', 0, 960, ((30, 24, .34), (8, 7, .24))),
                          ('coin', 60, 240, ((24, 20, .5),)), ('you', 60, 240, ((24, 20, .5),)), 
                          ('brand', 0, 900, ((22, 15, .40),)), ('blank', 0, 900, ((22, 15, .30),)), ('sheet', 0, 900, ((14, 11, .26),)), ('sheet-lit', 0, 900, ((14, 11, .26), (0, 20, .60), (0, 7, .55)))):
     q = Image.open(os.path.join(D, n + '.png')).convert('RGBA'); w = q.width + 2 * pad; z = Image.new('RGBA', (w, w))
