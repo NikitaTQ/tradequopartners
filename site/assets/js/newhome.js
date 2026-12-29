@@ -9,7 +9,7 @@
   var own=q('[data-brand]'),goods=all('[data-r]'),spot=['-22%,-14%','22%,-14%','0%,-2%'],turn=0;
   own.addEventListener('animationiteration',function(){turn++;goods.forEach(function(g,i){var r=(i+turn)%3;g.dataset.r=r;own.style.setProperty('--'+'abc'[r],spot[i])})});
   var drop=q('.nh-drop'),calm=!matchMedia('(prefers-reduced-motion: reduce)').matches,ball=q('[data-fly]'),viz=q('.nh-hero__viz');
-  /* the ruby drop runs over from bead to bead, long in flight, and settles with a small bounce */
+  /* the black drop runs over from bead to bead, long in flight, and settles with a small bounce */
   function flow(x){var K=[];for(var i=0;i<=16;i++){var t=i/16,u=Math.min(1,t/.76),e=u*u*(3-2*u),s=Math.sin(Math.PI*u)*Math.min(.8,Math.abs(x)/190),w=t>.76?.09*Math.sin(Math.PI*(t-.76)/.24):0;K.push({transform:'translateX('+(x*(1-e)).toFixed(1)+'px) scale('+(1+s-w).toFixed(3)+','+(1-s*.28+w).toFixed(3)+')'})}drop.animate(K,620)}
   function pick(n){n=(n+4)%4;if(n===cur)return;var d=n>cur?1:-1,mid=function(){var r=drop.getBoundingClientRect();return r.left+r.width/2},a=mid();cur=n;tabs[n].firstElementChild.prepend(drop);if(calm)flow(a-mid());tabs.forEach(function(b,i){b.setAttribute('aria-pressed',i===n)});sets.forEach(function(e){e.classList.toggle('is-on',+e.dataset.w===n)});
     glass.animate([{transform:'none'},{transform:'rotate('+9*d+'deg) scale(.972)',offset:.4},{transform:'none'}],{duration:780,easing:'cubic-bezier(.35,.1,.25,1)'})}
