@@ -17,14 +17,13 @@ def icon(i, c):
 def pic(n, a, w): x, y = at(a); return f'<image href="{{{{root}}}}assets/newhome/{n}.webp" x="{f(x-w/2)}" y="{f(y-w/2)}" width="{w}" height="{w}"/>'
 def num_(i):
     X, Y = at(72*i, 87 if i == 4 else 94); return f'<text x="{f(X)}" y="{f(Y+5.8)}" font-weight="700" font-size="16" fill="{("", "#1c0508", "#7a0a10", "#c40f16", "#e7131b")[i]}">{i}</text>'
-TREE = ''.join(f'<radialGradient id="nt-{k}" cx=".38" cy=".3" r="{r}"><stop offset="0" stop-color="{a}"/><stop offset="{m}" stop-color="{b}"/><stop offset="1" stop-color="{c}"/></radialGradient>' for k, r, m, a, b, c in (('k', .8, .34, '#6b6c74', '#2a2a2f', '#08080a'), ('r', .8, .38, '#ff9a9d', '#ec2a31', '#a30a10'), ('w', .85, .42, '#fff', '#eeeff4', '#9da1b0')))   # the little tree on its tab uses these
 # the pieces the middle is made of: a disc with its shadow, a person, the glass candles (candles.py)
 N = '{{root}}assets/newhome/'
 def put_(n, x, y, w): return f'<image href="{N}{n}.webp" x="{f(x-w/2)}" y="{f(y-w/2)}" width="{w}" height="{w}"/>'
 disc = lambda c: f'<ellipse cx="200" cy="254" rx="50" ry="13" fill="url(#ns-s)"/><circle cx="200" cy="200" r="50" fill="{c}" stroke="#fff" stroke-width="4"/>'
 man_ = lambda x, y, r, c: f'<circle cx="{f(x)}" cy="{f(y-r*.26)}" r="{f(r*.31)}" fill="{c}"/><path d="M{f(x-r*.55)} {f(y+r*.55)}c0-{f(r*.35)} {f(r*.21)}-{f(r*.5)} {f(r*.55)}-{f(r*.5)}s{f(r*.55)} {f(r*.15)} {f(r*.55)} {f(r*.5)}Z" fill="{c}"/>'
 CANDLES = lambda x, y, dx, dy: (('candle-red', x-dx, y+dy), ('candle-clear', x, y), ('candle-red', x+dx, y-dy))
-A1 = ('<defs>' + TREE + '<linearGradient id="ns-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eceef3"/></linearGradient><radialGradient id="ns-s"><stop offset="0" stop-color="#14161f" stop-opacity=".34"/><stop offset=".55" stop-color="#14161f" stop-opacity=".17"/><stop offset="1" stop-color="#14161f" stop-opacity="0"/></radialGradient></defs>'
+A1 = ('<defs><linearGradient id="ns-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eceef3"/></linearGradient><radialGradient id="ns-s"><stop offset="0" stop-color="#14161f" stop-opacity=".34"/><stop offset=".55" stop-color="#14161f" stop-opacity=".17"/><stop offset="1" stop-color="#14161f" stop-opacity="0"/></radialGradient></defs>'
   + ''.join(f'<g class="nr-s" style="--i:{i}">{icon(i, "#fff") if i < 4 else pic("coin", 288, 82)}</g>' for i in range(1, 5))
   + '<g class="nr-you">' + pic('you', 0, 88) + f'<text x="{cx}" y="{f(at(0)[1]+6.5)}" text-anchor="middle" font-weight="700" font-size="19" fill="#fff">You</text></g><g text-anchor="middle">'
   + ''.join(num_(i) for i in range(1, 5))

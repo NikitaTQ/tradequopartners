@@ -1,7 +1,8 @@
 /* trial page /new-home/ (owner, 28 Dec 2026): tools/i18n/newhome.html, js/newhome.js */
 .nh-hero{--o:min(37vw,52vh,540px);position:relative;z-index:1;overflow-x:clip;margin-top:-24px;padding:24px clamp(16px,4vw,56px) var(--e);background:#f7f8fa url(../newhome/bg.webp) 50% 50%/cover no-repeat;color:#0c0d10}
 .nh-hero__in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(var(--o),600px);align-items:center;align-content:center;gap:clamp(24px,5vw,90px);max-width:1240px;min-height:calc(100vh - 112px);margin:0 auto}
-.nh-hero__h span{display:block}.nh-hero__h{margin:0;padding:0;font-size:clamp(28px,3.5vw,52px);line-height:1.1}
+.nh-hero__h span{white-space:nowrap}.nh-hero__h{margin:0;padding:0;font:700 clamp(28px,3.5vw,54px)/1.14 'TQ Exo',sans-serif;letter-spacing:-.022em;text-transform:none}
+.nh-hero__h red{display:block;background:linear-gradient(180deg,#f5333a,#c90b12);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .nh-hero red,.nh-way red,.nh-refer red,.nh-pair red{color:#e7131b}
 .nh-hero__now{display:grid;margin-top:34px;padding-inline-start:20px;border-inline-start:3px solid #e7131b}
 .nh-now{grid-area:1/1;display:grid;justify-items:start;gap:7px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
@@ -54,7 +55,7 @@
 @keyframes npL{0%,3%{transform:none}6%{transform:scale(.86)}9%{transform:scale(1.08)}12%,100%{transform:none}}@keyframes npR{0%,21%{opacity:0;transform:translateY(16px)}26%,70%{opacity:1;transform:none}71%,100%{opacity:0;transform:none}}@keyframes npC{0%,41%{opacity:0;transform:translateY(34px)}46%{opacity:1;transform:translateY(-3px)}49%{transform:none}56%{transform:translateY(-3px)}63%,80%{opacity:1;transform:none}81%,100%{opacity:0;transform:none}}@keyframes npU{from{transform:translateY(3px)}to{transform:translateY(-4px)}}
 .np{transform:none!important}
 /* the caption under the ball: number, words, and the line of steps that fills with the round */
-.nh-foot{display:grid;justify-items:center;width:100%}.nh-caps{position:relative;z-index:2;display:grid;width:100%;margin-top:calc(var(--o)*.05)}
+.nh-foot{display:grid;justify-items:center;width:100%}.nh-caps{position:relative;z-index:2;display:grid;width:100%;margin-top:calc(var(--o)*.082)}
 .nh-cap{grid-area:1/1;display:grid;justify-items:center;opacity:0;transition:opacity .22s}.nh-cap.is-on{opacity:1;transition:opacity .3s .2s}
 .nh-cap b{grid-area:1/1;font:700 clamp(15.5px,var(--o)*.053,28px)/1.1 'TQ Exo',sans-serif;letter-spacing:-.012em;white-space:nowrap;color:#101116}.nh-cap em{margin-right:.4em;font-style:normal;color:#e7131b}
 .nh-bar{grid-area:2/1;position:relative;width:clamp(120px,var(--o)*.4,210px);height:4px;margin-top:clamp(7px,var(--o)*.024,13px);background:#cdd1da;--g:7px;--s:calc((100% + var(--g))/var(--n));-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(var(--s) - var(--g)),transparent 0 var(--s));mask:repeating-linear-gradient(90deg,#000 0 calc(var(--s) - var(--g)),transparent 0 var(--s))}
@@ -62,7 +63,7 @@
 @keyframes nhBar4{0%{transform:scaleX(0);opacity:1}20.800%{transform:scaleX(.25)}41.700%{transform:scaleX(.5)}62.500%{transform:scaleX(.75)}96%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 @keyframes nhBar3{0%{transform:scaleX(0);opacity:1}32%{transform:scaleX(.3333)}64%{transform:scaleX(.6667)}96%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 /* Network: the tunnel behind its lens */
-.nn,.nn>*{position:absolute;inset:0;width:100%;height:100%}.nn{transform:translateY(1%) scale(1.06)}.nw-s{transform:translateY(5%) scale(1.05)}.nn+svg,.nw-s+svg{position:relative}
+.nn,.nn>*{position:absolute;inset:0;width:100%;height:100%}.nn{transform:translateY(1%) scale(1.06)}.nw-s{transform:translateY(4.5%) scale(.95)}.nn+svg,.nw-s+svg{position:relative}
 /* White Label: three products lie side by side; the blank label becomes the client's own and comes down on one after another, which
    lights up under it: any one of them is enough. --a, --b, --c: where it lands (newhome.js) */
 .nw-s,.nw,.nw>*{position:absolute;inset:0;width:100%;height:100%}.nw{transform:translate(var(--x),var(--y)) scale(.81)}.nw4,.nw-on{opacity:0}.nw[data-r='2'] .nw-on{opacity:1}
@@ -77,11 +78,13 @@
 @keyframes nwA{0%,42.500%{opacity:0}45%,49.500%{opacity:1}52%,100%{opacity:0}}@keyframes nwB{0%,55%{opacity:0}57.500%,62%{opacity:1}64.500%,100%{opacity:0}}@keyframes nwC{0%,67.500%{opacity:0}70%{opacity:1}72%{opacity:.55}75%,96%{opacity:1}99%,100%{opacity:0}}
 html.nh-on:not(.nh-live) :is(.nr i,.nr-s,.nr-e){opacity:0}
 .nh-hero.is-off .nh-bar::after,.nh-hero.is-off :is(.np-l,.np-r,.np-c,.np-u,.nr i,.nr b,.nr b img,.nr-s,.nr-t,.nr-e,.nr-you,.nt-w,.ni-t,.nw,.nw-on){animation-play-state:paused!important}
-.nh-mini{display:block;width:46px;height:36px}
-.nh-shadow{position:absolute;left:50%;top:calc(var(--o)*.955);width:calc(var(--o)*1.02);height:calc(var(--o)*.08);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(24,28,42,.36),rgba(24,28,42,.12) 55%,rgba(24,28,42,0));border-radius:50%}
-.nh-pick{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:580px;margin-top:20px;padding:6px;border-radius:24px;box-sizing:border-box;background:linear-gradient(180deg,#fff,#eceef2);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(120,126,142,.2),0 18px 30px -20px rgba(22,26,38,.45)}
-.nh-pick button{display:grid;justify-items:center;align-content:center;gap:6px;min-height:84px;padding:8px 4px;border:0;border-radius:18px;background:none;color:#4b4d55;font:600 13.5px/1.15 'TQ Exo',sans-serif;cursor:pointer;transition:background .25s,color .25s}.nh-pick img{width:46px;height:auto;max-height:36px;object-fit:contain}
-.nh-pick button[aria-pressed=true]{color:#fff;background:linear-gradient(180deg,#2c2d33,#0b0b0e 70%);box-shadow:inset 0 -8px 12px -8px rgba(255,44,28,.8)}
+.nh-shadow{position:absolute;left:50%;top:calc(var(--o)*.945);width:calc(var(--o)*1.62);max-width:none;height:auto;transform:translateX(-43%);pointer-events:none}
+/* the switcher, after the owner's design: four beads of glass, the chosen one is ruby */
+.nh-pick{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:600px;margin-top:20px}
+.nh-pick button{display:grid;justify-items:center;align-content:start;gap:9px;padding:4px 2px;border:0;background:none;color:#5d606b;font:600 15px/1.2 'TQ Exo',sans-serif;cursor:pointer;transition:color .25s}
+.nh-pick i{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#26272d;background:radial-gradient(circle at 36% 22%,#fff 30%,#eff1f5 62%,#d8dbe3);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(120,126,142,.13),0 10px 15px -7px rgba(22,26,38,.42);transition:transform .45s cubic-bezier(.2,1.3,.3,1),color .25s}
+.nh-pick i::before{content:'';position:absolute;inset:-1px;border-radius:50%;opacity:0;background:radial-gradient(circle at 34% 15%,rgba(255,255,255,.8),rgba(255,255,255,0) 25%),radial-gradient(circle at 50% 104%,#ff7b74,rgba(255,60,60,0) 46%),radial-gradient(circle at 50% 38%,#f5262d,#d50d14 62%,#94060c);box-shadow:inset 0 0 0 1px rgba(255,160,160,.55),0 12px 18px -7px rgba(200,12,20,.6);transition:opacity .3s}.nh-pick svg{position:relative;width:22px}
+.nh-pick button:hover{color:#101116}.nh-pick button:hover i{transform:translateY(-2px)}.nh-pick button[aria-pressed=true]{color:#101116;font-weight:700}.nh-pick button[aria-pressed=true] i{color:#fff;transform:scale(1.12)}.nh-pick button[aria-pressed=true] i::before{opacity:1}
 .nh-mark{position:absolute;z-index:2;aspect-ratio:806/645;opacity:0;transform-origin:89.33% 86.82%;pointer-events:none;background:url(../newhome/mark.webp) 0 0/100% 100% no-repeat}
 /* the night the page opens in, lit from the mark's dot (owner, 28 Dec 2026): the whole first screen is dark; the dawn into the
    next block (.nh-dusk) starts under the fold. The light is soft: one wide pearl glow grows from the dot (transform only)
@@ -115,12 +118,12 @@ html:not(.nh-on) .nh-hero__viz{opacity:0}
 .nh-card--dark .nh-week li{color:#c9cbd2}.nh-week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;width:100%;margin:auto 0;padding:0;list-style:none}.nh-week li{display:grid;justify-items:center;gap:11px;font:600 15px/1 'TQ Exo',sans-serif;color:#4b4d55}
 .nh-week b{display:grid;place-items:center;width:min(100%,62px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 24%,#ff7a7d 0,#e7131b 46%,#8f0a0f 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.65),0 12px 18px -9px rgba(231,19,27,.6)}.nh-week svg{width:46%}
 @media(max-width:900px){.nh-hero__in,.nh-way__in,.nh-way--flip .nh-way__in,.nh-pair__in{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.nh-hero__h,.nh-now b,.nh-now>span,.nh-now .nh-go{transition-delay:0s}.nh-hero{--o:min(52vw,40vh,440px)}.nh-hero__in{gap:0;justify-items:center;text-align:center}.nh-hero__copy{display:contents}.nh-hero__h{order:0;font-size:clamp(17px,5.25vw,40px)}.nh-hero__h span{display:inline}.nh-hero__h red{display:block}
+@media(max-width:900px){.nh-hero__h,.nh-now b,.nh-now>span,.nh-now .nh-go{transition-delay:0s}.nh-hero{--o:min(52vw,40vh,440px)}.nh-hero__in{gap:0;justify-items:center;text-align:center}.nh-hero__copy{display:contents}.nh-hero__h{order:0;font-size:clamp(25px,7.4vw,48px)}
  .nh-hero__viz{order:1;width:100%;margin-top:26px}.nh-hero__now{order:2;margin-top:26px;padding:0;border:0}.nh-now{justify-items:center}.nh-cta{order:3}}
 @media(max-width:640px){
- .nh-hero{--e:calc(100lvh - 100svh + 134px);--o:clamp(150px,calc(100svh - 462px),min(74vw,310px));padding:18px 14px var(--e)}.nh-hero__in{min-height:calc(100svh - 74px);padding-bottom:12px}
+ .nh-hero{--e:calc(100lvh - 100svh + 134px);--o:clamp(150px,calc(100svh - 470px),min(74vw,310px));padding:18px 14px var(--e)}.nh-hero__in{min-height:calc(100svh - 74px);padding-bottom:12px}
 .nh-hero__viz{order:1;width:100%;margin-top:14px}.nh-hero__now{order:2;margin-top:14px;padding:0;border:0}.nh-now{justify-items:center;gap:3px}.nh-now b{font-size:21px}.nh-now>span{font-size:15.5px}.nh-now .nh-go--line{font-size:15px;margin-top:0}
- .nh-cta{order:3;width:100%;min-height:52px;margin-top:10px;box-sizing:border-box}.nh-pick{margin-top:12px;border-radius:20px}.nh-pick button{min-height:68px;font-size:11.5px;gap:4px;border-radius:15px;padding:6px 2px}.nh-pick img,.nh-mini{width:38px}.nh-mini{height:30px}
+ .nh-cta{order:3;width:100%;min-height:52px;margin-top:10px;box-sizing:border-box}.nh-pick{margin-top:14px}.nh-pick button{font-size:12px;letter-spacing:-.02em;gap:7px;padding:2px 0}.nh-pick i{width:40px;height:40px}.nh-pick svg{width:19px}
  .nh-way__in{gap:22px}.nh-way,.nh-pair{padding:44px 16px}.nh-way--flip .nh-way__v{order:0}.nh-way__t{justify-items:center;text-align:center}.nh-way__ic{width:92px;margin-bottom:12px}.nh-way__p{font-size:16px;margin:12px 0 18px}.nh-way__h{--h2s:23px}
  .nh-refer__head{flex-direction:column;gap:8px;text-align:center;margin-bottom:18px}.nh-card{min-height:0;padding:28px 22px;border-radius:26px;align-items:center;text-align:center}.nh-card .nh-go{margin-top:28px}.nh-week{gap:5px;margin-top:26px}.nh-week li{font-size:12.5px}
  .nh-card--tools{min-height:500px}.nh-hands{width:92%;transform:translateX(-50%);bottom:72px}.nh-card--tools .nh-go{margin-top:auto}
