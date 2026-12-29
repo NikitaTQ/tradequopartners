@@ -2,9 +2,11 @@
 .nh-hero{--o:min(37vw,52vh,540px);position:relative;z-index:1;overflow-x:clip;margin-top:-24px;padding:24px clamp(16px,4vw,56px) var(--e);background:#f7f8fa url(../newhome/bg.webp) 50% 50%/cover no-repeat;color:#0c0d10}
 .nh-hero__in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(var(--o),600px);align-items:center;align-content:center;gap:clamp(24px,5vw,90px);max-width:1240px;min-height:calc(100vh - 112px);margin:0 auto}
 .nh-hero__h span{white-space:nowrap}.nh-hero__h{margin:0;padding:0;font:700 clamp(28px,3.5vw,54px)/1.14 'TQ Exo',sans-serif;letter-spacing:-.022em;text-transform:none}
-.nh-hero__h red{display:block;background:linear-gradient(180deg,#f5333a,#c90b12);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nh-hero__h red{display:block;background:linear-gradient(180deg,#dc232a,#ab0f16);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .nh-hero red,.nh-way red,.nh-refer red,.nh-pair red{color:#e7131b}
-.nh-hero__now{display:grid;margin-top:34px;padding-inline-start:20px;border-inline-start:3px solid #e7131b}
+/* who pays, and for what: one quiet line under the heading */
+.nh-lead{margin:16px 0 0;font-size:19px;line-height:1.4;color:#52535b;text-wrap:balance;transition:color .5s}.nh-night .nh-lead{color:#c3c5cd}
+.nh-hero__now{display:grid;margin-top:30px;padding-inline-start:20px;border-inline-start:3px solid #e7131b}
 .nh-now{grid-area:1/1;display:grid;justify-items:start;gap:7px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
 .nh-now.is-on{opacity:1;visibility:visible;transform:none;transition-delay:.2s,.2s,0s}
 .nh-now b{font:700 28px/1.15 'TQ Exo',sans-serif;letter-spacing:-.01em}.nh-now>span{font-size:18px;color:#52535b}
@@ -12,7 +14,7 @@
 .nh-go svg{width:18px;color:#e7131b;transition:transform .2s}.nh-go:hover svg{transform:translateX(4px)}
 .nh-go--line{min-height:30px;padding:0;background:none;box-shadow:none;margin-top:4px}
 .nh-go--dark{color:#fff;background:linear-gradient(180deg,#2f3037,#17171b);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1px rgba(255,255,255,.12)}
-.nh-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:58px;margin-top:32px;padding:0 8px 0 28px;border-radius:99px;color:#fff;font:700 15px/1 'TQ Exo',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:linear-gradient(180deg,#c91a21,#ab0f16 48%,#870a10);box-shadow:inset 0 0 0 2.5px #0c0c0f,inset 0 4px 1px -1px rgba(255,170,170,.34),0 0 0 1px rgba(255,255,255,.5),0 14px 24px -12px rgba(30,6,9,.62);-webkit-tap-highlight-color:transparent;transition:filter .2s}.nh-cta:hover{filter:brightness(1.1)}
+.nh-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:58px;margin-top:32px;padding:0 8px 0 28px;border-radius:99px;color:#fff;font:700 17px/1 'TQ Exo',sans-serif;text-decoration:none;background:linear-gradient(180deg,#c91a21,#ab0f16 48%,#870a10);box-shadow:inset 0 0 0 2.5px #0c0c0f,inset 0 4px 1px -1px rgba(255,170,170,.34),0 0 0 1px rgba(255,255,255,.5),0 14px 24px -12px rgba(30,6,9,.62);-webkit-tap-highlight-color:transparent;transition:filter .2s}.nh-cta:hover{filter:brightness(1.1)}
 .nh-cta i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 36% 24%,#4a4b52,#131317 55%,#050506);box-shadow:0 0 0 1px rgba(255,255,255,.1)}.nh-cta svg{width:17px}
 .nh-hero__viz{position:relative;display:flex;flex-direction:column;align-items:center}
 .nh-fly{position:relative;z-index:1;width:var(--o);height:var(--o)}.nh-ball{position:relative;z-index:1;width:100%;height:100%}
@@ -125,7 +127,7 @@ main h2.tq-h2{--h2k:1.24;font-family:'TQ Exo',sans-serif;font-weight:700;letter-
 .nh-week b{display:grid;place-items:center;width:min(100%,62px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 24%,#ff7a7d 0,#e7131b 46%,#8f0a0f 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.65),0 12px 18px -9px rgba(231,19,27,.6)}.nh-week svg{width:46%}
 @media(max-width:900px){.nh-hero__in,.nh-way__in,.nh-way--flip .nh-way__in,.nh-pair__in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.nh-hero__h,.nh-now b,.nh-now>span,.nh-now .nh-go{transition-delay:0s}.nh-hero{--o:min(52vw,40vh,440px)}.nh-hero__in{gap:0;justify-items:center;text-align:center}.nh-hero__copy{display:contents}.nh-hero__h{order:0;font-size:clamp(25px,7.4vw,48px)}
- .nh-hero__viz{order:1;width:100%;margin-top:26px}.nh-hero__now{order:2;margin-top:26px;padding:0;border:0}.nh-now{justify-items:center}.nh-cta{order:3}.nh-now b{display:none}.nh-proof{order:4;justify-content:center;margin-top:22px}}
+ .nh-hero__viz{order:1;width:100%;margin-top:26px}.nh-hero__now{order:2;margin-top:26px;padding:0;border:0}.nh-now{justify-items:center}.nh-cta{order:3}.nh-lead{order:0;margin-top:12px;font-size:17px}.nh-now b{display:none}.nh-proof{order:4;justify-content:center;margin-top:22px}}
 @media(max-width:640px){
  .nh-hero{--pf:30px;--e:calc(100lvh - 100svh + 134px);--o:clamp(150px,calc(100svh - 442px - var(--pf)),min(74vw,310px));padding:18px 14px var(--e)}.nh-hero__in{min-height:calc(100svh - 74px);padding-bottom:12px}
 .nh-hero__viz{order:1;width:100%;margin-top:14px}.nh-hero__now{order:2;margin-top:14px;padding:0;border:0}.nh-now{justify-items:center;gap:3px}.nh-now>span{font-size:15.5px}.nh-now .nh-go--line{font-size:15px;margin-top:0}
@@ -136,9 +138,9 @@ main h2.tq-h2{--h2k:1.24;font-family:'TQ Exo',sans-serif;font-weight:700;letter-
 }
 /* phones (owner, 29 Dec 2026): the step stands on a plate of light glass on the ball's foot, one size for every step, so that it is read together with the picture; then the beads with their words, then the button */
 @media(max-width:640px){.tq-head::after{opacity:.35}.nh-shadow{opacity:.3}
- .nh-hero{--pf:34px;--o:clamp(170px,calc(100svh - 414px - var(--pf)),min(86vw,344px));--f:min(4.45vw,18px)}.nh-hero__viz{margin-top:20px}.nh-hero__now{display:none}
- .nh-foot{position:relative}.nh-caps{position:absolute;z-index:3;top:-31px;left:50%;width:calc(var(--f)*17.200);height:56px;margin:0;transform:translateX(-50%);border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.74) 48%,rgba(233,236,242,.78) 54%,rgba(255,255,255,.9));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(70,75,90,.15),0 12px 24px -8px rgba(18,20,32,.34)}
+ .nh-hero{--pf:34px;--o:clamp(170px,calc(100svh - 442px - var(--pf)),min(86vw,344px));--f:min(4.45vw,18px)}.nh-hero__viz{margin-top:20px}.nh-hero__now{display:none}
+ .nh-lead{margin-top:8px;font-size:min(3.95vw,16px)}.nh-foot{position:relative}.nh-caps{position:absolute;z-index:3;top:-31px;left:50%;width:calc(var(--f)*17.200);height:56px;margin:0;transform:translateX(-50%);border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.74) 48%,rgba(233,236,242,.78) 54%,rgba(255,255,255,.9));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(70,75,90,.15),0 12px 24px -8px rgba(18,20,32,.34)}
  .nh-cap{height:56px;align-content:center}.nh-cap b{font-size:var(--f)}.nh-bar{width:112px;height:3px;--g:5px;margin-top:8px}
  .nh-pick{max-width:356px;margin-top:48px}.nh-pick button{gap:8px;padding:0;font-size:13px}.nh-pick span{display:none}.nh-pick b{display:block;font-weight:inherit}.nh-pick i{width:46px;height:46px}.nh-pick svg{width:21px}
  .nh-cta{margin-top:32px}.nh-proof{margin-top:18px;font-size:12.5px}.nh-proof span+span{margin-inline-start:9px;padding-inline-start:9px}}
-@media(max-width:640px) and (max-height:700px){.nh-hero{--pf:0px;--o:clamp(170px,calc(100svh - 382px),84vw)}.nh-proof{display:none}.nh-hero__viz{margin-top:12px}.nh-pick{margin-top:40px}.nh-pick i{width:42px;height:42px}.nh-cta{margin-top:20px}}
+@media(max-width:640px) and (max-height:700px){.nh-lead{margin-top:5px}.nh-hero{--pf:0px;--o:clamp(170px,calc(100svh - 408px),84vw)}.nh-proof{display:none}.nh-hero__viz{margin-top:12px}.nh-pick{margin-top:40px}.nh-pick i{width:42px;height:42px}.nh-cta{margin-top:20px}}
