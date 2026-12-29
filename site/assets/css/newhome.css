@@ -49,9 +49,10 @@
 .ni-t{transform-box:fill-box;transform-origin:50% 50%}.nh-live .is-on .ni-t{animation-name:niT}.nh-live .is-on .ni-t[style*='1']{animation-name:niT2}
 @keyframes niT{0%,4%{opacity:0;transform:scale(.7)}9%{opacity:1;transform:scale(1.35)}14%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 @keyframes niT2{0%,14%{opacity:0;transform:scale(.7)}19%{opacity:1;transform:scale(1.35)}24%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-.ni b{z-index:2}.ni b img{top:24%}.nh-live .is-on .ni b.r{animation-name:niR}.nh-live .is-on .ni b.r img{animation-name:niRu}.nh-live .is-on .ni b.l{animation-name:niL}.nh-live .is-on .ni b.l img{animation-name:niLu}
-@keyframes niR{0%,63%{opacity:0;transform:rotate(164deg)}66%,82%{opacity:1}84%,100%{opacity:0;transform:rotate(15deg)}}@keyframes niRu{0%,63%{transform:rotate(-164deg)}84%,100%{transform:rotate(-15deg)}}
-@keyframes niL{0%,63%{opacity:0;transform:rotate(-164deg)}66%,82%{opacity:1}84%,100%{opacity:0;transform:rotate(-15deg)}}@keyframes niLu{0%,63%{transform:rotate(164deg)}84%,100%{transform:rotate(15deg)}}
+/* the phone's screens: rows sign up, candles stand up, the link is pressed */
+.np-l,.np-r,.np-c,.np-u{transform-box:fill-box;transform-origin:50% 50%}.nh-live .is-on .np-l{animation:npL 6s infinite}.nh-live .is-on .np-r{animation:npR 6s calc(var(--k)*.16s) infinite backwards}.nh-live .is-on .np-c{animation:npC 6s calc(var(--k)*.1s) infinite backwards}.nh-live .is-on .np-u{animation:npU .8s ease-in-out infinite alternate}
+@keyframes npL{0%,3%{transform:none}6%{transform:scale(.86)}9%{transform:scale(1.08)}12%,100%{transform:none}}@keyframes npR{0%,21%{opacity:0;transform:translateY(16px)}26%,70%{opacity:1;transform:none}71%,100%{opacity:0;transform:none}}@keyframes npC{0%,42%{opacity:0;transform:scaleY(.1)}46%{opacity:1;transform:scaleY(1.15)}49%,56%{transform:none}58%{transform:scaleY(.8)}61%,80%{opacity:1;transform:none}81%,100%{opacity:0;transform:none}}@keyframes npU{from{transform:translateY(3px)}to{transform:translateY(-4px)}}
+.np{transform:none!important}
 .nh-say{position:absolute;z-index:3;left:4%;right:4%;bottom:1.500%;height:12.500%;border-radius:99px;background:linear-gradient(180deg,#34353b,#121216 46%,#060608);box-shadow:inset 0 0 0 calc(var(--o)*.0035) rgba(255,255,255,.62),inset 0 calc(var(--o)*.006) calc(var(--o)*.012) rgba(255,255,255,.28),0 calc(var(--o)*.022) calc(var(--o)*.04) rgba(18,20,32,.42)}
 .nh-say b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--o)*.02);color:#fff;font:700 calc(var(--o)*.0505)/1 'TQ Exo',sans-serif;letter-spacing:-.01em;white-space:nowrap}.nh-say b.nr-t{opacity:0}
 .nh-say i{display:grid;place-items:center;width:1.550em;height:1.550em;border-radius:50%;background:#e7131b;font-style:normal;font-size:.82em}
@@ -70,7 +71,7 @@
 .nh-live .is-on [data-r='0'] .nw-on{animation-name:nwA}.nh-live .is-on [data-r='1'] .nw-on{animation-name:nwB}.nh-live .is-on [data-r='2'] .nw-on{animation-name:nwC}
 @keyframes nwA{0%,42.500%{opacity:0}45%,49.500%{opacity:1}52%,100%{opacity:0}}@keyframes nwB{0%,55%{opacity:0}57.500%,62%{opacity:1}64.500%,100%{opacity:0}}@keyframes nwC{0%,67.500%{opacity:0}70%{opacity:1}72%{opacity:.55}75%,96%{opacity:1}99%,100%{opacity:0}}
 html.nh-on:not(.nh-live) :is(.nr i,.nr-s,.nr-e){opacity:0}
-.nh-hero.is-off :is(.nr i,.nr b,.nr b img,.nr-s,.nr-t,.nr-e,.nr-you,.nt-w,.ni-t,.nw,.nw-on){animation-play-state:paused!important}
+.nh-hero.is-off :is(.np-l,.np-r,.np-c,.np-u,.nr i,.nr b,.nr b img,.nr-s,.nr-t,.nr-e,.nr-you,.nt-w,.ni-t,.nw,.nw-on){animation-play-state:paused!important}
 .nh-mini{display:block;width:46px;height:36px}
 .nh-shadow{position:absolute;left:50%;top:calc(var(--o)*.955);width:calc(var(--o)*1.02);height:calc(var(--o)*.105);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(24,28,42,.42),rgba(24,28,42,.14) 55%,rgba(24,28,42,0));border-radius:50%}
 .nh-pick{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;max-width:580px;margin-top:38px;padding:6px;border-radius:24px;box-sizing:border-box;background:linear-gradient(180deg,#fff,#eceef2);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(120,126,142,.2),0 18px 30px -20px rgba(22,26,38,.45)}

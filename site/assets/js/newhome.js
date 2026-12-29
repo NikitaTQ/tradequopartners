@@ -37,7 +37,14 @@
       if(mk){p=.24+.76*(rnd(d[6],b)*(1-h)+rnd(d[6],b+1)*h);s+=((d[7]?.34:Math.max(.34,2.25*(1-.05*o)*Math.min(1,Math.max(0,p*10-o))))*d[5]-s)*mk}if(s<.28)continue;
       p=P[mk>.4?(s<.6?2:rnd(d[6],7)>.36?0:1):red>0&&k*(1-.07*o)>1.02-.62*red?0:k>.12?1:2];if(s<.8)p.rect(d[0]-s*.88,d[1]-s*.88,s*1.76,s*1.76);else{p.moveTo(d[0]+s,d[1]);p.arc(d[0],d[1],s,0,TAU)}}
     for(k=0;k<3;k++){x.fillStyle=C[k];x.fill(P[k])}}
-  function draw(l,t){var s=Math.round(l.c.clientWidth*Math.min(innerWidth<641?1.6:2,devicePixelRatio||1));if(!s)return;if(l.c.width!==s)l.c.width=l.c.height=s;l.x.setTransform(s/400,0,0,s/400,0,0);l.x.clearRect(0,0,400,400);(l.n===1?tunnel:crowd)(l.x,t)}
+  /* people: out of the crowd round a channel, on to the band; each of them then sends you coins */
+  var seats=[[42,90],[66,90],[116,90],[152,180],[208,180],[244,270],[294,270],[318,270]],body=new Path2D('M0-9.700a5.200 5.200 0 1 1 0 10.400a5.200 5.200 0 1 1 0-10.400ZM-9.300 9.200c0-5.900 3.500-8.400 9.300-8.400s9.300 2.500 9.300 8.400c0 1-.5 1.500-1.500 1.500h-15.600c-1 0-1.500-.5-1.500-1.500Z');
+  function people(x,t){var off=1-st(5.75,6,t),pt=function(a,r){a=a/360*TAU;return[200+r*Math.sin(a),200-r*Math.cos(a)]};
+    /* coins first, so they pass behind the people; one reaches you from each side every .14 s */
+    if(t>3.8&&coin.naturalWidth)for(var w=0;w<3;w++)seats.forEach(function(s,i){var far=Math.min(s[0],360-s[0]),n=i<4?i:7-i,at=4.2+(w*4+n)*.14,a=(at-t)*190,v;if(a<=8||a>=far)return;v=pt(s[0]<180?a:360-a,104);x.globalAlpha=Math.min(1,(a-8)/10);x.drawImage(coin,v[0]-18,v[1]-18,36,36)});x.globalAlpha=1;
+    seats.forEach(function(s,i){var d=st(0,1,(t-1.3-((i*5)%8)*.09)/.6),v,z;if(d<=0)return;v=pt(s[1]+(s[0]-s[1])*(.25+.75*d),186-82*d);z=(.45+.55*d)*(1+.22*Math.sin(Math.PI*d))*(t>2.5&&t<3.8?1+.05*Math.sin(t*11+i*2):1)*14.5;x.save();x.globalAlpha=Math.min(1,d*4)*off;x.translate(v[0],v[1]);x.shadowColor='rgba(16,6,10,.45)';x.shadowBlur=z*.5*S0(x);x.shadowOffsetY=z*.18*S0(x);x.fillStyle='#fff';x.beginPath();x.arc(0,0,z,0,TAU);x.fill();x.shadowColor='transparent';x.fillStyle='#e9ebf0';x.beginPath();x.arc(0,0,z*.87,0,TAU);x.fill();x.scale(z/18,z/18);x.fillStyle='#17181d';x.fill(body);x.restore()});}
+  function S0(x){return x.getTransform?x.getTransform().a:1}
+  function draw(l,t){var s=Math.round(l.c.clientWidth*Math.min(innerWidth<641?1.6:2,devicePixelRatio||1));if(!s)return;if(l.c.width!==s)l.c.width=l.c.height=s;l.x.setTransform(s/400,0,0,s/400,0,0);l.x.clearRect(0,0,400,400);(l.n===1?tunnel:l.c.hasAttribute('data-people')?people:crowd)(l.x,t)}
   (function frame(){live.forEach(function(l){if(!seen||l.n!==cur)return;var a=l.w.getAnimations?l.w.getAnimations().filter(function(a){return /Say$/.test(a.animationName)})[0]:0,t=a?(+a.currentTime||0)/1000%6:4.7;if(t!==l.t||l.c.width===300)draw(l,l.t=t)});requestAnimationFrame(frame)})();
   addEventListener('resize',function(){live.forEach(function(l){l.t=-1})});
   var sat=function(v){return Math.max(0,Math.min(1,v))},ease=function(a,b,x){var u=sat((x-a)/(b-a));return u*u*u*(10+u*(6*u-15))};

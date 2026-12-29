@@ -1,5 +1,5 @@
 """The hardware of Build a Network and Launch Your Brand on /new-home/, rendered with Blender's Cycles: python3 glass.py -> lens.png (the
-black mouth of the tunnel; the tunnel itself is drawn live by newhome.js), sheet.png, sheet-lit.png, blank.png and brand.png (the
+black mouth of the tunnel; the tunnel itself is drawn live by newhome.js), phone.png, sheet.png, sheet-lit.png, blank.png and brand.png (the
 platform taken apart: a sheet of smoked glass, the same with its edge alight, the blank white label and the client's own). shine.py finishes them."""
 from studio import *
 U = 2.5 / 400; E = math.radians(33)
@@ -15,9 +15,9 @@ def ring(R, w, h, y, m, n=300, k=48):
         for j in range(k): F.append((i * k + j, (i + 1) % n * k + j, (i + 1) % n * k + (j + 1) % k, i * k + (j + 1) % k))
     return solid(V, F, [m], .9)
 def plate(a, h, r, b, ms, z=0):   # a rounded square lying flat, its corner to the viewer; the top face takes the second material
-    out = []; n = 24
+    out = []; n = 24; aw, ad = a if isinstance(a, tuple) else (a, a)
     for x, y, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)):
-        for i in range(n + 1): t = math.radians(a0 + 90 * i / n); out.append((x * (a / 2 - r), y * (a / 2 - r), math.cos(t), math.sin(t)))
+        for i in range(n + 1): t = math.radians(a0 + 90 * i / n); out.append((x * (aw / 2 - r), y * (ad / 2 - r), math.cos(t), math.sin(t)))
     lv = [(b - b * math.sin(math.pi / 2 * i / 8), -h / 2 + b - b * math.cos(math.pi / 2 * i / 8)) for i in range(9)] + [(b - b * math.cos(math.pi / 2 * i / 8), h / 2 - b + b * math.sin(math.pi / 2 * i / 8)) for i in range(9)]; N = len(out)
     V = [(x + (r - k) * c, y + (r - k) * q, z + zz) for k, zz in lv for x, y, c, q in out]; F = [(i * N + j, i * N + (j + 1) % N, (i + 1) * N + (j + 1) % N, (i + 1) * N + j) for i in range(len(lv) - 1) for j in range(N)] + [tuple(range(N)), tuple(range((len(lv) - 1) * N, len(lv) * N))]
     o = solid(V, F, ms); o.rotation_euler = (0, 0, math.pi / 4)
@@ -28,6 +28,8 @@ def light(col, st):
 black, silver = mat((.006, .006, .008), .36, 0, .14), mat((.88, .89, .92), .2, 1)
 a = [ring(124 * U, 13.5 * U, .09, 0, black), ring(138.6 * U, 2 * U, .08, 0, silver), ring(110.6 * U, 1.1 * U, .10, 0, silver)]; shoot('lens', 1000, 2.5)
 for o in a: bpy.data.objects.remove(o)
+# the phone in the middle of Monetize Your Audience; its screens are drawn over it (scenes.py)
+o = plate((86 * U, 154 * U), 11 * U, 18 * U, 3 * U, [silver, black]); o.rotation_euler = (math.pi / 2, 0, 0); shoot('phone', 1000, 2.5); bpy.data.objects.remove(o)
 c = s.camera; c.location = (0, -8 * math.cos(E), 8 * math.sin(E)); c.rotation_euler = (math.pi / 2 - E, 0, 0); max(bpy.data.lights, key=lambda q: q.energy).energy = 70
 # the platform: smoked glass you can look through, a fine silver line let into it; alight, the light runs inside its edge
 A, Rr = 158 * U, 36 * U; c.location = (0, -8 * math.cos(E), 8 * math.sin(E)); s.cycles.film_transparent_glass = True; s.cycles.samples = 200; s.cycles.transmission_bounces = 16
