@@ -16,7 +16,7 @@
 .nh-cta i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 36% 24%,#4a4b52,#131317 55%,#050506)}.nh-cta svg{width:17px}
 .nh-hero__viz{position:relative;display:flex;flex-direction:column;align-items:center}
 .nh-fly{position:relative;z-index:1;width:var(--o);height:var(--o)}.nh-ball{position:relative;z-index:1;width:100%;height:100%}
-.nh-ball img{position:absolute}.nh-ball__glass,.nh-ball__ruby,.nh-ball__shine{inset:0;width:100%;height:100%}.nh-ball__shine{pointer-events:none}.nh-ball__ruby{opacity:0}.nh-ball__in{position:absolute;inset:0}
+.nh-fly picture{display:contents}.nh-ball img{position:absolute}.nh-ball__glass,.nh-ball__ruby,.nh-ball__shine{inset:0;width:100%;height:100%}.nh-ball__shine{pointer-events:none}.nh-ball__ruby{opacity:0}.nh-ball__in{position:absolute;inset:0}
 .nh-ic{position:absolute;inset:0;opacity:0;transition:opacity .22s}.nh-ic.is-on{opacity:1;transition:opacity .3s .2s}
 /* the scenes, one picture each: what you get for a client, tiers without end, one link in three channels, your brand on a ready
    platform (drawn by tools/newhome/scenes.py) */
@@ -63,10 +63,10 @@
 @keyframes nhBar4{0%{transform:scaleX(0);opacity:1}20.800%{transform:scaleX(.25)}41.700%{transform:scaleX(.5)}62.500%{transform:scaleX(.75)}96%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 @keyframes nhBar3{0%{transform:scaleX(0);opacity:1}32%{transform:scaleX(.3333)}64%{transform:scaleX(.6667)}96%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 /* Network: the tunnel behind its lens */
-.nn,.nn>*{position:absolute;inset:0;width:100%;height:100%}.nn{transform:translateY(1%) scale(1.06)}.nw-s{transform:translateY(4.5%) scale(.95)}.nn+svg,.nw-s+svg{position:relative}
+.nn,.nn>*,.nn img{position:absolute;inset:0;width:100%;height:100%}.nn{transform:translateY(1%) scale(1.06)}.nw-s{transform:translateY(4.5%) scale(.95)}.nn+svg,.nw-s+svg{position:relative}
 /* White Label: three products lie side by side; the blank label becomes the client's own and comes down on one after another, which
    lights up under it: any one of them is enough. --a, --b, --c: where it lands (newhome.js) */
-.nw-s,.nw,.nw>*{position:absolute;inset:0;width:100%;height:100%}.nw{transform:translate(var(--x),var(--y)) scale(.81)}.nw4,.nw-on{opacity:0}.nw[data-r='2'] .nw-on{opacity:1}
+.nw-s,.nw,.nw>*,.nw img{position:absolute;inset:0;width:100%;height:100%}.nw{transform:translate(var(--x),var(--y)) scale(.81)}.nw4,.nw-on{opacity:0}.nw[data-r='2'] .nw-on{opacity:1}
 .nw5{--a:-22%,-14%;--b:22%,-14%;--c:0%,-2%;transform:translate(var(--c)) scale(.81)}
 .nh-live .is-on .nw1{animation-name:nw1}.nh-live .is-on .nw2{animation-name:nw2}.nh-live .is-on .nw3{animation-name:nw3}.nh-live .is-on .nw4{animation-name:nw4}.nh-live .is-on .nw5{animation-name:nw5}
 @keyframes nw1{0%{opacity:0;transform:translate(var(--x),calc(var(--y) - 9%)) scale(.81)}4%{opacity:1}9%,97%{opacity:1;transform:translate(var(--x),var(--y)) scale(.81)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.81)}}
@@ -76,15 +76,19 @@
 @keyframes nw5{0%,31%{opacity:0;transform:translate(0%,-17.500%) scale(.81)}35%{opacity:1;transform:translate(0%,-19%) scale(.84)}38%{transform:translate(0%,-20%) scale(.85)}44%,49.500%{transform:translate(var(--a)) scale(.81)}52.500%{transform:translate(0%,-19%) scale(.87)}56.500%,62%{transform:translate(var(--b)) scale(.81)}65%{transform:translate(0%,-19%) scale(.87)}69%,97%{opacity:1;transform:translate(var(--c)) scale(.81)}100%{opacity:0;transform:translate(var(--c)) scale(.81)}}
 .nh-live .is-on [data-r='0'] .nw-on{animation-name:nwA}.nh-live .is-on [data-r='1'] .nw-on{animation-name:nwB}.nh-live .is-on [data-r='2'] .nw-on{animation-name:nwC}
 @keyframes nwA{0%,42.500%{opacity:0}45%,49.500%{opacity:1}52%,100%{opacity:0}}@keyframes nwB{0%,55%{opacity:0}57.500%,62%{opacity:1}64.500%,100%{opacity:0}}@keyframes nwC{0%,67.500%{opacity:0}70%{opacity:1}72%{opacity:.55}75%,96%{opacity:1}99%,100%{opacity:0}}
-html.nh-on:not(.nh-live) :is(.nr i,.nr-s,.nr-e){opacity:0}
+html.nh-on:not(.nh-live) :is(.nr i,.nr-s,.nr-e),html.nh-on:not(.nh-live) .nh-bar::after{opacity:0}
 .nh-hero.is-off .nh-bar::after,.nh-hero.is-off :is(.np-l,.np-r,.np-c,.np-u,.nr i,.nr b,.nr b img,.nr-s,.nr-t,.nr-e,.nr-you,.nt-w,.ni-t,.nw,.nw-on){animation-play-state:paused!important}
 .nh-shadow{position:absolute;left:50%;top:calc(var(--o)*.945);width:calc(var(--o)*1.62);max-width:none;height:auto;transform:translateX(-43%);pointer-events:none}
 /* the switcher, after the owner's design: four beads of glass, the chosen one is ruby */
 .nh-pick{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:600px;margin-top:20px}
 .nh-pick button{display:grid;justify-items:center;align-content:start;gap:9px;padding:4px 2px;border:0;background:none;color:#5d606b;font:600 15px/1.2 'TQ Exo',sans-serif;cursor:pointer;transition:color .25s}
-.nh-pick i{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#26272d;background:radial-gradient(circle at 36% 22%,#fff 30%,#eff1f5 62%,#d8dbe3);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(120,126,142,.13),0 10px 15px -7px rgba(22,26,38,.42);transition:transform .45s cubic-bezier(.2,1.3,.3,1),color .25s}
-.nh-pick i::before{content:'';position:absolute;inset:-1px;border-radius:50%;opacity:0;background:radial-gradient(circle at 34% 15%,rgba(255,255,255,.8),rgba(255,255,255,0) 25%),radial-gradient(circle at 50% 104%,#ff7b74,rgba(255,60,60,0) 46%),radial-gradient(circle at 50% 38%,#f5262d,#d50d14 62%,#94060c);box-shadow:inset 0 0 0 1px rgba(255,160,160,.55),0 12px 18px -7px rgba(200,12,20,.6);transition:opacity .3s}.nh-pick svg{position:relative;width:22px}
-.nh-pick button:hover{color:#101116}.nh-pick button:hover i{transform:translateY(-2px)}.nh-pick button[aria-pressed=true]{color:#101116;font-weight:700}.nh-pick button[aria-pressed=true] i{color:#fff;transform:scale(1.12)}.nh-pick button[aria-pressed=true] i::before{opacity:1}
+.nh-pick{isolation:isolate}.nh-pick i{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:#26272d;background:radial-gradient(circle at 36% 22%,#fff 30%,#eff1f5 62%,#d8dbe3);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(120,126,142,.13),0 10px 15px -7px rgba(22,26,38,.42);transition:color .2s,box-shadow .25s}
+/* one ruby drop for all four: it runs over from bead to bead (newhome.js moves it), under the icons */
+.nh-drop{position:absolute;z-index:1;inset:-7%;border-radius:50%;background:radial-gradient(circle at 34% 15%,rgba(255,255,255,.8),rgba(255,255,255,0) 25%),radial-gradient(circle at 50% 104%,#ff7b74,rgba(255,60,60,0) 46%),radial-gradient(circle at 50% 38%,#f5262d,#d50d14 62%,#94060c);box-shadow:inset 0 0 0 1px rgba(255,160,160,.55),0 12px 18px -7px rgba(200,12,20,.6)}.nh-pick svg{position:relative;z-index:2;width:22px}
+.nh-pick button:hover{color:#101116}.nh-pick button:hover i{box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(120,126,142,.2),0 14px 18px -7px rgba(22,26,38,.5)}.nh-pick button[aria-pressed=true]{color:#101116;font-weight:700}.nh-pick button[aria-pressed=true] i{color:#fff;transition-delay:.3s,0s}
+/* what stands behind the promise: figures from the home's "The program in numbers" */
+.nh-proof{display:flex;margin:30px 0 0;font:500 15px/1.2 'TQ Exo',sans-serif;color:#5d606b;white-space:nowrap;transition:color .5s}.nh-proof b{font-weight:700;color:#101116;transition:color .5s}.nh-proof span+span{margin-inline-start:16px;padding-inline-start:16px;border-inline-start:1px solid rgba(120,126,142,.38)}
+.nh-night .nh-proof{color:#b4b6bf}.nh-night .nh-proof b{color:#fff}
 .nh-mark{position:absolute;z-index:2;aspect-ratio:806/645;opacity:0;transform-origin:89.33% 86.82%;pointer-events:none;background:url(../newhome/mark.webp) 0 0/100% 100% no-repeat}
 /* the night the page opens in, lit from the mark's dot (owner, 28 Dec 2026): the whole first screen is dark; the dawn into the
    next block (.nh-dusk) starts under the fold. The light is soft: one wide pearl glow grows from the dot (transform only)
@@ -93,14 +97,16 @@ html.nh-on:not(.nh-live) :is(.nr i,.nr-s,.nr-e){opacity:0}
 /* by day the ground runs out into the next block's white */
 .nh-hero::before{content:'';position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.55) 45%,#fff 92%);pointer-events:none}
 .nh-dark,.nh-lamp{position:absolute;inset:0;pointer-events:none}.nh-lamp{overflow:hidden}
-.nh-dark{opacity:0;transition:opacity 1.9s cubic-bezier(.45,0,.4,1);background:radial-gradient(46% 62% at 73% 46%,#240c10 0,rgba(22,10,13,.7) 46%,rgba(11,11,13,0) 100%),linear-gradient(180deg,#050506,#0b0b0e 60%,#0b0809)}
-.nh-dusk{position:absolute;z-index:2;left:0;right:0;top:calc(100% - var(--e) + 24px);bottom:-48px;opacity:0;pointer-events:none;transition:opacity 1.1s ease;background:linear-gradient(180deg,rgba(14,8,10,0) 0,rgba(22,9,12,.55) 14%,rgba(46,15,19,.95) 27%,#55232a 40%,#8a545a 53%,#bd9296 65%,#e2cacd 77%,rgba(246,238,239,.94) 88%,rgba(255,255,255,0) 100%)}
+.nh-dark{opacity:0;transition:opacity 1.05s cubic-bezier(.45,0,.4,1);background:radial-gradient(46% 62% at 73% 46%,#240c10 0,rgba(22,10,13,.7) 46%,rgba(11,11,13,0) 100%),linear-gradient(180deg,#050506,#0b0b0e 60%,#0b0809)}
+.nh-dusk{position:absolute;z-index:2;left:0;right:0;top:calc(100% - var(--e) + 24px);bottom:-48px;opacity:0;pointer-events:none;transition:opacity .7s ease;background:linear-gradient(180deg,rgba(14,8,10,0) 0,rgba(22,9,12,.55) 14%,rgba(46,15,19,.95) 27%,#55232a 40%,#8a545a 53%,#bd9296 65%,#e2cacd 77%,rgba(246,238,239,.94) 88%,rgba(255,255,255,0) 100%)}
 .nh-light{will-change:transform;position:absolute;width:0;height:0;border-radius:50%;transform:scale(0);background:radial-gradient(closest-side,rgba(242,243,246,.96) 0,rgba(242,243,246,.96) 30%,rgba(236,226,229,.66) 52%,rgba(214,168,173,.34) 70%,rgba(150,60,68,.12) 86%,rgba(120,30,38,0) 100%)}
 .nh-halo,.nh-flare{position:absolute;border-radius:50%;opacity:0;pointer-events:none}.nh-halo{z-index:0;inset:-85%;background:radial-gradient(closest-side,rgba(255,60,66,.75) 30%,rgba(231,19,27,.3) 56%,rgba(231,19,27,0))}
 .nh-flare{inset:-24%;background:radial-gradient(closest-side,rgba(255,206,200,.62) 0,rgba(255,150,146,.4) 45%,rgba(255,96,98,.16) 74%,rgba(255,80,86,0))}
 .nh-hero__h,.nh-now b,.nh-now>span,.nh-now .nh-go{transition:color .5s}
 .nh-night :is(.nh-dark,.nh-dusk){opacity:1;transition:none}.nh-night :is(.nh-hero__h,.nh-now b,.nh-now .nh-go){color:#fff}.nh-night .nh-now>span{color:#b4b6bf}
 html:not(.nh-on) .nh-hero__viz{opacity:0}
+/* this page's headings are light, like the first screen's (owner, 29 Dec 2026) */
+main h2.tq-h2{--h2k:1.24;font-family:'TQ Exo',sans-serif;font-weight:700;letter-spacing:-.02em;word-spacing:normal;line-height:1.16;text-transform:none}main .nh-way__h red{display:inline-block}
 @media(prefers-reduced-motion:reduce){.nh-hero *,.nh-hero .nh-bar::after{animation:none!important}}
 .nh-way{padding:clamp(40px,5vw,80px) clamp(16px,4vw,56px);background:#fff}.nh-way--net{background:#e9eaec}.nh-way--inf{background:#f3f3f7}
 .nh-way__in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,100px);max-width:1240px;margin:0 auto}
@@ -119,12 +125,14 @@ html:not(.nh-on) .nh-hero__viz{opacity:0}
 .nh-week b{display:grid;place-items:center;width:min(100%,62px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 24%,#ff7a7d 0,#e7131b 46%,#8f0a0f 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.65),0 12px 18px -9px rgba(231,19,27,.6)}.nh-week svg{width:46%}
 @media(max-width:900px){.nh-hero__in,.nh-way__in,.nh-way--flip .nh-way__in,.nh-pair__in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.nh-hero__h,.nh-now b,.nh-now>span,.nh-now .nh-go{transition-delay:0s}.nh-hero{--o:min(52vw,40vh,440px)}.nh-hero__in{gap:0;justify-items:center;text-align:center}.nh-hero__copy{display:contents}.nh-hero__h{order:0;font-size:clamp(25px,7.4vw,48px)}
- .nh-hero__viz{order:1;width:100%;margin-top:26px}.nh-hero__now{order:2;margin-top:26px;padding:0;border:0}.nh-now{justify-items:center}.nh-cta{order:3}}
+ .nh-hero__viz{order:1;width:100%;margin-top:26px}.nh-hero__now{order:2;margin-top:26px;padding:0;border:0}.nh-now{justify-items:center}.nh-cta{order:3}.nh-now b{display:none}.nh-proof{order:4;justify-content:center;margin-top:22px}}
 @media(max-width:640px){
- .nh-hero{--e:calc(100lvh - 100svh + 134px);--o:clamp(150px,calc(100svh - 470px),min(74vw,310px));padding:18px 14px var(--e)}.nh-hero__in{min-height:calc(100svh - 74px);padding-bottom:12px}
-.nh-hero__viz{order:1;width:100%;margin-top:14px}.nh-hero__now{order:2;margin-top:14px;padding:0;border:0}.nh-now{justify-items:center;gap:3px}.nh-now b{font-size:21px}.nh-now>span{font-size:15.5px}.nh-now .nh-go--line{font-size:15px;margin-top:0}
+ .nh-hero{--pf:30px;--e:calc(100lvh - 100svh + 134px);--o:clamp(150px,calc(100svh - 442px - var(--pf)),min(74vw,310px));padding:18px 14px var(--e)}.nh-hero__in{min-height:calc(100svh - 74px);padding-bottom:12px}
+.nh-hero__viz{order:1;width:100%;margin-top:14px}.nh-hero__now{order:2;margin-top:14px;padding:0;border:0}.nh-now{justify-items:center;gap:3px}.nh-now>span{font-size:15.5px}.nh-now .nh-go--line{font-size:15px;margin-top:0}
  .nh-cta{order:3;width:100%;min-height:52px;margin-top:10px;box-sizing:border-box}.nh-pick{margin-top:14px}.nh-pick button{font-size:12px;letter-spacing:-.02em;gap:7px;padding:2px 0}.nh-pick i{width:40px;height:40px}.nh-pick svg{width:19px}
  .nh-way__in{gap:22px}.nh-way,.nh-pair{padding:44px 16px}.nh-way--flip .nh-way__v{order:0}.nh-way__t{justify-items:center;text-align:center}.nh-way__ic{width:92px;margin-bottom:12px}.nh-way__p{font-size:16px;margin:12px 0 18px}.nh-way__h{--h2s:23px}
  .nh-refer__head{flex-direction:column;gap:8px;text-align:center;margin-bottom:18px}.nh-card{min-height:0;padding:28px 22px;border-radius:26px;align-items:center;text-align:center}.nh-card .nh-go{margin-top:28px}.nh-week{gap:5px;margin-top:26px}.nh-week li{font-size:12.5px}
  .nh-card--tools{min-height:500px}.nh-hands{width:92%;transform:translateX(-50%);bottom:72px}.nh-card--tools .nh-go{margin-top:auto}
 }
+@media(max-width:640px){.nh-proof{margin-top:16px;font-size:13px}.nh-proof span+span{margin-inline-start:10px;padding-inline-start:10px}}
+@media(max-width:640px) and (max-height:700px){.nh-hero{--pf:0px}.nh-proof{display:none}}
