@@ -58,7 +58,9 @@
     seats.forEach(function(s,i){var d=st(0,1,(t-1.3-((i*5)%8)*.09)/.6),v,z;if(d<=0)return;v=pt(s[1]+(s[0]-s[1])*(.25+.75*d),186-82*d);z=(.45+.55*d)*(1+.22*Math.sin(Math.PI*d))*(t>2.5&&t<3.8?1+.05*Math.sin(t*11+i*2):1)*14.5;x.save();x.globalAlpha=Math.min(1,d*4)*off;x.translate(v[0],v[1]);x.shadowColor='rgba(16,6,10,.45)';x.shadowBlur=z*.5*S0(x);x.shadowOffsetY=z*.18*S0(x);x.fillStyle='#fff';x.beginPath();x.arc(0,0,z,0,TAU);x.fill();x.shadowColor='transparent';x.fillStyle='#e9ebf0';x.beginPath();x.arc(0,0,z*.87,0,TAU);x.fill();x.scale(z/18,z/18);x.fillStyle='#17181d';x.fill(body);x.restore()});}
   function S0(x){return x.getTransform?x.getTransform().a:1}
   function draw(l,t){var s=Math.round(l.c.clientWidth*Math.min(innerWidth<641?1.6:2,devicePixelRatio||1));if(!s)return;if(l.c.width!==s)l.c.width=l.c.height=s;l.x.setTransform(s/400,0,0,s/400,0,0);l.x.clearRect(0,0,400,400);(l.n===1?tunnel:l.c.hasAttribute('data-people')?people:crowd)(l.x,t)}
-  (function frame(){live.forEach(function(l){if(!seen||l.n!==cur)return;var a=l.w.getAnimations?l.w.getAnimations().filter(function(a){return /Say$/.test(a.animationName)})[0]:0,t=a?(+a.currentTime||0)/1000%6:4.7;if(t!==l.t||l.c.width===300)draw(l,l.t=t)});requestAnimationFrame(frame)})();
+  /* on phones the two pictures are drawn 30 times a second, not 60: half the work, the eye does not tell */
+  var gap=innerWidth<641?30:0;
+  (function frame(now){live.forEach(function(l){if(!seen||l.n!==cur||now-(l.at||0)<gap)return;var a=l.w.getAnimations?l.w.getAnimations().filter(function(a){return /Say$/.test(a.animationName)})[0]:0,t=a?(+a.currentTime||0)/1000%6:4.7;if(t!==l.t||l.c.width===300){l.at=now;draw(l,l.t=t)}});requestAnimationFrame(frame)})(0);
   addEventListener('resize',function(){live.forEach(function(l){l.t=-1})});
   var sat=function(v){return Math.max(0,Math.min(1,v))},ease=function(a,b,x){var u=sat((x-a)/(b-a));return u*u*u*(10+u*(6*u-15))};
   /* the opening: night, the silver mark; the camera goes into its red dot, the dot takes fire and its light opens the day over
