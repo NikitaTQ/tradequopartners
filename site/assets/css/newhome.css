@@ -22,7 +22,7 @@
 .nh-sc svg{display:block;width:100%;height:auto;font-family:'TQ Exo',sans-serif}
 /* Refer: six seconds; the first three steps take 1.25 s each, the money the rest. The band fills up to a step, its icon wakes, the middle says it; then the money comes */
 @property --nr{syntax:'<angle>';inherits:false;initial-value:372deg}@property --nr0{syntax:'<number>';inherits:false;initial-value:1}
-.nr{position:absolute;inset:0}.nr::before,.nr>*,.nr i img{position:absolute;inset:0;width:100%;height:100%}.nr+svg{position:relative}
+.nr{position:absolute;inset:0}.nr::before,.nr>*,.nr i img{position:absolute;inset:0;width:100%;height:100%}.nr~svg{position:relative}
 .nr::before{content:'';border-radius:50%;background:linear-gradient(180deg,#b5b9c5,#d2d5de 60%,#e2e4ea);-webkit-mask:radial-gradient(closest-side,transparent 54.1%,#000 54.6%,#000 76.3%,transparent 76.8%);mask:radial-gradient(closest-side,transparent 54.1%,#000 54.6%,#000 76.3%,transparent 76.8%)}
 .nr i{--nr:372deg;--nr0:1;-webkit-mask:conic-gradient(from -12deg,rgba(0,0,0,var(--nr0)),#000 12deg,#000 var(--nr),transparent calc(var(--nr) + 12deg));mask:conic-gradient(from -12deg,rgba(0,0,0,var(--nr0)),#000 12deg,#000 var(--nr),transparent calc(var(--nr) + 12deg))}
 .nr b{opacity:0}.nr b img{position:absolute;left:50%;top:17.25%;width:11%;height:auto;margin:-5.5% 0 0 -5.5%}.nr-t{opacity:0}.nr-s,.nr-you{transform-box:fill-box;transform-origin:50% 50%}
@@ -45,24 +45,30 @@
 .nh-live .is-on .nt-w.nt-end{animation-name:ntEnd}@keyframes ntEnd{0%{opacity:0;transform:translateY(8px)}5%,33%{opacity:1;transform:none}36%,100%{opacity:0;transform:none}}
 .nr.ni::before{-webkit-mask:radial-gradient(closest-side,transparent 41.3%,#000 41.8%,#000 62.2%,transparent 62.7%);mask:radial-gradient(closest-side,transparent 41.3%,#000 41.8%,#000 62.2%,transparent 62.7%)}
 .ni i{--nr:172deg;--nr0:1;-webkit-mask:conic-gradient(#000 var(--nr),rgba(0,0,0,var(--nr0)) calc(var(--nr) + 8deg),rgba(0,0,0,var(--nr0)) calc(352deg - var(--nr)),#000 calc(360deg - var(--nr)));mask:conic-gradient(#000 var(--nr),rgba(0,0,0,var(--nr0)) calc(var(--nr) + 8deg),rgba(0,0,0,var(--nr0)) calc(352deg - var(--nr)),#000 calc(360deg - var(--nr)))}
-.nh-live .is-on .ni i{animation-name:niFill}@keyframes niFill{0%{--nr:8deg;--nr0:0;opacity:1}10%{--nr:92deg}14%{--nr:104deg}25%{--nr:172deg;--nr0:0}28%,97%{--nr:172deg;--nr0:1;opacity:1}99.9%{--nr:172deg;--nr0:1;opacity:0}100%{--nr:8deg;--nr0:0;opacity:0}}
+.nh-live .is-on .ni i{animation-name:niFill}@keyframes niFill{0%{--nr:8deg;--nr0:0;opacity:1}7%{--nr:92deg}10%{--nr:104deg}18%{--nr:172deg;--nr0:0}20.500%,97%{--nr:172deg;--nr0:1;opacity:1}99.9%{--nr:172deg;--nr0:1;opacity:0}100%{--nr:8deg;--nr0:0;opacity:0}}
 .ni-t{transform-box:fill-box;transform-origin:50% 50%}.nh-live .is-on .ni-t{animation-name:niT}.nh-live .is-on .ni-t[style*='1']{animation-name:niT2}
-@keyframes niT{0%,7%{opacity:0;transform:scale(.7)}12%{opacity:1;transform:scale(1.35)}17%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-@keyframes niT2{0%,20%{opacity:0;transform:scale(.7)}25%{opacity:1;transform:scale(1.35)}30%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes niT{0%,4%{opacity:0;transform:scale(.7)}9%{opacity:1;transform:scale(1.35)}14%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes niT2{0%,14%{opacity:0;transform:scale(.7)}19%{opacity:1;transform:scale(1.35)}24%,97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 .ni b{z-index:2}.ni b img{top:24%}.nh-live .is-on .ni b.r{animation-name:niR}.nh-live .is-on .ni b.r img{animation-name:niRu}.nh-live .is-on .ni b.l{animation-name:niL}.nh-live .is-on .ni b.l img{animation-name:niLu}
 @keyframes niR{0%,63%{opacity:0;transform:rotate(164deg)}66%,82%{opacity:1}84%,100%{opacity:0;transform:rotate(15deg)}}@keyframes niRu{0%,63%{transform:rotate(-164deg)}84%,100%{transform:rotate(-15deg)}}
 @keyframes niL{0%,63%{opacity:0;transform:rotate(-164deg)}66%,82%{opacity:1}84%,100%{opacity:0;transform:rotate(-15deg)}}@keyframes niLu{0%,63%{transform:rotate(164deg)}84%,100%{transform:rotate(15deg)}}
+.nh-say{position:absolute;z-index:3;left:4%;right:4%;bottom:1.500%;height:12.500%;border-radius:99px;background:linear-gradient(180deg,#34353b,#121216 46%,#060608);box-shadow:inset 0 0 0 calc(var(--o)*.0035) rgba(255,255,255,.62),inset 0 calc(var(--o)*.006) calc(var(--o)*.012) rgba(255,255,255,.28),0 calc(var(--o)*.022) calc(var(--o)*.04) rgba(18,20,32,.42)}
+.nh-say b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:calc(var(--o)*.02);color:#fff;font:700 calc(var(--o)*.0505)/1 'TQ Exo',sans-serif;letter-spacing:-.01em;white-space:nowrap}.nh-say b.nr-t{opacity:0}
+.nh-say i{display:grid;place-items:center;width:1.550em;height:1.550em;border-radius:50%;background:#e7131b;font-style:normal;font-size:.82em}
 /* Network: the tunnel behind its lens, a little up to leave room for the words */
 .nn,.nn>*{position:absolute;inset:0;width:100%;height:100%}.nn{transform:translateY(-6.500%) scale(.96)}.nn+svg,.nw-s+svg{position:relative}
-/* White Label: three sheets of black glass; the blank label lies on top, becomes the client's own, and the edges light up */
-.nw-s,.nw,.nw>*{position:absolute;inset:0;width:100%;height:100%}.nw{transform:translateY(var(--y))}
-.nh-live .is-on .nw{animation-timing-function:cubic-bezier(.3,.7,.3,1)}.nh-live .is-on .nw1{animation-name:nw1}.nh-live .is-on .nw2{animation-name:nw2}.nh-live .is-on .nw3{animation-name:nw3}.nh-live .is-on .nw4{animation-name:nw4}.nh-live .is-on .nw5{animation-name:nw5}
-@keyframes nw1{0%{opacity:0;transform:translateY(calc(var(--y) - 10%))}3%{opacity:1}8%,97%{opacity:1;transform:translateY(var(--y))}100%{opacity:0;transform:translateY(var(--y))}}
-@keyframes nw2{0%,6%{opacity:0;transform:translateY(calc(var(--y) - 10%))}9%{opacity:1}14%,97%{opacity:1;transform:translateY(var(--y))}100%{opacity:0;transform:translateY(var(--y))}}
-@keyframes nw3{0%,12%{opacity:0;transform:translateY(calc(var(--y) - 10%))}15%{opacity:1}20%,97%{opacity:1;transform:translateY(var(--y))}100%{opacity:0;transform:translateY(var(--y))}}
-@keyframes nw4{0%,18%{opacity:0;transform:translateY(calc(var(--y) - 10%))}21%{opacity:1}26%,43%{opacity:1;transform:translateY(var(--y))}46%,100%{opacity:0;transform:translateY(var(--y))}}
-@keyframes nw5{0%,35%{opacity:0;transform:translateY(calc(var(--y) - 13%))}38%{opacity:1}44%,97%{opacity:1;transform:translateY(var(--y))}100%{opacity:0;transform:translateY(var(--y))}}
-.nw4{opacity:0}.nh-live .is-on .nw-on{animation-name:nwOn;animation-delay:calc((3 - var(--k))*.14s)}@keyframes nwOn{0%,62%{opacity:0}65%{opacity:1}67%{opacity:.55}70%,91%{opacity:1}94%,100%{opacity:0}}
+/* White Label: three products lie side by side; the blank label becomes the client's own and comes down on one after another, which
+   lights up under it: any one of them is enough. --a, --b, --c: where it lands (newhome.js) */
+.nw-s,.nw,.nw>*{position:absolute;inset:0;width:100%;height:100%}.nw{transform:translate(var(--x),var(--y)) scale(.81)}.nw4,.nw-on{opacity:0}.nw[data-r='2'] .nw-on{opacity:1}
+.nw5{--a:-22%,-14%;--b:22%,-14%;--c:0%,-2%;transform:translate(var(--c)) scale(.81)}
+.nh-live .is-on .nw1{animation-name:nw1}.nh-live .is-on .nw2{animation-name:nw2}.nh-live .is-on .nw3{animation-name:nw3}.nh-live .is-on .nw4{animation-name:nw4}.nh-live .is-on .nw5{animation-name:nw5}
+@keyframes nw1{0%{opacity:0;transform:translate(var(--x),calc(var(--y) - 9%)) scale(.81)}4%{opacity:1}9%,97%{opacity:1;transform:translate(var(--x),var(--y)) scale(.81)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.81)}}
+@keyframes nw2{0%,5%{opacity:0;transform:translate(var(--x),calc(var(--y) - 9%)) scale(.81)}9%{opacity:1}14%,97%{opacity:1;transform:translate(var(--x),var(--y)) scale(.81)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.81)}}
+@keyframes nw3{0%,10%{opacity:0;transform:translate(var(--x),calc(var(--y) - 9%)) scale(.81)}14%{opacity:1}19%,97%{opacity:1;transform:translate(var(--x),var(--y)) scale(.81)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.81)}}
+@keyframes nw4{0%,15%{opacity:0;transform:translate(var(--x),calc(var(--y) - 7%)) scale(.81)}19%{opacity:1}24%,35%{opacity:1;transform:translate(var(--x),var(--y)) scale(.81)}37%,100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.81)}}
+@keyframes nw5{0%,31%{opacity:0;transform:translate(0%,-17.500%) scale(.81)}35%{opacity:1;transform:translate(0%,-19%) scale(.84)}38%{transform:translate(0%,-20%) scale(.85)}44%,49.500%{transform:translate(var(--a)) scale(.81)}52.500%{transform:translate(0%,-19%) scale(.87)}56.500%,62%{transform:translate(var(--b)) scale(.81)}65%{transform:translate(0%,-19%) scale(.87)}69%,97%{opacity:1;transform:translate(var(--c)) scale(.81)}100%{opacity:0;transform:translate(var(--c)) scale(.81)}}
+.nh-live .is-on [data-r='0'] .nw-on{animation-name:nwA}.nh-live .is-on [data-r='1'] .nw-on{animation-name:nwB}.nh-live .is-on [data-r='2'] .nw-on{animation-name:nwC}
+@keyframes nwA{0%,42.500%{opacity:0}45%,49.500%{opacity:1}52%,100%{opacity:0}}@keyframes nwB{0%,55%{opacity:0}57.500%,62%{opacity:1}64.500%,100%{opacity:0}}@keyframes nwC{0%,67.500%{opacity:0}70%{opacity:1}72%{opacity:.55}75%,96%{opacity:1}99%,100%{opacity:0}}
 html.nh-on:not(.nh-live) :is(.nr i,.nr-s,.nr-e){opacity:0}
 .nh-hero.is-off :is(.nr i,.nr b,.nr b img,.nr-s,.nr-t,.nr-e,.nr-you,.nt-w,.ni-t,.nw,.nw-on){animation-play-state:paused!important}
 .nh-mini{display:block;width:46px;height:36px}
