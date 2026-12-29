@@ -216,6 +216,8 @@ try{var q=new URLSearchParams(location.search),u={},h=0;['utm_source','utm_mediu
           <p class="tp-sub net-pay__sub">I tuoi clienti, i tuoi partner e i loro: tutto rende, ogni giorno.</p>
         </div>
         <net-chain class="net-chain" controls data-cb="0.6"></net-chain>
+        <!-- a trial: ?tree puts the tree of light here instead (assets/js/net-tree.js) -->
+        <script>if(/[?&]tree\b/.test(location.search)){var s=document.createElement('script');s.src='/assets/js/net-tree.js';document.currentScript.after(s)}</script>
         <div class="pn-cta-row"><a class="pn-cta pn-cta--earn" href="#join"><b>Inizia a guadagnare</b><span class="pn-cta__dot" aria-hidden="true">·</span><span class="pn-cta__more">pagamenti giornalieri, ogni livello</span></a></div>
       </div>
     </section>
