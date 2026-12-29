@@ -12,7 +12,7 @@
     glass.animate([{transform:'none'},{transform:'rotate('+9*d+'deg) scale(.972)',offset:.4},{transform:'none'}],{duration:780,easing:'cubic-bezier(.35,.1,.25,1)'})}
   tabs.forEach(function(b,i){b.addEventListener('click',function(){auto=false;pick(i)})});
   /* the two live pictures, 400 units across; their clock is the caption's own animation, so words and picture never part */
-  var live=all('[data-live]').map(function(c){return{c:c,n:+c.dataset.live,x:c.getContext('2d'),w:c.closest('.nh-ic').querySelector('.nt-w,.nr-t')}}),TAU=Math.PI*2,st=function(a,b,v){v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)};
+  var live=all('[data-live]').map(function(c){return{c:c,n:+c.dataset.live,x:c.getContext('2d'),w:q('.nh-cap[data-w="'+c.dataset.live+'"] b')}}),TAU=Math.PI*2,st=function(a,b,v){v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)};
   /* tiers: the same ring of light again and again down a bend. It lights up tier by tier, then the light runs from the depth to you */
   var glow=(function(){var c=document.createElement('canvas'),x=c.getContext('2d'),g;c.width=c.height=300;g=x.createRadialGradient(150,150,66,150,150,146);[[0,0],[.2,.05],[.36,.17],[.45,.42],[.488,.8],[.52,.8],[.565,.42],[.66,.16],[.82,.05],[1,0]].forEach(function(v){g.addColorStop(v[0],'rgba(255,16,28,'+v[1]*.9+')')});x.fillStyle=g;x.fillRect(0,0,300,300);return c})();   // a ring of light, radius 106 of 150, drawn once
   function tunnel(x,t){var q=1.36,R=121,p=.12*t+1.15*Math.pow(Math.max(0,t-3.7),1.6)*.55,f=p%1,lit=t<1.92?1.05*st(.1,.7,t)+.0001:1.05+13*st(1.95,3.5,t),off=1-st(5.8,6,t),i,u,g,d,k,cx,cy,r,a;
