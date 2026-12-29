@@ -38,7 +38,7 @@ UNDER = '<span class="nr"><svg viewBox="0 0 400 400" fill="none">' + ''.join(ico
 B1 = f'<g class="nr-you">{put_("you", 200, 75, 88)}<text x="200" y="81.500" text-anchor="middle" font-weight="700" font-size="19" fill="#fff">You</text></g>'
 U1 = f'<span class="nn">{img("lens")}<canvas data-live="1" data-coin="{N}coin.webp"></canvas></span>'
 
-# C2: your link goes round to three channels (ring.py channels); people come out of the audience round them and take their seats on the
+# C2: your link goes round to three channels (ring.py channels); people come from them and take their seats on the
 # band, their coins run to you (all live, newhome.js). The phone in the middle shows each step without a word: post, sign-ups, market, money
 CHAN = {270: 'M8 3.500h8A4.500 4.500 0 0 1 20.500 8v8a4.500 4.500 0 0 1-4.500 4.500H8A4.500 4.500 0 0 1 3.500 16V8A4.500 4.500 0 0 1 8 3.500ZM12 8.300a3.700 3.700 0 1 0 0 7.400 3.700 3.700 0 0 0 0-7.400M16.900 7.100h.01',
   90: 'M6.500 5.500h11a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4ZM10 9l5.200 3L10 15Z', 180: 'M21 3.500 2.800 10.600l6 2.300M21 3.500l-3.200 16-9-6.600M21 3.500 8.800 12.900v6.300l3.300-3.800'}
@@ -52,7 +52,7 @@ SCREEN = ['<defs><clipPath id="np-s"><rect x="161" y="129" width="78" height="14
   scr(4, put_('coin', 200, 192, 92) + '<path class="np-u" d="M200 262v-22M191 248.500l9-9.500 9 9.500" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>', 'url(#np-a)')]
 C2 = ('<g transform="translate(14 17.500) scale(.930)">' + put_('phone', 200, 200, 400) + '</g>' + ''.join(f'<g class="ni-t" style="--k:{int(a == 180)}">{chan(a, "#fff")}</g>' for a in CHAN) + f'<g class="nr-you">{put_("you", 200, 96, 84)}<text x="200" y="102" text-anchor="middle" font-weight="700" font-size="18" fill="#fff">You</text></g>'
   + f'<g transform="translate(14 17.500) scale(.930)"><g clip-path="url(#np-s)"><rect x="160" y="128" width="80" height="148" fill="#eceef3"/>{"".join(SCREEN)}</g><rect x="187" y="{f(134)}" width="26" height="6.500" rx="3.200" fill="#050506"/></g>')
-U2 = f'<span class="nr ni"><canvas data-live="2"></canvas><svg viewBox="0 0 400 400" fill="none">' + ''.join(chan(a, '#a2a5b1') for a in CHAN) + f'</svg><i>{img("ring-channels")}</i><canvas data-live="2" data-people data-coin="{N}coin.webp"></canvas></span>'
+U2 = f'<span class="nr ni"><svg viewBox="0 0 400 400" fill="none">' + ''.join(chan(a, '#a2a5b1') for a in CHAN) + f'</svg><i>{img("ring-channels")}</i><canvas data-live="2" data-coin="{N}coin.webp"></canvas></span>'
 
 # D3: the platform (glass.py): three sheets of smoked glass and the blank white label, which becomes the client's own; the words lie on
 # the glass: the plane is turned 45 degrees and seen from 33
